@@ -122,17 +122,21 @@
   - 23.3 Forme del teorema agli estremi e all'infinito — p. 122
   - 23.4 Confronti di crescita — p. 123
   - 23.5 Esercizio su continuità e derivabilità — p. 124
-- A Tutorato — p. 126
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 126
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 129
-- B Esercizi per argomento — p. 132
-  - Scala di difficoltà degli esercizi — p. 132
-  - B.1 Fondamenti — p. 133
-  - B.2 Limiti — p. 154
-  - B.3 Studio di funzione — p. 163
-  - B.4 Successioni — p. 164
-  - B.5 Serie numeriche — p. 165
-  - B.6 Integrali — p. 166
-  - B.7 Equazioni differenziali — p. 167
-  - B.8 Taylor e tecniche asintotiche — p. 168
+- 24 Lezione 24 --- 24 novembre 2026 — p. 126
+  - 24.1 Operazioni sulle derivate — p. 126
+  - 24.2 Teorema del differenziale — p. 127
+  - 24.3 Derivata della funzione composta — p. 128
+- A Tutorato — p. 129
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 129
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 132
+- B Esercizi per argomento — p. 135
+  - Scala di difficoltà degli esercizi — p. 135
+  - B.1 Fondamenti — p. 136
+  - B.2 Limiti — p. 157
+  - B.3 Studio di funzione — p. 166
+  - B.4 Successioni — p. 167
+  - B.5 Serie numeriche — p. 168
+  - B.6 Integrali — p. 169
+  - B.7 Equazioni differenziali — p. 170
+  - B.8 Taylor e tecniche asintotiche — p. 171
 <!-- GENERATED:END -->
