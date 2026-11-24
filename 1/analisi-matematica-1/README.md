@@ -116,23 +116,23 @@
   - 22.4 Insiemi di continuità e derivabilità — p. 115
   - 22.5 Funzione derivata prima — p. 115
   - 22.6 Derivate delle funzioni fondamentali — p. 116
-- 23 Lezione 23 --- 21 novembre 2026 — p. 119
-  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 119
-  - 23.2 Esempi nella forma \(0/0\) — p. 119
-  - 23.3 Forme del teorema agli estremi e all'infinito — p. 121
-  - 23.4 Confronti di crescita — p. 122
-  - 23.5 Esercizio su continuità e derivabilità — p. 123
-- A Tutorato — p. 125
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 125
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 128
-- B Esercizi per argomento — p. 131
-  - Scala di difficoltà degli esercizi — p. 131
-  - B.1 Fondamenti — p. 132
-  - B.2 Limiti — p. 153
-  - B.3 Studio di funzione — p. 162
-  - B.4 Successioni — p. 163
-  - B.5 Serie numeriche — p. 164
-  - B.6 Integrali — p. 165
-  - B.7 Equazioni differenziali — p. 166
-  - B.8 Taylor e tecniche asintotiche — p. 167
+- 23 Lezione 23 --- 21 novembre 2026 — p. 120
+  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 120
+  - 23.2 Esempi nella forma \(0/0\) — p. 120
+  - 23.3 Forme del teorema agli estremi e all'infinito — p. 122
+  - 23.4 Confronti di crescita — p. 123
+  - 23.5 Esercizio su continuità e derivabilità — p. 124
+- A Tutorato — p. 126
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 126
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 129
+- B Esercizi per argomento — p. 132
+  - Scala di difficoltà degli esercizi — p. 132
+  - B.1 Fondamenti — p. 133
+  - B.2 Limiti — p. 154
+  - B.3 Studio di funzione — p. 163
+  - B.4 Successioni — p. 164
+  - B.5 Serie numeriche — p. 165
+  - B.6 Integrali — p. 166
+  - B.7 Equazioni differenziali — p. 167
+  - B.8 Taylor e tecniche asintotiche — p. 168
 <!-- GENERATED:END -->

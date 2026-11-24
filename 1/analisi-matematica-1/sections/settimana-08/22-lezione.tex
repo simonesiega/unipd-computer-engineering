@@ -274,7 +274,19 @@ Valgono le seguenti formule:
   \[
     f(x)=\log_a x\quad\Longrightarrow\quad
     f'(x)=\frac{\log_a e}{x}
-    \qquad\forall x>0.
+    \qquad\forall x>0;
+  \]
+  \item
+  \[
+    f(x)=\log x\quad\Longrightarrow\quad
+    f'(x)=\frac1x
+    \qquad\forall x>0;
+  \]
+  \item
+  \[
+    f(x)=\log|x|\quad\Longrightarrow\quad
+    f'(x)=\frac1x
+    \qquad\forall x\in\R\setminus\{0\}.
   \]
 \end{enumerate}
 \end{proposition}
@@ -333,7 +345,13 @@ sufficientemente piccolo si ha \(x+h>0\). Ponendo
 \end{proof}
 
 \begin{proof}[Dimostrazione del quarto punto]
-Siano \(a>0\) e \(x\in\R\). Per ogni \(h\ne0\),
+Siano \(a>0\) e \(x\in\R\).
+Se \(a=1\), la funzione è costante e
+\[
+  f'(x)=0=1^x\log1.
+\]
+Si consideri quindi \(a\ne1\).
+Per ogni \(h\ne0\), si ha
 \[
   \frac{a^{x+h}-a^x}{h}
   =a^x\frac{a^h-1}{h}.
@@ -344,8 +362,6 @@ Per il quinto punto del
   f'(x)=a^x\lim_{h\to0}\frac{a^h-1}{h}
   =a^x\log a.
 \]
-Per \(a=1\), il risultato è \(0\), come per
-le funzioni costanti.
 \end{proof}
 
 \begin{proof}[Dimostrazione del quinto punto]
@@ -408,5 +424,59 @@ Posto \(t:=h/x\), per il quarto punto del
 \[
   f'(x)=\frac1x\lim_{t\to0}
     \frac{\log_a(1+t)}t=\frac{\log_a e}{x}.
+\]
+\end{proof}
+
+\begin{proof}[Dimostrazione del nono punto]
+Ponendo \(a=e\) nell'ottavo punto e ricordando che
+\(\log e=1\), si ha
+\[
+  \frac{d}{dx}\log x=\frac{\log e}{x}=\frac1x
+  \qquad\forall x>0.
+\]
+\end{proof}
+
+\begin{proof}[Dimostrazione del decimo punto]
+La funzione \(f(x)=\log|x|\) ha dominio
+\(\R\setminus\{0\}\). Si distinguono due casi.
+
+\emph{Primo caso: \(x>0\).}
+Poiché \(|x|=x\), si ha
+\[
+  f(x)=\log x.
+\]
+Per il nono punto, segue
+\[
+  f'(x)=\frac1x.
+\]
+
+\emph{Secondo caso: \(x<0\).}
+Poiché \(|x|=-x\), si ha
+\[
+  f(x)=\log(-x).
+\]
+Per \(h\) sufficientemente piccolo,
+\(x+h<0\), e dalle proprietà dei logaritmi segue
+\[
+\begin{aligned}
+  \frac{f(x+h)-f(x)}h
+  &=\frac{\log(-x-h)-\log(-x)}h\\
+  &=\frac{\log\left((-x)(1+h/x)\right)
+    -\log(-x)}h\\
+  &=\frac{\log(1+h/x)}h\\
+  &=\frac1x\,\frac{\log(1+h/x)}{h/x}.
+\end{aligned}
+\]
+Posto \(t:=h/x\), per il quarto punto del
+\cref{thm:lez17-limiti-notevoli}, con \(a=e\),
+si ottiene
+\[
+  f'(x)=\frac1x\lim_{t\to0}
+    \frac{\log(1+t)}t=\frac1x.
+\]
+Pertanto
+\[
+  \frac{d}{dx}\log|x|=\frac1x
+  \qquad\forall x\in\R\setminus\{0\}.
 \]
 \end{proof}
