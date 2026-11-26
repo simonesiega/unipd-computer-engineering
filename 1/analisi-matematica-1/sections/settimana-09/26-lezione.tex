@@ -223,15 +223,17 @@ Per la \cref{def:lez26-equivalenza-asintotica}, segue
 
 L'equivalenza asintotica è simmetrica. Infatti, se
 \(f(x)\sim g(x)\) per \(x\to x_0\), per il
-\cref{thm:lez14-limite-rapporto} si ha
+\cref{thm:lez11-permanenza-segno} il rapporto
+\(f(x)/g(x)\) è positivo in un opportuno intorno bucato
+di \(x_0\), nel quale anche \(f(x)\ne0\).
+Per il \cref{thm:lez14-limite-rapporto} si ha quindi
 \[
   \lim_{x\to x_0}\frac{g(x)}{f(x)}
   =\lim_{x\to x_0}
-    \left(\frac{f(x)}{g(x)}\right)^{-1}=1,
-  \qquad f(x)\ne0,\quad g(x)\ne0.
+    \left(\frac{f(x)}{g(x)}\right)^{-1}=1.
 \]
-Pertanto \(g(x)\sim f(x)\) e, per la proposizione
-precedente,
+Pertanto \(g(x)\sim f(x)\) e, per la
+\cref{prop:lez26-asintotica-o-piccolo}, si ottiene
 \[
   f(x)\sim g(x)
   \quad\Longleftrightarrow\quad
