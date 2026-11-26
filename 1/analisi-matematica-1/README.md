@@ -130,17 +130,23 @@
   - 25.1 Derivata della funzione inversa — p. 130
   - 25.2 Applicazioni del teorema dell'inversa — p. 130
   - 25.3 Derivate delle funzioni potenza — p. 134
-- A Tutorato — p. 137
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 137
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 140
-- B Esercizi per argomento — p. 143
-  - Scala di difficoltà degli esercizi — p. 143
-  - B.1 Fondamenti — p. 144
-  - B.2 Limiti — p. 165
-  - B.3 Studio di funzione — p. 174
-  - B.4 Successioni — p. 175
-  - B.5 Serie numeriche — p. 176
-  - B.6 Integrali — p. 177
-  - B.7 Equazioni differenziali — p. 178
-  - B.8 Taylor e tecniche asintotiche — p. 179
+- 26 Lezione 26 --- 26 novembre 2026 — p. 137
+  - 26.1 Infinitesimi e confronto di infinitesimi — p. 137
+  - 26.2 Notazione di o piccolo — p. 138
+  - 26.3 Equivalenza asintotica — p. 139
+  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 141
+  - 26.5 Prodotto e somma di infinitesimi — p. 142
+- A Tutorato — p. 144
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 144
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 147
+- B Esercizi per argomento — p. 150
+  - Scala di difficoltà degli esercizi — p. 150
+  - B.1 Fondamenti — p. 151
+  - B.2 Limiti — p. 172
+  - B.3 Studio di funzione — p. 181
+  - B.4 Successioni — p. 182
+  - B.5 Serie numeriche — p. 183
+  - B.6 Integrali — p. 184
+  - B.7 Equazioni differenziali — p. 185
+  - B.8 Taylor e tecniche asintotiche — p. 186
 <!-- GENERATED:END -->
