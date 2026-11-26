@@ -126,17 +126,21 @@
   - 24.1 Operazioni sulle derivate — p. 126
   - 24.2 Teorema del differenziale — p. 127
   - 24.3 Derivata della funzione composta — p. 128
-- A Tutorato — p. 129
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 129
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 132
-- B Esercizi per argomento — p. 135
-  - Scala di difficoltà degli esercizi — p. 135
-  - B.1 Fondamenti — p. 136
-  - B.2 Limiti — p. 157
-  - B.3 Studio di funzione — p. 166
-  - B.4 Successioni — p. 167
-  - B.5 Serie numeriche — p. 168
-  - B.6 Integrali — p. 169
-  - B.7 Equazioni differenziali — p. 170
-  - B.8 Taylor e tecniche asintotiche — p. 171
+- 25 Lezione 25 --- 25 novembre 2026 — p. 130
+  - 25.1 Derivata della funzione inversa — p. 130
+  - 25.2 Applicazioni del teorema dell'inversa — p. 130
+  - 25.3 Derivate delle funzioni potenza — p. 134
+- A Tutorato — p. 137
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 137
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 140
+- B Esercizi per argomento — p. 143
+  - Scala di difficoltà degli esercizi — p. 143
+  - B.1 Fondamenti — p. 144
+  - B.2 Limiti — p. 165
+  - B.3 Studio di funzione — p. 174
+  - B.4 Successioni — p. 175
+  - B.5 Serie numeriche — p. 176
+  - B.6 Integrali — p. 177
+  - B.7 Equazioni differenziali — p. 178
+  - B.8 Taylor e tecniche asintotiche — p. 179
 <!-- GENERATED:END -->

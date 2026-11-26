@@ -1,0 +1,32 @@
+\begin{tikzpicture}[unipd/diagram,x=0.82cm,y=0.82cm]
+  \path[use as bounding box] (-3.35,-3.35) rectangle (3.35,3.35);
+
+  \draw[->,draw=unipd-muted] (-3.45,0)--(3.45,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-3.45)--(0,3.45) node[above] {$y$};
+
+  \draw[densely dashed,draw=unipd-muted,opacity=.75]
+    (-2.8,-2.8)--(2.8,2.8);
+
+  \draw[thick,draw=unipd-primary,domain=0:3.14159,samples=200]
+    plot (\x,{cos(\x r)});
+  \draw[very thick,draw=unipd-accent,domain=-1:1,samples=200]
+    plot (\x,{acos(\x)*pi/180});
+
+  \draw[densely dotted,draw=unipd-muted] (0,1)--(0,3.14159);
+  \draw[densely dotted,draw=unipd-muted] (3.14159,-1)--(3.14159,0);
+  \draw[densely dotted,draw=unipd-muted] (-1,3.14159)--(0,3.14159);
+  \draw[densely dotted,draw=unipd-muted] (1,0)--(1,0.05);
+
+  \node[above=2pt] at (3.14159,0) {$\pi$};
+  \node[right=3pt] at (0,3.14159) {$\pi$};
+
+  \draw[very thick,draw=unipd-accent] (-3.75,2.80)--(-3.25,2.80);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-accent]
+    at (-3.15,2.80) {$y=\arccos x$};
+  \draw[thick,draw=unipd-primary] (-3.75,2.45)--(-3.25,2.45);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-primary]
+    at (-3.15,2.45) {$y=\cos x$};
+  \draw[densely dashed,draw=unipd-muted] (-3.75,2.10)--(-3.25,2.10);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-muted]
+    at (-3.15,2.10) {$y=x$};
+\end{tikzpicture}

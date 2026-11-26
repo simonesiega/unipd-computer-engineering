@@ -166,7 +166,7 @@ la retta tangente al grafico di \(f\) in
 \]
 
 \begin{theorem}[Conversa del teorema del differenziale]
-\label{thm:lez24-differenziale-Conversa}
+\label{thm:lez24-differenziale-conversa}
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e sia \(x_0\) un punto interno a \(I\).
 Se esistono \(a\in\R\) e una funzione
@@ -223,8 +223,56 @@ derivabile in \(t_0\), allora \(f\circ g\)
 \]
 \end{theorem}
 
-\noindent\emph{Dimostrazione.}
-% Da aggiungere quando verrà svolta a lezione.
+\begin{proof}
+Per il \cref{thm:lez24-differenziale}, esiste una funzione
+\(\omega\colon I\longrightarrow\R\), continua in \(t_0\)
+e tale che \(\omega(t_0)=0\), per cui
+\[
+  f(t)=f(t_0)+f'(t_0)(t-t_0)+\omega(t)(t-t_0)
+  \qquad\forall t\in I.
+\]
+Poiché \(g(x)\in I\) per ogni \(x\in J\), ponendo
+\(t=g(x)\) e ricordando che \(t_0=g(x_0)\), si ottiene
+\[
+  f(g(x))=f(g(x_0))+f'(g(x_0))(g(x)-g(x_0))
+    +\omega(g(x))(g(x)-g(x_0)).
+\]
+Sottraendo \(f(g(x_0))\) da entrambi i membri, segue
+\[
+  f(g(x))-f(g(x_0))
+  =f'(g(x_0))(g(x)-g(x_0))
+    +\omega(g(x))(g(x)-g(x_0)).
+\]
+Pertanto, per \(x\in J\setminus\{x_0\}\),
+\[
+\begin{aligned}
+  \frac{f(g(x))-f(g(x_0))}{x-x_0}
+  &=f'(g(x_0))\frac{g(x)-g(x_0)}{x-x_0}
+  +\omega(g(x))\frac{g(x)-g(x_0)}{x-x_0}.
+\end{aligned}
+\]
+La derivabilità di \(g\) in \(x_0\) implica
+\(g(x)\to t_0\) e
+\[
+  \lim_{x\to x_0}\frac{g(x)-g(x_0)}{x-x_0}=g'(x_0).
+\]
+Per la continuità di \(\omega\) in \(t_0\), si ha
+\[
+  \lim_{x\to x_0}\omega(g(x))=\omega(t_0)=0.
+\]
+Passando al limite nel rapporto incrementale, segue
+\[
+\begin{aligned}
+  \lim_{x\to x_0}
+  \frac{f(g(x))-f(g(x_0))}{x-x_0}
+  &=f'(g(x_0))g'(x_0)+0
+  &=f'(g(x_0))g'(x_0).
+\end{aligned}
+\]
+Per la \cref{def:lez22-derivabilita}, la funzione
+\(f\circ g\) è derivabile in \(x_0\) e vale la formula
+richiesta.
+\end{proof}
 
 \begin{example}[Derivata di una funzione composta]
 \label{ex:lez24-seno-esponenziale}

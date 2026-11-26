@@ -1,0 +1,41 @@
+\begin{tikzpicture}[unipd/diagram,x=0.82cm,y=0.82cm]
+  \path[use as bounding box] (-3.35,-3.35) rectangle (3.35,3.35);
+
+  \draw[->,draw=unipd-muted] (-3.05,0)--(3.05,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-3.05)--(0,3.05) node[above] {$y$};
+
+  \draw[densely dashed,draw=unipd-muted,opacity=.75]
+    (-2.8,-2.8)--(2.8,2.8);
+
+  \draw[densely dotted,draw=unipd-muted,opacity=.55]
+    (-1.5708,-3)--(-1.5708,0);
+  \draw[densely dotted,draw=unipd-muted,opacity=.55]
+    (1.5708,0)--(1.5708,3);
+  \draw[densely dotted,draw=unipd-muted,opacity=.55]
+    (-3,-1.5708)--(0,-1.5708);
+  \draw[densely dotted,draw=unipd-muted,opacity=.55]
+    (0,1.5708)--(3,1.5708);
+
+  \begin{scope}
+    \clip (-3,-3) rectangle (3,3);
+    \draw[thick,draw=unipd-primary,domain=-1.249046:1.249046,samples=300]
+      plot (\x,{tan(\x r)});
+    \draw[very thick,draw=unipd-accent,domain=-3:3,samples=300]
+      plot (\x,{atan(\x)*pi/180});
+  \end{scope}
+
+  \node[above=2pt] at (-1.5708,0) {$-\frac\pi2$};
+  \node[below=2pt] at (1.5708,0) {$\frac\pi2$};
+  \node[left=3pt] at (0,1.5708) {$\frac\pi2$};
+  \node[right=3pt] at (0,-1.5708) {$-\frac\pi2$};
+
+  \draw[very thick,draw=unipd-accent] (-3.25,2.80)--(-2.75,2.80);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-accent]
+    at (-2.65,2.80) {$y=\arctan x$};
+  \draw[thick,draw=unipd-primary] (-3.25,2.45)--(-2.75,2.45);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-primary]
+    at (-2.65,2.45) {$y=\tan x$};
+  \draw[densely dashed,draw=unipd-muted] (-3.25,2.10)--(-2.75,2.10);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-muted]
+    at (-2.65,2.10) {$y=x$};
+\end{tikzpicture}

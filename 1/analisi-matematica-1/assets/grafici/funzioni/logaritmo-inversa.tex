@@ -1,0 +1,30 @@
+\begin{tikzpicture}[unipd/diagram,x=0.82cm,y=0.82cm]
+  \path[use as bounding box] (-3.35,-3.35) rectangle (3.35,3.35);
+
+  \draw[->,draw=unipd-muted] (-3.05,0)--(3.05,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-3.05)--(0,3.05) node[above] {$y$};
+
+  \draw[densely dashed,draw=unipd-muted,opacity=.75]
+    (-2.8,-2.8)--(2.8,2.8);
+
+  \begin{scope}
+    \clip (-3,-3) rectangle (3,3);
+    \draw[thick,draw=unipd-primary,domain=-3:1.09861229,samples=300]
+      plot (\x,{exp(\x)});
+    \draw[very thick,draw=unipd-accent,domain=0.04978707:3,samples=300]
+      plot (\x,{ln(\x)});
+  \end{scope}
+
+  \node[below=2pt] at (1,0) {$1$};
+  \node[left=3pt] at (0,1) {$1$};
+
+  \draw[very thick,draw=unipd-accent] (-3.05,2.80)--(-2.55,2.80);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-accent]
+    at (-2.45,2.80) {$y=\log x$};
+  \draw[thick,draw=unipd-primary] (-3.05,2.45)--(-2.55,2.45);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-primary]
+    at (-2.45,2.45) {$y=e^x$};
+  \draw[densely dashed,draw=unipd-muted] (-3.05,2.10)--(-2.55,2.10);
+  \node[anchor=west,font=\sffamily\scriptsize,text=unipd-muted]
+    at (-2.45,2.10) {$y=x$};
+\end{tikzpicture}
