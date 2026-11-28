@@ -136,17 +136,21 @@
   - 26.3 Equivalenza asintotica — p. 139
   - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 141
   - 26.5 Prodotto e somma di infinitesimi — p. 142
-- A Tutorato — p. 144
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 144
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 147
-- B Esercizi per argomento — p. 150
-  - Scala di difficoltà degli esercizi — p. 150
-  - B.1 Fondamenti — p. 151
-  - B.2 Limiti — p. 172
-  - B.3 Studio di funzione — p. 181
-  - B.4 Successioni — p. 182
-  - B.5 Serie numeriche — p. 183
-  - B.6 Integrali — p. 184
-  - B.7 Equazioni differenziali — p. 185
-  - B.8 Taylor e tecniche asintotiche — p. 186
+- 27 Lezione 27 --- 27 novembre 2026 — p. 144
+  - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 144
+  - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 146
+  - 27.3 Algebra degli o piccoli — p. 148
+- A Tutorato — p. 151
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 151
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 154
+- B Esercizi per argomento — p. 157
+  - Scala di difficoltà degli esercizi — p. 157
+  - B.1 Fondamenti — p. 158
+  - B.2 Limiti — p. 179
+  - B.3 Studio di funzione — p. 188
+  - B.4 Successioni — p. 189
+  - B.5 Serie numeriche — p. 190
+  - B.6 Integrali — p. 191
+  - B.7 Equazioni differenziali — p. 192
+  - B.8 Taylor e tecniche asintotiche — p. 193
 <!-- GENERATED:END -->

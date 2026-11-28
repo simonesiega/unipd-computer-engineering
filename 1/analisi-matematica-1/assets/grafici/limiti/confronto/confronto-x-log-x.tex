@@ -1,0 +1,26 @@
+\begin{tikzpicture}[unipd/diagram,x=0.95cm,y=0.95cm]
+  \draw[->,draw=unipd-muted]
+    (-.15,0)--(5.6,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted]
+    (0,-.15)--(0,4.2) node[above] {$y$};
+
+  \draw[thick,draw=unipd-primary,domain=0:1,samples=200,smooth]
+    plot ({4.5*\x^2},{3.6*\x});
+
+  \draw[very thick,draw=unipd-accent,domain=0.001:1,samples=250,smooth]
+    plot ({4.5*\x^2},{0.36*\x^2*(ln(10)-2*ln(\x))*10/3.16227766});
+  \draw[very thick,draw=unipd-accent]
+    (0,0)--(0.0000045,0.00001835);
+
+  \draw[thick,draw=unipd-muted]
+    (0,0)--(4.5,1.13842);
+
+  \node[right,text=unipd-primary]
+    at (4.5,3.6) {$x^{1/2}$};
+  \node[right,text=unipd-accent]
+    at (4.5,2.62127) {$|x\log x|$};
+  \node[right,text=unipd-muted]
+    at (4.5,1.13842) {$x$};
+
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
