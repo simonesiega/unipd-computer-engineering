@@ -5,7 +5,8 @@
 \label{sec:lez20-disuguaglianze-trigonometriche}
 
 Il confronto geometrico sulla circonferenza unitaria
-fornisce le stime necessarie ai limiti trigonometrici.
+fornisce le stime necessarie ai limiti trigonometrici,
+con gli angoli espressi in radianti.
 
 \begin{proposition}[Disuguaglianze per il seno]
 \label{prop:lez20-disuguaglianze-seno}
@@ -25,7 +26,8 @@ Si consideri la circonferenza goniometrica e si indichino
 con \(O\) il centro, \(B=(1,0)\), \(C=(\cos x,\sin x)\)
 e \(D=(1,\tan x)\). Per \(0<x<\pi/2\), il triangolo
 \(OCB\) è contenuto nel settore circolare \(OCB\),
-a sua volta contenuto nel triangolo \(OBD\).
+a sua volta contenuto nel triangolo \(OBD\), come
+mostra la \cref{fig:lez20-confronto-aree}.
 
 \begin{figure}[htbp]
   \centering
@@ -84,7 +86,7 @@ Per \(0<x<\pi/2\), dal primo punto segue
   |\sin x|\le1<\frac\pi2\le x.
 \]
 Per \(x<0\), posto \(u:=-x>0\),
-la disparità del seno dà
+per la \cref{def:lez18-funzione-dispari} si ha
 \[
   |\sin x|=|\sin u|\le u=|x|.
 \]
@@ -117,7 +119,7 @@ Inoltre,
 \end{proposition}
 
 \begin{proof}
-\emph{Primo punto: seno.}
+\emph{Limite del seno.}
 Per le formule di prostaferesi e la
 \cref{prop:lez20-disuguaglianze-seno}, si ha
 \[
@@ -132,9 +134,11 @@ Poiché \(|x-x_0|\to0\) per \(x\to x_0\), dal
 \[
   \lim_{x\to x_0}|\sin x-\sin x_0|=0,
 \]
-e quindi \(\lim_{x\to x_0}\sin x=\sin x_0\).
+da cui, per i primi due punti della
+\cref{prop:lez13-proprieta-limiti}, segue
+\(\lim_{x\to x_0}\sin x=\sin x_0\).
 
-\emph{Secondo punto: coseno.}
+\emph{Limite del coseno.}
 Per le formule di prostaferesi e la
 \cref{prop:lez20-disuguaglianze-seno}, si ha
 \[
@@ -149,9 +153,11 @@ Poiché \(|x-x_0|\to0\) per \(x\to x_0\), dal
 \[
   \lim_{x\to x_0}|\cos x-\cos x_0|=0,
 \]
-e quindi \(\lim_{x\to x_0}\cos x=\cos x_0\).
+da cui, per i primi due punti della
+\cref{prop:lez13-proprieta-limiti}, segue
+\(\lim_{x\to x_0}\cos x=\cos x_0\).
 
-\emph{Terzo e quarto punto.}
+\emph{Limiti della tangente e della cotangente.}
 Per ogni \(x\) nei rispettivi domini,
 \[
   \tan x=\frac{\sin x}{\cos x},
@@ -230,7 +236,9 @@ unilateri coincidono, quindi per il
 
 Il limite mostra che, in prossimità di zero,
 \(\sin x\) e \(x\) sono asintoticamente equivalenti:
-il loro rapporto tende a \(1\). Pertanto, nel
+il loro rapporto tende a \(1\), secondo la nozione
+formalizzata nella \cref{def:lez26-equivalenza-asintotica}.
+Pertanto, nel
 calcolo dei limiti, possono essere sostituiti
 l'uno con l'altro nei prodotti e nei quozienti.
 
@@ -284,9 +292,8 @@ Si considera dapprima il caso \(x_0=1\).
 Sia \(\varepsilon>0\).
 
 \emph{Primo caso: \(a>1\).}
-Poiché il logaritmo di base \(a\) è strettamente
-crescente, per l'\cref{ex:lez10-logaritmo-monotono}
-si ha
+Per l'\cref{ex:lez10-logaritmo-monotono}, il logaritmo
+di base \(a\) è strettamente crescente. Si ha quindi
 \[
 \begin{aligned}
   |\log_a x|<\varepsilon
@@ -309,8 +316,8 @@ e quindi \(|\log_a x|<\varepsilon\).
 \emph{Secondo caso: \(0<a<1\).}
 Ponendo \(b:=1/a>1\), per la formula di cambiamento
 di base si ha \(\log_a x=-\log_b x\).
-Il logaritmo di base \(a\) è quindi strettamente
-decrescente. Pertanto
+Per la \cref{prop:lez10-monotonia-opposta}, il logaritmo
+di base \(a\) è quindi strettamente decrescente. Pertanto
 \[
 \begin{aligned}
   |\log_a x|<\varepsilon
@@ -329,7 +336,8 @@ si scelga
 Per ogni \(x>0\) con \(|x-1|<\delta_\varepsilon\),
 anche in questo caso si ha
 \(|\log_a x|<\varepsilon\).
-Per la \cref{def:lez08-limite}, in entrambi i casi
+Per la caratterizzazione del limite finito
+nell'\cref{eq:lez08-limite-finito}, in entrambi i casi
 segue
 \[
   \lim_{x\to1}\log_a x=0.
@@ -382,8 +390,8 @@ Dal \cref{thm:lez20-limite-seno} segue anche
 \[
   \lim_{x\to0}\left(\frac{\sin x}{x}\right)^2=1.
 \]
-Il prodotto dei primi due fattori tende quindi a
-\(1/2>0\). Poiché \(1/x\to+\infty\) per
+Per il \cref{thm:lez14-limite-prodotto}, il prodotto
+dei primi due fattori tende quindi a \(1/2>0\). Poiché \(1/x\to+\infty\) per
 \(x\to0^+\) e \(1/x\to-\infty\) per \(x\to0^-\),
 per il \cref{thm:lez14-limite-prodotto} si ottiene
 \[

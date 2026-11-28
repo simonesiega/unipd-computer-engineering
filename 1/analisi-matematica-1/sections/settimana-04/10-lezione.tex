@@ -145,6 +145,8 @@ Le stesse proprietà valgono per la monotonia stretta.
 
 \begin{proof}
 Siano \(x_1,x_2\in I\) con \(x_1<x_2\).
+Si applica la \cref{def:lez10-monotonia} alla funzione
+opposta, introdotta nella \cref{sec:lez07-riscalamento}.
 
 \emph{Caso crescente.}
 Se \(\varphi(x_1)\le\varphi(x_2)\), cambiando
@@ -238,7 +240,8 @@ Per ipotesi,
   \varphi(x_1)\le\varphi(x_2),
   \qquad \psi(x_1)\le\psi(x_2).
 \]
-Sommando membro a membro si ottiene
+Sommando membro a membro e usando la \cref{def:lez07-somma},
+si ottiene
 \[
   (\varphi+\psi)(x_1)\le(\varphi+\psi)(x_2),
 \]
@@ -281,6 +284,8 @@ decrescente su \(I\).
 
 \begin{proof}
 Siano \(x_1,x_2\in I\) con \(x_1<x_2\).
+
+Per la \cref{def:lez07-prodotto}, si considera il prodotto puntuale.
 
 \emph{Caso crescente.}
 Per ipotesi,
@@ -351,7 +356,8 @@ Se \(x_1<x_2\), la stretta monotonia implica
 Se \(x_2<x_1\), si procede analogamente.
 In entrambi i casi \(\varphi(x_1)\ne\varphi(x_2)\),
 dunque \(\varphi\) è iniettiva per la
-\cref{def:lez06-iniettiva}.
+\cref{def:lez06-iniettiva}. Per la \cref{def:lez09-inversa},
+esiste quindi l'applicazione inversa.
 \end{proof}
 
 Il secondo punto della \cref{prop:lez10-monotonia-inversa}
@@ -359,7 +365,8 @@ Il secondo punto della \cref{prop:lez10-monotonia-inversa}
 
 \begin{example}[Monotonia del logaritmo e dell'esponenziale]
 \label{ex:lez10-logaritmo-monotono}
-Per ogni \(a>1\), si consideri la funzione logaritmica
+Riprendendo l'\cref{ex:lez09-inversa-esponenziale},
+per ogni \(a>1\) si consideri la funzione logaritmica
 \[
   \varphi\colon(0,+\infty)\longrightarrow\R,
   \qquad x\longmapsto\log_a x.

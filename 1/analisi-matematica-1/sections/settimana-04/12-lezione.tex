@@ -63,8 +63,7 @@ Per la \cref{def:lez08-limite}, esistono intorni
   |g(x)-\ell_2|<\varepsilon
   \qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
 \]
-Per la
-\cref{sec:lez11-intersezione-intorni},
+Per la \cref{prop:lez11-intersezione-intorni},
 \[
   U_{x_0}:=U'_{x_0}\cap U''_{x_0}
 \]
@@ -120,7 +119,7 @@ Per ogni \(x\in(U'_{x_0}\cap U''_{x_0}\cap A)
 \]
 In ciascun caso, l'intersezione dei due intorni è ancora
 un intorno di \(x_0\), per la
-\cref{sec:lez11-intersezione-intorni}.
+\cref{prop:lez11-intersezione-intorni}.
 \end{proof}
 
 \begin{example}[Limiti uguali e ordinamento variabile]
@@ -131,7 +130,7 @@ Si considerino su \(\R\) le funzioni
   \qquad g(x)=-x^3.
 \]
 Entrambe hanno limite \(0\) per \(x\to0\):
-per ogni \(\varepsilon>0\), scegliendo
+per l'\cref{eq:lez08-limite-finito}, per ogni \(\varepsilon>0\), scegliendo
 \(\delta=\varepsilon^{1/3}\), da \(0<|x|<\delta\)
 segue
 \[
@@ -189,8 +188,10 @@ Allora:
 La dimostrazione del \cref{thm:lez12-confronto-secondo}
 non viene sviluppata in questa sede.
 
-La disuguaglianza stretta \(f(x)<g(x)\)
-non implica \(\ell_1<\ell_2\).
+A differenza dell'\cref{ex:lez12-limiti-uguali-ordine},
+nel seguente esempio l'ordinamento delle funzioni è
+fissato nell'intorno considerato. Tuttavia, la disuguaglianza
+stretta \(f(x)<g(x)\) non implica \(\ell_1<\ell_2\).
 
 \begin{example}[Disuguaglianza stretta e limiti uguali]
 \label{ex:lez12-confronto-stretto-limiti-uguali}
@@ -311,8 +312,7 @@ esistono intorni \(U'_{x_0}\) e \(U''_{x_0}\) di
   |g(x)-\ell|<\varepsilon
   \qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
 \]
-Per la
-\cref{sec:lez11-intersezione-intorni},
+Per la \cref{prop:lez11-intersezione-intorni},
 \[
   W_{x_0}:=U'_{x_0}\cap U''_{x_0}\cap U_{x_0}
 \]
@@ -359,7 +359,8 @@ La funzione
 \[
   h(x):=x\sin\frac1x
 \]
-ha dominio \(A=\R\setminus\{0\}\). Il punto \(0\) è di
+ha dominio \(A=\R\setminus\{0\}\). Per la
+\cref{def:lez07-accumulazione}, il punto \(0\) è di
 accumulazione per \(A\): per ogni \(\delta>0\), il
 numero \(a=\delta/2\) appartiene ad \(A\) e soddisfa
 \[
@@ -373,8 +374,8 @@ Per ogni \(x\in A\), poiché
   0\le\left|x\sin\frac1x\right|
   =|x|\left|\sin\frac1x\right|\le|x|.
 \]
-Per ogni \(\varepsilon>0\), scegliendo
-\(\delta=\varepsilon\), da \(0<|x|<\delta\)
+Per l'\cref{eq:lez08-limite-finito}, per ogni
+\(\varepsilon>0\), scegliendo \(\delta=\varepsilon\), da \(0<|x|<\delta\)
 segue \(|x|<\varepsilon\). Poiché
 \(|-|x||=|x|\), si ottiene
 \[

@@ -4,8 +4,10 @@
 \section{Teorema di Bernoulli--de l'Hôpital}
 \label{sec:lez23-hopital}
 
-Il teorema di Bernoulli--de l'Hôpital permette di ricondurre
-il limite di un rapporto indeterminato al limite del rapporto
+Le forme indeterminate del rapporto, illustrate
+nell'\cref{ex:lez14-rapporto-indeterminato}, possono essere
+studiate mediante il teorema di Bernoulli--de l'Hôpital,
+che riconduce il limite del rapporto a quello del rapporto
 tra le derivate, purché siano verificate le sue ipotesi.
 
 \begin{theorem}[Teorema di Bernoulli--de l'Hôpital: forma \(0/0\)]
@@ -48,8 +50,8 @@ da cui dipende la formula di derivazione impiegata:
 per esempio, non è lecito dedurre
 \(\lim_{x\to0}\sin x/x=1\) utilizzando
 \((\sin x)'=\cos x\), poiché tale formula è stata
-ricavata proprio da quel limite nel
-\cref{thm:lez20-limite-seno}.
+ricavata nella \cref{prop:lez22-derivate-fondamentali}
+utilizzando il \cref{thm:lez20-limite-seno}.
 \end{remark}
 
 \section{Esempi nella forma \(0/0\)}
@@ -63,7 +65,8 @@ Si consideri
 \]
 Il numeratore e il denominatore tendono a \(0\).
 Per \(x>0\), posto \(f(x):=x-\sin x\) e
-\(g(x):=x^3\), si ha
+\(g(x):=x^3\), per la
+\cref{prop:lez22-derivate-fondamentali} si ha
 \[
   f'(x)=1-\cos x,
   \qquad g'(x)=3x^2\ne0.
@@ -108,15 +111,18 @@ si ottiene
   \qquad
   \lim_{n\to+\infty}\frac{f'(b_n)}{g'(b_n)}=\frac13.
 \]
-Il teorema non è quindi applicabile. Il limite richiesto,
+Per il \cref{thm:lez17-teorema-ponte}, il limite del
+rapporto tra le derivate non esiste. Il teorema non è
+quindi applicabile. Il limite richiesto,
 però, esiste: per \(x>0\) si può scrivere
 \[
   \frac{x^2\sin(1/x)}{2x+\sin x}
   =\frac{x\sin(1/x)}{2+\dfrac{\sin x}{x}}.
 \]
-Poiché \(|x\sin(1/x)|\le x\to0\) e,
-per il \cref{thm:lez20-limite-seno},
-\(2+\sin x/x\to3\), si conclude
+Per l'\cref{ex:lez12-limite-seno-inverso},
+\(x\sin(1/x)\to0\) e, per il \cref{thm:lez20-limite-seno},
+\(2+\sin x/x\to3\). Per il
+\cref{thm:lez14-limite-rapporto}, si conclude
 \[
   \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}=0.
 \]
@@ -132,24 +138,26 @@ Sia \(\alpha>0\). Si determini
 Si consideri dapprima il caso \(\alpha=3\).
 Applicando tre volte il \cref{thm:lez23-hopital-zero}
 si ottiene
-\[
+\begin{equation}
+\label{eq:lez23-esponenziale-cubico}
 \begin{aligned}
   \lim_{x\to0^+}\frac{e^x-1-x-\frac{x^2}{2}}{x^3}
   &=\lim_{x\to0^+}\frac{e^x-1-x}{3x^2}\\
   &=\lim_{x\to0^+}\frac{e^x-1}{6x}\\
   &=\lim_{x\to0^+}\frac{e^x}{6}=\frac16.
 \end{aligned}
-\]
+\end{equation}
 Posto
 \[
   A(x):=\frac{e^x-1-x-\frac{x^2}{2}}{x^3},
 \]
-si ha quindi \(A(x)\to1/6>0\) e
+dall'\cref{eq:lez23-esponenziale-cubico} segue
+\(A(x)\to1/6>0\). Inoltre,
 \[
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
   =A(x)x^{3-\alpha}.
 \]
-Distinguendo i casi,
+Per il \cref{thm:lez14-limite-prodotto}, distinguendo i casi,
 \[
   \lim_{x\to0^+}
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
@@ -189,7 +197,8 @@ separatamente ai due limiti unilateri, con
   \frac{f(x)-f(x_0)}{x-x_0}
   =\lim_{x\to x_0^\pm}f'(x)=\ell.
 \]
-I due limiti coincidono; per la
+I due limiti coincidono; per il
+\cref{thm:lez14-limite-unilateri} e la
 \cref{def:lez22-derivabilita} segue la tesi.
 \end{proof}
 
@@ -301,8 +310,8 @@ Per ogni \(\alpha>0\),
 \end{proposition}
 
 \begin{proof}
-Si scelga \(k:=\lfloor\alpha\rfloor+1\in\N\),
-così che \(k>\alpha\).
+Si scelga \(k:=\lfloor\alpha\rfloor+1\in\N\).
+Per la \cref{def:floor}, si ha \(k>\alpha\).
 
 Per \(k\ge2\), le derivate successive di \(x^k\)
 sono
@@ -327,11 +336,13 @@ Poiché ogni derivata di \(e^x\) coincide con
   =\lim_{x\to+\infty}\frac{k!}{e^x}=0.
 \end{aligned}
 \]
-Ne segue, essendo i rapporti positivi,
+Per il \cref{thm:lez14-limite-rapporto}, essendo i
+rapporti positivi, segue
 \[
   \lim_{x\to+\infty}\frac{e^x}{x^k}=+\infty.
 \]
-Infine, poiché \(k-\alpha>0\),
+Infine, poiché \(k-\alpha>0\), per il
+\cref{thm:lez14-limite-prodotto} si ha
 \[
   \frac{e^x}{x^\alpha}
   =\frac{e^x}{x^k}\,x^{k-\alpha}
@@ -364,8 +375,8 @@ La funzione è continua nei due intervalli
 Resta da studiare il comportamento in \(x_0=2\).
 
 \emph{Primo punto: continuità.}
-Per il limite notevole del logaritmo,
-posto \(t:=x-2\), si ha
+Per il quarto punto del \cref{thm:lez17-limiti-notevoli},
+con \(a=e\), posto \(t:=x-2\), si ha
 \[
 \begin{aligned}
   \lim_{x\to2^+}f(x)
@@ -388,7 +399,8 @@ e
 \[
   \frac1b=a=-\frac\pi2.
 \]
-Si conclude che
+Per la \cref{def:lez21-continuita} e il
+\cref{thm:lez14-limite-unilateri}, si conclude che
 \[
   f\text{ è continua su }\R
   \quad\Longleftrightarrow\quad
@@ -399,7 +411,8 @@ Si conclude che
 Per il \cref{thm:lez22-derivabilita-continuita},
 la continuità è necessaria alla derivabilità.
 Si assumano dunque \(a=-\pi/2\), \(b=-2/\pi\)
-e \(c>0\), e si calcolino le derivate unilaterali
+e \(c>0\), e si calcolino i limiti unilateri del
+rapporto incrementale della \cref{def:lez22-rapporto-incrementale}
 in \(2\).
 
 Da destra, usando ancora \(t:=x-2\),

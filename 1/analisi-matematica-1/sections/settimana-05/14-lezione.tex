@@ -4,9 +4,9 @@
 \section{Teoremi sulle operazioni dei limiti}
 \label{sec:lez14-operazioni-limiti}
 
-Si studiano i limiti di somme, prodotti e rapporti di
-funzioni, riprendendo le operazioni della
-\cref{sec:lez07-operazioni}.
+Si introducono i limiti di somme, prodotti e rapporti di
+funzioni, riprendendo le operazioni introdotte nelle
+\cref{def:lez07-somma,def:lez07-prodotto,def:lez07-quoziente}.
 
 \subsection{Limite della somma}
 \label{sec:lez14-limite-somma}
@@ -53,8 +53,7 @@ tali che
   |g(x)-\ell_2|<\frac{\varepsilon}{2}
   \qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
 \]
-Per quanto stabilito nella
-\cref{sec:lez11-intersezione-intorni}, l'insieme
+Per la \cref{prop:lez11-intersezione-intorni}, l'insieme
 \[
   U_{x_0}:=U'_{x_0}\cap U''_{x_0}
 \]
@@ -125,6 +124,13 @@ Allora:
 \end{enumerate}
 \end{corollary}
 
+Le condizioni sugli estremi esprimono la limitatezza
+inferiore e superiore, rispettivamente, secondo le
+\cref{def:estremo-inferiore,def:estremo-superiore}.
+In particolare, entrambe sono soddisfatte se \(g\) ammette
+un limite reale per \(x\to x_0\), per il
+\cref{thm:lez11-limitatezza-locale}.
+
 La dimostrazione del \cref{cor:lez14-somma-localmente-limitata}
 non viene sviluppata in questa sede.
 
@@ -143,6 +149,8 @@ Per il \cref{cor:lez14-somma-localmente-limitata}, si ottiene
 Gli stessi limiti sono stati ottenuti per confronto
 nell'\cref{ex:lez12-limite-x-seno}.
 \end{example}
+
+\clearpage
 
 \subsection{Limite del prodotto}
 \label{sec:lez14-limite-prodotto}
@@ -249,6 +257,10 @@ Allora:
   vale la stessa conclusione del punto precedente.
 \end{enumerate}
 \end{theorem}
+
+Negli ultimi due punti, il segno di \(f\) in un opportuno
+intorno bucato di \(x_0\) è determinato dal segno di
+\(\ell_1\), per il \cref{thm:lez11-permanenza-segno}.
 
 La dimostrazione del \cref{thm:lez14-limite-rapporto}
 non viene sviluppata in questa sede.
@@ -359,6 +371,9 @@ rispettivamente mediante
 \begin{definition}[Punti di accumulazione destri e sinistri]
 \label{def:lez14-accumulazione-unilaterale}
 Sia \(A\subseteq\R\) non vuoto e sia \(x_0\in\R\).
+Con gli intorni della \cref{def:lez14-intorni-unilateri},
+si distingue la provenienza dei punti di \(A\) nella
+nozione di accumulazione della \cref{def:lez07-accumulazione}.
 Il punto \(x_0\) si dice \emph{di accumulazione destro}
 per \(A\) se
 \[
@@ -410,8 +425,6 @@ Se \(x_0\) è di accumulazione sinistro, il
 sostituendo \(D^+\) con \(D^-\) e scrivendo
 \(\lim_{x\to x_0^-}f(x)=\ell\).
 \end{definition}
-
-\clearpage
 
 \begin{theorem}[Limite e limiti unilateri]
 \label{thm:lez14-limite-unilateri}

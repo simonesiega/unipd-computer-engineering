@@ -4,8 +4,9 @@
 \section{Operazioni sulle derivate}
 \label{sec:lez24-operazioni-derivate}
 
-Le operazioni tra funzioni introdotte nella
-\cref{sec:lez07-operazioni} ammettono le seguenti
+Le operazioni tra funzioni introdotte nelle
+\cref{def:lez07-somma,def:lez07-prodotto,def:lez07-quoziente}
+ammettono le seguenti
 regole di derivazione.
 
 \begin{theorem}[Derivata della somma, del prodotto e del rapporto]
@@ -63,7 +64,9 @@ Si ricavano le seguenti formule.
   \[
     (cf)'(x_0)=cf'(x_0),
   \]
-  poiché la derivata della funzione costante è nulla.
+  per la formula del prodotto del
+  \cref{thm:lez24-operazioni-derivate} e il primo punto
+  della \cref{prop:lez22-derivate-fondamentali}.
 
   \item Per ogni \(a,b\in\R\), se \(f\) e \(g\) sono
   derivabili in \(x_0\), allora
@@ -93,8 +96,9 @@ Si ricavano le seguenti formule.
     f(x):=x^{-n}=\frac1{x^n},
     \qquad x\ne0.
   \]
-  Applicando la formula per la derivata del rapporto,
-  si ottiene
+  Applicando la formula per la derivata del rapporto del
+  \cref{thm:lez24-operazioni-derivate} e il secondo punto
+  della \cref{prop:lez22-derivate-fondamentali}, si ottiene
   \[
   \begin{aligned}
     f'(x)
@@ -115,11 +119,12 @@ intervallo, e sia \(x_0\) un punto interno a \(I\).
 Se \(f\) è derivabile in \(x_0\), allora esiste
 una funzione \(\omega\colon I\longrightarrow\R\),
 continua in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
-\[
+\begin{equation}
+  \label{eq:lez24-differenziale}
   f(x)=f(x_0)+f'(x_0)(x-x_0)
     +\omega(x)(x-x_0)
   \qquad\forall x\in I.
-\]
+\end{equation}
 \end{theorem}
 
 \begin{proof}
@@ -146,7 +151,7 @@ Per \(x\ne x_0\), dalla definizione di \(\omega\) segue
   f(x)=f(x_0)+f'(x_0)(x-x_0)
     +\omega(x)(x-x_0).
 \]
-Per \(x=x_0\), la stessa uguaglianza si riduce
+Per \(x=x_0\), l'\cref{eq:lez24-differenziale} si riduce
 a \(f(x_0)=f(x_0)\). La tesi vale dunque
 per ogni \(x\in I\).
 \end{proof}
@@ -157,8 +162,8 @@ La funzione
 \]
 è il polinomio di grado al più uno che descrive
 la retta tangente al grafico di \(f\) in
-\((x_0,f(x_0))\). L'errore dell'approssimazione
-è \(\omega(x)(x-x_0)\) e soddisfa
+\((x_0,f(x_0))\). Per l'\cref{eq:lez24-differenziale}, l'errore
+dell'approssimazione è \(\omega(x)(x-x_0)\) e soddisfa
 \[
   \lim_{x\to x_0}
   \frac{f(x)-p(x)}{x-x_0}
@@ -226,7 +231,7 @@ derivabile in \(t_0\), allora \(f\circ g\)
 \begin{proof}
 Per il \cref{thm:lez24-differenziale}, esiste una funzione
 \(\omega\colon I\longrightarrow\R\), continua in \(t_0\)
-e tale che \(\omega(t_0)=0\), per cui
+e tale che \(\omega(t_0)=0\). Applicando l'\cref{eq:lez24-differenziale} in \(t_0\), si ha
 \[
   f(t)=f(t_0)+f'(t_0)(t-t_0)+\omega(t)(t-t_0)
   \qquad\forall t\in I.
@@ -251,16 +256,19 @@ Pertanto, per \(x\in J\setminus\{x_0\}\),
   +\omega(g(x))\frac{g(x)-g(x_0)}{x-x_0}.
 \end{aligned}
 \]
-La derivabilità di \(g\) in \(x_0\) implica
-\(g(x)\to t_0\) e
+Per il \cref{thm:lez22-derivabilita-continuita},
+\(g\) è continua in \(x_0\), dunque \(g(x)\to t_0\).
+Inoltre, per la \cref{def:lez22-derivabilita},
 \[
   \lim_{x\to x_0}\frac{g(x)-g(x_0)}{x-x_0}=g'(x_0).
 \]
-Per la continuità di \(\omega\) in \(t_0\), si ha
+Poiché \(\omega\) è continua in \(t_0\), per la
+\cref{prop:lez21-continuita-composta} si ha
 \[
   \lim_{x\to x_0}\omega(g(x))=\omega(t_0)=0.
 \]
-Passando al limite nel rapporto incrementale, segue
+Per i \cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
+passando al limite nel rapporto incrementale, segue
 \[
 \begin{aligned}
   \lim_{x\to x_0}

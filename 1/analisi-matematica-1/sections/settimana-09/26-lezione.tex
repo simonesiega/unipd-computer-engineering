@@ -102,11 +102,12 @@ e un intorno \(U_{x_0}\) di \(x_0\) tale che
 Nella definizione è ammesso anche il caso \(\omega\equiv0\).
 Se \(g\) non si annulla in un intorno bucato di \(x_0\)
 relativamente ad \(A\), si ha
-\[
+\begin{equation}
+  \label{eq:lez26-caratterizzazione-o-piccolo}
   f(x)=o(g(x))\text{ per }x\to x_0
   \quad\Longleftrightarrow\quad
   \lim_{x\to x_0}\frac{f(x)}{g(x)}=0.
-\]
+\end{equation}
 Infatti, in tale intorno si può porre
 \(\omega(x):=f(x)/g(x)\), estendendo arbitrariamente
 \(\omega\) al resto di \(A\).
@@ -124,7 +125,8 @@ rispetto a \(g\).
 Per il \cref{thm:lez24-differenziale}, se \(f\) è derivabile
 in un punto interno \(x_0\) dell'intervallo \(I\), esiste
 una funzione \(\omega\colon I\longrightarrow\R\), continua
-in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
+in \(x_0\) e tale che \(\omega(x_0)=0\), per cui, come
+espresso dall'\cref{eq:lez24-differenziale},
 \[
   f(x)=f(x_0)+f'(x_0)(x-x_0)+\omega(x)(x-x_0)
   \qquad\forall x\in I.
@@ -138,7 +140,8 @@ si ha \(h(x)=\omega(x)(x-x_0)\) e dunque, per la
 \[
   h(x)=o(x-x_0)\qquad\text{per }x\to x_0.
 \]
-Infatti, per \(x\ne x_0\),
+L'\cref{eq:lez26-caratterizzazione-o-piccolo} fornisce
+anche la verifica mediante il rapporto: per \(x\ne x_0\),
 \[
   \frac{h(x)}{x-x_0}=\omega(x)\longrightarrow0
   \qquad\text{per }x\to x_0.
@@ -147,10 +150,11 @@ L'errore dell'approssimazione lineare, se non identicamente
 nullo, è quindi un infinitesimo di ordine superiore a
 \(x-x_0\). Il teorema del differenziale si può riscrivere
 nella forma
-\[
+\begin{equation}
+  \label{eq:lez26-differenziale-o-piccolo}
   f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)
   \qquad\text{per }x\to x_0.
-\]
+\end{equation}
 
 \clearpage
 
@@ -168,7 +172,7 @@ accumulazione per \(A\). Si supponga che esista un intorno
   \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
 \]
 Si dice che \(f\) è \emph{asintotica a \(g\)} per
-\(x\to x_0\), se
+\(x\to x_0\), e si scrive \(f(x)\sim g(x)\), se
 \[
   \lim_{x\to x_0}\frac{f(x)}{g(x)}=1.
 \]
@@ -312,7 +316,7 @@ si ricavano le seguenti scritture.
   \begin{aligned}
     \lim_{x\to0}\frac{1-\cos x}{\log(1+x)}
     &=\lim_{x\to0}\frac{1-\cos x}{x^2}
-      \frac{x}{\log(1+x)}\,x=0
+      \frac{x}{\log(1+x)}\,x=0.
   \end{aligned}
   \]
   Pertanto
@@ -325,7 +329,7 @@ si ricavano le seguenti scritture.
   \[
   \begin{aligned}
     \lim_{x\to0^+}\frac{\log(1+x)}{x^{1/2}}
-    &=\lim_{x\to0^+}\frac{\log(1+x)}{x}\,x^{1/2}=0
+    &=\lim_{x\to0^+}\frac{\log(1+x)}{x}\,x^{1/2}=0.
   \end{aligned}
   \]
   Pertanto
@@ -402,7 +406,8 @@ La definizione si estende ai limiti unilateri della
       |u|^{1-\alpha}.
   \end{aligned}
   \]
-  Per il quarto punto del \cref{thm:lez17-limiti-notevoli},
+  Per il quarto punto del \cref{thm:lez17-limiti-notevoli}
+  e per il terzo punto della \cref{prop:lez13-proprieta-limiti},
   il primo fattore tende a \(1\). Per il
   \cref{thm:lez14-limite-prodotto}, si ottiene quindi
   \[
@@ -438,6 +443,8 @@ La definizione si estende ai limiti unilateri della
   \(\log x\to-\infty\) e quindi \(f(x)\to0^-\).
   Per ogni \(\alpha>0\), dalla
   \cref{prop:lez23-logaritmo-potenza} segue che
+  \(x^\alpha\log x\to0\) e, per il secondo punto della
+  \cref{prop:lez13-proprieta-limiti},
   \(x^\alpha|\log x|\to0^+\). Pertanto, per il
   \cref{thm:lez14-limite-rapporto},
   \[
@@ -541,8 +548,9 @@ Per la \cref{def:lez26-equivalenza-asintotica},
 \emph{Secondo punto.}
 Poiché \(f\) e \(g\) sono infinitesimi dello stesso ordine,
 il rapporto \(f(x)/g(x)\) tende a un limite reale non nullo.
-Pertanto anche \(f\) non si annulla in un opportuno intorno
-bucato relativo ad \(A\) e, per il
+Per il \cref{thm:lez11-permanenza-segno}, anche \(f\) non
+si annulla in un opportuno intorno bucato relativo ad
+\(A\) e, per il
 \cref{thm:lez14-limite-rapporto},
 \[
   \lim_{x\to x_0}\frac{g(x)}{f(x)}=\ell
@@ -572,6 +580,9 @@ nulla, \(f+g\) è un infinitesimo di ordine superiore sia
 rispetto a \(f\) sia rispetto a \(g\). Se la somma è
 identicamente nulla, si applica la \cref{def:lez26-o-piccolo}.
 \end{proof}
+
+Le operazioni tra infinitesimi di ordine numerico assegnato
+sono esaminate nella \cref{prop:lez27-ordine-prodotto-somma}.
 
 \begin{example}[Differenza di infinitesimi dello stesso ordine]
 \label{ex:lez26-differenza-infinitesimi}

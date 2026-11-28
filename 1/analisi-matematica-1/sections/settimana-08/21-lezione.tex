@@ -29,7 +29,8 @@ continua in ogni punto di \(B\).
 Nel primo caso la continuità è automatica: non è
 necessario considerare il limite, che per la
 \cref{def:lez08-limite} richiede un punto di accumulazione.
-Nel secondo caso, la continuità equivale a
+Nel secondo caso, per il primo punto della
+\cref{prop:lez13-proprieta-limiti}, la continuità equivale a
 \[
   \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0.
 \]
@@ -114,7 +115,7 @@ si ottiene
   &=0.
 \end{aligned}
 \]
-Pertanto
+Per il primo punto della \cref{prop:lez13-proprieta-limiti},
 \[
   \lim_{x\to x_0}x^{n+1}=x_0^{n+1},
 \]
@@ -213,14 +214,16 @@ Entrambe le successioni tendono a \(0\), mentre
 Per il \cref{thm:lez17-teorema-ponte}, il limite
 \(\lim_{x\to0}f(x)\) non esiste. Pertanto \(f\)
 non è continua in \(0\), indipendentemente dal
-valore assegnato in tale punto.
+valore assegnato in tale punto. Si tratta di una
+discontinuità di seconda specie, secondo la
+\cref{def:lez21-tipi-discontinuita}.
 \end{example}
 
 \section{Continuità unilaterale}
 \label{sec:lez21-continuita-unilaterale}
 
 La \cref{def:lez21-continuita} si può formulare anche
-rispetto agli intorni unilateri della
+mediante i limiti unilateri della
 \cref{def:lez14-limiti-unilateri}.
 
 \begin{definition}[Continuità da destra e da sinistra]
@@ -388,8 +391,8 @@ Per i
 \[
   \lim_{x\to x_0}(fg)(x)=f(x_0)g(x_0).
 \]
-Se \(g(x_0)\ne0\), per la continuità di \(g\)
-esiste un intorno \(U_{x_0}\) tale che
+Se \(g(x_0)\ne0\), per la continuità di \(g\) e il
+\cref{thm:lez11-permanenza-segno} esiste un intorno \(U_{x_0}\) tale che
 \(g(x)\ne0\) per ogni \(x\in U_{x_0}\cap A\).
 Pertanto, per il \cref{thm:lez14-limite-rapporto},
 si ha inoltre
@@ -436,10 +439,9 @@ e la funzione composta è continua in \(t_0\).
 
 \begin{example}[Continuità di una funzione composta]
 \label{ex:lez21-seno-esponenziale}
-La funzione \(x\mapsto e^x\) è continua su \(\R\)
-per il \cref{thm:lez18-limite-esponenziale},
-mentre \(x\mapsto\sin x\) è continua su \(\R\)
-per la \cref{prop:lez20-limiti-trigonometrici}.
+Per la \cref{prop:lez21-continuita-elementari},
+le funzioni \(x\mapsto e^x\) e \(x\mapsto\sin x\)
+sono continue su \(\R\).
 Dalla \cref{prop:lez21-continuita-composta} segue
 che \(x\mapsto\sin(e^x)\) è continua su \(\R\).
 \end{example}
@@ -459,11 +461,14 @@ sia continua su \(\R\).
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(x>0\), la funzione è continua per la
-\cref{prop:lez21-operazioni-continuita}, essendo
-\(x\ne0\). Per \(x<0\), si ha \(|x|=-x\),
-e quindi la funzione è continua come composizione
-di \(x\mapsto1-x\) e \(u\mapsto\log u\).
+Per \(x>0\), la funzione è continua per le
+\cref{prop:lez21-continuita-elementari,prop:lez21-operazioni-continuita},
+essendo \(x\ne0\). Per \(x<0\), si ha \(|x|=-x\),
+e quindi, per la \cref{prop:lez21-continuita-composta},
+la funzione è continua come composizione
+di \(x\mapsto1-x\) e \(u\mapsto\log u\), continue
+nei rispettivi domini per la
+\cref{prop:lez21-continuita-elementari}.
 
 Resta da esaminare \(x_0=0\). Dal
 \cref{thm:lez20-limite-seno} e dalla
@@ -478,7 +483,8 @@ per il \cref{thm:lez14-limite-unilateri}
 non esiste il limite in \(0\). Pertanto
 \emph{non esiste alcun \(a\in\R\)} che renda
 \(f\) continua su \(\R\): in \(0\) la funzione
-presenta una discontinuità di prima specie.
+presenta una discontinuità di prima specie per la
+\cref{def:lez21-tipi-discontinuita}.
 \end{proof}
 
 \section{Continuità dell'applicazione inversa}
@@ -497,6 +503,6 @@ Allora l'applicazione inversa
 
 La stretta monotonia garantisce l'iniettività
 (\cref{prop:lez10-monotonia-inversa}) e quindi
-l'esistenza dell'inversa della \cref{def:lez09-inversa}.
+l'esistenza dell'inversa, per la \cref{def:lez09-inversa}.
 Il teorema non richiede che \(f\) sia continua.
 La dimostrazione non viene sviluppata in questa sede.

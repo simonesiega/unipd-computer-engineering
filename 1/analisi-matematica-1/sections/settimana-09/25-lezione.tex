@@ -5,8 +5,9 @@
 \label{sec:lez25-derivata-inversa}
 
 Per la \cref{prop:lez10-monotonia-inversa}, una funzione
-strettamente monotona ammette inversa. Si studia ora
-la derivabilità di tale funzione.
+strettamente monotona ammette inversa, continua sulla sua
+immagine per il \cref{thm:lez21-continuita-inversa}.
+Si studia ora la derivabilità di tale funzione.
 
 \begin{theorem}[Derivata della funzione inversa]
 \label{thm:lez25-derivata-inversa}
@@ -79,8 +80,8 @@ La funzione \(f\) è strettamente crescente e la sua inversa è
   \left[-\frac{\pi}{2},\frac{\pi}{2}\right],
   \qquad g(x):=\arcsin x.
 \]
-La funzione \(f\) è derivabile nei punti interni al suo
-dominio e
+Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
+\(f\) è derivabile nei punti interni al suo dominio e
 \[
   f'(t)=\cos t>0
   \qquad \forall t\in
@@ -146,8 +147,8 @@ La funzione \(f\) è strettamente decrescente e la sua inversa è
   g\colon[-1,1]\longrightarrow[0,\pi],
   \qquad g(x):=\arccos x.
 \]
-La funzione \(f\) è derivabile nei punti interni al suo
-dominio e
+Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
+\(f\) è derivabile nei punti interni al suo dominio e
 \[
   f'(t)=-\sin t<0
   \qquad \forall t\in(0,\pi).
@@ -215,8 +216,8 @@ La funzione \(f\) è strettamente crescente e la sua inversa è
   \qquad g(x):=\arctan x.
 \]
 La funzione \(f\) è derivabile nel suo dominio e,
-applicando la formula per la derivata del rapporto del
-\cref{thm:lez24-operazioni-derivate}, si ha
+applicando il \cref{thm:lez24-operazioni-derivate} e la
+\cref{prop:lez22-derivate-fondamentali}, si ha
 \[
 \begin{aligned}
   f'(t)
@@ -235,8 +236,6 @@ in \(\R\) e
   &=\frac{1}{1+x^2}.
 \end{aligned}
 \]
-
-\clearpage
 
 \begin{figure}[htbp]
   \centering
@@ -271,7 +270,8 @@ La funzione \(f\) è strettamente crescente e la sua inversa è
   g\colon(0,+\infty)\longrightarrow\R,
   \qquad g(x):=\log x.
 \]
-La funzione \(f\) è derivabile in \(\R\) e
+Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
+\(f\) è derivabile in \(\R\) e
 \[
   f'(t)=e^t>0
   \qquad \forall t\in\R.
@@ -361,8 +361,8 @@ La funzione \(f\) è strettamente crescente e la sua inversa è
   g\colon I\longrightarrow I,
   \qquad g(x):=x^{1/n}.
 \]
-La funzione \(f\) è derivabile nei punti interni al suo
-dominio e
+Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
+\(f\) è derivabile nei punti interni al suo dominio e
 \[
   f'(t)=nt^{n-1}\ne0
   \qquad \forall t\in I\setminus\{0\}.
@@ -398,9 +398,12 @@ Per ogni \(\alpha\in\R\), la funzione
 \end{proposition}
 
 \begin{proof}
-Per ogni \(x>0\), si ha \(x^\alpha=e^{\alpha\log x}\).
-Per il \cref{thm:lez24-derivata-composta}, la linearità della
-derivazione e la formula per la derivata del logaritmo naturale,
+Per l'\cref{eq:lez19-potenza-base-esponente}, per ogni
+\(x>0\) si ha \(x^\alpha=e^{\alpha\log x}\).
+Applicando il \cref{thm:lez24-derivata-composta}, la linearità
+della derivazione (\cref{ex:lez24-applicazioni-derivate}) e
+le formule per la derivata dell'esponenziale e del logaritmo
+naturale (\cref{prop:lez22-derivate-fondamentali,prop:lez25-derivate-trigonometriche-inverse}),
 si ottiene
 \[
 \begin{aligned}
@@ -472,8 +475,8 @@ Per la definizione di valore assoluto, si ha
     x^{1/n}, & x>0.
   \end{cases}
 \]
-Per la \cref{prop:lez25-derivata-radice} e la formula per la
-derivata della funzione composta, \(f\) è derivabile in
+Per la \cref{prop:lez25-derivata-radice} e il
+\cref{thm:lez24-derivata-composta}, \(f\) è derivabile in
 \(\R\setminus\{0\}\) e
 \[
   f'(x)=\begin{cases}
@@ -508,8 +511,11 @@ i limiti destro e sinistro del rapporto incrementale.
 \end{aligned}
 \]
 Per \(n=1\), i due limiti sono finiti ma distinti; per
-\(n>1\), sono infiniti di segno opposto. Per la
-\cref{def:lez22-derivabilita}, \(f\) non è dunque derivabile
-in \(0\) per alcun \(n\in\N\setminus\{0\}\).
-La funzione è dunque derivabile in
-\(\R\setminus\{0\}\).
+\(n>1\), sono infiniti di segno opposto. Poiché \(f\) è
+continua in zero, per le
+\cref{def:lez22-punto-angoloso,def:lez22-punto-cuspidale},
+\(0\) è un punto angoloso per \(n=1\) e un punto cuspidale
+per \(n>1\), come nei casi particolari degli
+\cref{ex:lez22-valore-assoluto,ex:lez22-radice-valore-assoluto}.
+La funzione è dunque derivabile in \(\R\setminus\{0\}\)
+per ogni \(n\in\N\setminus\{0\}\).

@@ -85,7 +85,7 @@ Sia \(A\subseteq\R\) non vuoto. Allora:
 
 \begin{proof}
 \emph{Primo punto.}
-Se \(A\) è superiormente limitato, per la \cref{def:maggiorante}
+Se \(A\) è superiormente limitato, per le \cref{def:limitatezza-superiore-inferiore,def:maggiorante}
 esiste \(\lambda\in\R\) tale che
 \[
   a\le\lambda \qquad \forall a\in A.
@@ -113,7 +113,7 @@ Negando entrambe le condizioni si ottiene
 la prima equivalenza.
 
 \emph{Secondo punto.}
-Se \(A\) è inferiormente limitato, per la \cref{def:minorante}
+Se \(A\) è inferiormente limitato, per le \cref{def:limitatezza-superiore-inferiore,def:minorante}
 esiste \(\mu\in\R\) tale che
 \[
   \mu\le a \qquad \forall a\in A.
@@ -212,12 +212,13 @@ con lo stesso centro. Si pongano quindi
 \]
 con \(\varepsilon,\delta>0\). La \cref{def:lez08-limite}
 assume pertanto la forma
-\[
+\begin{equation}
+  \label{eq:lez08-limite-finito}
   \forall\varepsilon>0\;\exists\delta_\varepsilon>0:
   \quad\forall x\in A,\qquad
   0<|x-x_0|<\delta_\varepsilon
   \ \Longrightarrow\ |f(x)-\ell|<\varepsilon.
-\]
+\end{equation}
 Il raggio \(\delta_\varepsilon\) può dipendere da
 \(\varepsilon\), mentre il centro \(x_0\) resta escluso.
 
@@ -244,7 +245,7 @@ Poiché \(x_0,\ell\in\overline{\R}\), la
 \cref{def:lez08-limite} comprende nove casi, a seconda che
 ciascuno dei due elementi sia reale, \(+\infty\) o
 \(-\infty\). Il caso \(x_0,\ell\in\R\) è stato
-esplicitato nella \cref{sec:lez08-limite-finito};
+esplicitato nell'\cref{eq:lez08-limite-finito};
 gli altri si ricavano dagli intorni della
 \cref{def:lez07-intorni-infinito}.
 
@@ -327,8 +328,9 @@ Quando \(x_0\in\R\), il punto \(x=x_0\) deve essere escluso.
 \label{sec:lez08-esercizi-limiti}
 
 Per verificare la \cref{def:lez08-limite} occorre
-anzitutto controllare il dominio e la condizione
-di accumulazione.
+anzitutto determinare il dominio della funzione
+(\cref{def:lez06-dominio-codominio}) e verificare la condizione
+di accumulazione (\cref{def:lez07-accumulazione,def:lez08-accumulazione-infinito}).
 
 \begin{exercise}[Un punto non di accumulazione del dominio]
 \label{ex:lez08-radice-meno-infinito}
@@ -397,7 +399,7 @@ quindi \(\pm\infty\) sono di accumulazione per la
 \cref{prop:lez08-accumulazione-limitatezza}.
 
 \emph{Verifica della definizione.}
-Fissato \(\varepsilon>0\), occorre trovare
+Per l'\cref{eq:lez08-limite-finito}, fissato \(\varepsilon>0\), occorre trovare
 \(\delta_\varepsilon>0\) tale che, per ogni \(x\in A\),
 \[
   0<|x-2|<\delta_\varepsilon
@@ -465,7 +467,7 @@ appartiene ad \(A\) e soddisfa
 \]
 
 \emph{Verifica della definizione.}
-Fissato \(K\in\R\), occorre trovare
+Per l'\cref{ex:lez08-casi-limite}, fissato \(K\in\R\), occorre trovare
 \(\delta_K>0\) tale che, per ogni \(x\in A\),
 \[
   0<|x+4|<\delta_K

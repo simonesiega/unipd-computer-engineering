@@ -6,7 +6,8 @@
 
 La monotonia, introdotta nella \cref{def:lez10-monotonia},
 permette di determinare i limiti di una funzione monotona
-agli estremi di un intervallo mediante gli estremi della sua immagine.
+agli estremi di un intervallo mediante gli estremi della sua immagine,
+introdotti nelle \cref{def:estremo-superiore,def:estremo-inferiore}.
 
 \begin{theorem}[Limiti delle funzioni monotone]
 \label{thm:lez15-limiti-monotone}
@@ -90,8 +91,7 @@ Sia \(\varepsilon>0\). Per il
 \[
   \lambda-\varepsilon<f(x_\varepsilon)\le\lambda.
 \]
-Dalla monotonia di \(f\) e dalla definizione di estremo
-superiore, per ogni \(x\in(x_\varepsilon,b)\) segue
+Dalla monotonia di \(f\) e dalla \cref{def:estremo-superiore}, per ogni \(x\in(x_\varepsilon,b)\) segue
 \[
   \lambda-\varepsilon<f(x_\varepsilon)
   \le f(x)\le\lambda<\lambda+\varepsilon.
@@ -149,7 +149,8 @@ Per la \cref{def:lez14-limiti-unilateri}, si conclude
 
 \emph{Secondo caso: \(\lambda=+\infty\).}
 L'immagine di \(f\) non è superiormente limitata.
-Per ogni \(K\in\R\), esiste quindi \(x_K\in I\) tale che
+Per la \cref{def:limitatezza-superiore-inferiore}, per ogni
+\(K\in\R\) esiste quindi \(x_K\in I\) tale che
 \[
   f(x_K)>K.
 \]
@@ -203,7 +204,8 @@ agli intorni sinistri di \(b\) gli intervalli
 \((M,+\infty)\). I limiti per \(x\to a^+\)
 si ricavano applicando quanto dimostrato alla funzione
 \(t\mapsto-f(-t)\), debolmente crescente su
-\((-b,-a)\).
+\((-b,-a)\), e utilizzando l'\cref{ex:estremi-insieme-opposto}
+per cambiare segno agli estremi.
 \end{proof}
 
 Il secondo punto del \cref{thm:lez15-limiti-monotone}
@@ -312,8 +314,8 @@ superiormente limitato. Poiché
 \[
   \{a^n:n\in\N\}\subseteq\{a^x:x\in\R\},
 \]
-neppure l'immagine dell'esponenziale è superiormente
-limitata. Pertanto
+per la \cref{prop:limitatezza-sottoinsiemi}, neppure
+l'immagine dell'esponenziale è superiormente limitata. Pertanto
 \[
   \sup\{a^x:x\in\R\}=+\infty,
 \]
@@ -342,7 +344,7 @@ Dall'inclusione
 \[
   \{a^{-n}:n\in\N\}\subseteq\{a^x:x\in\R\}
 \]
-segue
+e dall'\cref{ex:estremi-inclusione} segue
 \[
   \inf\{a^x:x\in\R\}
   \le\inf\{a^{-n}:n\in\N\}=0.

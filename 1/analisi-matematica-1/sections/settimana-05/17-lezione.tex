@@ -38,8 +38,10 @@ esiste \(\delta>0\) tale che
   =\varnothing.
 \]
 L'insieme \(\N\) è inoltre limitato inferiormente, ma non
-superiormente. Pertanto, nella retta reale estesa,
-l'unico suo punto di accumulazione è \(+\infty\).
+superiormente, per il \cref{thm:proprieta-archimedea}.
+Pertanto, per la \cref{prop:lez08-accumulazione-limitatezza},
+l'unico suo punto di accumulazione nella retta reale estesa
+è \(+\infty\).
 Lo stesso vale per \(\N\setminus\{0\}\).
 
 Per una successione definita su un sottoinsieme non limitato
@@ -243,7 +245,8 @@ Per giustificare il limite, fissato
 \(a^{\log_a e+\varepsilon}\), situati ai lati di
 \(e\). Esiste quindi un intorno di \(e\) contenuto
 nell'intervallo determinato da tali estremi.
-Per la monotonia del logaritmo, in questo intorno
+Per la monotonia del logaritmo, stabilita nell'\cref{ex:lez10-logaritmo-monotono},
+in questo intorno
 \[
   \log_a e-\varepsilon<\log_a u
   <\log_a e+\varepsilon.
@@ -270,6 +273,8 @@ se \(|x|<1/n\), allora
   a^{-1/n}\le a^x\le a^{1/n},
 \]
 e i due estremi tendono a \(1\) per \(n\to+\infty\).
+Per il \cref{thm:lez12-tre-funzioni}, si ha quindi
+\(a^x\to1\) per \(x\to0\).
 Il caso \(0<a<1\) si ricava ponendo \(c:=1/a>1\)
 e usando \(a^x=1/c^x\).
 
@@ -295,9 +300,15 @@ si conclude
 \]
 \end{proof}
 
-Le dimostrazioni dei restanti limiti del
-\cref{thm:lez17-limiti-notevoli} saranno sviluppate
-nelle lezioni successive.
+Le dimostrazioni dei primi due punti del
+\cref{thm:lez17-limiti-notevoli} sono svolte nella
+\cref{prop:lez19-nepero-infinito}, quella del terzo nella
+\cref{prop:lez19-nepero-zero} e quella del sesto nella
+\cref{prop:lez19-limite-potenze}.
+Il settimo e l'ottavo punto sono dimostrati rispettivamente
+nel \cref{thm:lez20-limite-seno} e nella
+\cref{prop:lez20-limite-coseno}; gli ultimi tre punti
+sono svolti nell'\cref{ex:lez19-limiti-parametro}.
 
 \clearpage
 
@@ -313,7 +324,8 @@ Si ha
 \end{proposition}
 
 \begin{proof}
-Per ogni \(n\ge1\), si ha \(n!\ge n\).
+Per la \cref{prop:fattoriale-maggiore-n}, si ha
+\(n!\ge n\) per ogni \(n\ge1\).
 Poiché \(n\to+\infty\), il
 \cref{thm:lez12-confronto-secondo} permette di concludere
 che
@@ -351,11 +363,12 @@ da cui
 \[
   0<b_n\le\frac{a-1}{n}.
 \]
-Poiché \(a>1\) è fissato e
+Poiché \(a>1\) è fissato, per l'\cref{ex:lez17-limite-reciproci}
+e il \cref{thm:lez14-limite-prodotto} si ha
 \[
-  \lim_{n\to+\infty}\frac{a-1}{n}=0,
+  \lim_{n\to+\infty}\frac{a-1}{n}=0.
 \]
-per il \cref{thm:lez12-tre-funzioni} si ottiene
+Per il \cref{thm:lez12-tre-funzioni} si ottiene
 \[
   \lim_{n\to+\infty}b_n=0.
 \]

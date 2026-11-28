@@ -5,9 +5,10 @@
 \label{sec:lez22-derivabilita}
 
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
-intervallo, e sia \(x_0\) un punto interno a \(I\)
-(ossia esiste \(\delta>0\) tale che
-\(D(x_0,\delta)\subseteq I\)).
+intervallo, e sia \(x_0\) un punto interno a \(I\),
+ossia esiste un intorno circolare
+\(D(x_0,\delta)\subseteq I\), con \(\delta>0\),
+nel senso della \cref{def:lez07-intorno}.
 Per ogni \(x\in I\setminus\{x_0\}\), si considera
 la variazione della funzione rispetto alla variazione
 della variabile indipendente.
@@ -24,7 +25,8 @@ Il \emph{rapporto incrementale} di \(f\) in \(x_0\)
 
 Il rapporto incrementale è il coefficiente angolare della
 retta secante al grafico di \(f\) nei punti
-\((x_0,f(x_0))\) e \((x,f(x))\).
+\((x_0,f(x_0))\) e \((x,f(x))\), come illustrato
+nella \cref{fig:lez22-rapporto-incrementale}.
 
 \begin{figure}[htbp]
   \centering
@@ -48,9 +50,10 @@ di \(f\) in \(x_0\).
 \end{definition}
 
 Equivalentemente, posto \(h:=x-x_0\), si ha
-\[
+\begin{equation}
+  \label{eq:lez22-derivata-incremento}
   f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h.
-\]
+\end{equation}
 
 Se \(f\) è derivabile in \(x_0\), il coefficiente
 angolare della retta tangente al grafico in
@@ -87,8 +90,9 @@ a \(0\). Dal \cref{thm:lez14-limite-prodotto} segue
   \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)
   =f'(x_0)\cdot0=0.
 \]
-Pertanto \(\lim_{x\to x_0}f(x)=f(x_0)\) e, per
-la \cref{def:lez21-continuita}, \(f\) è continua
+Per il primo punto della \cref{prop:lez13-proprieta-limiti},
+si ha \(\lim_{x\to x_0}f(x)=f(x_0)\). Per la
+\cref{def:lez21-continuita}, \(f\) è quindi continua
 in \(x_0\).
 \end{proof}
 
@@ -104,14 +108,15 @@ ma non è derivabile in \(0\). Infatti,
   \lim_{x\to0^-}\frac{|x|-|0|}{x-0}=-1.
 \]
 Poiché i limiti unilateri del rapporto incrementale
-sono diversi, la derivata in \(0\) non esiste.
+sono diversi, per il \cref{thm:lez14-limite-unilateri}
+la derivata in \(0\) non esiste.
 \end{example}
 
 \section{Punti di non derivabilità}
 \label{sec:lez22-punti-non-derivabilita}
 
-I limiti unilateri del rapporto incrementale
-permettono di distinguere alcuni comportamenti
+I limiti unilateri del rapporto incrementale della
+\cref{def:lez22-rapporto-incrementale} permettono di distinguere alcuni comportamenti
 nei punti in cui la derivata non esiste.
 
 \begin{definition}[Punto angoloso]
@@ -140,8 +145,9 @@ interno a \(I\), e sia \(f\) continua in \(x_0\). Il punto \(x_0\) si dice
 sono infiniti di segno opposto.
 \end{definition}
 
-In entrambi i casi la funzione non è derivabile in
-\(x_0\), poiché non esiste un limite bilatero finito.
+In entrambi i casi, per il \cref{thm:lez14-limite-unilateri},
+la funzione non è derivabile in \(x_0\), poiché non esiste
+un limite bilatero finito.
 Anche un rapporto incrementale con un solo limite
 unilaterale infinito esclude la derivabilità, senza
 necessariamente individuare una cuspide.
@@ -172,6 +178,9 @@ Poiché \(g(0)=0\), si ha
 Per la \cref{def:lez22-punto-cuspidale},
 \(0\) è un punto cuspidale di \(g\).
 \end{example}
+
+Gli esempi del valore assoluto e della sua radice sono
+ripresi in forma più generale nell'\cref{ex:lez25-derivabilita-radice-valore-assoluto}.
 
 \section{Insiemi di continuità e derivabilità}
 \label{sec:lez22-insiemi-derivabilita}
@@ -225,7 +234,8 @@ definita sull'intero intervallo \(I\).
 I limiti notevoli delle
 \cref{sec:lez17-limiti-notevoli,sec:lez19-limite-potenze,sec:lez20-limiti-notevoli-trigonometrici}
 permettono di calcolare le derivate delle principali
-funzioni elementari.
+funzioni elementari, utilizzando la formulazione
+\cref{eq:lez22-derivata-incremento} della derivata.
 
 \begin{proposition}[Derivate delle funzioni fondamentali]
 \label{prop:lez22-derivate-fondamentali}
@@ -292,7 +302,8 @@ Valgono le seguenti formule:
 \end{proposition}
 
 \begin{proof}[Dimostrazione del primo punto]
-Per \(f(x)=c\), per ogni \(x\in\R\) e \(h\ne0\),
+Per l'\cref{eq:lez22-derivata-incremento}, si considera
+il rapporto incrementale di \(f(x)=c\). Per ogni \(x\in\R\) e \(h\ne0\),
 si ha
 \[
   \frac{f(x+h)-f(x)}h=\frac{c-c}{h}=0.
@@ -309,7 +320,8 @@ Poiché \(f(x)=x\), per ogni \(h\ne0\),
 e quindi \(f'(x)=1\).
 
 \emph{Secondo caso: \(n\ge2\).}
-Per \(x\ne0\), posto \(t:=h/x\), si ottiene
+Per \(x\ne0\), posto \(t:=h/x\), applicando il
+\cref{thm:lez16-limite-sostituzione} si ottiene
 \[
 \begin{aligned}
   f'(x)
@@ -331,8 +343,8 @@ e ogni \(n\ge1\).
 \begin{proof}[Dimostrazione del terzo punto]
 Siano \(\alpha\in\R\) e \(x>0\). Per \(h\)
 sufficientemente piccolo si ha \(x+h>0\). Ponendo
-\(t:=h/x\), per la
-\cref{prop:lez19-limite-potenze} si ottiene
+\(t:=h/x\), per il \cref{thm:lez16-limite-sostituzione}
+e la \cref{prop:lez19-limite-potenze} si ottiene
 \[
 \begin{aligned}
   f'(x)
@@ -383,7 +395,8 @@ Per le formule di prostaferesi,
 \]
 Ponendo \(u:=h/2\), dal
 \cref{thm:lez20-limite-seno} e dalla
-\cref{prop:lez20-limiti-trigonometrici} segue
+\cref{prop:lez21-continuita-elementari}, per il
+\cref{thm:lez16-limite-sostituzione}, segue
 \[
   f'(x)=\lim_{u\to0}\frac{\sin u}{u}
     \cos(x+u)=\cos x.
@@ -401,7 +414,8 @@ Per le formule di prostaferesi,
 \]
 Ponendo \(u:=h/2\), dal
 \cref{thm:lez20-limite-seno} e dalla
-\cref{prop:lez20-limiti-trigonometrici} segue
+\cref{prop:lez21-continuita-elementari}, per il
+\cref{thm:lez16-limite-sostituzione}, segue
 \[
   f'(x)=-\lim_{u\to0}\frac{\sin u}{u}
     \sin(x+u)=-\sin x.

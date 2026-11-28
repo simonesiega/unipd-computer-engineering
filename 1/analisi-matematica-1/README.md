@@ -77,80 +77,80 @@
   - 14.1 Teoremi sulle operazioni dei limiti — p. 72
   - 14.2 Avvicinamento al limite dall'alto e dal basso — p. 75
   - 14.3 Limiti destri e sinistri — p. 76
-- 15 Lezione 15 --- 28 ottobre 2026 — p. 79
-  - 15.1 Limiti delle funzioni monotone — p. 79
-  - 15.2 Limiti di funzioni esponenziali e logaritmiche — p. 81
-- 16 Lezione 16 --- 29 ottobre 2026 — p. 84
-  - 16.1 Teorema sui limiti per sostituzione — p. 84
-- 17 Lezione 17 --- 30 ottobre 2026 — p. 87
-  - 17.1 Successioni — p. 87
-  - 17.2 Teorema ponte — p. 88
-  - 17.3 Limiti notevoli — p. 89
-  - 17.4 Limiti di successioni notevoli — p. 91
-- 18 Lezione 18 --- 3 novembre 2026 — p. 92
-  - 18.1 Limiti notevoli di successioni — p. 92
-  - 18.2 Limite dell'esponenziale in un punto reale — p. 93
-  - 18.3 Insiemi simmetrici e funzioni pari e dispari — p. 95
-- 19 Lezione 19 --- 17 novembre 2026 — p. 96
-  - 19.1 Parità e limiti unilateri — p. 96
-  - 19.2 Parità e coefficienti degli asintoti — p. 97
-  - 19.3 Limiti notevoli derivati dal numero di Nepero — p. 98
-  - 19.4 Limite notevole delle potenze in zero — p. 100
-- 20 Lezione 20 --- 18 novembre 2026 — p. 101
-  - 20.1 Disuguaglianze trigonometriche — p. 101
-  - 20.2 Limiti delle funzioni trigonometriche — p. 102
-  - 20.3 Limiti notevoli trigonometrici — p. 103
-  - 20.4 Limiti delle funzioni logaritmiche — p. 104
-- 21 Lezione 21 --- 19 novembre 2026 — p. 106
-  - 21.1 Continuità in un punto — p. 106
-  - 21.2 Continuità delle funzioni elementari — p. 106
-  - 21.3 Continuità unilaterale — p. 108
-  - 21.4 Classificazione delle discontinuità — p. 109
-  - 21.5 Operazioni con funzioni continue — p. 110
-  - 21.6 Continuità della funzione composta — p. 111
-  - 21.7 Continuità dell'applicazione inversa — p. 111
-- 22 Lezione 22 --- 20 novembre 2026 — p. 113
-  - 22.1 Rapporto incrementale e derivabilità — p. 113
-  - 22.2 Derivabilità e continuità — p. 114
-  - 22.3 Punti di non derivabilità — p. 114
-  - 22.4 Insiemi di continuità e derivabilità — p. 115
-  - 22.5 Funzione derivata prima — p. 115
-  - 22.6 Derivate delle funzioni fondamentali — p. 116
-- 23 Lezione 23 --- 21 novembre 2026 — p. 120
-  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 120
-  - 23.2 Esempi nella forma \(0/0\) — p. 120
-  - 23.3 Forme del teorema agli estremi e all'infinito — p. 122
-  - 23.4 Confronti di crescita — p. 123
-  - 23.5 Esercizio su continuità e derivabilità — p. 124
-- 24 Lezione 24 --- 24 novembre 2026 — p. 126
-  - 24.1 Operazioni sulle derivate — p. 126
-  - 24.2 Teorema del differenziale — p. 127
-  - 24.3 Derivata della funzione composta — p. 128
-- 25 Lezione 25 --- 25 novembre 2026 — p. 130
-  - 25.1 Derivata della funzione inversa — p. 130
-  - 25.2 Applicazioni del teorema dell'inversa — p. 130
-  - 25.3 Derivate delle funzioni potenza — p. 134
-- 26 Lezione 26 --- 26 novembre 2026 — p. 137
-  - 26.1 Infinitesimi e confronto di infinitesimi — p. 137
-  - 26.2 Notazione di o piccolo — p. 138
-  - 26.3 Equivalenza asintotica — p. 139
-  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 141
-  - 26.5 Prodotto e somma di infinitesimi — p. 142
-- 27 Lezione 27 --- 27 novembre 2026 — p. 144
-  - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 144
-  - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 146
-  - 27.3 Algebra degli o piccoli — p. 148
-- A Tutorato — p. 151
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 151
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 154
-- B Esercizi per argomento — p. 157
-  - Scala di difficoltà degli esercizi — p. 157
-  - B.1 Fondamenti — p. 158
-  - B.2 Limiti — p. 179
-  - B.3 Studio di funzione — p. 188
-  - B.4 Successioni — p. 189
-  - B.5 Serie numeriche — p. 190
-  - B.6 Integrali — p. 191
-  - B.7 Equazioni differenziali — p. 192
-  - B.8 Taylor e tecniche asintotiche — p. 193
+- 15 Lezione 15 --- 28 ottobre 2026 — p. 80
+  - 15.1 Limiti delle funzioni monotone — p. 80
+  - 15.2 Limiti di funzioni esponenziali e logaritmiche — p. 82
+- 16 Lezione 16 --- 29 ottobre 2026 — p. 85
+  - 16.1 Teorema sui limiti per sostituzione — p. 85
+- 17 Lezione 17 --- 30 ottobre 2026 — p. 88
+  - 17.1 Successioni — p. 88
+  - 17.2 Teorema ponte — p. 89
+  - 17.3 Limiti notevoli — p. 90
+  - 17.4 Limiti di successioni notevoli — p. 92
+- 18 Lezione 18 --- 3 novembre 2026 — p. 93
+  - 18.1 Limiti notevoli di successioni — p. 93
+  - 18.2 Limite dell'esponenziale in un punto reale — p. 94
+  - 18.3 Insiemi simmetrici e funzioni pari e dispari — p. 96
+- 19 Lezione 19 --- 17 novembre 2026 — p. 97
+  - 19.1 Parità e limiti unilateri — p. 97
+  - 19.2 Parità e coefficienti degli asintoti — p. 98
+  - 19.3 Limiti notevoli derivati dal numero di Nepero — p. 99
+  - 19.4 Limite notevole delle potenze in zero — p. 101
+- 20 Lezione 20 --- 18 novembre 2026 — p. 102
+  - 20.1 Disuguaglianze trigonometriche — p. 102
+  - 20.2 Limiti delle funzioni trigonometriche — p. 103
+  - 20.3 Limiti notevoli trigonometrici — p. 104
+  - 20.4 Limiti delle funzioni logaritmiche — p. 105
+- 21 Lezione 21 --- 19 novembre 2026 — p. 107
+  - 21.1 Continuità in un punto — p. 107
+  - 21.2 Continuità delle funzioni elementari — p. 107
+  - 21.3 Continuità unilaterale — p. 109
+  - 21.4 Classificazione delle discontinuità — p. 110
+  - 21.5 Operazioni con funzioni continue — p. 111
+  - 21.6 Continuità della funzione composta — p. 112
+  - 21.7 Continuità dell'applicazione inversa — p. 112
+- 22 Lezione 22 --- 20 novembre 2026 — p. 114
+  - 22.1 Rapporto incrementale e derivabilità — p. 114
+  - 22.2 Derivabilità e continuità — p. 115
+  - 22.3 Punti di non derivabilità — p. 115
+  - 22.4 Insiemi di continuità e derivabilità — p. 116
+  - 22.5 Funzione derivata prima — p. 116
+  - 22.6 Derivate delle funzioni fondamentali — p. 117
+- 23 Lezione 23 --- 21 novembre 2026 — p. 121
+  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 121
+  - 23.2 Esempi nella forma \(0/0\) — p. 121
+  - 23.3 Forme del teorema agli estremi e all'infinito — p. 123
+  - 23.4 Confronti di crescita — p. 124
+  - 23.5 Esercizio su continuità e derivabilità — p. 125
+- 24 Lezione 24 --- 24 novembre 2026 — p. 127
+  - 24.1 Operazioni sulle derivate — p. 127
+  - 24.2 Teorema del differenziale — p. 128
+  - 24.3 Derivata della funzione composta — p. 129
+- 25 Lezione 25 --- 25 novembre 2026 — p. 131
+  - 25.1 Derivata della funzione inversa — p. 131
+  - 25.2 Applicazioni del teorema dell'inversa — p. 131
+  - 25.3 Derivate delle funzioni potenza — p. 135
+- 26 Lezione 26 --- 26 novembre 2026 — p. 138
+  - 26.1 Infinitesimi e confronto di infinitesimi — p. 138
+  - 26.2 Notazione di o piccolo — p. 139
+  - 26.3 Equivalenza asintotica — p. 140
+  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 142
+  - 26.5 Prodotto e somma di infinitesimi — p. 143
+- 27 Lezione 27 --- 27 novembre 2026 — p. 145
+  - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 145
+  - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 147
+  - 27.3 Algebra degli o piccoli — p. 149
+- A Tutorato — p. 152
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 152
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 155
+- B Esercizi per argomento — p. 158
+  - Scala di difficoltà degli esercizi — p. 158
+  - B.1 Fondamenti — p. 159
+  - B.2 Limiti — p. 180
+  - B.3 Studio di funzione — p. 189
+  - B.4 Successioni — p. 190
+  - B.5 Serie numeriche — p. 191
+  - B.6 Integrali — p. 192
+  - B.7 Equazioni differenziali — p. 193
+  - B.8 Taylor e tecniche asintotiche — p. 194
 <!-- GENERATED:END -->

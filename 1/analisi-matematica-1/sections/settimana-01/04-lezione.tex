@@ -49,7 +49,8 @@ Posto \(z=p/q\in\Q\), segue la tesi.
   \label{fig:densita-razionali}
 \end{figure}
 
-La densità dei razionali e l'esistenza di numeri irrazionali,
+La densità dei razionali, stabilita nel \cref{thm:densita-razionali},
+e l'esistenza di numeri irrazionali,
 considerata nella \cref{sec:lez03-completezza-radice-due},
 conducono al seguente risultato.
 
@@ -138,11 +139,12 @@ si dice \emph{minorante} di \(A\) se
 \end{definition}
 
 Maggioranti e minoranti non devono necessariamente appartenere
-all'insieme considerato. Per esempio, per
+all'insieme considerato. Si riprenda l'insieme
+dell'\cref{ex:insieme-non-intervallo}:
 \[
-  A=(0,1)\cup\{2\},
+  A=(0,1)\cup\{2\}.
 \]
-i numeri \(2\) e \(3\) sono maggioranti, mentre \(0\) e
+I numeri \(2\) e \(3\) sono maggioranti, mentre \(0\) e
 \(-\frac12\) sono minoranti.
 
 \begin{definition}[Limitatezza superiore e inferiore]
@@ -175,8 +177,8 @@ Siano \(A,B\subseteq\R\), con \(B\neq\varnothing\) e \(B\subseteq A\).
 
 \begin{proof}
 \emph{Primo punto.}
-Se \(A\) è superiormente limitato, per la \cref{def:maggiorante}
-esiste \(u\in\R\) tale che
+Se \(A\) è superiormente limitato, per il primo punto della
+\cref{def:limitatezza-superiore-inferiore} esiste \(u\in\R\) tale che
 \[
   a\le u\qquad\forall a\in A.
 \]
@@ -187,8 +189,8 @@ Poiché \(B\subseteq A\), si ha
 Pertanto \(B\) è superiormente limitato.
 
 \emph{Secondo punto.}
-Se \(A\) è inferiormente limitato, per la \cref{def:minorante}
-esiste \(\ell\in\R\) tale che
+Se \(A\) è inferiormente limitato, per il secondo punto della
+\cref{def:limitatezza-superiore-inferiore} esiste \(\ell\in\R\) tale che
 \[
   \ell\le a\qquad\forall a\in A.
 \]
@@ -243,8 +245,9 @@ anche un maggiorante o un minorante di \(\Z\), il che è impossibile.
 \section{Massimo e minimo}
 \label{sec:lez04-massimo-minimo}
 
-A differenza di un maggiorante o di un minorante, il massimo
-e il minimo devono appartenere all'insieme considerato.
+A differenza dei maggioranti e dei minoranti delle
+\cref{def:maggiorante,def:minorante}, il massimo e il minimo
+devono appartenere all'insieme considerato.
 
 \begin{definition}[Massimo e minimo]
 \label{def:massimo-minimo}
@@ -425,7 +428,7 @@ Per ogni \(\varepsilon>0\), inoltre,
 \[
   x-\varepsilon<x=\min M_A,
 \]
-perciò \(x-\varepsilon\notin M_A\). Dalla definizione di maggiorante
+perciò \(x-\varepsilon\notin M_A\). Dalla \cref{def:maggiorante}
 segue che esiste \(\bar a\in A\) tale che
 \[
   x-\varepsilon<\bar a.
@@ -439,7 +442,7 @@ per il \cref{thm:estremi-maggioranti-minoranti} esiste
 \[
   y:=\min M_A=\sup A,
 \]
-e, per definizione di minimo, \(y\le x\).
+e, per la \cref{def:massimo-minimo}, \(y\le x\).
 
 Se fosse \(y<x\), scegliendo \(\varepsilon=x-y>0\),
 la seconda condizione fornirebbe \(\bar a\in A\) tale che
@@ -502,7 +505,7 @@ Per ogni \(\varepsilon>0\), inoltre,
 \[
   x+\varepsilon>x=\max m_A,
 \]
-perciò \(x+\varepsilon\notin m_A\). Dalla definizione di minorante
+perciò \(x+\varepsilon\notin m_A\). Dalla \cref{def:minorante}
 segue che esiste \(\bar a\in A\) tale che
 \[
   \bar a<x+\varepsilon.
@@ -516,7 +519,7 @@ per il \cref{thm:estremi-maggioranti-minoranti} esiste
 \[
   y:=\max m_A=\inf A,
 \]
-e, per definizione di massimo, \(x\le y\).
+e, per la \cref{def:massimo-minimo}, \(x\le y\).
 
 Se fosse \(y>x\), scegliendo \(\varepsilon=y-x>0\),
 la seconda condizione fornirebbe \(\bar a\in A\) tale che
