@@ -296,7 +296,8 @@ i seguenti casi.
     \lim_{x\to x_0}f(x)=\ell\ne f(x_0).
   \]
   \item La discontinuità è \emph{di prima specie}
-  se esistono e sono finiti entrambi i limiti unilateri,
+  se \(x_0\) è di accumulazione per \(A\) da entrambi
+  i lati e i due limiti unilateri esistono finiti,
   ma sono distinti:
   \[
     \lim_{x\to x_0^-}f(x)=\ell_-,\qquad
@@ -305,24 +306,22 @@ i seguenti casi.
   \]
   \item La discontinuità è \emph{di seconda specie}
   negli altri casi in cui \(f\) non ammette limite
-  finito in \(x_0\); in particolare, quando
-  almeno uno dei limiti unilateri è infinito
-  o non esiste.
+  finito in \(x_0\); in particolare, quando almeno uno
+  dei limiti unilateri, considerato da un lato da cui
+  \(x_0\) è di accumulazione, è infinito o non esiste.
 \end{enumerate}
 \end{definition}
 
-Nei punti di prima specie si suppone che il dominio
-ammetta punti arbitrariamente vicini a \(x_0\) da
-entrambi i lati, affinché i due limiti unilateri
-siano definiti. Gli esempi schematici della
+Se \(x_0\) è di accumulazione da un solo lato, il limite
+dall'altro lato non può essere considerato nel senso della
+\cref{def:lez14-limiti-unilateri}. Gli esempi schematici della
 \cref{fig:lez21-tipi-discontinuita} illustrano le
 tre situazioni.
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/continuita/tipi-discontinuita}
-  \caption{Discontinuità eliminabile, di prima specie e
-  di seconda specie. I cerchi vuoti indicano i valori
+  \caption{I tre tipi di discontinuità. I cerchi vuoti indicano i valori
   limite non assunti nel punto, mentre i punti pieni
   indicano il valore della funzione.}
   \label{fig:lez21-tipi-discontinuita}
@@ -486,6 +485,8 @@ non esiste il limite in \(0\). Pertanto
 presenta una discontinuità di prima specie per la
 \cref{def:lez21-tipi-discontinuita}.
 \end{proof}
+
+\clearpage
 
 \section{Continuità dell'applicazione inversa}
 \label{sec:lez21-continuita-inversa}

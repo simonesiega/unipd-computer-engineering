@@ -93,7 +93,9 @@ Si consideri
 \]
 Posti \(f(x):=x^2\sin(1/x)\) e
 \(g(x):=2x+\sin x\), entrambi i termini tendono
-a \(0\) per \(x\to0^+\). Inoltre, per \(x>0\),
+a \(0\) per \(x\to0^+\). Inoltre, per \(x>0\), applicando i
+\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
+e la \cref{prop:lez22-derivate-fondamentali}, si ha
 \[
   f'(x)=2x\sin(1/x)-\cos(1/x),
   \qquad g'(x)=2+\cos x\ge1.
@@ -287,7 +289,8 @@ Poiché \(-\log x\to+\infty\) e
   x^\varepsilon\log x
   =-\frac{-\log x}{x^{-\varepsilon}}.
 \]
-Per \(x>0\), il denominatore derivato è
+Per la \cref{prop:lez22-derivate-fondamentali}, per \(x>0\)
+il denominatore derivato è
 \(-\varepsilon x^{-\varepsilon-1}\ne0\).
 Dal \cref{thm:lez23-hopital-infinito-estremo} segue
 \[
@@ -326,8 +329,11 @@ sono
 La formula finale vale anche per \(k=1\).
 
 Poiché ogni derivata di \(e^x\) coincide con
-\(e^x\), applicando \(k\) volte il
-\cref{thm:lez23-hopital-infinito} si ottiene
+\(e^x\) e non si annulla, mentre le derivate di ordine
+inferiore a \(k\) di \(x^k\) tendono a \(+\infty\),
+si può applicare \(k\) volte il
+\cref{thm:lez23-hopital-infinito}, a partire dal limite
+\(\lim_{x\to+\infty}k!/e^x=0\). Si ottiene
 \[
 \begin{aligned}
   \lim_{x\to+\infty}\frac{x^k}{e^x}
@@ -431,12 +437,13 @@ Nel secondo passaggio si è applicato il
 \cref{thm:lez23-hopital-zero}.
 
 Da sinistra, per \(c>0\), si ha una forma \(0/0\).
-Poiché
+Per i \cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
+e la \cref{prop:lez25-derivate-trigonometriche-inverse},
 \[
   \frac{d}{dx}\arctan\!\left(\frac{c}{x-2}\right)
-  =-\frac{c}{(x-2)^2+c^2},
+  =-\frac{c}{(x-2)^2+c^2}.
 \]
-dal \cref{thm:lez23-hopital-zero} segue
+Dal \cref{thm:lez23-hopital-zero} segue
 \[
 \begin{aligned}
   \lim_{x\to2^-}\frac{f(x)-f(2)}{x-2}

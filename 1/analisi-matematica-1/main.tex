@@ -24,7 +24,6 @@
 \crefname{chapter}{lezione}{lezioni}
 \Crefname{chapter}{Lezione}{Lezioni}
 \input{sections/notazione}
-\setglossarypreamble{\label{sec:convenzioni-notazione}}
 \addto\captionsitalian{\renewcommand*{\contentsname}{Indice}}
 
 \newcommand{\inputlezioneconindice}[2]{%
@@ -36,7 +35,7 @@
 \makecoursefrontmatter
 \makecoursemainmatter
 
-\printunsrtglossary[title={Convenzioni e notazione}]
+\printcoursenotation
 
 \inputlezioneconindice{sections/settimana-01/01-lezione}{6}
 \inputlezioneconindice{sections/settimana-01/02-lezione}{6}

@@ -245,7 +245,10 @@ Per giustificare il limite, fissato
 \(a^{\log_a e+\varepsilon}\), situati ai lati di
 \(e\). Esiste quindi un intorno di \(e\) contenuto
 nell'intervallo determinato da tali estremi.
-Per la monotonia del logaritmo, stabilita nell'\cref{ex:lez10-logaritmo-monotono},
+Per \(a>1\), la monotonia del logaritmo è stabilita
+nell'\cref{ex:lez10-logaritmo-monotono}; per \(0<a<1\),
+la funzione è strettamente decrescente, poiché
+\(\log_a u=-\log_{1/a}u\). In entrambi i casi,
 in questo intorno
 \[
   \log_a e-\varepsilon<\log_a u
@@ -273,10 +276,14 @@ se \(|x|<1/n\), allora
   a^{-1/n}\le a^x\le a^{1/n},
 \]
 e i due estremi tendono a \(1\) per \(n\to+\infty\).
-Per il \cref{thm:lez12-tre-funzioni}, si ha quindi
+Fissato \(\varepsilon>0\), si scelga \(n\ge1\) tale che
+\(1-\varepsilon<a^{-1/n}\le a^{1/n}<1+\varepsilon\).
+Posto \(\delta:=1/n\), per \(|x|<\delta\) si ha quindi
+\(1-\varepsilon<a^x<1+\varepsilon\), da cui
 \(a^x\to1\) per \(x\to0\).
 Il caso \(0<a<1\) si ricava ponendo \(c:=1/a>1\)
-e usando \(a^x=1/c^x\).
+e applicando il \cref{thm:lez14-limite-rapporto} a
+\(a^x=1/c^x\).
 
 Poiché \(a^x\ne1\) per \(x\ne0\), si ha anche
 \(t\ne0\), e dalla relazione \(a^x=1+t\) segue

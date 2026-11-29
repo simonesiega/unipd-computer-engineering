@@ -13,8 +13,8 @@ Si studia ora la derivabilità di tale funzione.
 \label{thm:lez25-derivata-inversa}
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e sia \(x_0\) un punto interno a \(I\).
-Se \(f\) è strettamente monotona su \(I\), derivabile in
-\(x_0\) e \(f'(x_0)\ne0\), allora la funzione inversa
+Se \(f\) è continua e strettamente monotona su \(I\),
+derivabile in \(x_0\) e \(f'(x_0)\ne0\), allora la funzione inversa
 \[
   f^{-1}\colon\operatorname{Im}(f)\longrightarrow I
 \]
@@ -30,6 +30,10 @@ La dimostrazione non viene svolta in questa sede.
 
 \section{Applicazioni del teorema dell'inversa}
 \label{sec:lez25-applicazioni-inversa}
+
+Le funzioni seno, coseno, tangente ed esponenziale, delle
+quali si considera l'inversa, sono continue sui rispettivi
+intervalli per la \cref{prop:lez21-continuita-elementari}.
 
 \begin{proposition}[Derivate delle funzioni inverse]
 \label{prop:lez25-derivate-trigonometriche-inverse}
@@ -356,7 +360,9 @@ Si consideri la funzione
   f\colon I\longrightarrow I,
   \qquad f(t):=t^n.
 \]
-La funzione \(f\) è strettamente crescente e la sua inversa è
+La funzione \(f\) è continua per la
+\cref{prop:lez21-continuita-elementari}, strettamente crescente
+e la sua inversa è
 \[
   g\colon I\longrightarrow I,
   \qquad g(x):=x^{1/n}.
