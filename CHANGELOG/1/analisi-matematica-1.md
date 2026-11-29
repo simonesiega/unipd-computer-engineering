@@ -6,6 +6,53 @@ Committed changes for `1/analisi-matematica-1` and every file below it.
 
 Newest changes appear first.
 
+## 23/11/2026
+
+### [`aba8c8d`](https://github.com/simonesiega/unipd-computer-engineering/commit/aba8c8d86c0085660bafcdf3ff215ed824208ad2) — feat(analisi-1): add lectures 19–23 and limit exercises (#40)
+
+- **Modified** `README.md`
+- **Added** `assets/grafici/funzioni/punti-non-derivabilita.tex`
+- **Added** `assets/grafici/funzioni/rapporto-incrementale.tex`
+- **Added** `assets/grafici/funzioni/tipi-discontinuita.tex`
+- **Modified** `main.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/composizione-inversa-e-numerabilita.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/estremi-e-separazione.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/fattoriali-coefficienti-binomiali-e-bernoulli.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/induzione-e-somme-finite.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/intorni-e-punti-di-accumulazione.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/parte-intera-densita-e-intervalli.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/prodotti-cartesiani-e-applicazioni.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/cambio-di-variabile.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/identita-trigonometriche.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-all-infinito.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-notevoli.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-unilateri-e-dominio.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/semplificazioni-algebriche.tex`
+- **Modified** `sections/notazione.tex`
+- **Modified** `sections/settimana-01/01-lezione.tex`
+- **Modified** `sections/settimana-01/02-lezione.tex`
+- **Modified** `sections/settimana-01/03-lezione.tex`
+- **Modified** `sections/settimana-01/04-lezione.tex`
+- **Modified** `sections/settimana-02/05-lezione.tex`
+- **Modified** `sections/settimana-03/06-lezione.tex`
+- **Modified** `sections/settimana-03/07-lezione.tex`
+- **Modified** `sections/settimana-03/08-lezione.tex`
+- **Modified** `sections/settimana-03/09-lezione.tex`
+- **Modified** `sections/settimana-04/10-lezione.tex`
+- **Modified** `sections/settimana-04/11-lezione.tex`
+- **Modified** `sections/settimana-04/12-lezione.tex`
+- **Modified** `sections/settimana-04/13-lezione.tex`
+- **Modified** `sections/settimana-05/14-lezione.tex`
+- **Modified** `sections/settimana-05/15-lezione.tex`
+- **Modified** `sections/settimana-05/16-lezione.tex`
+- **Modified** `sections/settimana-05/17-lezione.tex`
+- **Modified** `sections/settimana-06/18-lezione.tex`
+- **Added** `sections/settimana-08/19-lezione.tex`
+- **Added** `sections/settimana-08/20-lezione.tex`
+- **Added** `sections/settimana-08/21-lezione.tex`
+- **Added** `sections/settimana-08/22-lezione.tex`
+- **Added** `sections/settimana-08/23-lezione.tex`
+
 ## 16/11/2026
 
 ### [`20206f0`](https://github.com/simonesiega/unipd-computer-engineering/commit/20206f0b3bb95e082563b8e87cb273bf9ae94c16) — feat(analisi-1): add b.1 exercises (#39)

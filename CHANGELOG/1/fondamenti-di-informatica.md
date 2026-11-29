@@ -6,6 +6,146 @@ Committed changes for `1/fondamenti-di-informatica` and every file below it.
 
 Newest changes appear first.
 
+## 28/11/2026
+
+### [`cc4d30a`](https://github.com/simonesiega/unipd-computer-engineering/commit/cc4d30a67837962cd2ee3cde43536201171cdca4) — feat(fdi): add lectures 12-16 notes (#41)
+
+- **Modified** `README.md`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-casuale.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-insert.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-remove-sorted.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-remove.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-resize.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/array/array-algs-stampa.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/fusione/array-algs-merge-sort.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/fusione/array-algs-merge.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/inserimento/array-algs-insertion-sort.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/rapido/array-algs-partition.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/rapido/array-algs-quick-sort.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/selezione/array-algs-selection-sort.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ordinamento/selezione/array-algs-selection-supporto.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ricerca/binaria/array-algs-binary-search-iterativo.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ricerca/binaria/array-algs-binary-search-ricorsivo.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ricerca/estremi/array-algs-find-max.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ricerca/estremi/array-algs-find-min.tex`
+- **Added** `assets/codice/java/algoritmi-e-strutture-dati/ricerca/lineare/array-algs-linear-search.tex`
+- **Renamed** `assets/codice/java/simple-investment-tester.tex` → `assets/codice/java/controllo-di-flusso/cicli/simple-investment-tester.tex`
+- **Renamed** `assets/codice/java/somma-sentinella.tex` → `assets/codice/java/controllo-di-flusso/cicli/somma-sentinella.tex`
+- **Renamed** `assets/codice/java/tabella-potenze.tex` → `assets/codice/java/controllo-di-flusso/cicli/tabella-potenze.tex`
+- **Renamed** `assets/codice/java/numeric.tex` → `assets/codice/java/controllo-di-flusso/confronti-e-condizioni/numeric.tex`
+- **Renamed** `assets/codice/java/stagioni-switch.tex` → `assets/codice/java/controllo-di-flusso/confronti-e-condizioni/stagioni-switch.tex`
+- **Added** `assets/codice/java/eccezioni-e-file/eccezioni/lettura-intero-eccezioni.tex`
+- **Added** `assets/codice/java/eccezioni-e-file/file/file-righe-numerate.tex`
+- **Added** `assets/codice/java/eccezioni-e-file/file/lettura-file-buffer.tex`
+- **Added** `assets/codice/java/eccezioni-e-file/file/scrittura-file-buffer.tex`
+- **Renamed** `assets/codice/java/hello-tester.tex` → `assets/codice/java/fondamenti/esecuzione/hello-tester.tex`
+- **Renamed** `assets/codice/java/formattazione.tex` → `assets/codice/java/fondamenti/input-output/formattazione.tex`
+- **Added** `assets/codice/java/fondamenti/input-output/pappagallo.tex`
+- **Renamed** `assets/codice/java/scanner-coins.tex` → `assets/codice/java/fondamenti/input-output/scanner-coins.tex`
+- **Renamed** `assets/codice/java/scanner-password.tex` → `assets/codice/java/fondamenti/input-output/scanner-password.tex`
+- **Added** `assets/codice/java/fondamenti/input-output/scanner-token.tex`
+- **Renamed** `assets/codice/java/big-integer.tex` → `assets/codice/java/fondamenti/tipi-e-variabili/big-integer.tex`
+- **Renamed** `assets/codice/java/coins.tex` → `assets/codice/java/fondamenti/tipi-e-variabili/coins.tex`
+- **Renamed** `assets/codice/java/coins5.tex` → `assets/codice/java/fondamenti/tipi-e-variabili/coins5.tex`
+- **Renamed** `assets/codice/java/priorita-enum.tex` → `assets/codice/java/fondamenti/tipi-e-variabili/priorita-enum.tex`
+- **Renamed** `assets/codice/java/bank-account-tester.tex` → `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/conti-bancari/bank-account-tester.tex`
+- **Renamed** `assets/codice/java/bank-account.tex` → `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/conti-bancari/bank-account.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/conti-bancari/trasferimento-conti.tex`
+- **Renamed** `assets/codice/java/conto-numerato.tex` → `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/membri-statici/conto-numerato.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/metodi-object/bank-account-equals-hashcode.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/metodi-object/bank-account-tostring.tex`
+- **Renamed** `assets/codice/java/move-tester.tex` → `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/move-tester.tex`
+- **Renamed** `assets/codice/java/rectangle-riferimenti.tex` → `assets/codice/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/rectangle-riferimenti.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/ereditarieta/poligono-astratto.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/ereditarieta/savings-account-ereditarieta.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/ereditarieta/savings-account-override.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/generici/box-generico.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/generici/stampa-array-generico.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/interfacce/array-algs-selection-comparable.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/interfacce/bank-account-compareto.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/interfacce/measurable-implementazione.tex`
+- **Added** `assets/codice/java/programmazione-a-oggetti/interfacce/measurable-interfaccia.tex`
+- **Renamed** `assets/codice/cicli/accumulo-sum.tex` → `assets/codice/python/cicli/accumulo-sum.tex`
+- **Renamed** `assets/codice/cicli/accumulo.tex` → `assets/codice/python/cicli/accumulo.tex`
+- **Renamed** `assets/codice/cicli/sentinella.tex` → `assets/codice/python/cicli/sentinella.tex`
+- **Renamed** `assets/codice/cicli/validazione.tex` → `assets/codice/python/cicli/validazione.tex`
+- **Renamed** `assets/codice/complessita/differenza-massima.tex` → `assets/codice/python/complessita/differenza-massima.tex`
+- **Renamed** `assets/codice/complessita/duplicati.tex` → `assets/codice/python/complessita/duplicati.tex`
+- **Renamed** `assets/codice/complessita/misurazione.tex` → `assets/codice/python/complessita/misurazione.tex`
+- **Renamed** `assets/codice/complessita/reverse-lineare.tex` → `assets/codice/python/complessita/reverse-lineare.tex`
+- **Renamed** `assets/codice/complessita/reverse-quadratico.tex` → `assets/codice/python/complessita/reverse-quadratico.tex`
+- **Renamed** `assets/codice/complessita/somme-prefisse.tex` → `assets/codice/python/complessita/somme-prefisse.tex`
+- **Renamed** `assets/codice/complessita/sottostringa.tex` → `assets/codice/python/complessita/sottostringa.tex`
+- **Renamed** `assets/codice/condizioni/esito.tex` → `assets/codice/python/condizioni/esito.tex`
+- **Renamed** `assets/codice/esecuzione/saluto.tex` → `assets/codice/python/esecuzione/saluto.tex`
+- **Renamed** `assets/codice/esecuzione/terminale.tex` → `assets/codice/python/esecuzione/terminale.tex`
+- **Renamed** `assets/codice/file/lettura.tex` → `assets/codice/python/file/lettura.tex`
+- **Renamed** `assets/codice/file/scrittura.tex` → `assets/codice/python/file/scrittura.tex`
+- **Renamed** `assets/codice/funzioni/area.tex` → `assets/codice/python/funzioni/area.tex`
+- **Renamed** `assets/codice/funzioni/modulo.tex` → `assets/codice/python/funzioni/modulo.tex`
+- **Renamed** `assets/codice/liste/voti.tex` → `assets/codice/python/liste/voti.tex`
+- **Renamed** `assets/codice/ordinamento/fusione.tex` → `assets/codice/python/ordinamento/fusione.tex`
+- **Renamed** `assets/codice/ordinamento/inserimento.tex` → `assets/codice/python/ordinamento/inserimento.tex`
+- **Renamed** `assets/codice/ordinamento/rapido.tex` → `assets/codice/python/ordinamento/rapido.tex`
+- **Renamed** `assets/codice/ordinamento/selezione.tex` → `assets/codice/python/ordinamento/selezione.tex`
+- **Renamed** `assets/codice/ricerca/binaria.tex` → `assets/codice/python/ricerca/binaria.tex`
+- **Renamed** `assets/codice/ricerca/estremi.tex` → `assets/codice/python/ricerca/estremi.tex`
+- **Renamed** `assets/codice/ricerca/lineare.tex` → `assets/codice/python/ricerca/lineare.tex`
+- **Renamed** `assets/codice/ricorsione/fattoriale-confronto.tex` → `assets/codice/python/ricorsione/fattoriale-confronto.tex`
+- **Renamed** `assets/codice/strutture-dati/coda-circolare.tex` → `assets/codice/python/strutture-dati/coda-circolare.tex`
+- **Renamed** `assets/codice/strutture-dati/pila-lista.tex` → `assets/codice/python/strutture-dati/pila-lista.tex`
+- **Renamed** `assets/codice/variabili/somma-input.tex` → `assets/codice/python/variabili/somma-input.tex`
+- **Added** `assets/diagrammi/java/algoritmi-e-strutture-dati/array/array-riferimenti-copie.tex`
+- **Renamed** `assets/diagrammi/java/while-do-while.tex` → `assets/diagrammi/java/controllo-di-flusso/cicli/while-do-while.tex`
+- **Added** `assets/diagrammi/java/eccezioni-e-file/eccezioni/gerarchia-eccezioni.tex`
+- **Added** `assets/diagrammi/java/eccezioni-e-file/file/file-uml.tex`
+- **Added** `assets/diagrammi/java/eccezioni-e-file/file/flussi-uml.tex`
+- **Renamed** `assets/diagrammi/java/ciclo-sviluppo.tex` → `assets/diagrammi/java/fondamenti/esecuzione/ciclo-sviluppo.tex`
+- **Renamed** `assets/diagrammi/java/bank-account-black-box.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/conti-bancari/bank-account-black-box.tex`
+- **Renamed** `assets/diagrammi/java/bank-account-istanze.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/conti-bancari/bank-account-istanze.tex`
+- **Renamed** `assets/diagrammi/java/contatore-statico.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/membri-statici/contatore-statico.tex`
+- **Added** `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/passaggio-per-valore.tex`
+- **Renamed** `assets/diagrammi/java/riferimenti-copia.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/riferimenti-copia.tex`
+- **Renamed** `assets/diagrammi/java/stringhe-riferimenti.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/stringhe-riferimenti.tex`
+- **Renamed** `assets/diagrammi/java/variabili-heap.tex` → `assets/diagrammi/java/programmazione-a-oggetti/classi-e-oggetti/riferimenti/variabili-heap.tex`
+- **Added** `assets/diagrammi/java/programmazione-a-oggetti/ereditarieta/gerarchia-conti.tex`
+- **Added** `assets/diagrammi/java/programmazione-a-oggetti/ereditarieta/riferimenti-ereditarieta.tex`
+- **Renamed** `assets/codice/ricorsione/fattoriale-chiamate.tex` → `assets/diagrammi/ricorsione/fattoriale-chiamate.tex`
+- **Renamed** `assets/codice/ricorsione/fibonacci-albero.tex` → `assets/diagrammi/ricorsione/fibonacci-albero.tex`
+- **Modified** `main.tex`
+- **Modified** `sections/appunti/01-introduzione-informatica.tex`
+- **Modified** `sections/appunti/02-rappresentazione-informazioni.tex`
+- **Modified** `sections/appunti/03-introduzione-python.tex`
+- **Modified** `sections/appunti/04-ricorsione.tex`
+- **Modified** `sections/appunti/05-complessita.tex`
+- **Modified** `sections/appunti/06-ricerca-ordinamento.tex`
+- **Modified** `sections/appunti/07-strutture-dati-adt.tex`
+- **Modified** `sections/appunti/08-introduzione-java.tex`
+- **Modified** `sections/appunti/09-collaudo-tipi-input-java.tex`
+- **Modified** `sections/appunti/10-realizzazione-classi-java.tex`
+- **Modified** `sections/appunti/11-confronti-cicli-java.tex`
+- **Added** `sections/appunti/12-eccezioni-file-java.tex`
+- **Added** `sections/appunti/13-array-java.tex`
+- **Added** `sections/appunti/14-ricerca-ordinamento-java.tex`
+- **Added** `sections/appunti/15-ereditarieta-polimorfismo-java.tex`
+- **Added** `sections/appunti/16-interfacce-generici-java.tex`
+- **Modified** `sections/esercizi/01-introduzione-informatica.tex`
+- **Modified** `sections/esercizi/02-rappresentazione-informazioni.tex`
+- **Modified** `sections/esercizi/03-introduzione-python.tex`
+- **Modified** `sections/esercizi/04-ricorsione.tex`
+- **Modified** `sections/esercizi/05-complessita.tex`
+- **Modified** `sections/esercizi/06-ricerca-ordinamento.tex`
+- **Modified** `sections/esercizi/07-strutture-dati-adt.tex`
+- **Modified** `sections/esercizi/08-introduzione-java.tex`
+- **Modified** `sections/esercizi/09-collaudo-tipi-input-java.tex`
+- **Modified** `sections/esercizi/10-realizzazione-classi-java.tex`
+- **Modified** `sections/esercizi/11-confronti-cicli-java.tex`
+- **Added** `sections/esercizi/12-eccezioni-file-java.tex`
+- **Added** `sections/esercizi/13-array-java.tex`
+- **Added** `sections/esercizi/14-ricerca-ordinamento-java.tex`
+- **Added** `sections/esercizi/15-ereditarieta-polimorfismo-java.tex`
+- **Added** `sections/esercizi/16-interfacce-generici-java.tex`
+
 ## 12/11/2026
 
 ### [`c1d6eb5`](https://github.com/simonesiega/unipd-computer-engineering/commit/c1d6eb529f50b0c8d0febcec16d986ec9ced005d) — feat(fdi): add lectures 10-11 notes (#37)
