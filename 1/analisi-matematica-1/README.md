@@ -140,17 +140,23 @@
   - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 147
   - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 149
   - 27.3 Algebra degli o piccoli — p. 151
-- A Tutorato — p. 154
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 154
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 157
-- B Esercizi per argomento — p. 160
-  - Scala di difficoltà degli esercizi — p. 160
-  - B.1 Fondamenti — p. 161
-  - B.2 Limiti — p. 182
-  - B.3 Studio di funzione — p. 191
-  - B.4 Successioni — p. 192
-  - B.5 Serie numeriche — p. 193
-  - B.6 Integrali — p. 194
-  - B.7 Equazioni differenziali — p. 195
-  - B.8 Taylor e tecniche asintotiche — p. 196
+- 28 Lezione 28 --- 28 novembre 2026 — p. 154
+  - 28.1 Derivate successive — p. 154
+  - 28.2 Formula di Taylor con resto di Peano — p. 154
+  - 28.3 Sviluppo di Maclaurin dell'esponenziale — p. 156
+  - 28.4 Altre formule di Maclaurin — p. 158
+  - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 162
+- A Tutorato — p. 165
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 165
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 168
+- B Esercizi per argomento — p. 171
+  - Scala di difficoltà degli esercizi — p. 171
+  - B.1 Fondamenti — p. 172
+  - B.2 Limiti — p. 193
+  - B.3 Studio di funzione — p. 202
+  - B.4 Successioni — p. 203
+  - B.5 Serie numeriche — p. 204
+  - B.6 Integrali — p. 205
+  - B.7 Equazioni differenziali — p. 206
+  - B.8 Taylor e tecniche asintotiche — p. 207
 <!-- GENERATED:END -->
