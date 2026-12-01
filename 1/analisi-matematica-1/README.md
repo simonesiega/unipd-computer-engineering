@@ -157,11 +157,11 @@
 - B Esercizi per argomento — p. 178
   - Scala di difficoltà degli esercizi — p. 178
   - B.1 Fondamenti — p. 179
-  - B.2 Limiti — p. 200
-  - B.3 Studio di funzione — p. 209
-  - B.4 Successioni — p. 210
-  - B.5 Serie numeriche — p. 211
-  - B.6 Integrali — p. 212
-  - B.7 Equazioni differenziali — p. 213
-  - B.8 Taylor e tecniche asintotiche — p. 214
+  - B.2 Limiti — p. 198
+  - B.3 Studio di funzione — p. 208
+  - B.4 Successioni — p. 209
+  - B.5 Serie numeriche — p. 210
+  - B.6 Integrali — p. 211
+  - B.7 Equazioni differenziali — p. 212
+  - B.8 Taylor e tecniche asintotiche — p. 213
 <!-- GENERATED:END -->

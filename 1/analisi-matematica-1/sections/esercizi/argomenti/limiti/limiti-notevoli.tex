@@ -11,8 +11,7 @@ Calcolare il limite
 \rimandoteoria{thm:lez20-limite-seno}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Posto $t:=\pi x$, si ha $t\to0$ per $x\to0$.
-Per il limite notevole del seno,
+Posto $t:=\pi x$,
 \[
   \lim_{x\to0}\frac{\sin(\pi x)}{\pi x}
   =\lim_{t\to0}\frac{\sin t}{t}=1.
@@ -26,17 +25,14 @@ Calcolare il limite
 \[
   \lim_{x\to0}\frac{\sin(\tan x)}{\sin x}.
 \]
-\rimandoteoria{thm:lez20-limite-seno}
+\rimandoteoria{thm:lez20-limite-seno,prop:lez20-limiti-trigonometrici,thm:lez16-limite-sostituzione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Poiché $\tan x\to0$ per $x\to0$, per il limite notevole
-del seno e la continuità del coseno si ottiene
+Poiché $\tan x\to0$ per $x\to0$,
 \[
-\begin{aligned}
   \lim_{x\to0}\frac{\sin(\tan x)}{\sin x}
-    &=\lim_{x\to0}\frac{\sin(\tan x)}{\tan x}\cdot\frac1{\cos x}\\
-    &=1.
-\end{aligned}
+    =\lim_{x\to0}\left(\frac{\sin(\tan x)}{\tan x}\cdot\frac1{\cos x}\right)
+    =1.
 \]
 \end{proof}
 
@@ -50,7 +46,6 @@ Calcolare il limite
 \rimandoteoria{thm:lez20-limite-seno}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Riscrivendo i due addendi e applicando il limite notevole del seno,
 \[
 \begin{aligned}
   \lim_{x\to0}\frac{\sin(5x)-\sin(3x)}{x}
@@ -61,7 +56,6 @@ Riscrivendo i due addendi e applicando il limite notevole del seno,
 \]
 \end{proof}
 
-\clearpage
 
 \begin{exercise}[Coseno di un multiplo dell'argomento]
 \label{ex:limiti-foglio-2311-24}
@@ -73,11 +67,9 @@ Calcolare il limite
 \rimandoteoria{prop:lez20-limite-coseno}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Posto $t:=2x$, si ha $t\to0$ per $x\to0$.
-Per il limite notevole del coseno,
+Posto $t:=2x$,
 \[
   \lim_{x\to0}\frac{1-\cos(2x)}{x^2}
-  =4\lim_{t\to0}\frac{1-\cos t}{t^2}
-  =4\cdot\frac12=2.
+  =4\lim_{t\to0}\frac{1-\cos t}{t^2}=2.
 \]
 \end{proof}
