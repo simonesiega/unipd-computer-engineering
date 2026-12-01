@@ -54,6 +54,7 @@
 \newcourseterm{controimmagine}{\ensuremath{f^{-1}(S)}}{Controimmagine di $S$ mediante $f$, anche se $f$ non è invertibile}
 \newcourseterm{funzione-inversa}{\ensuremath{f^{-1}}}{Funzione inversa di $f$, quando esiste}
 \newcourseterm{composizione-funzioni}{\ensuremath{g\circ f}}{Composizione di funzioni: $(g\circ f)(x)=g(f(x))$}
+\newcourseterm{funzione-codominio-immagine}{\ensuremath{\tilde{\varphi}}}{Applicazione $\varphi$ con codominio ristretto a $\operatorname{Im}(\varphi)$}
 \newcourseterm{funzione-identita}{\ensuremath{\operatorname{id}_A}}{Applicazione identità sull'insieme $A$}
 \newcourseterm{zeri-funzione}{\ensuremath{Z_f}}{Insieme degli zeri della funzione $f$}
 
@@ -84,8 +85,8 @@
 
 % Successioni
 \newcourseterm{termine-successione}{\ensuremath{a_n}}{Termine della successione di indice $n$}
-\newcourseterm{successione}{\ensuremath{(a_n)_{n\in A}}}{Successione reale indicizzata da $A\subseteq\N$}
-\newcourseterm{limite-successione}{\ensuremath{\lim_{n\to+\infty} a_n}}{Limite della successione $a_n$}
+\newcourseterm{successione}{\ensuremath{(a_n)_{n\in A}}}{Successione reale indicizzata da $A\subseteq\N$ non vuoto}
+\newcourseterm{limite-successione}{\ensuremath{\lim_{n\to+\infty} a_n}}{Limite della successione $(a_n)_{n\in A}$, con $A\subseteq\N$ non limitato}
 
 % Continuità e derivabilità
 \newcourseterm{insieme-continuita}{\ensuremath{D_{\mathrm{cont}}(f)}}{Insieme dei punti di continuità di $f$}
@@ -99,13 +100,16 @@
 \newcourseterm{derivata-seconda}{\ensuremath{f''(x)}}{Derivata seconda della funzione $f$, quando esiste}
 \newcourseterm{derivata-ennesima}{\ensuremath{f^{(n)}(x)}}{Derivata di ordine $n$ della funzione $f$, quando esiste}
 \newcourseterm{classe-continuita}{\ensuremath{C^0(I)}}{Insieme delle funzioni continue in $I$}
-\newcourseterm{classe-derivabilita}{\ensuremath{C^m(I)}}{Insieme delle funzioni derivabili con continuità fino all'ordine $m$ in $I$, con prolungamento continuo delle derivate agli eventuali estremi inclusi}
+\newcourseterm{classe-derivabilita}{\ensuremath{C^m(I)}}{Insieme delle funzioni continue in $I$ e derivabili $m$ volte in $\operatorname{int}(I)$, con derivate prolungabili con continuità a $I$}
 \newcourseterm{classe-derivabilita-infinita}{\ensuremath{C^\infty(I)}}{Insieme delle funzioni derivabili con continuità a ogni ordine in $I$}
 
-% Infinitesimi e notazioni asintotiche
+% Infinitesimi, infiniti e notazioni asintotiche
 \newcourseterm{o-piccolo}{\ensuremath{f(x)=o(g(x))}}{Notazione di o piccolo: $f=\omega g$ in un intorno bucato relativo al dominio, con $\omega(x)\to0$}
+\newcourseterm{o-grande}{\ensuremath{f(x)=O(g(x))}}{Notazione di O grande: $|f(x)|\le C|g(x)|$ in un intorno bucato relativo al dominio, per una costante $C>0$}
+\newcourseterm{theta-asintotica}{\ensuremath{f(x)=\Theta(g(x))}}{Notazione di Theta: $f(x)=O(g(x))$ e $g(x)=O(f(x))$}
 \newcourseterm{equivalenza-asintotica}{\ensuremath{f(x)\sim g(x)}}{Equivalenza asintotica: $f(x)/g(x)$ tende a $1$, con $g$ non nulla in un intorno bucato relativo al dominio}
 \newcourseterm{infinitesimo-fondamentale}{\ensuremath{P_\alpha(x;x_0)}}{Infinitesimo fondamentale di ordine $\alpha>0$ per $x\to x_0$}
+\newcourseterm{infinito-fondamentale}{\ensuremath{Q_\alpha(x;x_0)}}{Infinito fondamentale di ordine $\alpha>0$ per $x\to x_0$: reciproco di $P_\alpha(x;x_0)$}
 
 % Formula di Taylor
 \newcourseterm{polinomio-taylor}{\ensuremath{T_{f,n,x_0}(x)}}{Polinomio di Taylor di ordine $n$ di $f$, centrato in $x_0$}
@@ -188,6 +192,7 @@
     \coursenotationentry{controimmagine}
     \coursenotationentry{funzione-inversa}
     \coursenotationentry{composizione-funzioni}
+    \coursenotationentry{funzione-codominio-immagine}
     \coursenotationentry{funzione-identita}
     \coursenotationentry{zeri-funzione}
     \multicolumn{2}{@{}l@{}}{} \\*
@@ -222,7 +227,7 @@
     \coursenotationentry{limite-successione}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Continuità e derivabilità}
-    \coursenotationentry{insieme-continuita}
+    \coursenotationentrykept{insieme-continuita}
     \coursenotationentry{insieme-derivabilita}
     \coursenotationentry{rapporto-incrementale}
     \coursenotationentry{derivata-ordine-zero}
@@ -236,10 +241,13 @@
     \coursenotationentry{classe-derivabilita}
     \coursenotationentry{classe-derivabilita-infinita}
     \multicolumn{2}{@{}l@{}}{} \\*
-    \coursenotationheading{Infinitesimi e notazioni asintotiche}
+    \coursenotationheading{Infinitesimi, infiniti e notazioni asintotiche}
     \coursenotationentry{o-piccolo}
+    \coursenotationentry{o-grande}
+    \coursenotationentry{theta-asintotica}
     \coursenotationentry{equivalenza-asintotica}
     \coursenotationentry{infinitesimo-fondamentale}
+    \coursenotationentry{infinito-fondamentale}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Formula di Taylor}
     \coursenotationentrykept{polinomio-taylor}

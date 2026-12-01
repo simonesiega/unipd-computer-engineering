@@ -46,7 +46,8 @@ Sommando le disuguaglianze, si ottiene
   a+b\le s+t
   \qquad\forall a\in A,\ \forall b\in B.
 \]
-Pertanto \(s+t\) è un maggiorante di \(A+B\).
+Pertanto \(s+t\) è un maggiorante di \(A+B\),
+che risulta superiormente limitato.
 
 Sia ora \(\varepsilon>0\). Per il
 \cref{thm:caratterizzazione-sup}, esistono
@@ -105,7 +106,7 @@ si conclude
 \label{sec:lez06-insiemi-separati}
 
 La condizione di separazione introdotta nella \cref{sec:lez03-numeri-reali}
-si può esprimere mediante gli estremi introdotti nella
+si può esprimere mediante gli estremi della
 \cref{sec:lez04-estremi}.
 
 \begin{exercise}[Estremi di insiemi separati]
@@ -161,9 +162,9 @@ di coppie ordinate definisce un'applicazione.
 
 \begin{definition}[Applicazione]
 \label{def:lez06-applicazione}
-Siano \(A\) e \(B\) due insiemi. Un insieme
-\(\Phi\subseteq A\times B\) si dice
-\emph{applicazione} da \(A\) a \(B\) se
+Siano \(A\) e \(B\) due insiemi. Fissati \(A\) come dominio
+e \(B\) come codominio, un'\emph{applicazione} da \(A\) a \(B\)
+è individuata da un insieme \(\Phi\subseteq A\times B\) tale che
 \[
   \forall a\in A\;\exists!\,b\in B:
   (a,b)\in\Phi.
@@ -249,7 +250,8 @@ Si considerino, per esempio, le applicazioni
 \]
 Le tre applicazioni hanno la stessa espressione
 algebrica, ma \(f\) e \(g\) differiscono per il codominio,
-\(g\) e \(h\) per il dominio.
+pur avendo lo stesso grafico, mentre \(g\) e \(h\)
+differiscono per il dominio.
 
 \begin{definition}[Immagine di un'applicazione]
 \label{def:lez06-immagine}
@@ -363,7 +365,7 @@ Considerando invece l'applicazione
 
 La notazione \(f^{-1}(S)\) indica una
 controimmagine anche quando \(f\) non è
-iniettiva né biiettiva. Non presuppone
+biiettiva. Non presuppone
 l'esistenza di un'applicazione inversa
 \(B\to A\).
 
@@ -373,7 +375,7 @@ l'esistenza di un'applicazione inversa
 \begin{definition}[Suriettività]
 \label{def:lez06-suriettiva}
 Un'applicazione \(f\colon A\longrightarrow B\)
-è \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
+si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
 \[
   \forall b\in B\;\exists a\in A:
   f(a)=b.
@@ -410,7 +412,10 @@ se e solo se, per ogni \(a_1,a_2\in A\),
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Si dimostrano separatamente le due implicazioni.
+L'implicazione dell'enunciato è la contronominale di quella
+della \cref{def:lez06-iniettiva}, secondo lo schema della
+\cref{sec:lez01-insiemi-dimostrazioni}.
+Si dimostrano separatamente le due implicazioni dell'equivalenza.
 Siano \(a_1,a_2\in A\) arbitrari.
 
 \emph{Prima implicazione \((\Rightarrow)\).}
@@ -482,9 +487,9 @@ per cui
   f^{-1}(\{a\})=g^{-1}(\{a\})
   =\{-\sqrt a,\sqrt a\}.
 \]
-Per \(a=0\), le controimmagini sono
-\(\{0\}\); se \(a<0\), caso possibile
-soltanto nel codominio di \(f\), si ha
+Per \(a=0\), si ha
+\(f^{-1}(\{0\})=g^{-1}(\{0\})=\{0\}\);
+se \(a<0\), caso possibile soltanto nel codominio di \(f\), si ha
 \(f^{-1}(\{a\})=\varnothing\).
 
 Per verificare l'iniettività di \(h\), si considerino

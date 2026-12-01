@@ -42,11 +42,13 @@ superiormente, per il \cref{thm:proprieta-archimedea}.
 Pertanto, per la \cref{prop:lez08-accumulazione-limitatezza},
 l'unico suo punto di accumulazione nella retta reale estesa
 è \(+\infty\).
-Lo stesso vale per \(\N\setminus\{0\}\).
+Lo stesso vale per ogni sottoinsieme non limitato di \(\N\),
+in particolare per \(\N\setminus\{0\}\), poiché non ha
+punti di accumulazione reali ed è limitato inferiormente.
 
-Per una successione definita su un sottoinsieme non limitato
-di \(\N\), la nozione di limite è dunque quella della
-\cref{def:lez08-limite} per \(n\to+\infty\).
+Per le successioni definite su tali sottoinsiemi, la nozione
+di limite è dunque quella della \cref{def:lez08-limite}
+per \(n\to+\infty\).
 
 \begin{example}[Limite della successione \(1/n\)]
 \label{ex:lez17-limite-reciproci}
@@ -105,11 +107,10 @@ Si supponga che
 \]
 Sia \((a_n)_{n\ge1}\) una successione a valori in
 \(A\setminus\{x_0\}\) tale che \(a_n\to x_0\).
-Applicando il \cref{thm:lez16-limite-sostituzione}
-con \(\varphi(n):=a_n\) e \(t_0=+\infty\),
-la prima condizione del teorema è soddisfatta,
-poiché \(a_n\ne x_0\) per ogni \(n\ge1\).
-Pertanto
+Il \cref{thm:lez16-limite-sostituzione} è applicabile
+con \(\varphi(n):=a_n\) e \(t_0=+\infty\), poiché
+la prima condizione è soddisfatta: \(a_n\ne x_0\)
+per ogni \(n\ge1\). Pertanto
 \[
   \lim_{n\to+\infty}f(a_n)=\ell.
 \]
@@ -192,7 +193,7 @@ Valgono i seguenti limiti:
   \]
   \item per \(a>0\), con \(a\ne1\),
   \[
-    \lim_{x\to0}\frac{a^x-1}{x}=\log_e a;
+    \lim_{x\to0}\frac{a^x-1}{x}=\log a;
   \]
   \item per \(\alpha\in\R\),
   \[
@@ -235,11 +236,8 @@ Per il terzo punto del \cref{thm:lez17-limiti-notevoli},
   \lim_{x\to0}(1+x)^{1/x}=e.
 \]
 Per applicare il \cref{thm:lez16-limite-sostituzione}
-al logaritmo nel punto \(e\), si verifica che
-\[
-  \lim_{u\to e}\log_a u=\log_a e.
-\]
-Per giustificare il limite, fissato
+al logaritmo nel punto \(e\), si verifica il limite
+del logaritmo in tale punto. Fissato
 \(\varepsilon>0\), si considerino i due numeri
 \(a^{\log_a e-\varepsilon}\) e
 \(a^{\log_a e+\varepsilon}\), situati ai lati di
@@ -254,9 +252,13 @@ in questo intorno
   \log_a e-\varepsilon<\log_a u
   <\log_a e+\varepsilon.
 \]
-Inoltre, l'uguaglianza \(\log_a(e)=\log_a e\)
-assicura la seconda condizione del teorema di sostituzione.
-Pertanto
+Per la \cref{def:lez08-limite}, segue
+\[
+  \lim_{u\to e}\log_a u=\log_a e.
+\]
+Poiché \(e>0\) e il limite coincide con il valore del
+logaritmo in \(e\), è soddisfatta la seconda condizione
+del \cref{thm:lez16-limite-sostituzione}. Pertanto
 \[
   \lim_{x\to0}\frac{\log_a(1+x)}{x}
   =\lim_{u\to e}\log_a u=\log_a e.
@@ -268,14 +270,15 @@ Sia \(a>0\), con \(a\ne1\), e si ponga
 \[
   t:=a^x-1.
 \]
-Per \(x\to0\) si ha \(t\to0\). Tale limite segue
-dalla monotonia dell'esponenziale e dalla
-\cref{prop:lez17-radici-en}: infatti, per \(a>1\),
-se \(|x|<1/n\), allora
+Si verifica che \(t\to0\) per \(x\to0\).
+Per \(a>1\) e \(n\ge1\), dalla monotonia dell'esponenziale
+segue che, se \(|x|<1/n\), allora
 \[
   a^{-1/n}\le a^x\le a^{1/n},
 \]
-e i due estremi tendono a \(1\) per \(n\to+\infty\).
+e i due estremi tendono a \(1\) per \(n\to+\infty\),
+applicando la \cref{prop:lez17-radici-en} alle basi
+\(1/a\) e \(a\).
 Fissato \(\varepsilon>0\), si scelga \(n\ge1\) tale che
 \(1-\varepsilon<a^{-1/n}\le a^{1/n}<1+\varepsilon\).
 Posto \(\delta:=1/n\), per \(|x|<\delta\) si ha quindi
@@ -285,25 +288,32 @@ Il caso \(0<a<1\) si ricava ponendo \(c:=1/a>1\)
 e applicando il \cref{thm:lez14-limite-rapporto} a
 \(a^x=1/c^x\).
 
-Poiché \(a^x\ne1\) per \(x\ne0\), si ha anche
-\(t\ne0\), e dalla relazione \(a^x=1+t\) segue
+Per la stretta monotonia dell'esponenziale, se \(x\ne0\),
+allora \(a^x\ne1\) e quindi \(t\ne0\).
+Dalla relazione \(a^x=1+t\) si ottiene
 \[
-  x=\log_a(1+t).
+  x=\log_a(1+t),
+  \qquad
+  \frac{a^x-1}{x}
+  =\frac{t}{\log_a(1+t)}
+  =\frac{1}{\log_a(1+t)/t}.
 \]
 Poiché \(\log_a e\ne0\), dal quarto punto già dimostrato
 e dal \cref{thm:lez14-limite-rapporto} segue
 \[
   \lim_{t\to0}\frac{t}{\log_a(1+t)}
-  =\frac1{\log_a e}=\log_e a,
+  =\frac1{\log_a e}=\log a,
 \]
 dove l'ultima uguaglianza segue dalla formula di
-cambiamento di base dei logaritmi.
-Applicando il \cref{thm:lez16-limite-sostituzione},
-si conclude
+cambiamento di base dei logaritmi e dalla convenzione
+\(\log a=\log_e a\).
+Poiché \(t\to0\) per \(x\to0\) e \(t\ne0\) per \(x\ne0\),
+è soddisfatta la prima condizione del
+\cref{thm:lez16-limite-sostituzione}. Si conclude quindi
 \[
   \lim_{x\to0}\frac{a^x-1}{x}
   =\lim_{t\to0}\frac{t}{\log_a(1+t)}
-  =\log_e a.
+  =\log a.
 \]
 \end{proof}
 

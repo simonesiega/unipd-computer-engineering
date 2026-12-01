@@ -72,11 +72,11 @@
   - 12.3 Teorema delle tre funzioni — p. 70
 - 13 Lezione 13 --- 23 ottobre 2026 — p. 72
   - 13.1 Funzione di Dirichlet — p. 72
-  - 13.2 Proprietà elementari dei limiti — p. 72
-- 14 Lezione 14 --- 27 ottobre 2026 — p. 74
-  - 14.1 Teoremi sulle operazioni dei limiti — p. 74
-  - 14.2 Avvicinamento al limite dall'alto e dal basso — p. 78
-  - 14.3 Limiti destri e sinistri — p. 78
+  - 13.2 Proprietà elementari dei limiti — p. 73
+- 14 Lezione 14 --- 27 ottobre 2026 — p. 75
+  - 14.1 Teoremi sulle operazioni dei limiti — p. 75
+  - 14.2 Avvicinamento al limite dall'alto e dal basso — p. 79
+  - 14.3 Limiti destri e sinistri — p. 79
 - 15 Lezione 15 --- 28 ottobre 2026 — p. 82
   - 15.1 Limiti delle funzioni monotone — p. 82
   - 15.2 Limiti di funzioni esponenziali e logaritmiche — p. 84
@@ -116,26 +116,26 @@
   - 22.4 Insiemi di continuità e derivabilità — p. 118
   - 22.5 Funzione derivata prima — p. 118
   - 22.6 Derivate delle funzioni fondamentali — p. 119
-- 23 Lezione 23 --- 21 novembre 2026 — p. 123
-  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 123
-  - 23.2 Esempi nella forma \(0/0\) — p. 123
-  - 23.3 Forme del teorema agli estremi e all'infinito — p. 125
-  - 23.4 Confronti di crescita — p. 126
-  - 23.5 Esercizio su continuità e derivabilità — p. 127
-- 24 Lezione 24 --- 24 novembre 2026 — p. 129
-  - 24.1 Operazioni sulle derivate — p. 129
-  - 24.2 Teorema del differenziale — p. 130
-  - 24.3 Derivata della funzione composta — p. 131
-- 25 Lezione 25 --- 25 novembre 2026 — p. 133
-  - 25.1 Derivata della funzione inversa — p. 133
-  - 25.2 Applicazioni del teorema dell'inversa — p. 133
-  - 25.3 Derivate delle funzioni potenza — p. 137
-- 26 Lezione 26 --- 26 novembre 2026 — p. 140
-  - 26.1 Infinitesimi e confronto di infinitesimi — p. 140
-  - 26.2 Notazione di o piccolo — p. 141
-  - 26.3 Equivalenza asintotica — p. 142
-  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 144
-  - 26.5 Prodotto e somma di infinitesimi — p. 145
+- 23 Lezione 23 --- 21 novembre 2026 — p. 122
+  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 122
+  - 23.2 Esempi nella forma \(0/0\) — p. 122
+  - 23.3 Forme del teorema agli estremi e all'infinito — p. 124
+  - 23.4 Confronti di crescita — p. 125
+  - 23.5 Esercizio su continuità e derivabilità — p. 126
+- 24 Lezione 24 --- 24 novembre 2026 — p. 128
+  - 24.1 Operazioni sulle derivate — p. 128
+  - 24.2 Teorema del differenziale — p. 129
+  - 24.3 Derivata della funzione composta — p. 130
+- 25 Lezione 25 --- 25 novembre 2026 — p. 132
+  - 25.1 Derivata della funzione inversa — p. 132
+  - 25.2 Applicazioni del teorema dell'inversa — p. 132
+  - 25.3 Derivate delle funzioni potenza — p. 136
+- 26 Lezione 26 --- 26 novembre 2026 — p. 139
+  - 26.1 Infinitesimi e confronto di infinitesimi — p. 139
+  - 26.2 Notazione di o piccolo — p. 140
+  - 26.3 Equivalenza asintotica — p. 141
+  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 143
+  - 26.5 Prodotto e somma di infinitesimi — p. 144
 - 27 Lezione 27 --- 27 novembre 2026 — p. 147
   - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 147
   - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 149
@@ -146,17 +146,22 @@
   - 28.3 Sviluppo di Maclaurin dell'esponenziale — p. 156
   - 28.4 Altre formule di Maclaurin — p. 158
   - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 162
-- A Tutorato — p. 165
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 165
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 168
-- B Esercizi per argomento — p. 171
-  - Scala di difficoltà degli esercizi — p. 171
-  - B.1 Fondamenti — p. 172
-  - B.2 Limiti — p. 193
-  - B.3 Studio di funzione — p. 202
-  - B.4 Successioni — p. 203
-  - B.5 Serie numeriche — p. 204
-  - B.6 Integrali — p. 205
-  - B.7 Equazioni differenziali — p. 206
-  - B.8 Taylor e tecniche asintotiche — p. 207
+- 29 Lezione 29 --- 1 dicembre 2026 — p. 165
+  - 29.1 Notazione di O grande — p. 165
+  - 29.2 Funzioni infinite e confronto di infiniti — p. 168
+  - 29.3 Sostituzione degli infiniti di ordine inferiore — p. 169
+  - 29.4 Infiniti fondamentali e ordine di infinito — p. 170
+- A Tutorato — p. 172
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 172
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 175
+- B Esercizi per argomento — p. 178
+  - Scala di difficoltà degli esercizi — p. 178
+  - B.1 Fondamenti — p. 179
+  - B.2 Limiti — p. 200
+  - B.3 Studio di funzione — p. 209
+  - B.4 Successioni — p. 210
+  - B.5 Serie numeriche — p. 211
+  - B.6 Integrali — p. 212
+  - B.7 Equazioni differenziali — p. 213
+  - B.8 Taylor e tecniche asintotiche — p. 214
 <!-- GENERATED:END -->

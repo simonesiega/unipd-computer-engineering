@@ -5,8 +5,8 @@
 \label{sec:lez07-numerabilita}
 
 La nozione di applicazione biiettiva, introdotta nella
-\cref{def:lez06-biettiva}, permette di confrontare insiemi
-anche nel caso di insiemi infiniti. Due insiemi
+\cref{def:lez06-biettiva}, permette di confrontare tra loro
+anche insiemi infiniti. Due insiemi
 hanno la stessa \emph{cardinalità} se esiste una biiezione
 tra essi.
 
@@ -86,9 +86,9 @@ mentre \(\R\) non è numerabile.
 \end{proposition}
 
 Per \(\N\) è sufficiente considerare l'applicazione
-identità (\cref{def:lez09-identita}). La numerabilità di \(\Z\) e \(\Q\), così come la
-non numerabilità di \(\R\), sono enunciate
-senza dimostrazione. Quest'ultimo risultato
+identità (\cref{def:lez09-identita}). La numerabilità di
+\(\Z\) e \(\Q\) e la non numerabilità di \(\R\) sono
+enunciate senza dimostrazione. Quest'ultimo risultato
 è dovuto a Cantor.
 
 La numerabilità non va confusa con la densità:
@@ -115,8 +115,9 @@ di un ospite. Dopo lo spostamento, la camera
 \(0\) rimane libera e può accogliere il nuovo
 arrivato.
 
-L'assegnazione costituisce una biiezione tra
-\(\N\) e \(\N\setminus\{0\}\).
+Ogni camera \(m\ge1\) riceve l'occupante della
+camera \(m-1\). L'assegnazione costituisce quindi
+una biiezione tra \(\N\) e \(\N\setminus\{0\}\).
 
 \begin{figure}[H]
   \centering
@@ -138,8 +139,9 @@ Si considerino due funzioni a valori reali
   \varphi\colon B\longrightarrow\R,
   \qquad A,B\subseteq\R.
 \]
-Le operazioni puntuali si definiscono nei punti in cui
-entrambe le funzioni sono definite, ossia su \(A\cap B\).
+Le operazioni puntuali richiedono che entrambe le funzioni
+siano definite. Il loro dominio è pertanto contenuto in
+\(A\cap B\).
 
 \begin{definition}[Somma di funzioni]
 \label{def:lez07-somma}
@@ -274,12 +276,12 @@ il grafico è
   G(\varphi+c)=\{(t,\varphi(t)+c):t\in A\}.
 \]
 A ogni punto \((t,\varphi(t))\in G(\varphi)\)
-corrisponde quindi il punto
+corrisponde il punto
 \[
   (t,\varphi(t)+c)
   =(t,\varphi(t))+(0,c).
 \]
-Il grafico subisce quindi una \emph{traslazione rigida}
+Si ottiene così una \emph{traslazione rigida}
 verticale secondo il vettore \((0,c)\).
 
 Per \(c>0\) il grafico si sposta verso l'alto,
@@ -375,12 +377,12 @@ il grafico è
   G(\psi)=\{(t-c,\varphi(t)):t\in A\}.
 \]
 A ogni punto \((t,\varphi(t))\in G(\varphi)\)
-corrisponde quindi il punto
+corrisponde il punto
 \[
   (t-c,\varphi(t))
   =(t,\varphi(t))+(-c,0).
 \]
-Il grafico subisce quindi una \emph{traslazione rigida}
+Si ottiene così una \emph{traslazione rigida}
 orizzontale secondo il vettore \((-c,0)\).
 
 Per \(c>0\) il grafico si sposta verso sinistra,
@@ -472,7 +474,9 @@ Ogni intorno circolare è un intorno di \(x_0\)
 e ogni intorno di \(x_0\) contiene un intorno
 circolare con lo stesso centro. Il centro appartiene
 all'intorno circolare, mentre gli estremi
-\(x_0\pm\delta\) ne sono esclusi.
+\(x_0\pm\delta\) ne sono esclusi. Gli intorni destri
+e sinistri saranno introdotti nella
+\cref{sec:lez14-limiti-unilateri}.
 
 \begin{figure}[htbp]
   \centering
@@ -632,7 +636,7 @@ Pertanto
   [1,2]\subseteq A'.
 \]
 
-Si verifica ora che nessun punto esterno
+Si verifica ora che nessun punto reale esterno
 a \([1,2]\) è di accumulazione.
 
 Se \(x_0<1\), scegliendo

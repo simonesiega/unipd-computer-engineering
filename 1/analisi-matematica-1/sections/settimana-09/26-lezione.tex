@@ -51,6 +51,10 @@ Si dice che \(f\) è un infinitesimo:
 \end{enumerate}
 \end{definition}
 
+Il confronto tra funzioni infinite, nel quale si scambiano
+le nozioni di ordine superiore e inferiore, è introdotto
+nella \cref{def:lez29-confronto-infiniti}.
+
 \begin{example}[Confronto tra infinitesimi]
 \label{ex:lez26-confronto-infinitesimi}
 Per \(x\to0\), si considerino i seguenti confronti.
@@ -99,8 +103,9 @@ e un intorno \(U_{x_0}\) di \(x_0\) tale che
 \]
 \end{definition}
 
-Nella definizione è ammesso anche il caso \(\omega\equiv0\).
-Se \(g\) non si annulla in un intorno bucato di \(x_0\)
+Nella definizione è ammesso anche il caso \(\omega\equiv0\);
+non si richiede che \(g\) sia non nulla in un intorno bucato.
+Se invece \(g\) non si annulla in un intorno bucato di \(x_0\)
 relativamente ad \(A\), si ha
 \begin{equation}
   \label{eq:lez26-caratterizzazione-o-piccolo}
@@ -108,16 +113,19 @@ relativamente ad \(A\), si ha
   \quad\Longleftrightarrow\quad
   \lim_{x\to x_0}\frac{f(x)}{g(x)}=0.
 \end{equation}
-Infatti, in tale intorno si può porre
-\(\omega(x):=f(x)/g(x)\), estendendo arbitrariamente
-\(\omega\) al resto di \(A\).
+Infatti, se \(f(x)=o(g(x))\), in tale intorno si ha
+\(f(x)/g(x)=\omega(x)\), con \(\omega(x)\to0\).
+Viceversa, se il rapporto tende a zero, è sufficiente porre
+\(\omega(x):=f(x)/g(x)\) nello stesso intorno ed estendere
+arbitrariamente \(\omega\) al resto di \(A\).
 La notazione vale anche per i limiti unilateri.
 
 In particolare, se \(f\) e \(g\) sono infinitesime e
 \(g\) soddisfa la condizione di non annullamento della
 \cref{def:lez26-confronto-infinitesimi}, la scrittura
 \(f(x)=o(g(x))\) esprime che \(f\) è di ordine superiore
-rispetto a \(g\).
+rispetto a \(g\). La corrispondente notazione di O grande
+è introdotta nella \cref{sec:lez29-o-grande}.
 
 \subsection{Teorema del differenziale nella notazione di o piccolo}
 \label{sec:lez26-differenziale-o-piccolo}
@@ -146,6 +154,8 @@ anche la verifica mediante il rapporto: per \(x\ne x_0\),
   \frac{h(x)}{x-x_0}=\omega(x)\longrightarrow0
   \qquad\text{per }x\to x_0.
 \]
+Poiché \(\omega(x)\to0\) e \(x-x_0\to0\), per il
+\cref{thm:lez14-limite-prodotto} si ha anche \(h(x)\to0\).
 L'errore dell'approssimazione lineare, se non identicamente
 nullo, è quindi un infinitesimo di ordine superiore a
 \(x-x_0\). Il teorema del differenziale si può riscrivere
@@ -155,8 +165,6 @@ nella forma
   f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)
   \qquad\text{per }x\to x_0.
 \end{equation}
-
-\clearpage
 
 \section{Equivalenza asintotica}
 \label{sec:lez26-equivalenza-asintotica}
@@ -198,8 +206,8 @@ Per il \cref{thm:lez14-limite-somma},
   =\lim_{x\to x_0}\left(\frac{f(x)}{g(x)}-1\right)=0.
 \]
 Posto \(\omega(x):=(f(x)-g(x))/g(x)\) nell'intorno
-bucato in cui \(g(x)\ne0\), ed estesa \(\omega\) al
-resto di \(A\), si ha \(\omega(x)\to0\) e
+bucato relativo ad \(A\) in cui \(g(x)\ne0\) ed estesa
+\(\omega\) al resto di \(A\), si ha \(\omega(x)\to0\) e
 \[
   f(x)-g(x)=\omega(x)g(x).
 \]
@@ -216,7 +224,9 @@ relativo ad \(A\) si può scrivere
   f(x)=g(x)+\omega(x)g(x),
   \qquad\lim_{x\to x_0}\omega(x)=0.
 \]
-Per il \cref{thm:lez14-limite-somma},
+Poiché \(g\) non si annulla in un opportuno intorno
+bucato relativo ad \(A\), per il
+\cref{thm:lez14-limite-somma} si ha
 \[
   \lim_{x\to x_0}\frac{f(x)}{g(x)}
   =\lim_{x\to x_0}(1+\omega(x))=1.
@@ -255,8 +265,6 @@ Per ogni costante \(k\in\R\setminus\{0\}\), la
 \cref{def:lez26-o-piccolo} implica inoltre che
 \(o(kg(x))=o(g(x))\), nel senso che le due notazioni
 individuano la stessa classe di funzioni.
-
-\clearpage
 
 \subsection{Applicazioni ai limiti notevoli}
 \label{sec:lez26-o-piccolo-limiti-notevoli}
@@ -391,6 +399,10 @@ La definizione si estende ai limiti unilateri della
 \cref{def:lez14-limiti-unilateri}.
 \end{definition}
 
+Il reciproco di \(P_\alpha(x;x_0)\), nei punti in cui è
+definito, è l'infinito fondamentale di ordine \(\alpha\),
+introdotto nella \cref{def:lez29-infinito-fondamentale}.
+
 \begin{example}[Determinazione dell'ordine di infinitesimo]
 \label{ex:lez26-ordine-infinitesimo}
 \begin{enumerate}
@@ -440,11 +452,15 @@ La definizione si estende ai limiti unilateri della
     f(x):=\frac{1}{\log x}
   \]
   è infinitesima per \(x\to0^+\), poiché
-  \(\log x\to-\infty\) e quindi \(f(x)\to0^-\).
+  \(\log x\to-\infty\) e, per il
+  \cref{thm:lez14-limite-rapporto}, \(f(x)\to0\); inoltre,
+  \(f(x)<0\) per \(0<x<1\), dunque \(f(x)\to0^-\).
   Per ogni \(\alpha>0\), dalla
   \cref{prop:lez23-logaritmo-potenza} segue che
   \(x^\alpha\log x\to0\) e, per il secondo punto della
   \cref{prop:lez13-proprieta-limiti},
+  \(x^\alpha|\log x|\to0\). Poiché
+  \(x^\alpha|\log x|>0\) per \(0<x<1\), si ha
   \(x^\alpha|\log x|\to0^+\). Pertanto, per il
   \cref{thm:lez14-limite-rapporto},
   \[
@@ -493,7 +509,9 @@ Per il \cref{thm:lez14-limite-prodotto},
 \[
   \lim_{x\to x_0}(fg)(x)=0\cdot0=0.
 \]
-Inoltre, per l'ipotesi di non annullamento,
+Poiché, per l'ipotesi di non annullamento, anche \(fg\) è
+non nulla nell'intorno bucato considerato, il prodotto è
+infinitesimo. Nello stesso intorno si ha
 \[
   \lim_{x\to x_0}\frac{(fg)(x)}{f(x)}
   =\lim_{x\to x_0}g(x)=0,
@@ -590,8 +608,10 @@ Si consideri il limite
 \[
   \lim_{x\to0}\frac{1-\cos x-\frac{x^2}{2}}{x^4}.
 \]
-Il numeratore e il denominatore tendono a zero. Applicando
-due volte il \cref{thm:lez23-hopital-zero}, con denominatori
+Il rapporto iniziale e quello ottenuto dopo la prima
+derivazione sono della forma \(0/0\). Applicando
+due volte il \cref{thm:lez23-hopital-zero}, a partire
+dall'ultimo limite, con denominatori
 derivati non nulli per \(x\ne0\), e utilizzando la
 \cref{prop:lez20-limite-coseno}, si ottiene
 \[
@@ -603,7 +623,11 @@ derivati non nulli per \(x\ne0\), e utilizzando la
   &=-\frac1{24}.
 \end{aligned}
 \]
-Pertanto, per la \cref{def:lez26-ordine-infinitesimo},
+Per il terzo punto della \cref{prop:lez13-proprieta-limiti},
+\[
+  \lim_{x\to0}\frac{|1-\cos x-x^2/2|}{|x|^4}=\frac1{24}.
+\]
+Per la \cref{def:lez26-ordine-infinitesimo},
 \(1-\cos x-x^2/2\) ha ordine di infinitesimo \(4\)
 per \(x\to0\), pur essendo la differenza di due
 infinitesimi di ordine \(2\), come nel secondo caso del

@@ -5,9 +5,10 @@
 \label{sec:lez25-derivata-inversa}
 
 Per la \cref{prop:lez10-monotonia-inversa}, una funzione
-strettamente monotona ammette inversa, continua sulla sua
-immagine per il \cref{thm:lez21-continuita-inversa}.
-Si studia ora la derivabilità di tale funzione.
+strettamente monotona su un intervallo ammette inversa,
+continua sull'immagine della funzione originaria per il
+\cref{thm:lez21-continuita-inversa}.
+Si studia ora la derivabilità dell'inversa.
 
 \begin{theorem}[Derivata della funzione inversa]
 \label{thm:lez25-derivata-inversa}
@@ -26,14 +27,16 @@ derivabile in \(x_0\) e \(f'(x_0)\ne0\), allora la funzione inversa
 \]
 \end{theorem}
 
-La dimostrazione non viene svolta in questa sede.
+La dimostrazione non viene sviluppata in questa sede.
 
 \section{Applicazioni del teorema dell'inversa}
 \label{sec:lez25-applicazioni-inversa}
 
-Le funzioni seno, coseno, tangente ed esponenziale, delle
-quali si considera l'inversa, sono continue sui rispettivi
-intervalli per la \cref{prop:lez21-continuita-elementari}.
+Per la \cref{prop:lez21-continuita-elementari}, le funzioni
+seno, coseno, tangente ed esponenziale sono continue sui
+rispettivi domini. Per applicare il teorema dell'inversa
+si considerano i loro intervalli di stretta monotonia
+specificati di seguito.
 
 \begin{proposition}[Derivate delle funzioni inverse]
 \label{prop:lez25-derivate-trigonometriche-inverse}
@@ -136,8 +139,8 @@ Pertanto
     \centering
     \input{assets/grafici/funzioni/inverse/arcsin-inversa}
     \caption{Grafici di \(\sin x\) e \(\arcsin x\).}
+    \label{fig:lez25-arcsin}
   \end{minipage}
-  \label{fig:lez25-arcsin}
 \end{figure}
 
 \emph{Secondo punto.}
@@ -202,8 +205,8 @@ Pertanto
     \centering
     \input{assets/grafici/funzioni/inverse/arccos-inversa}
     \caption{Grafici di \(\cos x\) e \(\arccos x\).}
+    \label{fig:lez25-arccos}
   \end{minipage}
-  \label{fig:lez25-arccos}
 \end{figure}
 
 \emph{Terzo punto.}
@@ -259,8 +262,8 @@ in \(\R\) e
     \centering
     \input{assets/grafici/funzioni/inverse/arctan-inversa}
     \caption{Grafici di \(\tan x\) e \(\arctan x\).}
+    \label{fig:lez25-arctan}
   \end{minipage}
-  \label{fig:lez25-arctan}
 \end{figure}
 
 \emph{Quarto punto.}
@@ -309,8 +312,8 @@ in \((0,+\infty)\) e
     \centering
     \input{assets/grafici/funzioni/inverse/logaritmo-inversa}
     \caption{Grafici di \(e^x\) e \(\log x\).}
+    \label{fig:lez25-logaritmo}
   \end{minipage}
-  \label{fig:lez25-logaritmo}
 \end{figure}
 
 \emph{Quinto punto.}
@@ -352,6 +355,9 @@ La funzione \(g\colon I\longrightarrow I\), definita da
   (x^{1/n})'=\frac{1}{n}x^{1/n-1}
   \qquad \forall x\in I\setminus\{0\}.
 \]
+Per \(n\) dispari, anche per \(x<0\) la notazione \(x^{1/n}\)
+indica la radice \(n\)-esima reale; per \(x\ne0\) si intende
+\(x^{1/n-1}:=(x^{1/n})^{1-n}\).
 \end{proposition}
 
 \begin{proof}
@@ -433,7 +439,8 @@ Sia \(\alpha>0\) e si consideri la funzione
 \]
 La funzione \(g\) è derivabile in \((0,+\infty)\) ed è
 derivabile da destra in \(0\) se e solo se \(\alpha\ge1\).
-In tal caso,
+In tal caso, indicando con \(g'_+(0)\) la derivata
+destra in \(0\), si ha
 \[
   g'_+(0)=\begin{cases}
     1, & \alpha=1,\\
@@ -449,7 +456,8 @@ del rapporto incrementale in \(0\):
 \[
 \begin{aligned}
   \lim_{x\to0^+}\frac{g(x)-g(0)}{x-0}
-  &=\lim_{x\to0^+}\frac{x^\alpha}{x}\\
+  &=\lim_{x\to0^+}\frac{x^\alpha}{x}
+    =\lim_{x\to0^+}x^{\alpha-1}\\
   &=\begin{cases}
     +\infty, & 0<\alpha<1,\\
     1, & \alpha=1,\\
@@ -472,7 +480,7 @@ Per ogni \(n\in\N\setminus\{0\}\), stabilire se la funzione
 è derivabile in \(\R\).
 \end{exercise}
 
-\noindent\emph{Soluzione.}
+\begin{proof}[Soluzione dell'esercizio]
 Per la definizione di valore assoluto, si ha
 \[
   f(x)=\begin{cases}
@@ -497,7 +505,8 @@ i limiti destro e sinistro del rapporto incrementale.
 \[
 \begin{aligned}
   \lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}
-  &=\lim_{x\to0^+}\frac{x^{1/n}}{x}\\
+  &=\lim_{x\to0^+}\frac{x^{1/n}}{x}
+    =\lim_{x\to0^+}x^{1/n-1}\\
   &=\begin{cases}
     1, & n=1,\\
     +\infty, & n>1.
@@ -509,7 +518,8 @@ i limiti destro e sinistro del rapporto incrementale.
 \[
 \begin{aligned}
   \lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}
-  &=\lim_{x\to0^-}\frac{(-x)^{1/n}}{x}\\
+  &=\lim_{x\to0^-}\frac{(-x)^{1/n}}{x}
+    =-\lim_{x\to0^-}(-x)^{1/n-1}\\
   &=\begin{cases}
     -1, & n=1,\\
     -\infty, & n>1.
@@ -517,11 +527,13 @@ i limiti destro e sinistro del rapporto incrementale.
 \end{aligned}
 \]
 Per \(n=1\), i due limiti sono finiti ma distinti; per
-\(n>1\), sono infiniti di segno opposto. Poiché \(f\) è
-continua in zero, per le
+\(n>1\), sono infiniti di segno opposto. Poiché
+\(\lim_{x\to0}|x|^{1/n}=0=f(0)\), la funzione è continua in
+\(0\). Per le
 \cref{def:lez22-punto-angoloso,def:lez22-punto-cuspidale},
 \(0\) è un punto angoloso per \(n=1\) e un punto cuspidale
 per \(n>1\), come nei casi particolari degli
 \cref{ex:lez22-valore-assoluto,ex:lez22-radice-valore-assoluto}.
 La funzione è dunque derivabile in \(\R\setminus\{0\}\)
 per ogni \(n\in\N\setminus\{0\}\).
+\end{proof}

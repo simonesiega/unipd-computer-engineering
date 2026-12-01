@@ -6,7 +6,7 @@
 
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e sia \(x_0\) un punto interno a \(I\),
-ossia esiste un intorno circolare
+ossia tale che esista un intorno circolare
 \(D(x_0,\delta)\subseteq I\), con \(\delta>0\),
 nel senso della \cref{def:lez07-intorno}.
 Per ogni \(x\in I\setminus\{x_0\}\), si considera
@@ -78,7 +78,7 @@ in \(x_0\).
 \end{theorem}
 
 \begin{proof}
-Per ogni \(x\ne x_0\), si ha
+Per ogni \(x\in I\setminus\{x_0\}\), si ha
 \[
   f(x)-f(x_0)
   =\frac{f(x)-f(x_0)}{x-x_0}(x-x_0).
@@ -91,9 +91,8 @@ a \(0\). Dal \cref{thm:lez14-limite-prodotto} segue
   =f'(x_0)\cdot0=0.
 \]
 Per il primo punto della \cref{prop:lez13-proprieta-limiti},
-si ha \(\lim_{x\to x_0}f(x)=f(x_0)\). Per la
-\cref{def:lez21-continuita}, \(f\) è quindi continua
-in \(x_0\).
+si ha \(\lim_{x\to x_0}f(x)=f(x_0)\). Pertanto, per la
+\cref{def:lez21-continuita}, \(f\) è continua in \(x_0\).
 \end{proof}
 
 Il viceversa è falso, come mostra il seguente esempio.
@@ -115,14 +114,15 @@ la derivata in \(0\) non esiste.
 \section{Punti di non derivabilità}
 \label{sec:lez22-punti-non-derivabilita}
 
-I limiti unilateri del rapporto incrementale della
-\cref{def:lez22-rapporto-incrementale} permettono di distinguere alcuni comportamenti
-nei punti in cui la derivata non esiste.
+I limiti unilateri del rapporto incrementale, definito nella
+\cref{def:lez22-rapporto-incrementale}, permettono di distinguere
+alcuni tipi di punti di non derivabilità.
 
 \begin{definition}[Punto angoloso]
 \label{def:lez22-punto-angoloso}
-Sia \(f\colon I\longrightarrow\R\), con \(x_0\)
-interno a \(I\), e sia \(f\) continua in \(x_0\). Il punto \(x_0\) si dice
+Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo,
+e sia \(x_0\) interno a \(I\). Se \(f\) è continua in \(x_0\),
+il punto \(x_0\) si dice
 \emph{punto angoloso} se i due limiti unilateri
 \[
   \lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0},
@@ -134,8 +134,9 @@ esistono finiti, ma sono diversi.
 
 \begin{definition}[Punto cuspidale]
 \label{def:lez22-punto-cuspidale}
-Sia \(f\colon I\longrightarrow\R\), con \(x_0\)
-interno a \(I\), e sia \(f\) continua in \(x_0\). Il punto \(x_0\) si dice
+Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo,
+e sia \(x_0\) interno a \(I\). Se \(f\) è continua in \(x_0\),
+il punto \(x_0\) si dice
 \emph{punto cuspidale} se i due limiti unilateri
 \[
   \lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0},
@@ -204,15 +205,15 @@ Per il \cref{thm:lez22-derivabilita-continuita}, vale
   D_{\mathrm{der}}(f)\subseteq D_{\mathrm{cont}}(f)
   \subseteq I.
 \]
-L'inclusione inversa non vale in generale, come
-mostra l'\cref{ex:lez22-valore-assoluto}.
+L'inclusione \(D_{\mathrm{cont}}(f)\subseteq D_{\mathrm{der}}(f)\)
+non vale in generale, come mostra l'\cref{ex:lez22-valore-assoluto}.
 
 \section{Funzione derivata prima}
 \label{sec:lez22-funzione-derivata}
 
 \begin{definition}[Funzione derivata prima]
 \label{def:lez22-funzione-derivata}
-Sia \(f\colon I\longrightarrow\R\). La
+Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo. La
 \emph{funzione derivata prima} di \(f\) è
 l'applicazione
 \[
@@ -302,13 +303,12 @@ Valgono le seguenti formule:
 \end{proposition}
 
 \begin{proof}[Dimostrazione del primo punto]
-Per l'\cref{eq:lez22-derivata-incremento}, si considera
-il rapporto incrementale di \(f(x)=c\). Per ogni \(x\in\R\) e \(h\ne0\),
-si ha
+Per \(f(x)=c\), per ogni \(x\in\R\) e \(h\ne0\) si ha
 \[
   \frac{f(x+h)-f(x)}h=\frac{c-c}{h}=0.
 \]
-Pertanto \(f'(x)=0\) per ogni \(x\in\R\).
+Per l'\cref{eq:lez22-derivata-incremento}, si conclude che
+\(f'(x)=0\) per ogni \(x\in\R\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del secondo punto]
@@ -393,10 +393,10 @@ Per le formule di prostaferesi,
   &=\frac{\sin(h/2)}{h/2}\cos\left(x+\frac h2\right).
 \end{aligned}
 \]
-Ponendo \(u:=h/2\), dal
-\cref{thm:lez20-limite-seno} e dalla
-\cref{prop:lez21-continuita-elementari}, per il
-\cref{thm:lez16-limite-sostituzione}, segue
+Ponendo \(u:=h/2\) e applicando il
+\cref{thm:lez16-limite-sostituzione}, per il
+\cref{thm:lez20-limite-seno} e la
+\cref{prop:lez21-continuita-elementari} si ottiene
 \[
   f'(x)=\lim_{u\to0}\frac{\sin u}{u}
     \cos(x+u)=\cos x.
@@ -412,10 +412,10 @@ Per le formule di prostaferesi,
   &=-\frac{\sin(h/2)}{h/2}\sin\left(x+\frac h2\right).
 \end{aligned}
 \]
-Ponendo \(u:=h/2\), dal
-\cref{thm:lez20-limite-seno} e dalla
-\cref{prop:lez21-continuita-elementari}, per il
-\cref{thm:lez16-limite-sostituzione}, segue
+Ponendo \(u:=h/2\) e applicando il
+\cref{thm:lez16-limite-sostituzione}, per il
+\cref{thm:lez20-limite-seno} e la
+\cref{prop:lez21-continuita-elementari} si ottiene
 \[
   f'(x)=-\lim_{u\to0}\frac{\sin u}{u}
     \sin(x+u)=-\sin x.
@@ -433,8 +433,8 @@ Per \(h\) sufficientemente piccolo,
   &=\frac1x\,\frac{\log_a(1+h/x)}{h/x}.
 \end{aligned}
 \]
-Posto \(t:=h/x\), per il quarto punto del
-\cref{thm:lez17-limiti-notevoli}, si ottiene
+Posto \(t:=h/x\), per il \cref{thm:lez16-limite-sostituzione}
+e il quarto punto del \cref{thm:lez17-limiti-notevoli}, si ottiene
 \[
   f'(x)=\frac1x\lim_{t\to0}
     \frac{\log_a(1+t)}t=\frac{\log_a e}{x}.
@@ -455,22 +455,13 @@ La funzione \(f(x)=\log|x|\) ha dominio
 \(\R\setminus\{0\}\). Si distinguono due casi.
 
 \emph{Primo caso: \(x>0\).}
-Poiché \(|x|=x\), si ha
-\[
-  f(x)=\log x.
-\]
-Per il nono punto, segue
-\[
-  f'(x)=\frac1x.
-\]
+Poiché \(|x|=x\), si ha \(f(x)=\log x\) e, per il nono punto,
+\(f'(x)=1/x\).
 
 \emph{Secondo caso: \(x<0\).}
-Poiché \(|x|=-x\), si ha
-\[
-  f(x)=\log(-x).
-\]
-Per \(h\) sufficientemente piccolo,
-\(x+h<0\), e dalle proprietà dei logaritmi segue
+Poiché \(|x|=-x\), si ha \(f(x)=\log(-x)\).
+Per \(h\) sufficientemente piccolo si ha \(x+h<0\), quindi,
+per le proprietà dei logaritmi,
 \[
 \begin{aligned}
   \frac{f(x+h)-f(x)}h
@@ -481,9 +472,9 @@ Per \(h\) sufficientemente piccolo,
   &=\frac1x\,\frac{\log(1+h/x)}{h/x}.
 \end{aligned}
 \]
-Posto \(t:=h/x\), per il quarto punto del
-\cref{thm:lez17-limiti-notevoli}, con \(a=e\),
-si ottiene
+Come nella dimostrazione dell'ottavo punto, posto \(t:=h/x\),
+si applica il quarto punto del \cref{thm:lez17-limiti-notevoli}
+con \(a=e\):
 \[
   f'(x)=\frac1x\lim_{t\to0}
     \frac{\log(1+t)}t=\frac1x.
