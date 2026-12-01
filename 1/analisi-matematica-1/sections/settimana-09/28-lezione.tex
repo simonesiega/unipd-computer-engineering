@@ -1,0 +1,825 @@
+\chapter[Lezione 28 --- 28 novembre 2026]{Lezione 28: derivate successive, formula di Taylor con resto di Peano e formule di Maclaurin}
+\label{chap:lezione-28}
+
+\section{Derivate successive}
+\label{sec:lez28-derivate-successive}
+
+Applicando la nozione di derivabilità alla funzione derivata
+prima, introdotta nella \cref{def:lez22-funzione-derivata},
+si definiscono le derivate di ordine superiore.
+
+Siano \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e \(x_0\) interno a \(I\). Si supponga che \(f\)
+sia derivabile in un intorno circolare \(U_{x_0}\subseteq I\)
+di \(x_0\). È quindi definita la funzione
+\[
+  f'\colon U_{x_0}\longrightarrow\R,
+  \qquad x\longmapsto f'(x).
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/derivate/intorno-derivate-successive}
+  \caption{Intorno \(U_{x_0}\) di un punto interno \(x_0\) a
+  \(I\), nel quale è definita la funzione derivata prima.}
+  \label{fig:lez28-intorno-derivate-successive}
+\end{figure}
+
+\begin{definition}[Derivata seconda e derivate successive]
+\label{def:lez28-derivate-successive}
+Nelle ipotesi precedenti, \(f\) si dice \emph{derivabile due
+volte in \(x_0\)} se e solo se \(f'\) è derivabile in \(x_0\).
+In tal caso, il numero
+\[
+  f''(x_0):=\lim_{x\to x_0}
+  \frac{f'(x)-f'(x_0)}{x-x_0}\in\R
+\]
+è detto \emph{derivata seconda} di \(f\) in \(x_0\).
+
+Più in generale, per \(n\in\N\setminus\{0\}\), si definisce
+ricorsivamente la derivata di ordine \(n\) mediante
+\[
+  f^{(0)}:=f,\qquad f^{(n)}:=(f^{(n-1)})',
+\]
+nei punti in cui la derivata del membro destro esiste.
+\end{definition}
+
+\section{Formula di Taylor con resto di Peano}
+\label{sec:lez28-taylor-peano}
+
+La formulazione del teorema del differenziale mediante la
+notazione di o piccolo, data nell'\cref{eq:lez26-differenziale-o-piccolo},
+permette di approssimare una funzione derivabile in un punto
+mediante un polinomio di grado al più uno. Le derivate successive
+consentono di estendere tale approssimazione a ordini superiori.
+
+\begin{theorem}[Formula di Taylor con resto di Peano]
+\label{thm:lez28-taylor-peano}
+Siano \(n\in\N\), con \(n\ge1\), e
+\(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Si supponga che \(f\) sia continua in \(I\),
+derivabile \(n-1\) volte nei punti interni a \(I\) e che
+le relative funzioni derivate siano continue in \(I\).
+Se \(x_0\) è interno a \(I\) ed esiste \(f^{(n)}(x_0)\),
+allora esiste una funzione \(\omega\colon I\longrightarrow\R\),
+continua in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
+\begin{equation}
+  \label{eq:lez28-taylor-peano}
+  f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +\omega(x)(x-x_0)^n
+  \qquad\forall x\in I.
+\end{equation}
+\end{theorem}
+
+Le condizioni di continuità delle derivate agli eventuali
+estremi inclusi in \(I\) si intendono per prolungamento
+continuo dai punti interni, poiché la derivabilità è stata
+definita nei punti interni nella \cref{def:lez22-derivabilita}.
+La dimostrazione del teorema non viene sviluppata in questa sede.
+
+Per \(n=1\), essendo \(f^{(0)}=f\) e \(0!=1\),
+l'\cref{eq:lez28-taylor-peano} si riduce a
+\[
+  f(x)=f(x_0)+f'(x_0)(x-x_0)+\omega(x)(x-x_0),
+\]
+ossia alla formulazione del \cref{thm:lez24-differenziale}.
+La parte polinomiale coincide con il membro destro
+dell'equazione della retta tangente al grafico di \(f\)
+in \((x_0,f(x_0))\), esaminata nella \cref{sec:lez22-derivabilita}.
+
+\begin{definition}[Polinomio di Taylor e resto di Peano]
+\label{def:lez28-polinomio-taylor-resto}
+Nelle ipotesi del \cref{thm:lez28-taylor-peano}, si definiscono:
+\begin{enumerate}
+  \item il \emph{polinomio di Taylor di ordine \(n\)} associato
+  a \(f\), centrato in \(x_0\), di grado al più \(n\),
+  \[
+    T_{f,n,x_0}(x):=
+    \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k;
+  \]
+  \item il \emph{resto di Peano di ordine \(n\)} in \(x_0\),
+  \[
+    R_{f,n,x_0}(x):=\omega(x)(x-x_0)^n.
+  \]
+\end{enumerate}
+L'identità
+\[
+  f(x)=T_{f,n,x_0}(x)+R_{f,n,x_0}(x)
+  \qquad\forall x\in I
+\]
+è detta \emph{formula di Taylor con resto di Peano} di
+ordine \(n\), centrata in \(x_0\). Per \(x_0=0\) prende
+il nome di \emph{formula di Maclaurin}.
+\end{definition}
+
+Per \(n=0\), si pone \(T_{f,0,x_0}(x):=f(x_0)\).
+
+Per \(n\ge1\), poiché \(\omega\) è continua in \(x_0\)
+e \(\omega(x_0)=0\),
+per la \cref{def:lez26-o-piccolo} si ha
+\[
+  R_{f,n,x_0}(x)=o((x-x_0)^n)
+  \qquad\text{per }x\to x_0.
+\]
+La formula può quindi essere scritta nella forma
+\begin{equation}
+  \label{eq:lez28-taylor-o-piccolo}
+  f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +o((x-x_0)^n)\qquad\text{per }x\to x_0.
+\end{equation}
+Per \(n=0\), la formula si riduce a \(f(x)=f(x_0)+o(1)\)
+per \(x\to x_0\), se \(f\) è continua in \(x_0\).
+L'ordine \(n\) del polinomio indica l'ordine dello sviluppo;
+il suo grado effettivo può essere minore di \(n\) se
+il coefficiente di \((x-x_0)^n\) è nullo.
+
+\begin{definition}[Classi di funzioni derivabili con continuità]
+\label{def:lez28-classi-derivabilita}
+Sia \(I\subseteq\R\) un intervallo non degenere. Si definiscono
+le seguenti classi di funzioni:
+\begin{itemize}
+  \item \(C^0(I)\) è l'insieme delle funzioni
+  \(f\colon I\longrightarrow\R\) continue in \(I\);
+
+  \item per ogni \(m\in\N\setminus\{0\}\), \(C^m(I)\) è
+  l'insieme delle funzioni \(f\in C^0(I)\) derivabili \(m\)
+  volte in \(\operatorname{int}(I)\), le cui derivate
+  \(f',f'',\ldots,f^{(m)}\) ammettono un prolungamento
+  continuo a \(I\);
+
+  \item \(C^\infty(I)\) è l'insieme delle funzioni derivabili
+  con continuità a ogni ordine, ossia
+  \[
+    C^\infty(I):=\bigcap_{m=0}^{+\infty}C^m(I).
+  \]
+\end{itemize}
+\end{definition}
+
+\clearpage
+
+\begin{theorem}[Conversa della formula di Taylor]
+\label{thm:lez28-taylor-conversa}
+Siano \(n\in\N\), con \(n\ge1\), \(f\in C^{n-1}(I)\),
+con \(I\subseteq\R\) intervallo, e \(x_0\) interno a \(I\).
+Si supponga che esista \(f^{(n)}(x_0)\). Sia \(p_n\) un
+polinomio a coefficienti reali di grado al più \(n\).
+Se esiste una funzione \(\eta\colon I\longrightarrow\R\),
+continua in \(x_0\), con \(\eta(x_0)=0\), tale che
+\[
+  f(x)=p_n(x)+\eta(x)\qquad\forall x\in I,
+  \qquad
+  \eta(x)=o((x-x_0)^n)\quad\text{per }x\to x_0,
+\]
+allora
+\[
+  p_n(x)=T_{f,n,x_0}(x)\qquad\forall x\in I.
+\]
+\end{theorem}
+
+La dimostrazione del teorema non viene sviluppata in questa sede.
+
+Il polinomio di Taylor è dunque l'unico polinomio di grado
+al più \(n\) che approssima \(f\) in prossimità di \(x_0\)
+con un errore \(o((x-x_0)^n)\). In questo senso rappresenta
+la migliore approssimazione polinomiale di ordine \(n\).
+
+\section{Sviluppo di Maclaurin dell'esponenziale}
+\label{sec:lez28-maclaurin-esponenziale}
+
+\begin{example}[Formula di Maclaurin di \(e^x\)]
+\label{ex:lez28-maclaurin-esponenziale}
+Si consideri \(f(x)=e^x\), con \(I=\R\) e \(x_0=0\).
+Per la \cref{prop:lez22-derivate-fondamentali}, si ha
+\[
+  f^{(k)}(x)=e^x,\qquad f^{(k)}(0)=1
+  \qquad\forall k\in\N.
+\]
+Pertanto \(f\in C^\infty(\R)\), per la
+\cref{def:lez28-classi-derivabilita}.
+Per ogni \(n\in\N\), il polinomio di Maclaurin è
+\[
+  T_{f,n,0}(x)=\sum_{k=0}^{n}\frac{x^k}{k!}.
+\]
+Dal \cref{thm:lez28-taylor-peano} segue, per \(n\ge1\),
+\begin{equation}
+  \label{eq:lez28-maclaurin-esponenziale}
+  e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+La formula vale anche per \(n=0\), poiché \(e^x=1+o(1)\)
+per la continuità dell'esponenziale in zero.
+\end{example}
+
+\begin{exercise}[Limite esponenziale mediante la formula di Taylor]
+\label{ex:lez28-limite-esponenziale-cubico}
+Calcolare
+\[
+  \lim_{x\to0^+}\frac{e^x-1-x-\dfrac{x^2}{2}}{x^3}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Il denominatore è un infinitesimo di ordine \(3\).
+Per determinare il primo termine non nullo dello sviluppo
+del numeratore si applica l'\cref{eq:lez28-maclaurin-esponenziale}
+con \(n=3\):
+\[
+  e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)
+  \qquad\text{per }x\to0.
+\]
+Sostituendo nel rapporto e semplificando, si ottiene
+\[
+\begin{aligned}
+  \lim_{x\to0^+}\frac{e^x-1-x-\dfrac{x^2}{2}}{x^3}
+  &=\lim_{x\to0^+}\frac{\dfrac{x^3}{6}+o(x^3)}{x^3}\\
+  &=\lim_{x\to0^+}\frac{x^3/6}{x^3}=\frac16,
+\end{aligned}
+\]
+dove il passaggio al rapporto \((x^3/6)/x^3\)
+segue dal \cref{thm:lez27-sostituzione-infinitesimi},
+poiché \(o(x^3)=o(x^3/6)\) per il primo punto della
+\cref{prop:lez27-algebra-o-piccoli}.
+Il risultato coincide con quello ottenuto mediante il teorema
+di Bernoulli--de l'Hôpital nell'\cref{ex:lez23-esponenziale-parametro}.
+\end{proof}
+
+\begin{exercise}[Formula di Maclaurin di \(e^{x^2}\)]
+\label{ex:lez28-maclaurin-esponenziale-quadrato}
+Determinare la formula di Taylor con resto di Peano,
+centrata in \(0\), della funzione \(f(x)=e^{x^2}\).
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Applicando i
+\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta},
+si calcolano le prime derivate di \(f\) e i rispettivi
+valori in \(0\):
+\[
+\begin{aligned}
+  f(x)&=e^{x^2}, & f(0)&=1,\\
+  f'(x)&=2xe^{x^2}, & f'(0)&=0,\\
+  f''(x)&=(2+4x^2)e^{x^2}, & f''(0)&=2,\\
+  f'''(x)&=(12x+8x^3)e^{x^2}, & f'''(0)&=0.
+\end{aligned}
+\]
+Per determinare le derivate di ordine arbitrario in \(0\)
+senza calcolarle esplicitamente, si utilizza lo sviluppo
+di Taylor della funzione esponenziale. Per ogni \(n\in\N\),
+dall'\cref{eq:lez28-maclaurin-esponenziale} si ha
+\[
+  e^t=\sum_{k=0}^{n}\frac{t^k}{k!}+o(t^n)
+  \qquad\text{per }t\to0.
+\]
+Posto \(t:=x^2\), si ha \(t\to0\) per \(x\to0\) e
+\(t\ne0\) per \(x\ne0\). Applicando il
+\cref{thm:lez16-limite-sostituzione} al rapporto
+che caratterizza l'o piccolo nell'\cref{eq:lez26-caratterizzazione-o-piccolo},
+si ottiene
+\begin{equation}
+  \label{eq:lez28-maclaurin-esponenziale-quadrato}
+  e^{x^2}=\sum_{k=0}^{n}\frac{x^{2k}}{k!}+o(x^{2n})
+  \qquad\text{per }x\to0.
+\end{equation}
+Poiché \(f\) è composizione di due funzioni derivabili
+con continuità a ogni ordine, si ha \(f\in C^\infty(\R)\)
+nel senso della \cref{def:lez28-classi-derivabilita}.
+Per ogni \(n\ge1\), il \cref{thm:lez28-taylor-conversa}
+consente quindi di identificare il polinomio di Taylor
+di ordine \(2n\) centrato in \(0\):
+\[
+  T_{f,2n,0}(x)
+  =\sum_{k=0}^{2n}\frac{f^{(k)}(0)}{k!}x^k
+  =\sum_{k=0}^{n}\frac{x^{2k}}{k!}.
+\]
+Confrontando i coefficienti delle potenze di uguale grado,
+si ottiene
+\[
+  \frac{f^{(2\ell)}(0)}{(2\ell)!}=\frac{1}{\ell!}
+  \quad (0\le\ell\le n),
+  \qquad
+  \frac{f^{(2\ell+1)}(0)}{(2\ell+1)!}=0
+  \quad (0\le\ell<n).
+\]
+Poiché \(n\) è arbitrario, si conclude che
+\[
+  f^{(2\ell)}(0)=\frac{(2\ell)!}{\ell!},
+  \qquad f^{(2\ell+1)}(0)=0
+  \qquad\forall\ell\in\N.
+\]
+Si ritrovano così i valori delle prime derivate calcolati
+in precedenza. Inoltre, poiché tutte le derivate di ordine
+dispari si annullano in \(0\), per ogni \(n\in\N\) si ha
+\[
+  T_{f,2n+1,0}(x)=T_{f,2n,0}(x)
+  =\sum_{k=0}^{n}\frac{x^{2k}}{k!}.
+\]
+Applicando il \cref{thm:lez28-taylor-peano} con ordine
+\(2n+1\), si ottiene quindi
+\[
+  e^{x^2}=\sum_{k=0}^{n}\frac{x^{2k}}{k!}+o(x^{2n+1})
+  \qquad\text{per }x\to0.
+\]
+\end{proof}
+
+\section{Altre formule di Maclaurin}
+\label{sec:lez28-formule-maclaurin}
+
+\subsection{Logaritmo}
+\label{sec:lez28-maclaurin-logaritmo}
+
+Si consideri \(f(x)=\log|1+x|\), con
+\(D(f)=\R\setminus\{-1\}\). Il punto \(x_0=0\) è interno
+al dominio. Per calcolare lo sviluppo è sufficiente
+considerare l'intervallo \((-1,+\infty)\), nel quale
+\(\log|1+x|=\log(1+x)\).
+
+Per la \cref{prop:lez22-derivate-fondamentali} e i
+\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}, si ottiene
+\[
+\begin{aligned}
+  f'(x)&=(1+x)^{-1}, & f'(0)&=1,\\
+  f''(x)&=-(1+x)^{-2}, & f''(0)&=-1,\\
+  f'''(x)&=2(1+x)^{-3}, & f'''(0)&=2,\\
+  f^{(4)}(x)&=-6(1+x)^{-4}, & f^{(4)}(0)&=-6.
+\end{aligned}
+\]
+Per induzione si può dimostrare che, per ogni \(k\ge1\),
+la derivata di ordine \(k\) è data, su tutto il dominio
+di \(f\), da
+\[
+  f^{(k)}(x)=(-1)^{k-1}(k-1)!(1+x)^{-k}
+  \qquad x\ne-1.
+\]
+La dimostrazione non viene sviluppata in questa sede.
+Poiché \(f(0)=0\) e la restrizione di \(f\) a
+\((-1,+\infty)\) appartiene a \(C^\infty((-1,+\infty))\),
+dal \cref{thm:lez28-taylor-peano} segue
+\begin{equation}
+  \label{eq:lez28-maclaurin-logaritmo}
+\begin{aligned}
+  \log|1+x|
+  &=\sum_{k=1}^{n}\frac{(-1)^{k-1}(k-1)!}{k!}x^k+o(x^n)\\
+  &=\sum_{k=1}^{n}\frac{(-1)^{k-1}}k x^k+o(x^n)
+  \qquad\text{per }x\to0,
+\end{aligned}
+\end{equation}
+per ogni \(n\in\N\setminus\{0\}\).
+
+\begin{exercise}[Limite logaritmico con parametro]
+\label{ex:lez28-limite-logaritmo-parametro}
+Per ogni \(\alpha>0\), calcolare
+\[
+  I_\alpha:=\lim_{x\to0^+}\frac{\log(1+x)-x}{x^\alpha}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+I termini \(\log(1+x)\) e \(x\) sono entrambi infinitesimi
+di ordine \(1\), ma ciò non determina l'ordine della loro
+differenza, come osservato nella \cref{sec:lez26-operazioni-infinitesimi}.
+Fermandosi allo sviluppo di ordine \(1\), si otterrebbe
+\[
+  I_\alpha=\lim_{x\to0^+}\frac{x+o(x)-x}{x^\alpha}
+  =\lim_{x\to0^+}\frac{o(x)}{x^\alpha}.
+\]
+Per la \cref{def:lez26-o-piccolo}, si può scrivere
+\(o(x)=\omega(x)x\) in un intorno bucato di \(0\), con
+\(\omega(x)\to0\); ponendo \(\omega(0)=0\), si ha una
+funzione continua in \(0\). Pertanto
+\[
+  \lim_{x\to0^+}\frac{o(x)}{x^\alpha}
+  =\lim_{x\to0^+}\omega(x)x^{1-\alpha}.
+\]
+Per \(0<\alpha<1\), il secondo fattore tende a \(0\);
+per \(\alpha=1\), è uguale a \(1\). In entrambi i casi
+il limite è \(0\). Per \(\alpha>1\), invece,
+\(x^{1-\alpha}\to+\infty\) e il prodotto presenta la
+forma indeterminata \(0\cdot\infty\).
+
+Per determinare l'ordine effettivo del numeratore si
+utilizza lo sviluppo di Maclaurin di ordine \(2\), dato
+dall'\cref{eq:lez28-maclaurin-logaritmo}:
+\[
+  \log(1+x)=x-\frac{x^2}{2}+o(x^2)
+  \qquad\text{per }x\to0.
+\]
+Per il \cref{thm:lez27-sostituzione-infinitesimi}, si ha
+\[
+\begin{aligned}
+  I_\alpha
+  &=\lim_{x\to0^+}\frac{-x^2/2+o(x^2)}{x^\alpha}\\
+  &=-\frac12\lim_{x\to0^+}x^{2-\alpha}\\
+  &=\begin{cases}
+    0, & 0<\alpha<2,\\[2pt]
+    -\dfrac12, & \alpha=2,\\[4pt]
+    -\infty, & \alpha>2.
+  \end{cases}
+\end{aligned}
+\]
+\end{proof}
+
+\subsection{Potenza a esponente reale}
+\label{sec:lez28-maclaurin-potenza}
+
+Sia \(f(x)=(1+x)^\alpha\), con
+\(\alpha\in\R\setminus\{0\}\) e \(x\in(-1,+\infty)\).
+Per la \cref{prop:lez25-derivata-potenza-reale} e il
+\cref{thm:lez24-derivata-composta}, si ha
+\[
+\begin{aligned}
+  f'(x)&=\alpha(1+x)^{\alpha-1},\\
+  f''(x)&=\alpha(\alpha-1)(1+x)^{\alpha-2},\\
+  f'''(x)&=\alpha(\alpha-1)(\alpha-2)(1+x)^{\alpha-3},\\
+  f^{(4)}(x)&=\alpha(\alpha-1)(\alpha-2)(\alpha-3)
+               (1+x)^{\alpha-4}.
+\end{aligned}
+\]
+Per induzione si può dimostrare che
+\[
+  f^{(k)}(x)=\alpha(\alpha-1)\cdots(\alpha-k+1)
+              (1+x)^{\alpha-k}
+  \qquad\forall k\ge1.
+\]
+La dimostrazione non viene sviluppata in questa sede.
+Si ha dunque
+\[
+  f(0)=1,\qquad
+  f^{(k)}(0)=\alpha(\alpha-1)\cdots(\alpha-k+1)
+  \quad\forall k\ge1.
+\]
+Per il \cref{thm:lez28-taylor-peano}, per ogni \(n\ge1\),
+\[
+  (1+x)^\alpha=1+\sum_{k=1}^{n}
+  \frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}x^k
+  +o(x^n)\qquad\text{per }x\to0.
+\]
+Nel caso particolare \(\alpha=m\in\N\setminus\{0\}\),
+per \(1\le k\le m\), il coefficiente coincide con quello
+della \cref{def:coefficiente-binomiale}:
+\[
+  \frac{m(m-1)\cdots(m-k+1)}{k!}
+  =\frac{m!}{k!(m-k)!}=\binom{m}{k}.
+\]
+Per \(k>m\), il prodotto al numeratore contiene un fattore
+nullo e si ritrova la convenzione \(\binom{m}{k}=0\).
+
+\begin{definition}[Coefficiente binomiale generalizzato]
+\label{def:lez28-binomiale-generalizzato}
+Sia \(\alpha\in\R\setminus\{0\}\). Per ogni \(k\in\N\)
+si definisce
+\[
+  \binom{\alpha}{k}:=
+  \begin{cases}
+    1, & k=0,\\[4pt]
+    \dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}, & k\ge1.
+  \end{cases}
+\]
+\end{definition}
+
+Con tale notazione, per ogni \(n\ge1\), lo sviluppo assume
+la forma
+\begin{equation}
+  \label{eq:lez28-maclaurin-potenza}
+  (1+x)^\alpha=\sum_{k=0}^{n}\binom{\alpha}{k}x^k+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+La formula generalizza il \cref{thm:binomio-newton} al
+caso di esponenti reali, come sviluppo asintotico finito.
+Per \(\alpha=m\in\N\setminus\{0\}\) e \(n\ge m\), si
+ritrova l'identità polinomiale del binomio di Newton con
+resto identicamente nullo.
+Casi particolari si ottengono ponendo rispettivamente
+\[
+  \alpha=-1,\qquad\alpha=\frac12,\qquad
+  \alpha=-\frac12,
+\]
+ossia per le funzioni
+\[
+  \frac1{1+x},\qquad\sqrt{1+x},\qquad
+  \frac1{\sqrt{1+x}}.
+\]
+
+\subsection{Tangente e tangente iperbolica}
+\label{sec:lez28-maclaurin-tangente}
+
+Si consideri \(f(x)=\tan x\), con
+\(x\in(-\pi/2,\pi/2)\) e \(x_0=0\). Scrivendo
+\(\tan x=\sin x/\cos x\), per la
+\cref{prop:lez22-derivate-fondamentali} e i
+\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}, si ottiene
+\[
+\begin{aligned}
+  f'(x)&=1+\tan^2 x, & f'(0)&=1,\\
+  f''(x)&=2\tan x(1+\tan^2 x), & f''(0)&=0,\\
+  f'''(x)&=2(1+\tan^2 x)^2+4\tan^2 x(1+\tan^2 x),
+    & f'''(0)&=2.
+\end{aligned}
+\]
+Proseguendo il calcolo delle derivate successive, si
+ottiene il seguente sviluppo di ordine \(10\):
+\begin{equation}
+  \label{eq:lez28-maclaurin-tangente}
+  \tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}
+  +\frac{17x^7}{315}+\frac{62x^9}{2835}+o(x^{10})
+  \qquad\text{per }x\to0.
+\end{equation}
+Il calcolo delle derivate di ordine superiore al terzo
+non viene sviluppato in questa sede.
+
+Per la tangente iperbolica
+\[
+  \tanh x:=\frac{\sinh x}{\cosh x}
+  =\frac{e^x-e^{-x}}{e^x+e^{-x}},\qquad x\in\R,
+\]
+si enuncia analogamente, senza sviluppare i calcoli,
+la formula di Maclaurin di ordine \(10\):
+\begin{equation}
+  \label{eq:lez28-maclaurin-tangente-iperbolica}
+  \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}
+  -\frac{17x^7}{315}+\frac{62x^9}{2835}+o(x^{10})
+  \qquad\text{per }x\to0.
+\end{equation}
+
+\subsection{Seno e coseno}
+\label{sec:lez28-maclaurin-seno-coseno}
+
+Si consideri dapprima \(f(x)=\sin x\), con \(x_0=0\).
+Per la \cref{prop:lez22-derivate-fondamentali}, le derivate
+si ripetono ciclicamente:
+\[
+\begin{aligned}
+  f'(x)&=\cos x, & f'(0)&=1,\\
+  f''(x)&=-\sin x, & f''(0)&=0,\\
+  f'''(x)&=-\cos x, & f'''(0)&=-1,\\
+  f^{(4)}(x)&=\sin x, & f^{(4)}(0)&=0.
+\end{aligned}
+\]
+In generale, poiché \(f(0)=0\), si ha
+\[
+  f^{(2k)}(0)=0,\qquad f^{(2k+1)}(0)=(-1)^k
+  \qquad\forall k\in\N.
+\]
+Lo sviluppo di ordine \(3\), ottenuto dal
+\cref{thm:lez28-taylor-peano}, è
+\[
+  \sin x=0+x+0\,x^2-\frac{x^3}{3!}+o(x^3)
+  \qquad\text{per }x\to0,
+\]
+mentre quello di ordine \(7\) è
+\[
+  \sin x=0+x+0\,x^2-\frac{x^3}{3!}+0\,x^4
+  +\frac{x^5}{5!}+0\,x^6-\frac{x^7}{7!}+o(x^7)
+  \qquad\text{per }x\to0.
+\]
+Per ogni \(n\in\N\), il polinomio di Taylor di ordine
+\(2n+1\) è
+\[
+  T_{\sin,2n+1,0}(x)=\sum_{k=0}^{n}
+  \frac{(-1)^k}{(2k+1)!}x^{2k+1}.
+\]
+Poiché la derivata di ordine \(2n+2\) in zero è nulla,
+\[
+  T_{\sin,2n+1,0}(x)=T_{\sin,2n+2,0}(x).
+\]
+Applicando il \cref{thm:lez28-taylor-peano} con ordine
+\(2n+2\) si ottiene quindi la formula
+\begin{equation}
+  \label{eq:lez28-maclaurin-seno}
+  \sin x=\sum_{k=0}^{n}\frac{(-1)^k}{(2k+1)!}x^{2k+1}
+  +o(x^{2n+2})\qquad\text{per }x\to0.
+\end{equation}
+Il resto è dunque o piccolo di \(x^{2n+2}\), non soltanto
+di \(x^{2n+1}\), poiché i due polinomi di Taylor coincidono.
+
+Si consideri ora \(f(x)=\cos x\), con \(x_0=0\).
+Analogamente si ha
+\[
+\begin{aligned}
+  f'(x)&=-\sin x, & f'(0)&=0,\\
+  f''(x)&=-\cos x, & f''(0)&=-1,\\
+  f'''(x)&=\sin x, & f'''(0)&=0,\\
+  f^{(4)}(x)&=\cos x, & f^{(4)}(0)&=1.
+\end{aligned}
+\]
+In generale, poiché \(f(0)=1\),
+\[
+  f^{(2k)}(0)=(-1)^k,\qquad f^{(2k+1)}(0)=0
+  \qquad\forall k\in\N.
+\]
+Lo sviluppo di ordine \(2\), ottenuto dal
+\cref{thm:lez28-taylor-peano}, è
+\[
+  \cos x=1+0\,x-\frac{x^2}{2!}+o(x^2)
+  \qquad\text{per }x\to0,
+\]
+mentre quello di ordine \(6\) è
+\[
+  \cos x=1+0\,x-\frac{x^2}{2!}+0\,x^3
+  +\frac{x^4}{4!}+0\,x^5-\frac{x^6}{6!}+o(x^6)
+  \qquad\text{per }x\to0.
+\]
+Per ogni \(n\in\N\), il polinomio di Taylor di ordine
+\(2n\) è
+\[
+  T_{\cos,2n,0}(x)=\sum_{k=0}^{n}
+  \frac{(-1)^k}{(2k)!}x^{2k}.
+\]
+Analogamente a quanto mostrato per la funzione seno,
+poiché la derivata di ordine \(2n+1\) in zero è nulla,
+\[
+  T_{\cos,2n,0}(x)=T_{\cos,2n+1,0}(x).
+\]
+Applicando il \cref{thm:lez28-taylor-peano} con ordine
+\(2n+1\), si ottiene quindi la formula
+\begin{equation}
+  \label{eq:lez28-maclaurin-coseno}
+  \cos x=\sum_{k=0}^{n}\frac{(-1)^k}{(2k)!}x^{2k}
+  +o(x^{2n+1})\qquad\text{per }x\to0.
+\end{equation}
+Il resto è dunque o piccolo di \(x^{2n+1}\), non soltanto
+di \(x^{2n}\), poiché i due polinomi di Taylor coincidono.
+
+\clearpage
+
+\section{Esercizi sulle formule di Taylor e sui limiti}
+\label{sec:lez28-esercizi-taylor-limiti}
+
+\begin{exercise}[Formula di Maclaurin di \(e^{2x+3}\)]
+\label{ex:lez28-maclaurin-esponenziale-affine}
+Determinare la formula di Taylor con resto di Peano,
+centrata in \(0\), della funzione \(f(x)=e^{2x+3}\).
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Sia \(n\ge1\).
+
+\emph{Primo metodo: sviluppo dell'esponenziale centrato in zero.}
+Non è possibile sostituire direttamente \(t=2x+3\)
+nell'\cref{eq:lez28-maclaurin-esponenziale}, poiché per
+\(x\to0\) si ha \(t\to3\), non \(t\to0\).
+Si riscriva invece
+\[
+  f(x)=e^3e^{2x}.
+\]
+Posto \(t:=2x\), si ha \(t\to0\) e \(t\ne0\) per \(x\ne0\).
+Dall'\cref{eq:lez28-maclaurin-esponenziale}, applicando il
+\cref{thm:lez16-limite-sostituzione} all'o piccolo, si ottiene
+\[
+\begin{aligned}
+  e^{2x+3}
+  &=e^3\left(\sum_{k=0}^{n}\frac{(2x)^k}{k!}+o((2x)^n)\right)\\
+  &=e^3\sum_{k=0}^{n}\frac{(2x)^k}{k!}+o(x^n)
+  \qquad\text{per }x\to0,
+\end{aligned}
+\]
+per il primo punto della \cref{prop:lez27-algebra-o-piccoli}.
+Dal \cref{thm:lez28-taylor-conversa} segue che
+\[
+  T_{f,n,0}(x)=e^3\sum_{k=0}^{n}\frac{2^k}{k!}x^k.
+\]
+Confrontando i coefficienti, si ottiene
+\[
+  f^{(k)}(0)=e^3\,2^k
+  \qquad 0\le k\le n.
+\]
+Poiché \(n\) è arbitrario, l'identità vale per ogni
+\(k\in\N\).
+
+\emph{Secondo metodo: sviluppo dell'esponenziale centrato in tre.}
+Siano \(g(t)=e^t\) e \(t_0=3\). Poiché
+\(g^{(k)}(3)=e^3\) per ogni \(k\in\N\),
+l'\cref{eq:lez28-taylor-o-piccolo} fornisce
+\[
+  e^t=e^3\sum_{k=0}^{n}\frac{(t-3)^k}{k!}
+       +o((t-3)^n)\qquad\text{per }t\to3.
+\]
+Posto \(t:=2x+3\), si ha \(t\to3\) per \(x\to0\) e
+\(t\ne3\) per \(x\ne0\). Applicando il
+\cref{thm:lez16-limite-sostituzione} all'o piccolo e il
+primo punto della \cref{prop:lez27-algebra-o-piccoli},
+si ottiene
+\[
+\begin{aligned}
+  e^{2x+3}
+  &=e^3\sum_{k=0}^{n}\frac{(2x+3-3)^k}{k!}
+    +o((2x+3-3)^n)\\
+  &=e^3\sum_{k=0}^{n}\frac{(2x)^k}{k!}+o(x^n)
+  \qquad\text{per }x\to0.
+\end{aligned}
+\]
+Si ritrova quindi lo stesso polinomio di Maclaurin.
+Per \(n=0\), il risultato si riduce a \(f(x)=e^3+o(1)\)
+per continuità.
+\end{proof}
+
+\begin{exercise}[Rapporto tra somme di infinitesimi]
+\label{ex:lez28-limite-tangente-seno}
+Calcolare
+\[
+  \lim_{x\to0}\frac{\tan(2x)+x^3}{\sin(6x)+x^2}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per le equivalenze dell'\cref{ex:lez26-o-piccolo-limiti-notevoli}
+e il \cref{thm:lez16-limite-sostituzione},
+\[
+  \tan(2x)\sim2x,\qquad \sin(6x)\sim6x
+  \qquad\text{per }x\to0.
+\]
+I due termini sono infinitesimi di ordine \(1\), mentre
+\(x^3\) e \(x^2\) sono rispettivamente di ordine \(3\) e
+\(2\). Per il \cref{thm:lez27-sostituzione-infinitesimi}
+\[
+\begin{aligned}
+  \lim_{x\to0}\frac{\tan(2x)+x^3}{\sin(6x)+x^2}
+  &=\lim_{x\to0}\frac{\tan(2x)}{\sin(6x)}\\
+  &=\lim_{x\to0}\left(
+    \frac{\tan(2x)}{2x}\cdot\frac{2x}{6x}
+    \cdot\frac{6x}{\sin(6x)}\right)\\
+  &=1\cdot\frac13\cdot1=\frac13.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{exercise}[Limite con un radicale al denominatore]
+\label{ex:lez28-limite-coseno-radice}
+Calcolare
+\[
+  \lim_{x\to0^+}\frac{1-x-\cos x}{\sin^2 x+\sqrt{x}}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per l'\cref{ex:lez26-o-piccolo-limiti-notevoli},
+\(\sin^2 x\) è un infinitesimo di ordine \(2\), mentre
+\(\sqrt{x}\) è di ordine \(1/2\) per \(x\to0^+\).
+Per determinare l'ordine del numeratore, si applica
+l'\cref{eq:lez28-maclaurin-coseno} con \(n=1\):
+\[
+  \cos x=1-\frac{x^2}{2}+o(x^3)
+  \qquad\text{per }x\to0.
+\]
+Per il primo punto della \cref{prop:lez27-algebra-o-piccoli},
+ne segue
+\[
+  1-x-\cos x=-x+\frac{x^2}{2}+o(x^3).
+\]
+Poiché \(x^2/2+o(x^3)=o(x)\), per il
+\cref{thm:lez27-sostituzione-infinitesimi},
+\[
+\begin{aligned}
+  \lim_{x\to0^+}\frac{1-x-\cos x}{\sin^2 x+\sqrt{x}}
+  &=\lim_{x\to0^+}\frac{-x+x^2/2+o(x^3)}{\sin^2 x+\sqrt{x}}\\
+  &=\lim_{x\to0^+}\frac{-x}{\sqrt{x}}
+    =-\lim_{x\to0^+}\sqrt{x}=0.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{exercise}[Differenza di infinitesimi dello stesso ordine]
+\label{ex:lez28-limite-logaritmo-seno}
+Calcolare
+\[
+  \lim_{x\to0}\frac{\log(1+x)-\sin x}{x^2+x^5}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Il denominatore è un infinitesimo di ordine \(2\).
+I termini \(\log(1+x)\) e \(\sin x\) sono entrambi
+equivalenti a \(x\), perciò occorre considerare ordini
+superiori al primo. Dalle
+\cref{eq:lez28-maclaurin-logaritmo,eq:lez28-maclaurin-seno},
+si ha
+\[
+\begin{aligned}
+  \log(1+x)&=x-\frac{x^2}{2}+o(x^2),\\
+  \sin x&=x-\frac{x^3}{6}+o(x^4)
+\end{aligned}
+\qquad\text{per }x\to0.
+\]
+Sottraendo membro a membro, si ottiene
+\[
+\begin{aligned}
+  \log(1+x)-\sin x
+  &=x-\frac{x^2}{2}+o(x^2)
+      -\left(x-\frac{x^3}{6}+o(x^4)\right)\\
+  &=-\frac{x^2}{2}+o(x^2)+\frac{x^3}{6}-o(x^4)\\
+  &=-\frac{x^2}{2}+o(x^2),
+\end{aligned}
+\]
+poiché \(x^3=o(x^2)\) e, per il primo, il terzo e
+l'ottavo punto della \cref{prop:lez27-algebra-o-piccoli},
+il termine \(-o(x^4)\) è anche un o piccolo di \(x^2\)
+e la somma di o piccoli di \(x^2\) è ancora un o piccolo
+di \(x^2\).
+Per il \cref{thm:lez27-sostituzione-infinitesimi},
+\[
+\begin{aligned}
+  \lim_{x\to0}\frac{\log(1+x)-\sin x}{x^2+x^5}
+  &=\lim_{x\to0}\frac{-x^2/2+o(x^2)}{x^2+x^5}\\
+  &=\lim_{x\to0}\frac{-x^2/2}{x^2}=-\frac12.
+\end{aligned}
+\]
+\end{proof}

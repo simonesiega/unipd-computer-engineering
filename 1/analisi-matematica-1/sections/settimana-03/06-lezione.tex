@@ -46,7 +46,8 @@ Sommando le disuguaglianze, si ottiene
   a+b\le s+t
   \qquad\forall a\in A,\ \forall b\in B.
 \]
-Pertanto \(s+t\) è un maggiorante di \(A+B\).
+Pertanto \(s+t\) è un maggiorante di \(A+B\),
+che risulta superiormente limitato.
 
 Sia ora \(\varepsilon>0\). Per il
 \cref{thm:caratterizzazione-sup}, esistono
@@ -104,8 +105,8 @@ si conclude
 \section{Esercizio sugli insiemi separati}
 \label{sec:lez06-insiemi-separati}
 
-La proprietà di separazione della \cref{sec:lez03-numeri-reali}
-si può formulare mediante gli estremi introdotti nella
+La condizione di separazione introdotta nella \cref{sec:lez03-numeri-reali}
+si può esprimere mediante gli estremi della
 \cref{sec:lez04-estremi}.
 
 \begin{exercise}[Estremi di insiemi separati]
@@ -161,9 +162,9 @@ di coppie ordinate definisce un'applicazione.
 
 \begin{definition}[Applicazione]
 \label{def:lez06-applicazione}
-Siano \(A\) e \(B\) due insiemi. Un insieme
-\(\Phi\subseteq A\times B\) si dice
-\emph{applicazione} da \(A\) a \(B\) se
+Siano \(A\) e \(B\) due insiemi. Fissati \(A\) come dominio
+e \(B\) come codominio, un'\emph{applicazione} da \(A\) a \(B\)
+è individuata da un insieme \(\Phi\subseteq A\times B\) tale che
 \[
   \forall a\in A\;\exists!\,b\in B:
   (a,b)\in\Phi.
@@ -191,7 +192,7 @@ L'insieme \(\Phi\) costituisce quindi il
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/relazioni-applicazioni}
+  \input{assets/grafici/funzioni/applicazioni/relazioni-applicazioni}
   \caption{Solo la corrispondenza a destra è
   un'applicazione; le altre violano rispettivamente
   l'esistenza e l'unicità del valore associato.}
@@ -206,13 +207,13 @@ interseca il grafico in al più un punto. Nella
 \(y=x^2\), sul dominio rappresentato \([-1,1]\),
 soddisfa tale condizione, mentre la curva
 \(x=y^2\) e la circonferenza la violano.
-Per definire un'applicazione occorre inoltre
+Per la \cref{def:lez06-applicazione}, occorre inoltre
 che ogni retta con ascissa nel dominio
 intersechi il grafico almeno una volta.
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/test-retta-verticale}
+  \input{assets/grafici/funzioni/applicazioni/test-retta-verticale}
   \caption{Test della retta verticale: la prima
   curva presenta un'unica intersezione per ogni
   ascissa del dominio; le altre due ne presentano
@@ -249,7 +250,8 @@ Si considerino, per esempio, le applicazioni
 \]
 Le tre applicazioni hanno la stessa espressione
 algebrica, ma \(f\) e \(g\) differiscono per il codominio,
-\(g\) e \(h\) per il dominio.
+pur avendo lo stesso grafico, mentre \(g\) e \(h\)
+differiscono per il dominio.
 
 \begin{definition}[Immagine di un'applicazione]
 \label{def:lez06-immagine}
@@ -281,7 +283,7 @@ nel caso di \(f\), l'immagine dal codominio.
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/quadrato-immagine-controimmagine}
+  \input{assets/grafici/funzioni/applicazioni/quadrato-immagine-controimmagine}
   \caption{Per \(f\colon\R\to\R\), l'immagine
   \([0,+\infty)\) è distinta dal codominio \(\R\).
   All'intervallo \(S=[1,4]\) corrispondono
@@ -306,7 +308,7 @@ di \(S\) mediante \(f\) è l'insieme
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/controimmagine-insiemi}
+  \input{assets/grafici/funzioni/applicazioni/controimmagine-insiemi}
   \caption{Per \(S=\{b_1,b_2\}\subseteq B\) si ha
   \(f^{-1}(S)=\{a_1,a_2\}\subseteq A\), anche se
   \(f\) non è iniettiva.}
@@ -363,7 +365,7 @@ Considerando invece l'applicazione
 
 La notazione \(f^{-1}(S)\) indica una
 controimmagine anche quando \(f\) non è
-iniettiva né biiettiva. Non presuppone
+biiettiva. Non presuppone
 l'esistenza di un'applicazione inversa
 \(B\to A\).
 
@@ -373,7 +375,7 @@ l'esistenza di un'applicazione inversa
 \begin{definition}[Suriettività]
 \label{def:lez06-suriettiva}
 Un'applicazione \(f\colon A\longrightarrow B\)
-è \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
+si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
 \[
   \forall b\in B\;\exists a\in A:
   f(a)=b.
@@ -410,7 +412,10 @@ se e solo se, per ogni \(a_1,a_2\in A\),
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Si dimostrano separatamente le due implicazioni.
+L'implicazione dell'enunciato è la contronominale di quella
+della \cref{def:lez06-iniettiva}, secondo lo schema della
+\cref{sec:lez01-insiemi-dimostrazioni}.
+Si dimostrano separatamente le due implicazioni dell'equivalenza.
 Siano \(a_1,a_2\in A\) arbitrari.
 
 \emph{Prima implicazione \((\Rightarrow)\).}
@@ -450,7 +455,7 @@ mentre l'unicità segue dall'\cref{ex:lez06-equivalenza-iniettiva}.
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/iniettivita-suriettivita}
+  \input{assets/grafici/funzioni/applicazioni/iniettivita-suriettivita}
   \caption{Da sinistra: applicazione iniettiva
   non suriettiva, suriettiva non iniettiva e
   biiettiva.}
@@ -482,25 +487,25 @@ per cui
   f^{-1}(\{a\})=g^{-1}(\{a\})
   =\{-\sqrt a,\sqrt a\}.
 \]
-Per \(a=0\), le controimmagini sono
-\(\{0\}\); se \(a<0\), caso possibile
-soltanto nel codominio di \(f\), si ha
+Per \(a=0\), si ha
+\(f^{-1}(\{0\})=g^{-1}(\{0\})=\{0\}\);
+se \(a<0\), caso possibile soltanto nel codominio di \(f\), si ha
 \(f^{-1}(\{a\})=\varnothing\).
 
-Restringendo il dominio a \([0,+\infty)\),
-l'applicazione \(h\) è iniettiva.
-Infatti, se \(x_1,x_2\ge0\) e
-\(x_1^2=x_2^2\), allora
+Per verificare l'iniettività di \(h\), si considerino
+\(x_1,x_2\ge0\). Se \(x_1^2=x_2^2\), allora
 \[
   (x_1-x_2)(x_1+x_2)=0.
 \]
 Se \(x_1+x_2=0\), entrambi i numeri
 sono nulli; altrimenti, \(x_1-x_2=0\).
-In ogni caso, \(x_1=x_2\).
+In ogni caso, \(x_1=x_2\). Per l'\cref{ex:lez06-equivalenza-iniettiva},
+\(h\) è iniettiva.
 
 Poiché ogni \(a\ge0\) è immagine di
 \(\sqrt a\in[0,+\infty)\), l'applicazione
-\(h\) è anche suriettiva e quindi biiettiva.
+\(h\) è anche suriettiva per la \cref{def:lez06-suriettiva}
+e quindi biiettiva.
 In particolare, per ogni \(a\ge0\),
 \[
   h^{-1}(\{a\})=\{\sqrt a\}.

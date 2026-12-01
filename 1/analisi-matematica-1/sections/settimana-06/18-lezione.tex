@@ -71,7 +71,7 @@ Sia ora \(a\ne0\). Per il
   j>|a|.
 \]
 Per \(n\ge j\), si scriva \(n=j+m\), con \(m\in\N\).
-Dalla definizione di fattoriale si ricava
+Dalla \cref{def:fattoriale} si ricava
 \[
 \begin{aligned}
   0<\frac{|a|^n}{n!}
@@ -105,7 +105,8 @@ Infine,
   \left|\frac{a^n}{n!}\right|
     =\frac{|a|^n}{n!},
 \]
-perciò anche \(a^n/n!\to0\).
+per il secondo punto della \cref{prop:lez13-proprieta-limiti},
+si conclude che \(a^n/n!\to0\).
 \end{proof}
 
 \section{Limite dell'esponenziale in un punto reale}
@@ -145,8 +146,7 @@ Per la \cref{def:floor}, si ha
   \qquad\text{quindi}\qquad
   0<x\le\frac1k.
 \]
-Poiché l'esponenziale di base \(a>1\) è strettamente
-crescente, segue
+Per la monotonia dell'esponenziale di base \(a>1\), segue
 \[
   1<a^x\le a^{1/k}.
 \]
@@ -233,8 +233,8 @@ si hanno
 \]
 \end{example}
 
-Le dimostrazioni dei due limiti non vengono sviluppate
-in questa sede.
+Le dimostrazioni dei due limiti saranno riprese nella
+\cref{prop:lez20-limiti-logaritmo}.
 
 \clearpage
 
@@ -276,11 +276,12 @@ corrisponde il punto \((-x,f(x))\): il grafico è
 simmetrico rispetto all'asse delle ordinate.
 Se \(f\) è dispari, al punto \((x,f(x))\) corrisponde
 \((-x,-f(x))\): il grafico è simmetrico rispetto
-all'origine degli assi.
+all'origine degli assi, come illustrato nella
+\cref{fig:lez18-pari-dispari}.
 
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/pari-dispari}
+  \input{assets/grafici/funzioni/trasformazioni-e-simmetrie/pari-dispari}
   \caption{Simmetria rispetto all'asse delle ordinate
   per la funzione pari \(f(x)=x^2\) (a sinistra)
   e rispetto all'origine per la funzione dispari
@@ -313,5 +314,6 @@ Si consideri la funzione
 \]
 Il dominio non è simmetrico rispetto a zero:
 \(-1\) vi appartiene, mentre \(1\) ne è escluso.
-Pertanto \(g\) non è né pari né dispari.
+Per le \cref{def:lez18-funzione-pari,def:lez18-funzione-dispari},
+\(g\) non è né pari né dispari.
 \end{example}

@@ -8,7 +8,7 @@ Calcolare il limite
 \[
   \lim_{x\to+\infty}\frac{3x^2-x+5}{2x^2+4x+1}.
 \]
-\rimandoteoria{sec:lez09-limite-infinito}
+\rimandoteoria{sec:lez09-limite-infinito,thm:lez14-limite-rapporto}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Dividendo numeratore e denominatore per $x^2$, si ottiene
@@ -29,7 +29,7 @@ Calcolare il limite
 \[
   \lim_{x\to+\infty}\frac{x^2+2x+5}{2x^3-3x^2+9}.
 \]
-\rimandoteoria{sec:lez09-limite-infinito}
+\rimandoteoria{sec:lez09-limite-infinito,thm:lez14-limite-rapporto}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Dividendo numeratore e denominatore per $x^3$, si ottiene
@@ -51,7 +51,7 @@ Calcolare il limite
 \[
   \lim_{x\to-\infty}\frac{x^2-2}{x}.
 \]
-\rimandoteoria{sec:lez08-limite-casi}
+\rimandoteoria{thm:lez14-limite-somma,thm:lez14-limite-rapporto}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Semplificando il rapporto, si ottiene
@@ -69,7 +69,7 @@ Calcolare il limite
 \[
   \lim_{x\to+\infty}\log_{10}(x^2-3).
 \]
-\rimandoteoria{thm:lez15-limiti-esponenziale-logaritmo}
+\rimandoteoria{thm:lez15-limiti-esponenziale-logaritmo,thm:lez16-limite-sostituzione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Poiché $x^2-3\to+\infty$ per $x\to+\infty$ e $10>1$,
@@ -106,14 +106,10 @@ Calcolare il limite
 \rimandoteoria{thm:lez16-limite-sostituzione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Per $x<0$ il radicando è positivo e
+Per $x<0$ il radicando è positivo. Per continuità della radice,
 \[
-  \lim_{x\to-\infty}\frac{1-x}{x^2}
-  =\lim_{x\to-\infty}\left(\frac1{x^2}-\frac1x\right)=0.
-\]
-Per continuità della radice quadrata segue
-\[
-  \lim_{x\to-\infty}\sqrt{\frac{1-x}{x^2}}=0.
+  \lim_{x\to-\infty}\sqrt{\frac{1-x}{x^2}}
+  =\lim_{x\to-\infty}\sqrt{\frac1{x^2}-\frac1x}=0.
 \]
 \end{proof}
 
@@ -124,7 +120,7 @@ Calcolare il limite
 \[
   \lim_{x\to-\infty}\sqrt[3]{2-x}.
 \]
-\rimandoteoria{sec:lez08-limite-casi}
+\rimandoteoria{sec:lez08-limite-casi,thm:lez16-limite-sostituzione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Poiché $2-x\to+\infty$ per $x\to-\infty$,
@@ -141,14 +137,10 @@ Calcolare il limite
 \[
   \lim_{x\to-\infty}x\sqrt{3+\frac5x}.
 \]
-\rimandoteoria{thm:lez14-limite-prodotto}
+\rimandoteoria{thm:lez14-limite-prodotto,thm:lez16-limite-sostituzione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
-Poiché
-\[
-  \lim_{x\to-\infty}\sqrt{3+\frac5x}=\sqrt3>0,
-\]
-e $x\to-\infty$, il prodotto diverge negativamente:
+Poiché $\sqrt{3+5/x}\to\sqrt3>0$ per $x\to-\infty$,
 \[
   \lim_{x\to-\infty}x\sqrt{3+\frac5x}=-\infty.
 \]

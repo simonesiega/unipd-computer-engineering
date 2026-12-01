@@ -4,16 +4,17 @@
 \section{Parità e limiti unilateri}
 \label{sec:lez19-parita-limiti}
 
-La parità introdotta nella \cref{sec:lez18-parita} permette
-di collegare i limiti unilateri nell'origine.
+Le nozioni di funzione pari e dispari, introdotte nelle
+\cref{def:lez18-funzione-pari,def:lez18-funzione-dispari},
+permettono di collegare i limiti unilateri nell'origine.
 
 \begin{proposition}[Limiti unilateri di una funzione pari]
 \label{prop:lez19-limiti-funzione-pari}
 Sia \(a>0\) e si ponga
 \[
-  A:=(-a,a)\setminus\{0\},
+  A:=(-a,a)\setminus\{0\}.
 \]
-e sia \(f\colon A\longrightarrow\R\) pari.
+Sia \(f\colon A\longrightarrow\R\) pari.
 Per ogni \(\ell\in\overline{\R}\), si ha
 \[
   \lim_{x\to0^-}f(x)=\ell
@@ -47,9 +48,9 @@ scambiando i limiti unilateri.
 \label{prop:lez19-limiti-funzione-dispari}
 Sia \(a>0\) e si ponga
 \[
-  A:=(-a,a)\setminus\{0\},
+  A:=(-a,a)\setminus\{0\}.
 \]
-e sia \(f\colon A\longrightarrow\R\) dispari.
+Sia \(f\colon A\longrightarrow\R\) dispari.
 Per ogni \(\ell\in\overline{\R}\), con la convenzione
 \(-(+\infty)=-\infty\) e \(-(-\infty)=+\infty\), vale
 \[
@@ -119,7 +120,8 @@ Determinare le relazioni tra \(m_+,m_-\) e tra
 \begin{proof}[Soluzione dell'esercizio]
 \emph{Primo caso: \(f\) pari.}
 Ponendo \(u:=-x\), per \(x\to-\infty\) si ha
-\(u\to+\infty\). Dalla parità segue
+\(u\to+\infty\). Per la \cref{def:lez18-funzione-pari},
+si ottiene
 \[
 \begin{aligned}
   m_-
@@ -135,7 +137,8 @@ Ponendo \(u:=-x\), per \(x\to-\infty\) si ha
 
 \emph{Secondo caso: \(f\) dispari.}
 Ponendo \(u:=-x\), per \(x\to-\infty\) si ha
-\(u\to+\infty\). Dalla disparità segue
+\(u\to+\infty\). Per la \cref{def:lez18-funzione-dispari},
+si ottiene
 \[
 \begin{aligned}
   m_-
@@ -174,12 +177,13 @@ Si dimostrano alcuni dei limiti enunciati nel
 
 Per le potenze a base variabile positiva ed esponente
 reale si utilizza l'identità
-\[
+\begin{equation}
+  \label{eq:lez19-potenza-base-esponente}
   f(x)^{g(x)}=e^{g(x)\log f(x)},
-\]
+\end{equation}
 valida nel dominio
 \[
-  D=(D_f\cap D_g)\cap\{x\in\R:f(x)>0\}.
+  D=(D(f)\cap D(g))\cap\{x\in\R:f(x)>0\}.
 \]
 
 \begin{proposition}[Limite di Nepero per \(x\to\pm\infty\)]
@@ -214,7 +218,9 @@ da cui
 \[
   1+\frac1{k+1}<1+\frac1x\le1+\frac1k.
 \]
-Poiché le basi sono maggiori di \(1\), si ottiene
+Poiché le basi sono maggiori di \(1\), per l'ordinamento
+delle potenze e la monotonia dell'esponenziale
+(\cref{ex:lez10-logaritmo-monotono}), si ottiene
 \[
   \left(1+\frac1{k+1}\right)^k
   \le\left(1+\frac1{k+1}\right)^x
@@ -318,14 +324,15 @@ nei quali la base è positiva.
 Se \(\alpha=0\), tutte le espressioni sono
 identicamente uguali a \(1=e^0\).
 
-Sia dunque \(\alpha\ne0\). Per ogni \(u>0\), si ha
+Sia dunque \(\alpha\ne0\). Per l'\cref{eq:lez19-potenza-base-esponente}, per ogni \(u>0\),
+si ha
 \[
   u^\alpha=e^{\alpha\log u}.
 \]
 Poiché \(\lim_{u\to e}\log u=1\) per
-l'\cref{ex:lez18-limiti-logaritmo}, dal
-\cref{thm:lez18-limite-esponenziale} e dai teoremi
-sulle operazioni dei limiti segue
+l'\cref{ex:lez18-limiti-logaritmo}, applicando i
+\cref{thm:lez18-limite-esponenziale,thm:lez14-limite-prodotto,thm:lez16-limite-sostituzione}
+si ottiene
 \[
   \lim_{u\to e}u^\alpha=e^\alpha.
 \]
@@ -339,13 +346,15 @@ Ponendo \(t:=x/\alpha\), per \(x\to+\infty\)
 si ha \(t\to+\infty\) se \(\alpha>0\),
 mentre \(t\to-\infty\) se \(\alpha<0\).
 Poiché \(x=\alpha t\), segue
-\[
+\begin{equation}
+  \label{eq:lez19-nepero-parametro}
   \left(1+\frac\alpha x\right)^x
   =\left[\left(1+\frac1t\right)^t\right]^\alpha.
-\]
+\end{equation}
 Per la \cref{prop:lez19-nepero-infinito},
 l'espressione tra parentesi quadre tende a \(e\)
-in entrambi i casi. Pertanto
+in entrambi i casi. Per il \cref{thm:lez16-limite-sostituzione},
+applicabile per la seconda condizione, si ottiene
 \[
   \lim_{x\to+\infty}
     \left(1+\frac\alpha x\right)^x=e^\alpha.
@@ -361,14 +370,11 @@ Restringendo \(x\) ai valori \(n\in\N\), per il
 Ponendo nuovamente \(t:=x/\alpha\), per
 \(x\to-\infty\) si ha \(t\to-\infty\) se
 \(\alpha>0\), mentre \(t\to+\infty\) se
-\(\alpha<0\). Poiché \(x=\alpha t\), segue
-\[
-  \left(1+\frac\alpha x\right)^x
-  =\left[\left(1+\frac1t\right)^t\right]^\alpha.
-\]
+\(\alpha<0\). Si applica nuovamente l'\cref{eq:lez19-nepero-parametro}.
 Per la \cref{prop:lez19-nepero-infinito},
 l'espressione tra parentesi quadre tende a \(e\)
-in entrambi i casi. Pertanto
+in entrambi i casi. Per il \cref{thm:lez16-limite-sostituzione},
+applicabile per la seconda condizione, si ottiene
 \[
   \lim_{x\to-\infty}
     \left(1+\frac\alpha x\right)^x=e^\alpha.
@@ -403,11 +409,11 @@ Si ponga
 \[
   t:=(1+x)^\alpha-1.
 \]
-Poiché
+Per l'\cref{eq:lez19-potenza-base-esponente}, si ha
 \[
-  (1+x)^\alpha=e^{\alpha\log(1+x)},
+  (1+x)^\alpha=e^{\alpha\log(1+x)}.
 \]
-per i limiti del logaritmo
+Per i limiti del logaritmo
 (\cref{ex:lez18-limiti-logaritmo})
 e dell'esponenziale (\cref{thm:lez18-limite-esponenziale})
 si ha \(t\to0\) per \(x\to0\).

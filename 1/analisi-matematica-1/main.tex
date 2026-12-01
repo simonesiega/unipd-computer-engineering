@@ -1,6 +1,7 @@
 \documentclass[italian]{unipd-notes}
 
 \usepackage{pgfplots}
+\usepackage{needspace}
 \pgfplotsset{compat=1.18}
 
 \unipdsetup{
@@ -23,38 +24,48 @@
 \crefname{chapter}{lezione}{lezioni}
 \Crefname{chapter}{Lezione}{Lezioni}
 \input{sections/notazione}
-\setglossarypreamble{\label{sec:convenzioni-notazione}}
 \addto\captionsitalian{\renewcommand*{\contentsname}{Indice}}
+
+\newcommand{\inputlezioneconindice}[2]{%
+  \addtocontents{toc}{\protect\Needspace{#2\baselineskip}}%
+  \input{#1}%
+}
 
 \begin{document}
 \makecoursefrontmatter
 \makecoursemainmatter
 
-\printunsrtglossary[title={Convenzioni e notazione}]
+\printcoursenotation
 
-\input{sections/settimana-01/01-lezione}
-\input{sections/settimana-01/02-lezione}
-\input{sections/settimana-01/03-lezione}
-\input{sections/settimana-01/04-lezione}
-\input{sections/settimana-02/05-lezione}
-\input{sections/settimana-03/06-lezione}
-\input{sections/settimana-03/07-lezione}
-\input{sections/settimana-03/08-lezione}
-\input{sections/settimana-03/09-lezione}
-\input{sections/settimana-04/10-lezione}
-\input{sections/settimana-04/11-lezione}
-\input{sections/settimana-04/12-lezione}
-\input{sections/settimana-04/13-lezione}
-\input{sections/settimana-05/14-lezione}
-\input{sections/settimana-05/15-lezione}
-\input{sections/settimana-05/16-lezione}
-\input{sections/settimana-05/17-lezione}
-\input{sections/settimana-06/18-lezione}
-\input{sections/settimana-08/19-lezione}
-\input{sections/settimana-08/20-lezione}
-\input{sections/settimana-08/21-lezione}
-\input{sections/settimana-08/22-lezione}
-\input{sections/settimana-08/23-lezione}
+\inputlezioneconindice{sections/settimana-01/01-lezione}{6}
+\inputlezioneconindice{sections/settimana-01/02-lezione}{6}
+\inputlezioneconindice{sections/settimana-01/03-lezione}{7}
+\inputlezioneconindice{sections/settimana-01/04-lezione}{8}
+\inputlezioneconindice{sections/settimana-02/05-lezione}{6}
+\inputlezioneconindice{sections/settimana-03/06-lezione}{9}
+\inputlezioneconindice{sections/settimana-03/07-lezione}{6}
+\inputlezioneconindice{sections/settimana-03/08-lezione}{5}
+\inputlezioneconindice{sections/settimana-03/09-lezione}{6}
+\inputlezioneconindice{sections/settimana-04/10-lezione}{4}
+\inputlezioneconindice{sections/settimana-04/11-lezione}{6}
+\inputlezioneconindice{sections/settimana-04/12-lezione}{5}
+\inputlezioneconindice{sections/settimana-04/13-lezione}{4}
+\inputlezioneconindice{sections/settimana-05/14-lezione}{5}
+\inputlezioneconindice{sections/settimana-05/15-lezione}{4}
+\inputlezioneconindice{sections/settimana-05/16-lezione}{3}
+\inputlezioneconindice{sections/settimana-05/17-lezione}{6}
+\inputlezioneconindice{sections/settimana-06/18-lezione}{5}
+\inputlezioneconindice{sections/settimana-08/19-lezione}{6}
+\inputlezioneconindice{sections/settimana-08/20-lezione}{6}
+\inputlezioneconindice{sections/settimana-08/21-lezione}{9}
+\inputlezioneconindice{sections/settimana-08/22-lezione}{8}
+\inputlezioneconindice{sections/settimana-08/23-lezione}{7}
+\inputlezioneconindice{sections/settimana-09/24-lezione}{5}
+\inputlezioneconindice{sections/settimana-09/25-lezione}{6}
+\inputlezioneconindice{sections/settimana-09/26-lezione}{7}
+\inputlezioneconindice{sections/settimana-09/27-lezione}{10}
+\inputlezioneconindice{sections/settimana-09/28-lezione}{7}
+\inputlezioneconindice{sections/settimana-10/29-lezione}{6}
 
 \courseappendices
 \input{sections/tutorato}

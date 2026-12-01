@@ -1,0 +1,309 @@
+\chapter[Lezione 24 --- 24 novembre 2026]{Lezione 24: operazioni sulle derivate, differenziale e funzione composta}
+\label{chap:lezione-24}
+
+\section{Operazioni sulle derivate}
+\label{sec:lez24-operazioni-derivate}
+
+Le operazioni tra funzioni introdotte nelle
+\cref{def:lez07-somma,def:lez07-prodotto,def:lez07-quoziente}
+ammettono le seguenti
+regole di derivazione.
+
+\begin{theorem}[Derivata della somma, del prodotto e del rapporto]
+\label{thm:lez24-operazioni-derivate}
+Siano \(f,g\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Se \(f\) e \(g\) sono derivabili in \(x_0\),
+allora \(f+g\) e \(fg\) sono derivabili in \(x_0\)
+e valgono le formule
+\[
+  (f+g)'(x_0)=f'(x_0)+g'(x_0),
+\]
+\[
+  (fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0).
+\]
+Se inoltre \(g(x_0)\ne0\), anche \(f/g\) è
+derivabile in \(x_0\) e
+\[
+  \left(\frac fg\right)'(x_0)
+  =\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}.
+\]
+\end{theorem}
+
+\begin{proof}[Dimostrazione della formula del prodotto]
+Per ogni \(x\in I\setminus\{x_0\}\), si ha
+\[
+\begin{aligned}
+  \frac{(fg)(x)-(fg)(x_0)}{x-x_0}
+  &=\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}\\
+  &=\frac{f(x)g(x)-f(x_0)g(x)
+    +f(x_0)g(x)-f(x_0)g(x_0)}{x-x_0}\\
+  &=g(x)\frac{f(x)-f(x_0)}{x-x_0}
+    +f(x_0)\frac{g(x)-g(x_0)}{x-x_0}.
+\end{aligned}
+\]
+Poiché \(g\) è derivabile in \(x_0\), per il
+\cref{thm:lez22-derivabilita-continuita} è anche
+continua in \(x_0\). Per la \cref{def:lez22-derivabilita} e i
+\cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
+passando al limite si ottiene
+\[
+  (fg)'(x_0)=f'(x_0)g(x_0)+f(x_0)g'(x_0).
+\]
+\end{proof}
+
+Le dimostrazioni delle formule per la somma e il rapporto
+non vengono sviluppate in questa sede.
+
+\begin{example}[Applicazioni delle regole di derivazione]
+\label{ex:lez24-applicazioni-derivate}
+Si ricavano le seguenti formule.
+\begin{enumerate}
+  \item Per ogni \(c\in\R\), se \(f\) è derivabile
+  in \(x_0\), allora
+  \[
+    (cf)'(x_0)=cf'(x_0),
+  \]
+  per la formula del prodotto del
+  \cref{thm:lez24-operazioni-derivate} e il primo punto
+  della \cref{prop:lez22-derivate-fondamentali}.
+
+  \item Per ogni \(a,b\in\R\), se \(f\) e \(g\) sono
+  derivabili in \(x_0\), allora
+  \[
+  (af+bg)'(x_0)=af'(x_0)+bg'(x_0).
+  \]
+  Questa proprietà è detta \emph{linearità della derivazione}.
+
+  \clearpage
+
+  \item Sia \(p\colon\R\longrightarrow\R\) il polinomio
+  \[
+    p(x):=\sum_{k=0}^n a_kx^k,
+    \qquad a_k\in\R,\quad n\in\N.
+  \]
+  Per la linearità della derivazione e il secondo punto
+  della \cref{prop:lez22-derivate-fondamentali}, si ha
+  \[
+    p'(x)=\sum_{k=1}^n ka_kx^{k-1}
+    \qquad\forall x\in\R.
+  \]
+  Il termine con \(k=0\) è costante e ha derivata nulla.
+
+  \item Per ogni \(n\in\N\setminus\{0\}\), si consideri
+  la funzione
+  \[
+    f(x):=x^{-n}=\frac1{x^n},
+    \qquad x\ne0.
+  \]
+  Applicando la formula per la derivata del rapporto del
+  \cref{thm:lez24-operazioni-derivate} e il secondo punto
+  della \cref{prop:lez22-derivate-fondamentali}, si ottiene
+  \[
+  \begin{aligned}
+    f'(x)
+    &=\frac{0\cdot x^n-nx^{n-1}}{(x^n)^2}\\
+    &=-\frac{n}{x^{n+1}}=-nx^{-n-1}.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{example}
+
+\section{Teorema del differenziale}
+\label{sec:lez24-differenziale}
+
+\begin{theorem}[Teorema del differenziale (Lagrange)]
+\label{thm:lez24-differenziale}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Se \(f\) è derivabile in \(x_0\), allora esiste
+una funzione \(\omega\colon I\longrightarrow\R\),
+continua in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
+\begin{equation}
+  \label{eq:lez24-differenziale}
+  f(x)=f(x_0)+f'(x_0)(x-x_0)
+    +\omega(x)(x-x_0)
+  \qquad\forall x\in I.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Si definisca
+\[
+  \omega(x):=
+  \begin{cases}
+    \dfrac{f(x)-f(x_0)}{x-x_0}-f'(x_0), & x\ne x_0,\\[6pt]
+    0, & x=x_0.
+  \end{cases}
+\]
+Per la \cref{def:lez22-derivabilita}, si ha
+\[
+\begin{aligned}
+  \lim_{x\to x_0}\omega(x)
+  &=\lim_{x\to x_0}\left(
+    \frac{f(x)-f(x_0)}{x-x_0}-f'(x_0)\right)\\
+  &=f'(x_0)-f'(x_0)=0=\omega(x_0).
+\end{aligned}
+\]
+Pertanto \(\omega\) è continua in \(x_0\).
+Per \(x\ne x_0\), dalla definizione di \(\omega\) segue
+\[
+  f(x)=f(x_0)+f'(x_0)(x-x_0)
+    +\omega(x)(x-x_0).
+\]
+Per \(x=x_0\), l'\cref{eq:lez24-differenziale} si riduce
+a \(f(x_0)=f(x_0)\). La tesi vale dunque
+per ogni \(x\in I\).
+\end{proof}
+
+La funzione
+\[
+  p(x):=f(x_0)+f'(x_0)(x-x_0)
+\]
+è il polinomio di grado al più uno che descrive
+la retta tangente al grafico di \(f\) in
+\((x_0,f(x_0))\). Per l'\cref{eq:lez24-differenziale}, l'errore
+dell'approssimazione è \(\omega(x)(x-x_0)\) e soddisfa
+\[
+  \lim_{x\to x_0}
+  \frac{f(x)-p(x)}{x-x_0}
+  =\lim_{x\to x_0}\omega(x)=0.
+\]
+
+\begin{theorem}[Conversa del teorema del differenziale]
+\label{thm:lez24-differenziale-conversa}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Se esistono \(a\in\R\) e una funzione
+\(\omega\colon I\longrightarrow\R\), continua in
+\(x_0\) e tale che \(\omega(x_0)=0\), per cui
+\[
+  f(x)=f(x_0)+a(x-x_0)+\omega(x)(x-x_0)
+  \qquad\forall x\in I,
+\]
+allora \(f\) è derivabile in \(x_0\) e
+\[
+  f'(x_0)=a.
+\]
+\end{theorem}
+
+\begin{proof}
+Per ogni \(x\in I\setminus\{x_0\}\),
+si ha
+\[
+\begin{aligned}
+  \frac{f(x)-f(x_0)}{x-x_0}
+  &=\frac{a(x-x_0)+\omega(x)(x-x_0)}{x-x_0}\\
+  &=a+\omega(x).
+\end{aligned}
+\]
+Per la continuità di \(\omega\) in \(x_0\),
+\[
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+  =a+\omega(x_0)=a.
+\]
+Per la \cref{def:lez22-derivabilita},
+\(f\) è derivabile in \(x_0\) e \(f'(x_0)=a\).
+\end{proof}
+
+\section{Derivata della funzione composta}
+\label{sec:lez24-derivata-composta}
+
+\begin{theorem}[Derivata della funzione composta]
+\label{thm:lez24-derivata-composta}
+Siano \(I,J\subseteq\R\) intervalli e siano
+\[
+  f\colon I\longrightarrow\R,
+  \qquad g\colon J\longrightarrow I.
+\]
+Sia \(x_0\) un punto interno a \(J\) e si ponga
+\(t_0:=g(x_0)\), supposto interno a \(I\).
+Se \(g\) è derivabile in \(x_0\) e \(f\) è
+derivabile in \(t_0\), allora \(f\circ g\)
+è derivabile in \(x_0\) e
+\[
+  (f\circ g)'(x_0)
+  =f'(t_0)g'(x_0)
+  =f'(g(x_0))g'(x_0).
+\]
+\end{theorem}
+
+\begin{proof}
+Per il \cref{thm:lez24-differenziale}, esiste una funzione
+\(\omega\colon I\longrightarrow\R\), continua in \(t_0\)
+e tale che \(\omega(t_0)=0\). Applicando l'\cref{eq:lez24-differenziale} in \(t_0\), si ha
+\[
+  f(t)=f(t_0)+f'(t_0)(t-t_0)+\omega(t)(t-t_0)
+  \qquad\forall t\in I.
+\]
+Poiché \(g(x)\in I\) per ogni \(x\in J\), ponendo
+\(t=g(x)\) e ricordando che \(t_0=g(x_0)\), si ottiene
+\[
+  f(g(x))=f(g(x_0))+f'(g(x_0))(g(x)-g(x_0))
+    +\omega(g(x))(g(x)-g(x_0)).
+\]
+Sottraendo \(f(g(x_0))\) da entrambi i membri, segue
+\[
+  f(g(x))-f(g(x_0))
+  =f'(g(x_0))(g(x)-g(x_0))
+    +\omega(g(x))(g(x)-g(x_0)).
+\]
+Pertanto, per \(x\in J\setminus\{x_0\}\),
+\[
+\begin{aligned}
+  \frac{f(g(x))-f(g(x_0))}{x-x_0}
+  &=f'(g(x_0))\frac{g(x)-g(x_0)}{x-x_0}
+  +\omega(g(x))\frac{g(x)-g(x_0)}{x-x_0}.
+\end{aligned}
+\]
+Per il \cref{thm:lez22-derivabilita-continuita},
+\(g\) è continua in \(x_0\), dunque \(g(x)\to t_0\).
+Inoltre, per la \cref{def:lez22-derivabilita},
+\[
+  \lim_{x\to x_0}\frac{g(x)-g(x_0)}{x-x_0}=g'(x_0).
+\]
+Poiché \(\omega\) è continua in \(t_0\), per la
+\cref{prop:lez21-continuita-composta} si ha
+\[
+  \lim_{x\to x_0}\omega(g(x))=\omega(t_0)=0.
+\]
+Per i \cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
+passando al limite nel rapporto incrementale, segue
+\[
+\begin{aligned}
+  \lim_{x\to x_0}
+  \frac{f(g(x))-f(g(x_0))}{x-x_0}
+  &=f'(g(x_0))g'(x_0)+0
+  &=f'(g(x_0))g'(x_0).
+\end{aligned}
+\]
+Per la \cref{def:lez22-derivabilita}, la funzione
+\(f\circ g\) è derivabile in \(x_0\) e vale la formula
+richiesta.
+\end{proof}
+
+\begin{example}[Derivata di una funzione composta]
+\label{ex:lez24-seno-esponenziale}
+Si consideri la funzione
+\[
+  F(x):=\sin\bigl(e^{2x}+2\bigr),
+  \qquad x\in\R.
+\]
+Ponendo
+\[
+  u(x):=2x,
+  \qquad g(t):=e^t+2,
+  \qquad f(s):=\sin s,
+\]
+si ha \(F=f\circ g\circ u\).
+Applicando due volte il
+\cref{thm:lez24-derivata-composta}, si ottiene
+\[
+\begin{aligned}
+  F'(x)
+  &=f'(g(u(x)))\,g'(u(x))\,u'(x)\\
+  &=\cos\bigl(e^{2x}+2\bigr)\,e^{2x}\cdot2\\
+  &=2e^{2x}\cos\bigl(e^{2x}+2\bigr).
+\end{aligned}
+\]
+\end{example}

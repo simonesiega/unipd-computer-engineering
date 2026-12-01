@@ -1,0 +1,13 @@
+\begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
+  \draw[->,draw=unipd-muted] (-3.55,0)--(3.65,0) node[right] {$\R$};
+  \draw[thick,draw=unipd-primary] (-3,0)--(3,0);
+  \draw[very thick,draw=unipd-accent] (-1.35,0)--(1.35,0);
+  \draw[draw=unipd-primary] (-3,-.12)--(-3,.12) (3,-.12)--(3,.12);
+  \draw[draw=unipd-accent,fill=white] (-1.35,0) circle[radius=.055] (1.35,0) circle[radius=.055];
+  \fill[unipd-primary] (0,0) circle[radius=.045];
+  \node[below] at (0,0) {$x_0$};
+  \draw[draw=unipd-primary] (-3,.88)--(-3,1.04)--(3,1.04)--(3,.88);
+  \node[above,text=unipd-primary] at (0,1.04) {$I$};
+  \draw[draw=unipd-accent] (-1.35,.19)--(-1.35,.32)--(1.35,.32)--(1.35,.19);
+  \node[above,text=unipd-accent] at (0,.32) {$U_{x_0}$};
+\end{tikzpicture}

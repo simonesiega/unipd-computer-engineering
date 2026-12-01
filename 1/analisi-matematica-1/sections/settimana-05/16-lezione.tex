@@ -37,7 +37,7 @@ allora
 \end{theorem}
 
 \begin{proof}
-Si consideri anzitutto il caso \(\ell\in\R\).
+\emph{Caso \(\ell\in\R\).}
 Sia \(\varepsilon>0\). Per la \cref{def:lez08-limite},
 esiste un intorno \(U_{x_0}\) di \(x_0\) tale che
 \[
@@ -76,7 +76,7 @@ Per la \cref{def:lez08-limite}, si conclude
 
 \emph{Seconda condizione.}
 Se \(x_0\in A\) e \(f(x_0)=\ell\), la disuguaglianza
-precedente vale anche per \(x=x_0\). Pertanto
+\(|f(x)-\ell|<\varepsilon\) vale anche per \(x=x_0\). Pertanto
 \[
   |f(x)-\ell|<\varepsilon
   \qquad\forall x\in U_{x_0}\cap A.
@@ -92,7 +92,8 @@ e quindi
   \lim_{t\to t_0}f(\varphi(t))=\ell.
 \]
 
-Si consideri il caso \(\ell=+\infty\). In questo caso
+\emph{Caso \(\ell=+\infty\).}
+In questo caso
 la seconda condizione è esclusa, poiché richiede
 \(\ell\in\R\); deve quindi valere la prima.
 Sia \(K\in\R\). Per la \cref{def:lez08-limite},
@@ -119,8 +120,9 @@ da cui
   \lim_{t\to t_0}f(\varphi(t))=+\infty.
 \]
 
-Infine, per \(\ell=-\infty\), vale necessariamente
-la prima condizione. Fissato \(K\in\R\), esiste
+\emph{Caso \(\ell=-\infty\).}
+Vale necessariamente la prima condizione. Sia \(K\in\R\).
+Per la \cref{def:lez08-limite}, esiste
 un intorno \(U_{x_0}\) tale che
 \[
   f(x)<K
@@ -142,6 +144,9 @@ e quindi
   \lim_{t\to t_0}f(\varphi(t))=-\infty.
 \]
 \end{proof}
+
+La seconda condizione corrisponde alla continuità di
+\(f\) in \(x_0\), introdotta nella \cref{def:lez21-continuita}.
 
 \begin{example}[Importanza delle ipotesi del teorema]
 \label{ex:lez16-sostituzione-ipotesi}

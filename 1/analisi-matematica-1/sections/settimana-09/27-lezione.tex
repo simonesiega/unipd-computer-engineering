@@ -1,0 +1,577 @@
+\chapter[Lezione 27 --- 27 novembre 2026]{Lezione 27: sostituzione degli infinitesimi e algebra degli o piccoli}
+\label{chap:lezione-27}
+
+\section{Sostituzione degli infinitesimi di ordine superiore}
+\label{sec:lez27-sostituzione-infinitesimi}
+
+Il confronto tra infinitesimi introdotto nella
+\cref{def:lez26-confronto-infinitesimi} permette di
+semplificare il calcolo dei limiti di rapporti tra somme
+di infinitesimi.
+
+\begin{theorem}[Sostituzione degli infinitesimi di ordine superiore]
+\label{thm:lez27-sostituzione-infinitesimi}
+Siano \(f,g\colon A\longrightarrow\R\), con
+\(A\subseteq\R\) non vuoto, infinitesime per \(x\to x_0\),
+dove \(x_0\in\overline{\R}\) è un punto di accumulazione
+per \(A\). Siano inoltre \(f_1,g_1\colon A\longrightarrow\R\)
+tali che
+\[
+  f_1(x)=o(f(x)),\qquad g_1(x)=o(g(x))
+  \qquad\text{per }x\to x_0.
+\]
+Si supponga che esista un intorno \(U_{x_0}\) di
+\(x_0\) tale che
+\[
+  f(x)\ne0,\qquad g(x)\ne0
+  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+\]
+Allora
+\[
+  \exists\lim_{x\to x_0}\frac{f(x)+f_1(x)}{g(x)+g_1(x)}
+  \quad\Longleftrightarrow\quad
+  \exists\lim_{x\to x_0}\frac{f(x)}{g(x)}.
+\]
+In tal caso i due limiti sono uguali in \(\overline{\R}\).
+\end{theorem}
+
+\begin{proof}
+Per l'\cref{eq:lez26-caratterizzazione-o-piccolo},
+\[
+  \lim_{x\to x_0}\frac{f_1(x)}{f(x)}=0,
+  \qquad
+  \lim_{x\to x_0}\frac{g_1(x)}{g(x)}=0.
+\]
+Per il \cref{thm:lez14-limite-somma}, entrambi i termini
+\(1+f_1(x)/f(x)\) e \(1+g_1(x)/g(x)\) tendono a \(1\).
+Per il \cref{thm:lez11-permanenza-segno}, tali termini
+sono positivi
+in un opportuno intorno bucato di \(x_0\) relativamente
+ad \(A\). In particolare, in tale intorno si ha
+\(g(x)+g_1(x)\ne0\).
+Posto
+\[
+  h(x):=\frac{1+\dfrac{f_1(x)}{f(x)}}
+             {1+\dfrac{g_1(x)}{g(x)}},
+\]
+per il \cref{thm:lez14-limite-rapporto} si ha
+\(\lim_{x\to x_0}h(x)=1\). Inoltre,
+\begin{equation}
+\label{eq:lez27-sostituzione-infinitesimi}
+  \frac{f(x)+f_1(x)}{g(x)+g_1(x)}
+  =\frac{f(x)\left(1+\dfrac{f_1(x)}{f(x)}\right)}
+        {g(x)\left(1+\dfrac{g_1(x)}{g(x)}\right)}
+  =\frac{f(x)}{g(x)}\,h(x).
+\end{equation}
+
+\emph{Prima implicazione \((\Rightarrow)\).}
+Si supponga che
+\[
+  \lim_{x\to x_0}\frac{f(x)+f_1(x)}{g(x)+g_1(x)}
+  =\ell\in\overline{\R}.
+\]
+Dall'\cref{eq:lez27-sostituzione-infinitesimi}
+e dal \cref{thm:lez14-limite-rapporto} segue che
+\[
+  \frac{f(x)}{g(x)}
+  =\frac{1}{h(x)}\,\frac{f(x)+f_1(x)}{g(x)+g_1(x)},
+  \qquad \lim_{x\to x_0}\frac{1}{h(x)}=1.
+\]
+Per il \cref{thm:lez14-limite-prodotto}, si ottiene
+\[
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}=\ell.
+\]
+
+\emph{Seconda implicazione \((\Leftarrow)\).}
+Si supponga che
+\[
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}=\ell\in\overline{\R}.
+\]
+Dall'\cref{eq:lez27-sostituzione-infinitesimi} e dal
+\cref{thm:lez14-limite-prodotto} segue che
+\[
+  \lim_{x\to x_0}\frac{f(x)+f_1(x)}{g(x)+g_1(x)}=\ell.
+\]
+\end{proof}
+
+Le ipotesi ammettono anche il caso in cui uno dei due
+termini di ordine superiore sia identicamente nullo, per
+la \cref{def:lez26-o-piccolo}.
+
+\begin{example}[Applicazioni della sostituzione degli infinitesimi]
+\label{ex:lez27-sostituzione-infinitesimi}
+\begin{enumerate}
+  \item Si consideri il limite
+  \[
+    \lim_{x\to0}\frac{1-\cos x+\sin x}{x^2+\sin x}.
+  \]
+  Per l'\cref{ex:lez26-ordine-infinitesimo}, \(1-\cos x\)
+  ha ordine di infinitesimo \(2\) e \(\sin x\) ha ordine
+  \(1\). Anche \(x^2\) ha ordine \(2\), per la
+  \cref{def:lez26-ordine-infinitesimo}. In particolare,
+  \[
+    \lim_{x\to0}\frac{1-\cos x}{\sin x}=0,
+    \qquad
+    \lim_{x\to0}\frac{x^2}{\sin x}=0.
+  \]
+  Poiché \(\sin x\ne0\) per \(0<|x|<\pi\), si applica
+  il \cref{thm:lez27-sostituzione-infinitesimi} ponendo
+  \[
+    f(x)=g(x)=\sin x,\qquad
+    f_1(x)=1-\cos x,\qquad g_1(x)=x^2.
+  \]
+  Pertanto
+  \[
+    \lim_{x\to0}\frac{1-\cos x+\sin x}{x^2+\sin x}
+    =\lim_{x\to0}\frac{\sin x}{\sin x}=1.
+  \]
+
+  \item Si consideri il limite
+  \[
+    \lim_{x\to0}\frac{1-\cos x+\sin x}{x^3+\log(1+x)}.
+  \]
+  Dal punto precedente si ha \(1-\cos x=o(\sin x)\).
+  Per l'\cref{ex:lez26-o-piccolo-limiti-notevoli},
+  \(\log(1+x)\sim x\) per \(x\to0\). Si ha dunque
+  \[
+    \lim_{x\to0}\frac{x^3}{\log(1+x)}
+    =\lim_{x\to0}\frac{x}{\log(1+x)}\,x^2=0.
+  \]
+  Poiché \(\sin x\) e \(\log(1+x)\) non si annullano
+  in un opportuno intorno bucato di zero, per il
+  \cref{thm:lez27-sostituzione-infinitesimi} si ottiene
+  \[
+  \begin{aligned}
+    \lim_{x\to0}\frac{1-\cos x+\sin x}{x^3+\log(1+x)}
+    &=\lim_{x\to0}\frac{\sin x}{\log(1+x)}\\
+    &=\lim_{x\to0}\frac{\sin x}{x}
+      \frac{x}{\log(1+x)}=1.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{example}
+
+\clearpage
+
+\section{Operazioni con infinitesimi di ordine assegnato}
+\label{sec:lez27-operazioni-ordine-infinitesimi}
+
+I risultati sul prodotto e sulla somma di infinitesimi
+(\cref{thm:lez26-prodotto-infinitesimi,thm:lez26-somma-infinitesimi})
+si precisano quando è noto l'ordine dei singoli infinitesimi.
+
+\begin{proposition}[Ordine del prodotto e della somma di infinitesimi]
+\label{prop:lez27-ordine-prodotto-somma}
+Siano \(f,g\colon A\longrightarrow\R\), con
+\(A\subseteq\R\) non vuoto, infinitesime di ordine
+rispettivamente \(\alpha,\beta>0\) per \(x\to x_0\), dove
+\(x_0\in\overline{\R}\) è un punto di accumulazione
+per \(A\). Allora:
+\begin{enumerate}
+  \item \(fg\) è un infinitesimo di ordine \(\alpha+\beta\);
+  \item se \(\alpha<\beta\), \(f+g\) è un infinitesimo di
+  ordine \(\alpha\);
+  \item se \(\alpha=\beta\), il rapporto
+  \( |(f+g)(x)|/P_\alpha(x;x_0)\) è localmente limitato.
+  Se il suo limite esiste, la somma ha ordine \(\alpha\)
+  quando tale limite è positivo, mentre
+  \((f+g)(x)=o(P_\alpha(x;x_0))\) quando è nullo.
+  Non è garantita l'esistenza di un ordine di infinitesimo
+  per la somma.
+\end{enumerate}
+Nel terzo punto, se la somma è identicamente nulla,
+si ha comunque \((f+g)(x)=o(P_\alpha(x;x_0))\).
+\end{proposition}
+
+\begin{proof}
+\emph{Primo punto.}
+Per la \cref{def:lez26-infinitesimo-fondamentale}, si ha
+\[
+  P_\alpha(x;x_0)P_\beta(x;x_0)
+  =P_{\alpha+\beta}(x;x_0).
+\]
+Infatti, se \(x_0\in\R\),
+\[
+  |x-x_0|^\alpha|x-x_0|^\beta=|x-x_0|^{\alpha+\beta},
+\]
+mentre, se \(x_0\in\{-\infty,+\infty\}\),
+\[
+  \frac{1}{|x|^\alpha}\,\frac{1}{|x|^\beta}
+  =\frac{1}{|x|^{\alpha+\beta}}.
+\]
+Per la \cref{def:lez26-ordine-infinitesimo},
+\[
+  \lim_{x\to x_0}\frac{|f(x)|}{P_\alpha(x;x_0)}=\ell_1,
+  \qquad
+  \lim_{x\to x_0}\frac{|g(x)|}{P_\beta(x;x_0)}=\ell_2,
+  \qquad \ell_1,\ell_2>0.
+\]
+Pertanto, per il \cref{thm:lez14-limite-prodotto},
+\[
+\begin{aligned}
+  \lim_{x\to x_0}\frac{|f(x)g(x)|}{P_{\alpha+\beta}(x;x_0)}
+  &=\lim_{x\to x_0}\frac{|f(x)|}{P_\alpha(x;x_0)}
+    \frac{|g(x)|}{P_\beta(x;x_0)}\\
+  &=\ell_1\ell_2\in(0,+\infty).
+\end{aligned}
+\]
+Poiché \(\ell_1\ell_2>0\) e \(P_{\alpha+\beta}(x;x_0)\to0\),
+il prodotto \(fg\) è infinitesimo e non si annulla in un
+opportuno intorno bucato di \(x_0\). Per la
+\cref{def:lez26-ordine-infinitesimo}, il suo ordine è quindi
+\(\alpha+\beta\).
+\end{proof}
+
+Le dimostrazioni dei restanti punti non vengono sviluppate
+in questa sede.
+
+Nel caso \(\alpha=\beta\), se esistono i limiti
+\[
+  \lim_{x\to x_0}\frac{f(x)}{P_\alpha(x;x_0)}=c_1,
+  \qquad
+  \lim_{x\to x_0}\frac{g(x)}{P_\alpha(x;x_0)}=c_2,
+\]
+la somma ha ordine \(\alpha\) se \(c_1+c_2\ne0\), mentre
+\((f+g)(x)=o(P_\alpha(x;x_0))\) se \(c_1+c_2=0\).
+La sola uguaglianza degli ordini non implica dunque
+l'annullamento dei termini principali, che si verifica
+invece nell'\cref{ex:lez26-differenza-infinitesimi}.
+
+\begin{example}[Infinitesimo senza ordine e calcolo di un limite]
+\label{ex:lez27-ordine-x-log-x}
+Siano
+\[
+  f(x):=x^{1/2}+x\log x,
+  \qquad g(x):=-x^{1/2},
+  \qquad x>0.
+\]
+Si determini, se esiste, l'ordine di infinitesimo di
+\(x\log x\) per \(x\to0^+\) e si calcoli il limite
+\[
+  \lim_{x\to0^+}\frac{f(x)}{g(x)}
+  =\lim_{x\to0^+}\frac{x^{1/2}+x\log x}{-x^{1/2}}.
+\]
+
+Per la \cref{prop:lez23-logaritmo-potenza}, con
+\(\varepsilon=1\), la funzione \(x\log x\) è un
+infinitesimo per \(x\to0^+\).
+Per determinarne l'ordine di infinitesimo, si distinguono
+tre casi. Per ogni \(\alpha\in(0,1)\), il rapporto
+\((-\log x)/x^{\alpha-1}\) è della forma \(+\infty/+\infty\)
+e la derivata del denominatore non si annulla per \(x>0\).
+Pertanto
+\[
+\begin{aligned}
+  \lim_{x\to0^+}\left|\frac{x\log x}{x^\alpha}\right|
+  &=\lim_{x\to0^+}x^{1-\alpha}|\log x|
+  =\lim_{x\to0^+}\frac{-\log x}{x^{\alpha-1}}\\
+  &\overset{\cref{thm:lez23-hopital-infinito-estremo}}{=}
+    \lim_{x\to0^+}\frac{-1/x}{(\alpha-1)x^{\alpha-2}}
+    =\lim_{x\to0^+}\frac{x^{1-\alpha}}{1-\alpha}=0.
+\end{aligned}
+\]
+Per \(\alpha=1\), si ha invece
+\[
+  \lim_{x\to0^+}\left|\frac{x\log x}{x}\right|
+  =\lim_{x\to0^+}|\log x|=+\infty.
+\]
+Infine, per ogni \(\alpha>1\), dal
+\cref{thm:lez14-limite-prodotto} segue che
+\[
+  \lim_{x\to0^+}\left|\frac{x\log x}{x^\alpha}\right|
+  =\lim_{x\to0^+}|\log x|\,x^{1-\alpha}=+\infty.
+\]
+Si ottiene quindi
+\[
+  \lim_{x\to0^+}\frac{|x\log x|}{x^\alpha}
+  =\begin{cases}
+    0, & 0<\alpha<1,\\
+    +\infty, & \alpha\ge1.
+  \end{cases}
+\]
+Per la \cref{def:lez26-ordine-infinitesimo}, \(x\log x\)
+non ha ordine di infinitesimo: è di ordine superiore a
+\(x^\alpha\) per ogni \(\alpha\in(0,1)\) e di ordine
+inferiore a \(x\) per \(x\to0^+\), come illustrato
+nella \cref{fig:lez27-confronto-x-log-x}. In particolare,
+per \(\alpha=1/2\), dal secondo punto della
+\cref{prop:lez13-proprieta-limiti} e dall'\cref{eq:lez26-caratterizzazione-o-piccolo} segue
+\[
+  \lim_{x\to0^+}\frac{x\log x}{x^{1/2}}=0
+  \quad\Longrightarrow\quad
+  x\log x=o(x^{1/2})\qquad\text{per }x\to0^+.
+\]
+Applicando il \cref{thm:lez27-sostituzione-infinitesimi}
+con \(g_1(x)=0\), si ottiene
+\[
+  \lim_{x\to0^+}\frac{x^{1/2}+x\log x}{-x^{1/2}}
+  =\lim_{x\to0^+}\frac{x^{1/2}}{-x^{1/2}}=-1.
+\]
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.40\textwidth}
+    \small
+    Per ogni \(\varepsilon\in(0,1)\), in un opportuno
+    intorno destro di zero si ha
+    \[
+      x<|x\log x|<x^{1-\varepsilon}.
+    \]
+    La figura rappresenta schematicamente tale confronto.
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.54\textwidth}
+    \centering
+    \input{assets/grafici/limiti/confronto/confronto-x-log-x}
+    \caption{Rappresentazione schematica del confronto tra gli
+    infinitesimi \(x\), \(|x\log x|\) e \(x^{1-\varepsilon}\)
+    per \(x\to0^+\).}
+    \label{fig:lez27-confronto-x-log-x}
+  \end{minipage}
+\end{figure}
+
+\section{Algebra degli o piccoli}
+\label{sec:lez27-algebra-o-piccoli}
+
+Dalla \cref{def:lez26-o-piccolo} si ricavano le seguenti
+regole di calcolo. Le uguaglianze tra o piccoli si
+intendono come regole di sostituzione da sinistra verso
+destra. Quando vale anche la sostituzione inversa, esse
+esprimono un'uguaglianza tra le corrispondenti classi di
+funzioni, intesa in senso locale, ossia a meno dei valori
+assunti al di fuori di un intorno bucato di \(x_0\).
+
+\begin{proposition}[Algebra degli o piccoli]
+\label{prop:lez27-algebra-o-piccoli}
+Siano \(f,g,h\colon A\longrightarrow\R\), con
+\(A\subseteq\R\) non vuoto, e sia
+\(x_0\in\overline{\R}\) un punto di accumulazione per
+\(A\). Si supponga che \(f,g\) non si annullino in
+un intorno bucato di \(x_0\) relativamente ad \(A\).
+Per \(x\to x_0\) valgono le seguenti proprietà:
+\begin{enumerate}
+  \item Per ogni \(c\in\R\setminus\{0\}\),
+  \[
+    c\,o(f(x))=o(cf(x))=o(f(x)).
+  \]
+  \item Se \(g\) è localmente limitata in \(x_0\), allora
+  \[
+    o(g(x)f(x))=o(f(x)).
+  \]
+\end{enumerate}
+Se inoltre \(x_0\in\R\) e \(a,b>0\), si ha:
+\begin{enumerate}[resume]
+  \item
+  \[
+    o(|x-x_0|^a)\pm o(|x-x_0|^b)
+    =o(|x-x_0|^{\min\{a,b\}}).
+  \]
+  \item
+  \[
+    o(|x-x_0|^a)\,o(|x-x_0|^b)=o(|x-x_0|^{a+b}).
+  \]
+  \item
+  \[
+    |x-x_0|^a\,o(|x-x_0|^b)=o(|x-x_0|^{a+b}).
+  \]
+  \item
+  \[
+    \left|o(|x-x_0|^a)\right|^b
+    =o(|x-x_0|^{ab}).
+  \]
+  \item
+  \[
+    o\bigl(o(|x-x_0|^a)\bigr)=o(|x-x_0|^a).
+  \]
+  \item Se \(h(x)=o(|x-x_0|^a)\), allora
+  \[
+    h(x)=o(|x-x_0|^b)\qquad\forall b\in[0,a).
+  \]
+\end{enumerate}
+Per ogni punto di accumulazione \(x_0\in\overline{\R}\)
+di \(A\), vale inoltre:
+\begin{enumerate}[resume]
+  \item
+  \[
+    h(x)=o(1)\text{ per }x\to x_0
+    \quad\Longleftrightarrow\quad
+    \lim_{x\to x_0}h(x)=0.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Nel secondo e nel sesto punto non è in generale garantita
+la sostituzione inversa.
+
+\begin{proof}
+Si utilizza la caratterizzazione dell'o piccolo mediante
+rapporti dell'\cref{eq:lez26-caratterizzazione-o-piccolo}
+quando il denominatore non si annulla in un intorno bucato
+relativo ad \(A\).
+
+\emph{Primo punto.}
+Siano \(c\ne0\) e \(u\colon A\longrightarrow\R\) arbitraria.
+
+\emph{Prima uguaglianza: \(c\,o(f(x))=o(cf(x))\).}
+Poiché \(cu(x)/(cf(x))=u(x)/f(x)\), per
+l'\cref{eq:lez26-caratterizzazione-o-piccolo} si ha
+\[
+  cu(x)=o(cf(x))
+  \quad\Longleftrightarrow\quad u(x)=o(f(x)).
+\]
+Poiché ogni funzione \(v\colon A\longrightarrow\R\) si può
+scrivere come \(v=cu\), con \(u=v/c\), segue l'uguaglianza.
+
+\emph{Seconda uguaglianza: \(o(cf(x))=o(f(x))\).}
+Poiché \(u(x)/f(x)=c\,u(x)/(cf(x))\) e \(c\ne0\), per il
+\cref{thm:lez14-limite-prodotto} si ha
+\[
+  \lim_{x\to x_0}\frac{u(x)}{f(x)}=0
+  \quad\Longleftrightarrow\quad
+  \lim_{x\to x_0}\frac{u(x)}{cf(x)}=0.
+\]
+Per l'\cref{eq:lez26-caratterizzazione-o-piccolo}, ne segue
+\(u(x)=o(f(x))\) se e solo se \(u(x)=o(cf(x))\).
+
+\emph{Secondo punto.}
+Poiché \(g\) è localmente limitata in \(x_0\), esistono
+un intorno \(V_{x_0}\) di \(x_0\) e \(M>0\) tali che
+\[
+  |g(x)|\le M
+  \qquad\forall x\in(V_{x_0}\cap A)\setminus\{x_0\}.
+\]
+Sia \(f_1(x)=o(g(x)f(x))\). In un opportuno intorno
+bucato di \(x_0\), si ha
+\[
+  0\le\left|\frac{f_1(x)}{f(x)}\right|
+  =\left|\frac{f_1(x)}{g(x)f(x)}\,g(x)\right|
+  \le M\left|\frac{f_1(x)}{g(x)f(x)}\right|.
+\]
+Per il \cref{thm:lez12-tre-funzioni} e il secondo punto
+della \cref{prop:lez13-proprieta-limiti},
+\[
+  \lim_{x\to x_0}\frac{f_1(x)}{f(x)}=0.
+\]
+Pertanto \(f_1(x)=o(f(x))\).
+
+\emph{Terzo punto.}
+Siano \(f_1(x)=o(|x-x_0|^a)\) e
+\(g_1(x)=o(|x-x_0|^b)\). Posto \(q:=\min\{a,b\}\),
+per la disuguaglianza triangolare si ha
+\[
+\begin{aligned}
+  0\le\frac{|f_1(x)\pm g_1(x)|}{|x-x_0|^q}
+  &\le\frac{|f_1(x)|}{|x-x_0|^q}
+      +\frac{|g_1(x)|}{|x-x_0|^q}\\
+  &=\frac{|f_1(x)|}{|x-x_0|^a}|x-x_0|^{a-q}
+    +\frac{|g_1(x)|}{|x-x_0|^b}|x-x_0|^{b-q}.
+\end{aligned}
+\]
+Poiché \(a-q\ge0\) e \(b-q\ge0\), entrambi i termini
+convergono a zero per il \cref{thm:lez14-limite-prodotto}.
+Per i \cref{thm:lez14-limite-somma,thm:lez12-tre-funzioni}
+e il secondo punto della \cref{prop:lez13-proprieta-limiti},
+\[
+  f_1(x)\pm g_1(x)=o(|x-x_0|^q).
+\]
+Viceversa, se \(u(x)=o(|x-x_0|^q)\), si scelga
+\(f_1=u\), \(g_1=0\) quando \(q=a\), oppure \(f_1=0\),
+\(g_1=\pm u\) quando \(q=b\). In entrambi i casi si ha
+\(f_1(x)\pm g_1(x)=u(x)\).
+
+\emph{Quarto punto.}
+Con \(f_1\) e \(g_1\) come nel punto precedente, per il
+\cref{thm:lez14-limite-prodotto},
+\[
+  \frac{|f_1(x)g_1(x)|}{|x-x_0|^{a+b}}
+  =\frac{|f_1(x)|}{|x-x_0|^a}
+   \frac{|g_1(x)|}{|x-x_0|^b}
+  \longrightarrow0\qquad\text{per }x\to x_0.
+\]
+Pertanto \(f_1(x)g_1(x)=o(|x-x_0|^{a+b})\).
+Viceversa, ogni funzione della forma
+\(\omega(x)|x-x_0|^{a+b}\), con \(\omega(x)\to0\),
+si ottiene come prodotto di
+\(\sqrt{|\omega(x)|}|x-x_0|^a\) e
+\(\operatorname{sgn}(\omega(x))\sqrt{|\omega(x)|}|x-x_0|^b\),
+dove \(\operatorname{sgn}\) è la funzione segno, definita da
+\[
+  \operatorname{sgn}(t):=
+  \begin{cases}
+    -1, & t<0,\\
+    0,  & t=0,\\
+    1,  & t>0.
+  \end{cases}
+\]
+Poiché \(\operatorname{sgn}(t)|t|=t\) per ogni \(t\in\R\),
+il prodotto coincide con la funzione assegnata; entrambi
+i fattori sono o piccoli delle rispettive potenze.
+
+\emph{Quinto punto.}
+Con \(g_1\) come nel terzo punto,
+\[
+  \frac{|x-x_0|^a|g_1(x)|}{|x-x_0|^{a+b}}
+  =\frac{|g_1(x)|}{|x-x_0|^b}
+  \longrightarrow0\qquad\text{per }x\to x_0.
+\]
+Pertanto \(|x-x_0|^a g_1(x)=o(|x-x_0|^{a+b})\).
+Viceversa, se \(u(x)=o(|x-x_0|^{a+b})\), si ponga
+\(g_1(x):=u(x)/|x-x_0|^a\) per \(x\ne x_0\), assegnando
+arbitrariamente il valore in \(x_0\), se \(x_0\in A\).
+Si ha allora \(g_1(x)=o(|x-x_0|^b)\) e, per \(x\ne x_0\),
+\(u(x)=|x-x_0|^a g_1(x)\).
+
+\emph{Sesto punto.}
+Con \(f_1\) come nel terzo punto, per la continuità
+della funzione potenza di esponente \(b>0\) in zero,
+\[
+  \frac{|f_1(x)|^b}{|x-x_0|^{ab}}
+  =\left(\frac{|f_1(x)|}{|x-x_0|^a}\right)^b
+  \longrightarrow0\qquad\text{per }x\to x_0.
+\]
+Pertanto \(|f_1(x)|^b=o(|x-x_0|^{ab})\).
+
+\emph{Settimo punto.}
+Sia \(f_1(x)=o(|x-x_0|^a)\) e sia
+\(g_2(x)=o(f_1(x))\). Per la \cref{def:lez26-o-piccolo},
+in un opportuno intorno bucato di \(x_0\) si ha
+\(g_2(x)=\omega(x)f_1(x)\), con \(\omega(x)\to0\).
+Pertanto, per il \cref{thm:lez14-limite-prodotto},
+\[
+  \frac{g_2(x)}{|x-x_0|^a}
+  =\omega(x)\frac{f_1(x)}{|x-x_0|^a}
+  \longrightarrow0\qquad\text{per }x\to x_0.
+\]
+Se \(f_1\) non si annulla in tale intorno, il primo
+fattore si può anche scrivere come \(g_2(x)/f_1(x)\).
+In ogni caso \(g_2(x)=o(|x-x_0|^a)\).
+Viceversa, se \(u(x)=\omega(x)|x-x_0|^a\), con
+\(\omega(x)\to0\), si utilizzi la funzione segno
+introdotta nel quarto punto e si ponga
+\[
+  f_1(x):=\sqrt{|\omega(x)|}|x-x_0|^a.
+\]
+Allora \(f_1(x)=o(|x-x_0|^a)\) e
+\(u(x)=\operatorname{sgn}(\omega(x))\sqrt{|\omega(x)|}f_1(x)\),
+da cui \(u(x)=o(f_1(x))\).
+
+\emph{Ottavo punto.}
+Per ogni \(b\in[0,a)\), poiché \(a-b>0\), si ha
+\[
+  \frac{|h(x)|}{|x-x_0|^b}
+  =\frac{|h(x)|}{|x-x_0|^a}\,|x-x_0|^{a-b}
+  \longrightarrow0\qquad\text{per }x\to x_0.
+\]
+Pertanto \(h(x)=o(|x-x_0|^b)\). In particolare, per
+\(b=0\) si ottiene \(h(x)=o(1)\).
+
+\emph{Nono punto.}
+Per l'\cref{eq:lez26-caratterizzazione-o-piccolo}, si ha
+\[
+  h(x)=o(1)\text{ per }x\to x_0
+  \quad\Longleftrightarrow\quad
+  \lim_{x\to x_0}\frac{h(x)}{1}
+  =\lim_{x\to x_0}h(x)=0.
+\]
+\end{proof}

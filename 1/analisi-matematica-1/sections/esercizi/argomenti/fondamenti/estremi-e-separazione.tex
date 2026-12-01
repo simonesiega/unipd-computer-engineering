@@ -27,7 +27,7 @@ Sia
 Determinare $\sup A$, $\inf A$, massimo e minimo.
 Giustificare l'assenza di un eventuale estremo mediante
 la caratterizzazione con $\varepsilon$.
-\rimandoteoria{thm:caratterizzazione-sup,def:massimo-minimo}
+\rimandoteoria{thm:caratterizzazione-sup,def:massimo-minimo,thm:proprieta-archimedea}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Per ogni $n\ge1$ si ha
@@ -52,7 +52,7 @@ $\sup A=1$. Poiché $1\notin A$, il massimo non esiste.
 Siano $A=(-2,1)$ e $B=[1,5]$. Verificare che sono separati,
 determinare tutti i loro elementi separatori e calcolare
 $\sup A$ e $\inf B$.
-\rimandoteoria{sec:lez06-insiemi-separati}
+\rimandoteoria{ass:assioma-separazione,sec:lez06-insiemi-separati}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Per ogni $a\in A$ e $b\in B$ si ha $a<1\le b$,
@@ -77,7 +77,7 @@ Sia
 \]
 Determinare l'immagine $A$, i suoi estremi superiore e inferiore
 ed eventualmente massimo e minimo. Non utilizzare derivate.
-\rimandoteoria{def:lez06-immagine,def:massimo-minimo}
+\rimandoteoria{def:lez06-immagine,def:massimo-minimo,def:estremo-superiore,def:estremo-inferiore}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Per ogni $x\in\R$, poiché $1+x^2>0$, si ha
@@ -107,7 +107,7 @@ Si consideri
 Determinare $\sup A$, $\inf A$, massimo e minimo,
 distinguendo gli indici pari da quelli dispari.
 Dimostrare rigorosamente quali valori siano raggiunti.
-\rimandoteoria{thm:caratterizzazione-sup,thm:caratterizzazione-inf}
+\rimandoteoria{thm:caratterizzazione-sup,thm:caratterizzazione-inf,thm:proprieta-archimedea,def:massimo-minimo}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Per $n$ pari, con $n\ge2$, si ha
@@ -173,25 +173,60 @@ e si supponga $A\cap B\ne\varnothing$. Dimostrare che
   \sup(A\cap B)\le\min\{\sup A,\sup B\}.
 \]
 Costruire un esempio in cui la disuguaglianza è stretta.
-\rimandoteoria{def:estremo-superiore}
+\rimandoteoria{def:estremo-superiore,ex:estremi-inclusione}
 \end{exercise}
 \begin{proof}[Soluzione dell'esercizio]
 Poiché $A\cap B\subseteq A$ e $A\cap B\subseteq B$,
-per ogni $x\in A\cap B$ si ha
+per l'\cref{ex:estremi-inclusione} si ha
 \[
-  x\le\sup A,\qquad x\le\sup B,
+  \sup(A\cap B)\le\sup A,\qquad
+  \sup(A\cap B)\le\sup B,
 \]
-e quindi $x\le\min\{\sup A,\sup B\}$. Pertanto
-\[
-  \sup(A\cap B)\le\min\{\sup A,\sup B\}.
-\]
-
-Per esempio, scegliendo
+da cui $\sup(A\cap B)\le\min\{\sup A,\sup B\}$.
+Per esempio, per
 \[
   A=[0,2]\cup\{5\},\qquad B=[0,2]\cup\{4\},
 \]
 si ha $A\cap B=[0,2]$ e dunque
 \[
   \sup(A\cap B)=2<4=\min\{\sup A,\sup B\}.
+\]
+\end{proof}
+
+
+\begin{exercise}[Estremi di una famiglia alterna con estremi raggiunti]
+\label{ex:fondamenti-estremi-famiglia-alterna-raggiunti}
+\difficoltaesercizio{1}
+Sia
+\[
+  A=\left\{(-1)^n\left(1+\frac2n\right):
+    n\in\N,\ n\ge1\right\}.
+\]
+Determinare $\sup A$, $\inf A$ ed eventuali massimo e minimo,
+giustificando i risultati mediante le caratterizzazioni degli
+estremi. Distinguere gli indici pari da quelli dispari.
+\rimandoteoria{thm:caratterizzazione-sup,thm:caratterizzazione-inf,def:massimo-minimo}
+\end{exercise}
+\begin{proof}[Soluzione dell'esercizio]
+\emph{Indici pari.} Per $n\ge2$ pari,
+\[
+  1<1+\frac2n\le2,
+\]
+con uguaglianza a destra per $n=2$.
+
+\emph{Indici dispari.} Per $n\ge1$ dispari,
+\[
+  -3\le-1-\frac2n<-1,
+\]
+con uguaglianza a sinistra per $n=1$.
+
+Pertanto $-3$ è un minorante e $2$ un maggiorante di $A$.
+Poiché $-3,2\in A$, per ogni $\varepsilon>0$ si ha
+\[
+  2-\varepsilon<2,\qquad -3<-3+\varepsilon.
+\]
+Per le caratterizzazioni degli estremi e l'appartenenza ad $A$,
+\[
+  \sup A=\max A=2,\qquad \inf A=\min A=-3.
 \]
 \end{proof}

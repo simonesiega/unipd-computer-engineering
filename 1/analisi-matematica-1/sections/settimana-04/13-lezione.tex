@@ -23,14 +23,14 @@ Il dominio della funzione è \(A=\R\). Per ogni \(\delta>0\), il punto
 \[
   0<|a|=\frac{\delta}{2}<\delta.
 \]
-Pertanto \(0\) è punto di accumulazione per \(A\).
+Per la \cref{def:lez07-accumulazione}, \(0\) è quindi punto di accumulazione per \(A\).
 
 Si supponga, per assurdo, che
 \[
   \lim_{x\to0}f(x)=\ell\in\R.
 \]
-Per la \cref{def:lez08-limite}, scegliendo
-\(\varepsilon=1/2\), esiste \(\delta>0\) tale che
+Applicando l'\cref{eq:lez08-limite-finito} con
+\(\varepsilon=1/2\), si ottiene un \(\delta>0\) tale che
 \[
   |f(x)-\ell|<\frac12
   \qquad\forall x\in\R:\ 0<|x|<\delta.
@@ -52,10 +52,14 @@ una contraddizione.
 
 Si escludono anche \(+\infty\) e \(-\infty\) come possibili limiti.
 Infatti, poiché \(-1\le f(x)\le1\) per ogni \(x\in\R\),
-la \cref{def:lez08-limite} non è soddisfatta scegliendo
-rispettivamente le soglie \(K=2\) e \(K=-2\).
+non possono valere le disuguaglianze \(f(x)>2\) e \(f(x)<-2\)
+in alcun punto del dominio. Poiché \(0\) è punto di accumulazione
+per \(\R\), la \cref{def:lez08-limite} non è soddisfatta
+per le soglie \(K=2\) e \(K=-2\), rispettivamente.
 Pertanto \(f\) non ammette limite per \(x\to0\).
 \end{proof}
+
+\clearpage
 
 \section{Proprietà elementari dei limiti}
 \label{sec:lez13-proprieta-limiti}
@@ -108,7 +112,7 @@ Per ogni \(x\in A\),
   \bigl||f(x)|-0\bigr|=|f(x)-0|.
 \]
 Anche in questo caso le condizioni della
-\cref{def:lez08-limite} coincidono.
+\cref{def:lez08-limite} coincidono, da cui segue l'equivalenza.
 
 \emph{Terzo punto.}
 Si supponga \(f(x)\to\ell\in\R\setminus\{0\}\)

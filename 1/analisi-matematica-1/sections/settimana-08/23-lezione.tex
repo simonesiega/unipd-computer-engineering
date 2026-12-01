@@ -4,8 +4,10 @@
 \section{Teorema di Bernoulli--de l'Hôpital}
 \label{sec:lez23-hopital}
 
-Il teorema di Bernoulli--de l'Hôpital permette di ricondurre
-il limite di un rapporto indeterminato al limite del rapporto
+Le forme indeterminate del rapporto, illustrate
+nell'\cref{ex:lez14-rapporto-indeterminato}, possono essere
+studiate mediante il teorema di Bernoulli--de l'Hôpital,
+che riconduce il limite del rapporto a quello del rapporto
 tra le derivate, purché siano verificate le sue ipotesi.
 
 \begin{theorem}[Teorema di Bernoulli--de l'Hôpital: forma \(0/0\)]
@@ -38,9 +40,11 @@ La dimostrazione del teorema non viene sviluppata in questa sede.
 \begin{remark}[Condizioni di applicabilità]
 \label{rem:lez23-hopital-condizioni}
 Prima di applicare il \cref{thm:lez23-hopital-zero}
-è necessario verificare che il rapporto sia della forma
-indeterminata \(0/0\), che il denominatore derivato non
-si annulli e che esista il limite del rapporto tra le derivate.
+è necessario verificare che le due funzioni siano derivabili
+nell'intervallo considerato, che il rapporto sia della forma
+indeterminata \(0/0\), che la derivata del denominatore non
+si annulli e che il limite del rapporto tra le derivate
+esista finito.
 Se quest'ultimo limite non esiste, il teorema non permette
 di concludere che non esista neppure il limite iniziale.
 Inoltre non si può usare il teorema per dimostrare un limite
@@ -48,8 +52,8 @@ da cui dipende la formula di derivazione impiegata:
 per esempio, non è lecito dedurre
 \(\lim_{x\to0}\sin x/x=1\) utilizzando
 \((\sin x)'=\cos x\), poiché tale formula è stata
-ricavata proprio da quel limite nel
-\cref{thm:lez20-limite-seno}.
+ricavata nella \cref{prop:lez22-derivate-fondamentali}
+utilizzando il \cref{thm:lez20-limite-seno}.
 \end{remark}
 
 \section{Esempi nella forma \(0/0\)}
@@ -62,8 +66,9 @@ Si consideri
   \lim_{x\to0^+}\frac{x-\sin x}{x^3}.
 \]
 Il numeratore e il denominatore tendono a \(0\).
-Per \(x>0\), posto \(f(x):=x-\sin x\) e
-\(g(x):=x^3\), si ha
+Posti \(f(x):=x-\sin x\) e \(g(x):=x^3\),
+per la \cref{prop:lez22-derivate-fondamentali} si ha,
+per ogni \(x>0\),
 \[
   f'(x)=1-\cos x,
   \qquad g'(x)=3x^2\ne0.
@@ -82,41 +87,49 @@ Pertanto, per il \cref{thm:lez23-hopital-zero},
 \]
 \end{example}
 
-\begin{example}[Il limite del rapporto può esistere senza il limite delle derivate]
+\begin{example}[Limite del rapporto e limite del rapporto tra le derivate]
 \label{ex:lez23-hopital-non-applicabile}
 Si consideri
 \[
   \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}.
 \]
 Posti \(f(x):=x^2\sin(1/x)\) e
-\(g(x):=2x+\sin x\), entrambi i termini tendono
-a \(0\) per \(x\to0^+\). Inoltre, per \(x>0\),
+\(g(x):=2x+\sin x\), entrambe le funzioni tendono
+a \(0\) per \(x\to0^+\). Inoltre, per \(x>0\), applicando i
+\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
+e la \cref{prop:lez22-derivate-fondamentali}, si ha
 \[
   f'(x)=2x\sin(1/x)-\cos(1/x),
   \qquad g'(x)=2+\cos x\ge1.
 \]
-Tuttavia il limite di \(f'(x)/g'(x)\) non esiste.
-Infatti, scegliendo
+Per studiare il limite del rapporto tra le derivate,
+si considerino le successioni
 \[
   a_n:=\frac1{2\pi n},
   \qquad b_n:=\frac1{(2n+1)\pi},
   \qquad n\ge1,
 \]
-si ottiene
+entrambe a valori positivi e convergenti a \(0\).
+Poiché \(\sin(1/a_n)=\sin(1/b_n)=0\),
+\(\cos(1/a_n)=1\) e \(\cos(1/b_n)=-1\), si ottiene
 \[
   \lim_{n\to+\infty}\frac{f'(a_n)}{g'(a_n)}=-\frac13,
   \qquad
   \lim_{n\to+\infty}\frac{f'(b_n)}{g'(b_n)}=\frac13.
 \]
-Il teorema non è quindi applicabile. Il limite richiesto,
-però, esiste: per \(x>0\) si può scrivere
+Per il \cref{thm:lez17-teorema-ponte}, il limite del
+rapporto tra le derivate non esiste. Il
+\cref{thm:lez23-hopital-zero} non è quindi applicabile.
+Il limite richiesto può tuttavia essere calcolato riscrivendo
+il rapporto, per \(x>0\), nella forma
 \[
   \frac{x^2\sin(1/x)}{2x+\sin x}
   =\frac{x\sin(1/x)}{2+\dfrac{\sin x}{x}}.
 \]
-Poiché \(|x\sin(1/x)|\le x\to0\) e,
-per il \cref{thm:lez20-limite-seno},
-\(2+\sin x/x\to3\), si conclude
+Per l'\cref{ex:lez12-limite-seno-inverso},
+\(x\sin(1/x)\to0\) e, per il \cref{thm:lez20-limite-seno},
+\(2+\sin x/x\to3\). Per il
+\cref{thm:lez14-limite-rapporto}, si conclude
 \[
   \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}=0.
 \]
@@ -130,26 +143,33 @@ Sia \(\alpha>0\). Si determini
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}.
 \]
 Si consideri dapprima il caso \(\alpha=3\).
-Applicando tre volte il \cref{thm:lez23-hopital-zero}
-si ottiene
-\[
+Il rapporto iniziale e i rapporti ottenuti dopo la prima
+e la seconda derivazione sono della forma \(0/0\); le
+rispettive derivate dei denominatori, \(3x^2\), \(6x\) e \(6\),
+non si annullano per \(x>0\). Poiché il limite del rapporto
+finale esiste finito, applicando tre volte il
+\cref{thm:lez23-hopital-zero}, a partire dall'ultimo
+limite, si ottiene
+\begin{equation}
+\label{eq:lez23-esponenziale-cubico}
 \begin{aligned}
   \lim_{x\to0^+}\frac{e^x-1-x-\frac{x^2}{2}}{x^3}
   &=\lim_{x\to0^+}\frac{e^x-1-x}{3x^2}\\
   &=\lim_{x\to0^+}\frac{e^x-1}{6x}\\
   &=\lim_{x\to0^+}\frac{e^x}{6}=\frac16.
 \end{aligned}
-\]
+\end{equation}
 Posto
 \[
   A(x):=\frac{e^x-1-x-\frac{x^2}{2}}{x^3},
 \]
-si ha quindi \(A(x)\to1/6>0\) e
+dall'\cref{eq:lez23-esponenziale-cubico} segue
+\(A(x)\to1/6>0\). Inoltre,
 \[
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
   =A(x)x^{3-\alpha}.
 \]
-Distinguendo i casi,
+Per il \cref{thm:lez14-limite-prodotto}, distinguendo i casi,
 \[
   \lim_{x\to0^+}
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
@@ -181,16 +201,20 @@ unilaterale, assumendo le ipotesi sul lato corrispondente.
 \begin{proof}
 Per la continuità di \(f\) in \(x_0\),
 \(f(x)-f(x_0)\to0\) per \(x\to x_0\).
-Applicando il \cref{thm:lez23-hopital-zero}
-separatamente ai due limiti unilateri, con
-\(g(x):=x-x_0\) e \(g'(x)=1\), si ha
+Poiché anche \(x-x_0\to0\) e la derivata del denominatore
+è costantemente uguale a \(1\), applicando il
+\cref{thm:lez23-hopital-zero} separatamente ai due
+limiti unilateri si ha
 \[
   \lim_{x\to x_0^\pm}
   \frac{f(x)-f(x_0)}{x-x_0}
   =\lim_{x\to x_0^\pm}f'(x)=\ell.
 \]
-I due limiti coincidono; per la
+I due limiti coincidono; per il
+\cref{thm:lez14-limite-unilateri} e la
 \cref{def:lez22-derivabilita} segue la tesi.
+Nel caso unilaterale è sufficiente la medesima applicazione
+del teorema sul lato considerato.
 \end{proof}
 
 \section{Forme del teorema agli estremi e all'infinito}
@@ -216,8 +240,6 @@ allora
   \lim_{x\to+\infty}\frac{f(x)}{g(x)}=\ell.
 \]
 \end{theorem}
-
-\clearpage
 
 \begin{theorem}[Forma \(\infty/\infty\) a un estremo finito]
 \label{thm:lez23-hopital-infinito-estremo}
@@ -263,7 +285,7 @@ sviluppate in questa sede.
 \section{Confronti di crescita}
 \label{sec:lez23-confronti-crescita}
 
-\begin{proposition}[Il logaritmo cresce meno di ogni potenza]
+\begin{proposition}[Confronto tra logaritmo e potenze per \(x\to0^+\)]
 \label{prop:lez23-logaritmo-potenza}
 Per ogni \(\varepsilon>0\),
 \[
@@ -278,7 +300,8 @@ Poiché \(-\log x\to+\infty\) e
   x^\varepsilon\log x
   =-\frac{-\log x}{x^{-\varepsilon}}.
 \]
-Per \(x>0\), il denominatore derivato è
+Per la \cref{prop:lez22-derivate-fondamentali}, per \(x>0\)
+la derivata del denominatore è
 \(-\varepsilon x^{-\varepsilon-1}\ne0\).
 Dal \cref{thm:lez23-hopital-infinito-estremo} segue
 \[
@@ -301,10 +324,11 @@ Per ogni \(\alpha>0\),
 \end{proposition}
 
 \begin{proof}
-Si scelga \(k:=\lfloor\alpha\rfloor+1\in\N\),
-così che \(k>\alpha\).
+Si scelga \(k:=\lfloor\alpha\rfloor+1\in\N\).
+Per la \cref{def:floor}, si ha \(k>\alpha\).
 
-Per \(k\ge2\), le derivate successive di \(x^k\)
+Per \(k\ge2\), le derivate successive di \(x^k\),
+formalizzate nella \cref{def:lez28-derivate-successive},
 sono
 \[
 \begin{aligned}
@@ -317,8 +341,11 @@ sono
 La formula finale vale anche per \(k=1\).
 
 Poiché ogni derivata di \(e^x\) coincide con
-\(e^x\), applicando \(k\) volte il
-\cref{thm:lez23-hopital-infinito} si ottiene
+\(e^x\) e non si annulla, mentre le derivate di ordine
+inferiore a \(k\) di \(x^k\) tendono a \(+\infty\),
+si può applicare \(k\) volte il
+\cref{thm:lez23-hopital-infinito}, a partire dal limite
+\(\lim_{x\to+\infty}k!/e^x=0\). Si ottiene
 \[
 \begin{aligned}
   \lim_{x\to+\infty}\frac{x^k}{e^x}
@@ -327,11 +354,13 @@ Poiché ogni derivata di \(e^x\) coincide con
   =\lim_{x\to+\infty}\frac{k!}{e^x}=0.
 \end{aligned}
 \]
-Ne segue, essendo i rapporti positivi,
+Per il \cref{thm:lez14-limite-rapporto}, essendo i
+rapporti positivi, segue
 \[
   \lim_{x\to+\infty}\frac{e^x}{x^k}=+\infty.
 \]
-Infine, poiché \(k-\alpha>0\),
+Infine, poiché \(k-\alpha>0\), per il
+\cref{thm:lez14-limite-prodotto} si ha
 \[
   \frac{e^x}{x^\alpha}
   =\frac{e^x}{x^k}\,x^{k-\alpha}
@@ -359,13 +388,13 @@ Determinare per quali valori dei parametri
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-La funzione è continua nei due intervalli
+La funzione è continua e derivabile nei due intervalli
 \((-\infty,2)\) e \((2,+\infty)\).
 Resta da studiare il comportamento in \(x_0=2\).
 
 \emph{Primo punto: continuità.}
-Per il limite notevole del logaritmo,
-posto \(t:=x-2\), si ha
+Per il quarto punto del \cref{thm:lez17-limiti-notevoli},
+con \(a=e\), posto \(t:=x-2\), si ha
 \[
 \begin{aligned}
   \lim_{x\to2^+}f(x)
@@ -388,7 +417,8 @@ e
 \[
   \frac1b=a=-\frac\pi2.
 \]
-Si conclude che
+Per la \cref{def:lez21-continuita} e il
+\cref{thm:lez14-limite-unilateri}, si conclude che
 \[
   f\text{ è continua su }\R
   \quad\Longleftrightarrow\quad
@@ -399,7 +429,8 @@ Si conclude che
 Per il \cref{thm:lez22-derivabilita-continuita},
 la continuità è necessaria alla derivabilità.
 Si assumano dunque \(a=-\pi/2\), \(b=-2/\pi\)
-e \(c>0\), e si calcolino le derivate unilaterali
+e \(c>0\), e si calcolino i limiti unilateri del
+rapporto incrementale della \cref{def:lez22-rapporto-incrementale}
 in \(2\).
 
 Da destra, usando ancora \(t:=x-2\),
@@ -415,15 +446,18 @@ Da destra, usando ancora \(t:=x-2\),
 \end{aligned}
 \]
 Nel secondo passaggio si è applicato il
-\cref{thm:lez23-hopital-zero}.
+\cref{thm:lez23-hopital-zero}: il rapporto è della forma
+\(0/0\), la derivata del denominatore \(2t\) non si annulla
+per \(t>0\) e il rapporto tra le derivate ammette limite finito.
 
 Da sinistra, per \(c>0\), si ha una forma \(0/0\).
-Poiché
+Per i \cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
+e la \cref{prop:lez25-derivate-trigonometriche-inverse},
 \[
   \frac{d}{dx}\arctan\!\left(\frac{c}{x-2}\right)
-  =-\frac{c}{(x-2)^2+c^2},
+  =-\frac{c}{(x-2)^2+c^2}.
 \]
-dal \cref{thm:lez23-hopital-zero} segue
+Dal \cref{thm:lez23-hopital-zero} segue
 \[
 \begin{aligned}
   \lim_{x\to2^-}\frac{f(x)-f(2)}{x-2}

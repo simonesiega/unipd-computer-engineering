@@ -1,0 +1,134 @@
+\subsection{Verifica mediante la definizione di limite}
+\label{sec:esercizi-limiti-verifica-definizione}
+
+\begin{exercise}[Verifica di limiti finiti mediante la definizione]
+\label{ex:limiti-verifica-definizione-polinomio-razionali}
+\difficoltaesercizio{2}
+Verificare mediante la definizione di limite, senza utilizzare
+i teoremi sulle operazioni dei limiti, che
+\[
+  \text{(a)}\quad \lim_{x\to2}(x^2+x)=6,
+  \qquad
+  \text{(b)}\quad \lim_{x\to+\infty}\frac{2x+1}{x-1}=2,
+\]
+\[
+  \text{(c)}\quad \lim_{x\to2}\frac{x+1}{x-1}=3.
+\]
+In ciascun caso indicare il dominio, verificare l'accumulazione
+nel punto considerato e determinare un intorno che soddisfi
+la definizione per ogni $\varepsilon>0$.
+\rimandoteoria{sec:lez08-esercizi-limiti,sec:lez09-limite-infinito}
+\end{exercise}
+\begin{proof}[Soluzione dell'esercizio]
+\emph{Primo punto (a).} La funzione $f(x):=x^2+x$
+ha dominio $A=\R$. Il punto $2$ è di accumulazione per $A$:
+per ogni $\delta>0$, il punto $a=2+\delta/2\in A$
+soddisfa $0<|a-2|=\delta/2<\delta$.
+
+Fissato $\varepsilon>0$, occorre determinare
+$\delta_\varepsilon>0$ tale che, per ogni $x\in A$,
+\[
+  0<|x-2|<\delta_\varepsilon
+  \quad\Longrightarrow\quad |x^2+x-6|<\varepsilon.
+\]
+Fattorizzando si ottiene
+\[
+  |x^2+x-6|=|(x-2)(x+3)|=|x-2|\,|x+3|.
+\]
+Se $|x-2|<1$, allora $1<x<3$, quindi
+$4<x+3<6$ e $|x+3|<6$.
+È pertanto sufficiente scegliere
+\[
+  \delta_\varepsilon:=\min\left\{1,\frac{\varepsilon}{6}\right\}>0.
+\]
+Infatti, per ogni $x\in A$ tale che
+$0<|x-2|<\delta_\varepsilon$, si ha
+\[
+  |f(x)-6|=|x-2|\,|x+3|
+  <6|x-2|<6\delta_\varepsilon\le\varepsilon.
+\]
+Per la \cref{def:lez08-limite} si conclude
+\[
+  \lim_{x\to2}(x^2+x)=6.
+\]
+
+\emph{Secondo punto (b).} La funzione
+$f(x):=(2x+1)/(x-1)$ ha dominio $A=\R\setminus\{1\}$.
+Poiché $A$ non è superiormente limitato,
+$+\infty$ è un punto di accumulazione per $A$
+per la \cref{prop:lez08-accumulazione-limitatezza}.
+
+Fissato $\varepsilon>0$, occorre determinare
+$k_\varepsilon\in\R$ tale che
+\[
+  \left|\frac{2x+1}{x-1}-2\right|<\varepsilon
+  \qquad\forall x\in A\cap(k_\varepsilon,+\infty).
+\]
+Per ogni $x\in A$, si ha
+\[
+  \left|\frac{2x+1}{x-1}-2\right|
+    =\left|\frac{2x+1-2(x-1)}{x-1}\right|
+    =\frac3{|x-1|}.
+\]
+Per $x>1$, si ha $|x-1|=x-1$ e
+\[
+  \frac3{x-1}<\varepsilon
+  \quad\Longleftrightarrow\quad x>1+\frac3\varepsilon.
+\]
+Si pone pertanto
+\[
+  k_\varepsilon:=1+\frac3\varepsilon.
+\]
+Infatti, per ogni $x\in A\cap(k_\varepsilon,+\infty)$,
+si ha $x>1$ e
+\[
+  |f(x)-2|=\frac3{x-1}<\varepsilon.
+\]
+Per la \cref{def:lez08-limite} si conclude
+\[
+  \lim_{x\to+\infty}\frac{2x+1}{x-1}=2.
+\]
+
+\emph{Terzo punto (c).} La funzione $f(x):=(x+1)/(x-1)$
+ha dominio $A=\R\setminus\{1\}$. Il punto $2$ è di
+accumulazione per $A$: per ogni $\delta>0$, il punto
+$a=2+\delta/2$ appartiene ad $A$ e soddisfa
+$0<|a-2|=\delta/2<\delta$.
+
+Fissato $\varepsilon>0$, occorre determinare
+$\delta_\varepsilon>0$ tale che, per ogni $x\in A$,
+\[
+  0<|x-2|<\delta_\varepsilon
+  \quad\Longrightarrow\quad
+  \left|\frac{x+1}{x-1}-3\right|<\varepsilon.
+\]
+Per ogni $x\in A$, si ha
+\[
+\begin{aligned}
+  \left|\frac{x+1}{x-1}-3\right|
+    &=\left|\frac{x+1-3(x-1)}{x-1}\right|\\
+    &=\left|\frac{-2(x-2)}{x-1}\right|\\
+    &=2|x-2|\,\frac1{|x-1|}.
+\end{aligned}
+\]
+Se $|x-2|<1/2$, allora
+\[
+  \frac32<x<\frac52
+  \quad\Longrightarrow\quad
+  \frac12<x-1<\frac32,
+\]
+quindi $1/|x-1|<2$. È pertanto sufficiente scegliere
+\[
+  \delta_\varepsilon:=\min\left\{\frac12,\frac\varepsilon4\right\}>0.
+\]
+Infatti, per ogni $x\in A$ tale che
+$0<|x-2|<\delta_\varepsilon$, si ottiene
+\[
+  |f(x)-3|=\frac{2|x-2|}{|x-1|}
+    <4|x-2|<4\delta_\varepsilon\le\varepsilon.
+\]
+Per la \cref{def:lez08-limite} si conclude
+\[
+  \lim_{x\to2}\frac{x+1}{x-1}=3.
+\]
+\end{proof}
