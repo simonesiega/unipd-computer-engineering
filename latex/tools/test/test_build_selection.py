@@ -1,8 +1,10 @@
-"""Test mapping changed repository paths to affected LaTeX documents."""
+"""Test document selection, compilation state, and generated outputs."""
 
 from __future__ import annotations
 
 import argparse
+import io
+import json
 import os
 import subprocess
 import sys
@@ -46,11 +48,14 @@ class BuildSelectionTests(GitTestCase):
         values: dict[str, object] = {
             "targets": ["1/course"],
             "all": False,
+            "changed": False,
             "changed_from": None,
             "changed_to": "HEAD",
             "changed_file_list": None,
+            "list_targets": False,
             "no_compile": False,
             "no_readme": False,
+            "rebuild": False,
             "clean": False,
             "keep_going": False,
             "check_generated": False,
@@ -62,13 +67,111 @@ class BuildSelectionTests(GitTestCase):
         invalid_arguments = (
             self.arguments(no_compile=True, check_generated=True),
             self.arguments(no_readme=True, check_generated=True),
+            self.arguments(no_compile=True, rebuild=True),
+            self.arguments(changed=True),
+            self.arguments(targets=[], changed=True, changed_from="HEAD~1"),
+            self.arguments(targets=[], changed=True, changed_file_list="paths.nul"),
+            self.arguments(targets=[], all=True, changed=True),
             self.arguments(targets=[], all=False),
             self.arguments(all=True),
         )
-        invalid_arguments[-1].targets = ["1/course"]
         for arguments in invalid_arguments:
             with self.subTest(arguments=arguments), self.assertRaises(ValueError):
                 validate_arguments(arguments)
+
+    def test_incremental_compilation_preserves_auxiliary_state(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "1/course")
+            output = build_module.build_directory(root, document)
+            invocations = 0
+
+            def latexmk(command: list[str], **kwargs: object) -> None:
+                nonlocal invocations
+                if invocations:
+                    self.assertEqual((output / "main.aux").read_bytes(), b"auxiliary")
+                    self.assertEqual((output / "main.fdb_latexmk").read_bytes(), b"database")
+                (output / "main.pdf").write_bytes(b"PDF")
+                (output / "main.aux").write_bytes(b"auxiliary")
+                (output / "main.fdb_latexmk").write_bytes(b"database")
+                invocations += 1
+
+            with (
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run", side_effect=latexmk),
+            ):
+                build_module.compile_document(root, document, publish=False)
+                with patch.dict(os.environ, {"HOSTNAME": "another-container"}):
+                    build_module.compile_document(root, document, publish=False)
+                document.write_text("Edited source.\n", encoding="utf-8")
+                build_module.compile_document(root, document, publish=False)
+            self.assertEqual(invocations, 3)
+            self.assertFalse((document.parent / "main.pdf").exists())
+
+    def test_rebuild_and_generated_check_discard_only_selected_auxiliaries(self) -> None:
+        for mode in ("rebuild", "check-generated"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                document = self.create_document(root, "1/course")
+                output = build_module.build_directory(root, document)
+                other_output = root / ".build/2/other/main.aux"
+                other_output.parent.mkdir(parents=True)
+                other_output.write_bytes(b"unrelated")
+
+                def latexmk(
+                    command: list[str], output: Path = output, **kwargs: object,
+                ) -> None:
+                    self.assertFalse((output / "main.aux").exists())
+                    (output / "main.pdf").write_bytes(b"PDF")
+                    (output / "main.toc").write_text("", encoding="utf-8")
+                    (output / "main.aux").write_bytes(b"auxiliary")
+
+                with (
+                    patch.object(build_module.shutil, "which", return_value="latexmk"),
+                    patch.object(build_module.subprocess, "run", side_effect=latexmk),
+                ):
+                    process_document(root, document, True, True, False)
+                    process_document(
+                        root, document, True, True, mode == "check-generated",
+                        rebuild=mode == "rebuild",
+                    )
+                self.assertEqual(other_output.read_bytes(), b"unrelated")
+
+    def test_incompatible_compilation_context_discards_auxiliary_state(self) -> None:
+        for change in ("compose", "environment", "tool", "missing-marker", "invalid-marker"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                document = self.create_document(root, "1/course")
+                compose = root / "compose.yaml"
+                compose.write_text("image: original\n", encoding="utf-8")
+                output = build_module.build_directory(root, document)
+                executable = root / "latexmk"
+                executable.write_bytes(b"original compiler")
+
+                def latexmk(
+                    command: list[str], output: Path = output, **kwargs: object,
+                ) -> None:
+                    self.assertFalse((output / "main.aux").exists())
+                    (output / "main.pdf").write_bytes(b"PDF")
+                    (output / "main.aux").write_bytes(b"auxiliary")
+
+                with (
+                    patch.dict(os.environ, {"TEXINPUTS": "original"}),
+                    patch.object(build_module.shutil, "which", return_value=str(executable)),
+                    patch.object(build_module.subprocess, "run", side_effect=latexmk),
+                ):
+                    build_module.compile_document(root, document, publish=False)
+                    if change == "compose":
+                        compose.write_text("image: updated\n", encoding="utf-8")
+                    elif change == "environment":
+                        os.environ["TEXINPUTS"] = "updated"
+                    elif change == "tool":
+                        executable.write_bytes(b"updated compiler version")
+                    elif change == "missing-marker":
+                        (output / "main.build-context").unlink()
+                    else:
+                        (output / "main.build-context").write_bytes(b"\xffinvalid")
+                    build_module.compile_document(root, document, publish=False)
 
     def test_compilation_rejects_symlinked_cached_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,6 +193,128 @@ class BuildSelectionTests(GitTestCase):
                 build_module.compile_document(root, document, publish=False)
             run.assert_not_called()
             self.assertEqual(external.read_bytes(), b"keep")
+
+    def test_container_font_cache_is_shared_and_invalidated_with_its_environment(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            first = self.create_document(root, "2/first")
+            second = self.create_document(root, "2/second")
+            compose = root / "compose.yaml"
+            compose.write_text("image: original\n", encoding="utf-8")
+            font = root / "latex/fonts/test.otf"
+            font.parent.mkdir(parents=True)
+            font.write_bytes(b"first font")
+            caches: list[Path] = []
+
+            def latexmk(
+                command: list[str], *, cwd: Path, env: dict[str, str], **kwargs: object,
+            ) -> None:
+                cache = Path(env["TEXMFCACHE"])
+                self.assertEqual(env["TEXMFVAR"], str(cache))
+                self.assertTrue(cache.is_relative_to(root / ".build/texmf-cache"))
+                self.assertTrue(cache.is_dir())
+                (cache / "keep.txt").write_bytes(b"font cache")
+                caches.append(cache)
+                (build_module.build_directory(root, cwd / "main.tex") / "main.pdf").write_bytes(b"PDF")
+
+            with (
+                patch.dict(os.environ, {
+                    "UNIPD_TEXMF_CACHE": "1", "TEXMFVAR": "native-cache", "TEXMFCACHE": "native-cache",
+                }),
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run", side_effect=latexmk),
+            ):
+                build_module.compile_document(root, first, publish=False)
+                build_module.compile_document(root, second, publish=False)
+                build_module.compile_document(root, first, publish=False, rebuild=True)
+                self.assertEqual(caches[:3], [caches[0]] * 3)
+                compose.write_text("image: updated\n", encoding="utf-8")
+                build_module.compile_document(root, first, publish=False)
+                self.assertNotEqual(caches[-1], caches[0])
+                font.write_bytes(b"replacement font with different metrics")
+                build_module.compile_document(root, first, publish=False)
+                self.assertNotEqual(caches[-1], caches[-2])
+            self.assertTrue(all((cache / "keep.txt").is_file() for cache in caches))
+
+    def test_container_font_cache_rejects_linked_output_before_compilation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "repository"
+            document = self.create_document(root, "2/course")
+            external = Path(tmp) / "external"
+            external.mkdir()
+            cache = root / ".build/texmf-cache"
+            cache.parent.mkdir()
+            try:
+                cache.symlink_to(external, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            with (
+                patch.dict(os.environ, {"UNIPD_TEXMF_CACHE": "1"}),
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run") as run,
+                self.assertRaisesRegex(ValueError, "symlink"),
+            ):
+                build_module.compile_document(root, document, publish=False)
+            run.assert_not_called()
+            self.assertEqual(list(external.iterdir()), [])
+
+    def test_native_tex_cache_configuration_is_left_unchanged(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "2/course")
+
+            def latexmk(command: list[str], *, env: dict[str, str], **kwargs: object) -> None:
+                self.assertEqual(env["TEXMFVAR"], "native-var")
+                self.assertEqual(env["TEXMFCACHE"], "native-cache")
+                (build_module.build_directory(root, document) / "main.pdf").write_bytes(b"PDF")
+
+            with (
+                patch.dict(os.environ, {
+                    "UNIPD_TEXMF_CACHE": "0", "TEXMFVAR": "native-var", "TEXMFCACHE": "native-cache",
+                }),
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run", side_effect=latexmk),
+            ):
+                build_module.compile_document(root, document, publish=False)
+            self.assertFalse((root / ".build/texmf-cache").exists())
+
+    def test_failed_incremental_compilation_is_retried_from_clean_state(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "1/course")
+            output = build_module.build_directory(root, document)
+            invocations = 0
+
+            def latexmk(command: list[str], **kwargs: object) -> None:
+                nonlocal invocations
+                invocations += 1
+                if invocations == 2:
+                    (output / "main.aux").write_bytes(b"broken")
+                    raise subprocess.CalledProcessError(12, command)
+                self.assertFalse((output / "main.aux").exists())
+                (output / "main.pdf").write_bytes(b"PDF")
+                (output / "main.aux").write_bytes(b"auxiliary")
+
+            with (
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run", side_effect=latexmk),
+            ):
+                build_module.compile_document(root, document, publish=False)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    build_module.compile_document(root, document, publish=False)
+                self.assertEqual((output / "main.aux").read_bytes(), b"broken")
+                build_module.compile_document(root, document, publish=False)
+
+    def test_unchanged_generated_readme_is_not_rewritten(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            build_module.update_readme(directory, "Contents")
+            readme = directory / "README.md"
+            os.utime(readme, ns=(1_000_000_000, 1_000_000_000))
+            before = readme.stat().st_mtime_ns
+            build_module.update_readme(directory, "Contents")
+            self.assertEqual(readme.stat().st_mtime_ns, before)
+            self.assertFalse((directory / ".README.md.tmp").exists())
 
     def test_symlinked_readme_paths_do_not_replace_external_content(self) -> None:
         for name in ("README.md", ".README.md.tmp"):
@@ -162,7 +387,7 @@ class BuildSelectionTests(GitTestCase):
             root = Path(temporary_directory)
             first = self.create_document(root, "1/first")
             second = self.create_document(root, "1/second")
-            arguments = self.arguments(keep_going=True)
+            arguments = self.arguments(keep_going=True, rebuild=True)
 
             with patch.object(
                 build_module,
@@ -173,6 +398,7 @@ class BuildSelectionTests(GitTestCase):
                 self.assertEqual(
                     [call.args[1] for call in process.call_args_list], [first, second]
                 )
+                self.assertTrue(all(call.kwargs["rebuild"] for call in process.call_args_list))
 
             self.assertEqual(len(failures), 1)
             self.assertEqual(failures[0][0], Path("1/first/main.tex"))
@@ -186,6 +412,36 @@ class BuildSelectionTests(GitTestCase):
             ):
                 process_documents(root, [first, second], self.arguments())
             self.assertEqual([call.args[1] for call in process.call_args_list], [first])
+
+    def test_list_targets_uses_selection_without_compiling_or_cleaning_outputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "2/continuità course")
+            cached = root / ".build/keep.pdf"
+            cached.parent.mkdir()
+            cached.write_bytes(b"keep")
+            changed = root / ".build/changed.nul"
+            for paths, expected in (
+                (b"2/continuit\xc3\xa0 course/section.tex\0", [document.relative_to(root).as_posix()]),
+                (b"README.md\0", []),
+            ):
+                with self.subTest(paths=paths):
+                    changed.write_bytes(paths)
+                    buffer = io.BytesIO()
+                    output = io.TextIOWrapper(buffer, encoding="ascii", write_through=True)
+                    with (
+                        patch.object(sys, "argv", [
+                            "build.py", "--changed-file-list", str(changed),
+                            "--list-targets", "--clean",
+                        ]),
+                        patch.object(build_module, "repository_root", return_value=root),
+                        patch.object(build_module, "process_documents") as process,
+                        patch.object(sys, "stdout", output),
+                    ):
+                        self.assertEqual(build_module.main(), 0)
+                    self.assertEqual(json.loads(buffer.getvalue()), expected)
+                    process.assert_not_called()
+                    self.assertEqual(cached.read_bytes(), b"keep")
 
     def test_build_main_cleans_outputs_after_success(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -271,6 +527,64 @@ class BuildSelectionTests(GitTestCase):
         self.git(root, "add", ".")
         self.git(root, "commit", "--quiet", "-m", "Initial sources")
 
+    def test_local_changes_select_staged_unstaged_untracked_and_deleted_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            documents = {
+                name: self.create_document(root, f"1/{name}")
+                for name in ("staged", "unstaged", "untracked", "deleted", "ignored")
+            }
+            (root / ".gitignore").write_text("*.cache\n", encoding="utf-8")
+            removed = documents["deleted"].parent / "old.tex"
+            removed.write_text("Old input.\n", encoding="utf-8")
+            self.initialize_git(root)
+            documents["staged"].write_text("Staged.\n", encoding="utf-8")
+            self.git(root, "add", "1/staged/main.tex")
+            documents["unstaged"].write_text("Unstaged.\n", encoding="utf-8")
+            (documents["untracked"].parent / "continuità 1.tex").write_text(
+                "New input.\n", encoding="utf-8",
+            )
+            removed.unlink()
+            (documents["ignored"].parent / "ignored.cache").write_bytes(b"ignored")
+            (root / "README.md").write_text("Unrelated.\n", encoding="utf-8")
+
+            with (
+                patch.object(sys, "argv", ["build.py", "--changed", "--rebuild"]),
+                patch.object(build_module, "repository_root", return_value=root),
+                patch.object(build_module, "process_document") as process,
+            ):
+                self.assertEqual(build_module.main(), 0)
+            self.assertEqual(
+                [call.args[1] for call in process.call_args_list],
+                sorted(path for name, path in documents.items() if name != "ignored"),
+            )
+            self.assertTrue(all(call.kwargs["rebuild"] for call in process.call_args_list))
+
+    def test_local_change_selection_handles_moves_shared_inputs_and_no_op(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            first = self.create_document(root, "1/first")
+            second = self.create_document(root, "2/second")
+            source = first.parent / "figure.tex"
+            source.write_text("Diagram.\n", encoding="utf-8")
+            self.initialize_git(root)
+            arguments = self.arguments(targets=[], changed=True)
+            self.assertIsNone(build_module.select_documents(root, arguments))
+            (root / "README.md").write_text("Documentation only.\n", encoding="utf-8")
+            self.assertIsNone(build_module.select_documents(root, arguments))
+            source.rename(second.parent / source.name)
+            self.assertEqual(
+                build_module.select_documents(root, arguments), sorted([first, second])
+            )
+            self.git(root, "add", "-A")
+            self.git(root, "commit", "--quiet", "-m", "Move input")
+            shared = root / "latex/components/code/code.sty"
+            shared.parent.mkdir(parents=True)
+            shared.write_text("Shared package.\n", encoding="utf-8")
+            self.assertEqual(
+                build_module.select_documents(root, arguments), sorted([first, second])
+            )
+
     def test_changed_selection_includes_both_courses_after_an_input_moves(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory).resolve()
@@ -290,11 +604,36 @@ class BuildSelectionTests(GitTestCase):
             changed = root / "changed-files.nul"
             changed.write_bytes(self.git(
                 root, "diff", "--no-renames", "--name-only", "-z",
-                "--diff-filter=ACMRD", "HEAD~1", "HEAD", "--",
+                "--diff-filter=ACMRDT", "HEAD~1", "HEAD", "--",
             ))
             arguments = self.arguments(targets=[], changed_file_list=changed.name)
             self.assertEqual(
                 build_module.select_documents(root, arguments), sorted([first, second])
+            )
+
+    def test_file_type_changes_select_the_owning_document(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "2/course")
+            source = document.parent / "section.tex"
+            source.write_text("Original input.\n", encoding="utf-8")
+            (document.parent / "replacement.tex").write_text("Replacement.\n", encoding="utf-8")
+            self.initialize_git(root)
+            self.git(root, "config", "core.symlinks", "true")
+            source.unlink()
+            try:
+                source.symlink_to("replacement.tex")
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            self.assertEqual(
+                build_module.select_documents(root, self.arguments(targets=[], changed=True)),
+                [document],
+            )
+            self.git(root, "add", "2/course/section.tex")
+            self.git(root, "commit", "--quiet", "-m", "Change input file type")
+            self.assertEqual(
+                build_module.select_documents(root, self.arguments(targets=[], changed_from="HEAD~1")),
+                [document],
             )
 
     def test_git_and_file_list_preserve_accented_and_spaced_paths(self) -> None:
@@ -314,7 +653,7 @@ class BuildSelectionTests(GitTestCase):
             changed = root / "changed-files.nul"
             changed.write_bytes(self.git(
                 root, "diff", "--no-renames", "--name-only", "-z",
-                "--diff-filter=ACMRD", "HEAD~1", "HEAD", "--",
+                "--diff-filter=ACMRDT", "HEAD~1", "HEAD", "--",
             ))
             self.assertEqual(build_module.read_changed_files(root, changed.name), expected)
 
@@ -606,7 +945,7 @@ class BuildSelectionTests(GitTestCase):
             missing_error = generated_file_error(generated, committed)
             self.assertIsNotNone(missing_error)
             assert missing_error is not None
-            self.assertIn("not tracked", missing_error)
+            self.assertIn("missing", missing_error)
             committed.write_bytes(b"stale")
             stale_error = generated_file_error(generated, committed)
             self.assertIsNotNone(stale_error)

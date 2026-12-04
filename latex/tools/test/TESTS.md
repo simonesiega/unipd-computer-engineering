@@ -10,7 +10,7 @@ The suite uses standard-library `unittest`, temporary directories and Git reposi
 
 | File | Main responsibility |
 |---|---|
-| [test_build_selection.py](#build-selection) | Build arguments, affected-document selection, strict compilation orchestration, and generated README behavior. |
+| [test_build_selection.py](#build-selection) | Build arguments, local/revision-based document selection, incremental and fresh compilation orchestration, and generated README behavior. |
 | [test_changelog_generation.py](#changelog-generation) | Committed history, baselines, per-course changes, renames, and directory placeholders. |
 | [test_course_creation.py](#course-creation) | Metadata validation, localized scaffolds, CLI behavior, cleanup, and cross-tool integration. |
 | [test_documentation_site.py](#documentation-site) | Public staging, readers, published-PDF copying, link rewriting, and rendered-output validation. |
@@ -54,16 +54,28 @@ These tests exercise `build.py` with temporary sources, real temporary Git histo
 
 | Test | What it checks |
 |---|---|
-| `test_build_argument_validation_rejects_conflicting_modes` | Rejects incompatible generated-check flags, missing selection modes, and simultaneous explicit targets/`--all`. |
+| `test_build_argument_validation_rejects_conflicting_modes` | Rejects incompatible generated-check/rebuild flags, missing selection modes, and conflicting explicit, local-change, revision, or all-document selections. |
+| `test_incremental_compilation_preserves_auxiliary_state` | Retains auxiliary files and the latexmk database across repeated calls, a container-hostname change, and a source edit while still invoking dependency checks. |
+| `test_rebuild_and_generated_check_discard_only_selected_auxiliaries` | Starts explicit rebuilds and generated-state checks fresh without deleting another document's outputs. |
+| `test_incompatible_compilation_context_discards_auxiliary_state` | Discards auxiliaries after image/configuration, TeX environment, or compiler changes and when the success marker is missing or malformed. |
 | `test_compilation_rejects_symlinked_cached_files` | Rejects linked cached output before compilation or cleanup and preserves the external target. |
+| `test_container_font_cache_is_shared_and_invalidated_with_its_environment` | Shares a cache across documents and explicit rebuilds, then selects new namespaces after environment or font changes without deleting older caches. |
+| `test_container_font_cache_rejects_linked_output_before_compilation` | Rejects a linked shared-cache path without running the compiler or writing externally. |
+| `test_native_tex_cache_configuration_is_left_unchanged` | Preserves native TeX cache variables and creates no repository font cache without opt-in. |
+| `test_failed_incremental_compilation_is_retried_from_clean_state` | Preserves failed-build diagnostics but discards potentially broken auxiliaries on the next attempt. |
+| `test_unchanged_generated_readme_is_not_rewritten` | Leaves an unchanged README's modification time intact and creates no temporary file. |
 | `test_symlinked_readme_paths_do_not_replace_external_content` | Rejects linked README or temporary paths while preserving external content. |
 | `test_symlinked_fixture_temporary_file_is_not_overwritten` | Refuses a linked PDF staging file after compilation without modifying its external target or publishing a fixture. |
 | `test_compilation_rejects_symlinked_output_ancestors_before_cleanup` | Rejects symlinks at the build root, year directory, or document output before cleanup or compilation, preserving files reached through them. |
 | `test_keep_going_collects_partial_build_failures` | Verifies that keep-going mode processes both targets and records the first failure, while default mode propagates the failure without processing the second target. |
+| `test_list_targets_uses_selection_without_compiling_or_cleaning_outputs` | Exercises CLI JSON selection for Unicode/spaced paths through ASCII stdout and a no-op while preserving existing output, even with `--clean`. |
 | `test_build_main_cleans_outputs_after_success` | Removes `.build/` after a successful run with `--clean`. |
 | `test_build_main_reports_failures_and_empty_selection` | Returns failure and reports failed targets; rejects an explicit selection that discovers no documents. |
 | `test_changed_file_selection_can_be_a_valid_no_op` | Returns the no-op selection when a changed-file list contains only an unrelated README. |
+| `test_local_changes_select_staged_unstaged_untracked_and_deleted_inputs` | Runs `--changed --rebuild` through the CLI against real Git changes, selects only affected owners, and forwards the rebuild option. |
+| `test_local_change_selection_handles_moves_shared_inputs_and_no_op` | Accepts a clean-tree no-op, selects both owners of an uncommitted move, and selects all documents for a new shared package. |
 | `test_changed_selection_includes_both_courses_after_an_input_moves` | Selects both old and new course owners after an input moves, using either Git revisions or a NUL-delimited file list. |
+| `test_file_type_changes_select_the_owning_document` | Uses a real Git file-to-symlink conversion to check local and committed selection of type-changed inputs. |
 | `test_git_and_file_list_preserve_accented_and_spaced_paths` | Preserves accented characters and spaces in Git/file-list paths and maps them to the correct course. |
 | `test_changed_file_list_preserves_newlines_inside_paths` | Keeps embedded newlines inside NUL-delimited paths and accepts an empty list. |
 | `test_changed_file_list_rejects_legacy_or_truncated_records` | Rejects newline-delimited legacy input and an unterminated final record. |

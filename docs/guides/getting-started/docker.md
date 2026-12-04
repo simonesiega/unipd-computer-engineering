@@ -58,7 +58,7 @@ Each command creates a temporary container and removes it when finished.
 
 ## Build with Docker
 
-Use [Build a document](building-documents.md#build-a-document) for course, component, and integration commands, or [Build only changed documents](building-documents.md#build-only-changed-documents) for revision-based selection. The [build-system reference](../development/build-system.md#target-selection) owns option semantics.
+Use [Build a document](building-documents.md#build-a-document) for course, component, and integration commands, or [Build only changed documents](building-documents.md#build-only-changed-documents) for Git-based selection. See the [build-system reference](../development/build-system.md#target-selection) for selection rules and options.
 
 ## Verify generated state
 
@@ -150,7 +150,7 @@ Windows PowerShell:
 Remove-Item -Recurse -Force .build
 ```
 
-For automatic cleanup and its scope, see [`--clean` in the build options](../development/build-system.md#build-options). Review or save any PDFs you need before cleanup.
+This discards document auxiliaries and the shared font cache; the next build starts cold. For automatic cleanup and its scope, see [`--clean` in the build options](../development/build-system.md#build-options). Review or save any PDFs you need before cleanup.
 
 ## Updating the pinned image
 

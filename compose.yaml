@@ -11,6 +11,7 @@ services:
     environment:
       HOME: /tmp
       TEXMFVAR: /tmp/texmf-var
+      UNIPD_TEXMF_CACHE: "1"
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: safe.directory
       GIT_CONFIG_VALUE_0: /workspace
