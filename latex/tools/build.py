@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from latex_source import is_escaped, strip_comments
+from repository_paths import require_repository_path, require_repository_tree
 
 START_MARKER = "<!-- GENERATED:START -->"
 END_MARKER = "<!-- GENERATED:END -->"
@@ -127,6 +128,7 @@ def affected_documents(root: Path, paths: list[Path]) -> list[Path]:
             or path in {
                 Path("latex/tools/build.py"),
                 Path("latex/tools/latex_source.py"),
+                Path("latex/tools/repository_paths.py"),
             }
             or (
                 len(parts) >= 3
@@ -202,11 +204,7 @@ def compile_document(
         raise RuntimeError("latexmk was not found in PATH")
 
     output_directory = build_directory(root, document)
-    current = root
-    for part in output_directory.relative_to(root).parts:
-        current /= part
-        if current.is_symlink():
-            raise ValueError(f"Build output must not contain a symlink: {current}")
+    require_repository_tree(root, output_directory)
     if output_directory.exists():
         shutil.rmtree(output_directory)
     output_directory.mkdir(parents=True, exist_ok=True)
@@ -239,6 +237,7 @@ def compile_document(
     if publish:
         final_pdf = document.parent / "main.pdf"
         temporary_pdf = final_pdf.with_suffix(".pdf.tmp")
+        require_repository_path(root, temporary_pdf)
         try:
             shutil.copy2(built_pdf, temporary_pdf)
             os.replace(temporary_pdf, final_pdf)
@@ -426,6 +425,7 @@ def is_component_example(root: Path, document: Path) -> bool:
 def generated_readme_content(directory: Path, generated_markdown: str) -> str:
     """Insert generated Markdown between README markers."""
     readme = directory / "README.md"
+    require_repository_path(directory, readme)
     if readme.exists():
         content = readme.read_text(encoding="utf-8")
     else:
@@ -455,6 +455,7 @@ def update_readme(directory: Path, generated_markdown: str) -> None:
     content = generated_readme_content(directory, generated_markdown)
     readme = directory / "README.md"
     temporary_readme = directory / ".README.md.tmp"
+    require_repository_path(directory, temporary_readme)
     try:
         temporary_readme.write_text(content, encoding="utf-8", newline="\n")
         os.replace(temporary_readme, readme)

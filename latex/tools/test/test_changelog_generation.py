@@ -322,6 +322,52 @@ class ChangelogGenerationTests(GitTestCase):
             r"`line\ninput\t\r\x1e\x1f.tex`",
         )
 
+    def test_symlinked_outputs_are_rejected_before_deleting_or_writing_files(self) -> None:
+        for relative in ("CHANGELOG", "CHANGELOG/1", "1", "CHANGELOG/1/course.md"):
+            with self.subTest(path=relative), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "repository"
+                root.mkdir()
+                external = Path(tmp) / "external"
+                external.mkdir()
+                sentinel = external / "keep.md"
+                sentinel.write_text("Keep this content.\n", encoding="utf-8")
+                link = root / relative
+                link.parent.mkdir(parents=True, exist_ok=True)
+                file_link = relative.endswith(".md")
+                try:
+                    link.symlink_to(
+                        sentinel if file_link else external,
+                        target_is_directory=not file_link,
+                    )
+                except OSError as error:
+                    self.skipTest(f"Symbolic links unavailable: {error}")
+                histories = build_course_histories(parse_history(
+                    f"\0{'a' * 40}\0"
+                    "2026-08-01T09:00:00Z\0Create course\0\n"
+                    "A\x001/course/main.tex\0"
+                ))
+                with self.assertRaisesRegex(ValueError, "symlink"):
+                    write_changelogs(root, histories, None)
+                self.assertEqual(sentinel.read_text(encoding="utf-8"), "Keep this content.\n")
+
+    def test_reset_baseline_rejects_symlink_without_replacing_external_content(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repository"
+            (root / "CHANGELOG").mkdir(parents=True)
+            external = Path(tmp) / "keep.txt"
+            external.write_bytes(b"keep")
+            try:
+                (root / "CHANGELOG/BASELINE").symlink_to(external)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            with (
+                patch("generate_changelog.ensure_complete_history"),
+                patch("generate_changelog.run_git", return_value="a" * 40),
+                self.assertRaisesRegex(ValueError, "symlink"),
+            ):
+                reset_baseline(root)
+            self.assertEqual(external.read_bytes(), b"keep")
+
     def test_required_empty_directories_are_preserved(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

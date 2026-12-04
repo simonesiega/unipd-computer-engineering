@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from latex_source import is_escaped, strip_comments
+from repository_paths import require_repository_path
 
 YEARS = ("1", "2", "3")
 COURSE_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -296,8 +297,7 @@ def _prepare_release_directory(root: Path, output_directory: Path) -> Path:
             f"Release output must be {expected_output}; refusing to clean "
             f"{output_directory}"
         )
-    if expected_output.parent.is_symlink() or output_directory.is_symlink():
-        raise ValueError("Release staging must not be a symbolic link")
+    require_repository_path(root, output_directory)
     if output_directory.exists():
         shutil.rmtree(output_directory)
     output_directory.mkdir(parents=True)
@@ -321,6 +321,7 @@ def _discover_course_builds(root: Path) -> list[CourseBuild]:
         seen_names[filename.casefold()] = source_directory
 
         built_pdf = root / ".build" / source_directory / "main.pdf"
+        require_repository_path(root, built_pdf)
         if not built_pdf.is_file():
             missing.append(f"{source_directory}: expected {built_pdf.relative_to(root)}")
             continue

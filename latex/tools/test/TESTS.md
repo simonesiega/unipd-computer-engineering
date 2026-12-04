@@ -17,6 +17,7 @@ The suite uses standard-library `unittest`, temporary directories and Git reposi
 | [test_gitignore.py](#git-ignore-rules) | Local-context and generated-course-PDF ignore boundaries. |
 | [test_notes_packaging.py](#notes-packaging) | Stable assets, release metadata, checksums, deterministic output, and staging safety. |
 | [test_release_catalog.py](#release-catalogue) | Published-release parsing, coverage selection, recent releases, and archive updates. |
+| [test_repository_paths.py](#repository-paths) | Shared containment, symlink, and NTFS-junction checks. |
 | [test_repository_validation.py](#repository-validation) | Course/shared layouts, metadata, tracked PDFs, source hygiene, and Markdown links. |
 
 ## Running tests
@@ -54,6 +55,9 @@ These tests exercise `build.py` with temporary sources, real temporary Git histo
 | Test | What it checks |
 |---|---|
 | `test_build_argument_validation_rejects_conflicting_modes` | Rejects incompatible generated-check flags, missing selection modes, and simultaneous explicit targets/`--all`. |
+| `test_compilation_rejects_symlinked_cached_files` | Rejects linked cached output before compilation or cleanup and preserves the external target. |
+| `test_symlinked_readme_paths_do_not_replace_external_content` | Rejects linked README or temporary paths while preserving external content. |
+| `test_symlinked_fixture_temporary_file_is_not_overwritten` | Refuses a linked PDF staging file after compilation without modifying its external target or publishing a fixture. |
 | `test_compilation_rejects_symlinked_output_ancestors_before_cleanup` | Rejects symlinks at the build root, year directory, or document output before cleanup or compilation, preserving files reached through them. |
 | `test_keep_going_collects_partial_build_failures` | Verifies that keep-going mode processes both targets and records the first failure, while default mode propagates the failure without processing the second target. |
 | `test_build_main_cleans_outputs_after_success` | Removes `.build/` after a successful run with `--clean`. |
@@ -98,6 +102,8 @@ These tests exercise Git-history parsing and generated course histories, includi
 | `test_history_is_split_by_course_and_includes_every_changed_file` | Groups commits by course, retains all relevant files, and renders date groups, statuses, and commit links. |
 | `test_renames_and_copies_are_recorded_in_both_course_histories` | Attributes cross-course renames/copies to both courses and renders their statuses and course-relative old/new paths. |
 | `test_placeholders_follow_directory_contents` | Removes unnecessary placeholders, remains stable on repeated generation, and restores placeholders when stale changelogs are removed. |
+| `test_symlinked_outputs_are_rejected_before_deleting_or_writing_files` | Preserves external Markdown when a managed directory or expected changelog is linked elsewhere. |
+| `test_reset_baseline_rejects_symlink_without_replacing_external_content` | Rejects a linked baseline before overwriting its target. |
 | `test_required_empty_directories_are_preserved` | Preserves empty course years and changelog year directories without adding a placeholder to the populated changelog root. |
 | `test_history_parser_rejects_truncated_or_malformed_records` | Rejects unterminated NUL records, malformed headers/statuses, and missing ordinary/rename paths while accepting empty history and commits without file changes. |
 | `test_changelog_inline_code_preserves_backticks_and_control_characters` | Uses delimiters longer than embedded backtick runs, pads edge backticks, and displays control characters as visible escapes. |
@@ -115,11 +121,11 @@ These tests cover generator input, localized scaffolds, and interoperability. Th
 | `test_author_names_reject_blank_and_known_placeholders` | Trims real author names and rejects blank or known placeholder values. |
 | `test_optional_course_identifiers_are_validated` | Accepts supported course-code/channel forms and rejects malformed alternatives. |
 | `test_course_start_dates_are_validated_and_localized` | Validates real ISO dates and renders Italian/English course-start labels. |
-| `test_cli_help_identifies_date_as_the_course_start_date` | Makes the `--date` meaning explicit in actual CLI help. |
 | `test_academic_year_follows_degree_year` | Maps the three degree years to their cohort-consistent academic years. |
 | `test_standard_layout_and_metadata_are_created` | Creates the Italian scaffold, required directories/placeholders, explicit metadata, and document lifecycle commands. |
 | `test_english_course_scaffold_is_localized` | Creates English document/README text and empty optional identifiers. |
 | `test_new_courses_integrate_without_registration_for_all_supported_metadata` | Exercises all year/semester/language combinations through validation, discovery, affected-file selection, README generation, release links, and packaging. |
+| `test_symlinked_year_is_rejected_without_writing_outside_repository` | Rejects a linked destination year without creating an external course. |
 | `test_partial_course_is_removed_when_scaffolding_fails` | Removes the newly created course directory after a simulated README write failure. |
 | `test_cli_main_creates_course_with_explicit_author` | Creates courses through CLI parsing, preserves explicit author/date/identifiers, supports omitted identifiers, and prints the next canonical build command. |
 | `test_duplicate_slug_is_rejected_across_years` | Rejects a course slug already present in another degree year. |
@@ -198,6 +204,7 @@ These tests use synthetic compiled bytes to check packaging and output ownership
 | `test_invalid_course_paths_are_rejected` | Rejects course entry points nested below the supported direct course layout. |
 | `test_duplicate_asset_names_are_rejected_without_overwrite` | Detects colliding release filenames before writing a conflicting asset. |
 | `test_output_outside_owned_release_staging_is_rejected` | Refuses to clean an output directory outside `.build/release/` and preserves its existing content. |
+| `test_symlinked_build_input_is_not_copied_into_release` | Rejects linked build directories or PDFs instead of copying external data into release staging. |
 | `test_empty_course_archive_generates_metadata_assets` | Produces an empty manifest, explanatory release notes, and checksums when no courses exist. |
 
 ## Release catalogue
@@ -213,7 +220,18 @@ These tests use prepared JSON-like release records; they do not query GitHub or 
 | `test_only_immutable_snapshots_cover_exams_and_duplicates_are_removed` | Excludes rolling releases from coverage, deduplicates courses across snapshots, and selects the newest snapshot asset. |
 | `test_catalog_contains_counts_courses_and_recent_published_releases` | Renders snapshot-derived counts, course names, and online-reader links across all three years while retaining rolling releases in the newest-first releases table. |
 | `test_empty_catalog_and_atomic_readme_update` | Renders correctly sized empty-table rows, preserves manual README text around the generated block, and makes an unchanged rerun a no-op. |
+| `test_symlinked_temporary_catalogues_preserve_external_content` | Rejects linked temporary files while preserving both catalogues and external data. |
 | `test_recent_releases_and_complete_archive_share_rows` | Limits the README to five recent releases, retains all archive entries, omits reader links for absent historical courses, shares row formatting, and supports changed/unchanged/empty archive updates. |
+
+## Repository paths
+
+Source: [test_repository_paths.py](test_repository_paths.py) · Class: `RepositoryPathTests`.
+
+| Test | What it checks |
+|---|---|
+| `test_containment_checks_do_not_create_paths_or_touch_external_files` | Accepts internal paths, rejects absolute and traversing external paths, and performs no filesystem writes. |
+| `test_parent_segments_do_not_hide_a_symlink` | Checks each component before interpreting `..`, rejecting a link that lexical normalization would hide. |
+| `test_ntfs_junctions_are_rejected_in_paths_and_cached_trees` | Rejects Windows directory junctions in both direct paths and cached trees; skipped when junctions are unavailable. |
 
 ## Repository validation
 

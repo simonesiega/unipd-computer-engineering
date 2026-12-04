@@ -11,6 +11,8 @@ from datetime import date, datetime
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
+from repository_paths import require_repository_path
+
 YEARS = ("1", "2", "3")
 CHANGELOG_DIRECTORY = "CHANGELOG"
 BASELINE_FILENAME = "BASELINE"
@@ -114,6 +116,7 @@ def baseline_path(root: Path) -> Path:
 def read_baseline(root: Path) -> str | None:
     """Read and validate the optional changelog baseline commit."""
     path = baseline_path(root)
+    require_repository_path(root, path)
     if not path.exists():
         return None
     baseline = path.read_text(encoding="utf-8").strip()
@@ -131,6 +134,7 @@ def read_baseline(root: Path) -> str | None:
 
 def reset_baseline(root: Path) -> str:
     """Set the changelog baseline to HEAD and return its full commit ID."""
+    require_repository_path(root, baseline_path(root))
     ensure_complete_history(root)
     baseline = run_git(root, "rev-parse", "HEAD").strip()
     if COMMIT_SHA.fullmatch(baseline) is None:
@@ -317,6 +321,17 @@ def write_changelogs(
 ) -> None:
     """Synchronize generated files and all required placeholder directories."""
     changelog_root = root / CHANGELOG_DIRECTORY
+    # Validate the complete write set before deleting stale files or adding placeholders.
+    directories = [changelog_root]
+    directories.extend(root / year for year in YEARS)
+    directories.extend(changelog_root / year for year in YEARS)
+    for directory in directories:
+        require_repository_path(root, directory / ".gitkeep")
+    for year, slug in histories:
+        if year not in YEARS or slug in {"", ".", ".."} or "/" in slug or "\\" in slug:
+            raise ValueError(f"Invalid changelog course path: {year}/{slug}")
+        require_repository_path(root, changelog_root / year / f"{slug}.md")
+
     changelog_root.mkdir(parents=True, exist_ok=True)
     for year in YEARS:
         ensure_preserved_directory(root / year)

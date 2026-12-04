@@ -176,6 +176,24 @@ class ReleaseCatalogTests(unittest.TestCase):
             self.assertTrue(content.endswith("\nAfter\n"))
             self.assertFalse(update_readme(readme, catalog))
 
+    def test_symlinked_temporary_catalogues_preserve_external_content(self) -> None:
+        for name, update in (("README.md", update_readme), ("RELEASES.md", update_archive)):
+            with self.subTest(path=name), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                target = root / name
+                original = f"Before\n{START_MARKER}\nOld\n{END_MARKER}\nAfter\n"
+                target.write_text(original, encoding="utf-8")
+                external = root / "keep.txt"
+                external.write_bytes(b"keep")
+                try:
+                    target.with_suffix(".md.tmp").symlink_to(external)
+                except OSError as error:
+                    self.skipTest(f"Symbolic links unavailable: {error}")
+                with self.assertRaisesRegex(ValueError, "symlink"):
+                    update(target, render_catalog(root, []))
+                self.assertEqual(external.read_bytes(), b"keep")
+                self.assertEqual(target.read_text(encoding="utf-8"), original)
+
     def test_recent_releases_and_complete_archive_share_rows(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

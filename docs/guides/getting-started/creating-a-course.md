@@ -63,7 +63,7 @@ The generator derives the academic year from `--year`, converts the ISO `--date`
 
 The tool converts the official name to lowercase ASCII kebab-case: `Corso di Esempio` becomes `1/corso-di-esempio/`. [Standard course layout](../user-guide/course-structure.md#standard-layout) owns the resulting file tree and distinguishes generated scaffold files from optional additions.
 
-The generator validates metadata before writing, rejects a course slug already present in any degree year, escapes LaTeX-sensitive input, and cleans up a partially created course if generation fails.
+The generator validates metadata before writing, rejects duplicate slugs and symlinked destination paths, escapes LaTeX-sensitive input, and cleans up a partially created course if generation fails.
 
 No course registry, class change, or CI configuration change is needed. The tools discover the new entry point from its path and metadata; see the [course compatibility contract](../development/architecture.md#course-compatibility-contract).
 

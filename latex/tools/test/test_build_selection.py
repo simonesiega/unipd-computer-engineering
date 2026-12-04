@@ -70,6 +70,67 @@ class BuildSelectionTests(GitTestCase):
             with self.subTest(arguments=arguments), self.assertRaises(ValueError):
                 validate_arguments(arguments)
 
+    def test_compilation_rejects_symlinked_cached_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            document = self.create_document(root, "1/course")
+            output = build_module.build_directory(root, document)
+            output.mkdir(parents=True)
+            external = root / "keep.txt"
+            external.write_bytes(b"keep")
+            try:
+                (output / "main.aux").symlink_to(external)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            with (
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run") as run,
+                self.assertRaisesRegex(ValueError, "symlink"),
+            ):
+                build_module.compile_document(root, document, publish=False)
+            run.assert_not_called()
+            self.assertEqual(external.read_bytes(), b"keep")
+
+    def test_symlinked_readme_paths_do_not_replace_external_content(self) -> None:
+        for name in ("README.md", ".README.md.tmp"):
+            with self.subTest(path=name), tempfile.TemporaryDirectory() as tmp:
+                directory = Path(tmp) / "document"
+                directory.mkdir()
+                external = Path(tmp) / "keep.md"
+                original = "# Keep\n<!-- GENERATED:START -->\nOld\n<!-- GENERATED:END -->\n"
+                external.write_text(original, encoding="utf-8")
+                try:
+                    (directory / name).symlink_to(external)
+                except OSError as error:
+                    self.skipTest(f"Symbolic links unavailable: {error}")
+                with self.assertRaisesRegex(ValueError, "symlink"):
+                    build_module.update_readme(directory, "New contents")
+                self.assertEqual(external.read_text(encoding="utf-8"), original)
+
+    def test_symlinked_fixture_temporary_file_is_not_overwritten(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repository"
+            document = self.create_document(root, "latex/components/code/example")
+            output = build_module.build_directory(root, document)
+            external = Path(tmp) / "keep.pdf"
+            external.write_bytes(b"keep")
+            try:
+                (document.parent / "main.pdf.tmp").symlink_to(external)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+
+            def latexmk(command: list[str], **kwargs: object) -> None:
+                (output / "main.pdf").write_bytes(b"new fixture")
+
+            with (
+                patch.object(build_module.shutil, "which", return_value="latexmk"),
+                patch.object(build_module.subprocess, "run", side_effect=latexmk),
+                self.assertRaisesRegex(ValueError, "symlink"),
+            ):
+                build_module.compile_document(root, document)
+            self.assertEqual(external.read_bytes(), b"keep")
+            self.assertFalse((document.parent / "main.pdf").exists())
+
     def test_compilation_rejects_symlinked_output_ancestors_before_cleanup(self) -> None:
         for relative in (".build", ".build/2", ".build/2/course"):
             with self.subTest(relative=relative), tempfile.TemporaryDirectory() as tmp:
@@ -439,6 +500,7 @@ class BuildSelectionTests(GitTestCase):
             Path(".github/workflows/publish-notes.yml"),
             Path("latex/tools/build.py"),
             Path("latex/tools/latex_source.py"),
+            Path("latex/tools/repository_paths.py"),
             Path("latex/unipd-notes.cls"),
             Path("latex/components/code/code.sty"),
             Path("latex/fonts/Example/font.otf"),

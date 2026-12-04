@@ -52,14 +52,14 @@ Changed-file selection is intentionally conservative:
 | File inside one course | That course |
 | File inside one component example | That example |
 | File inside one integration example | That integration project |
-| Shared class, `.sty` component package, `.otf`/`.ttf` font, `compose.yaml`, `build.py`, `latex_source.py`, or validation/publication workflow | Every document |
+| Shared class, `.sty` component package, `.otf`/`.ttf` font, `compose.yaml`, `build.py`, `latex_source.py`, `repository_paths.py`, or validation/publication workflow | Every document |
 | Unrelated documentation or policy | No LaTeX document |
 
 Complete archive publication uses `--all`; reduced selection is only an optimization for development and validation.
 
 ## Compilation
 
-Each selected document is compiled with `latexmk` and LuaLaTeX into a mirrored `.build/` directory. The tool rejects symlinks in that output path before deleting the document's previous output directory, so cleanup cannot follow a linked parent into unrelated files. Builds do not reuse auxiliary state. Compilation runs from the source directory, which keeps course-relative includes working.
+Each selected document is compiled with `latexmk` and LuaLaTeX into a mirrored `.build/` directory. The tool rejects symlinks and NTFS junctions in output paths and cached files before cleanup, so cleanup cannot follow a linked path into unrelated files. Builds do not reuse auxiliary state. Compilation runs from the source directory, which keeps course-relative includes working.
 
 The effective compilation uses:
 
@@ -151,7 +151,7 @@ The packaging step:
 - discovers direct course entry points under `1/`, `2/`, and `3/`;
 - requires the matching compiled PDF under `.build/`;
 - derives stable asset names such as `1-analisi-matematica-1.pdf`;
-- rejects invalid paths and naming collisions;
+- rejects invalid paths, symlinked build inputs or staging paths, and naming collisions;
 - copies the built PDF bytes without modifying them;
 - reads canonical course metadata from `\unipdsetup`;
 - creates a sorted manifest and release index;

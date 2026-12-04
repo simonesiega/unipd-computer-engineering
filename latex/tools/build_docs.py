@@ -20,6 +20,7 @@ from build import strip_latex
 from check_repository import EXCLUDED_DIRECTORIES, MARKDOWN_LINK, markdown_lines
 from create_course import DEGREE_START_YEAR
 from package_notes import asset_filename, course_metadata, sha256_file
+from repository_paths import require_repository_path
 from update_release_catalog import PDF_ASSET, ReleasedPdf
 
 REPOSITORY_URL = "https://github.com/simonesiega/unipd-computer-engineering"
@@ -68,11 +69,7 @@ def public_file(root: Path, source: Path) -> None:
     relative = source.relative_to(root)
     if any(part == ".." or part in EXCLUDED_DIRECTORIES for part in relative.parts):
         raise ValueError(f"Private or unsafe documentation input: {source}")
-    current = root
-    for part in relative.parts:
-        current = current / part
-        if current.is_symlink():
-            raise ValueError(f"Public documentation symlink is not allowed: {current}")
+    require_repository_path(root, source)
     if not source.is_file():
         raise ValueError(f"Missing public documentation file: {source}")
 
@@ -84,8 +81,7 @@ def tree_files(
     ignored_names: frozenset[str] = frozenset(),
 ) -> list[Path]:
     """Discover Markdown and approved assets, rejecting unexpected public inputs."""
-    if directory.is_symlink():
-        raise ValueError(f"Public documentation symlink is not allowed: {directory}")
+    require_repository_path(root, directory)
     if not directory.exists():
         return []
     files: list[Path] = []
@@ -95,10 +91,7 @@ def tree_files(
         )
         parent_path = Path(parent)
         for name in directories:
-            if (parent_path / name).is_symlink():
-                raise ValueError(
-                    f"Public documentation symlink is not allowed: {parent_path / name}"
-                )
+            require_repository_path(root, parent_path / name)
         for name in names:
             path = parent_path / name
             public_file(root, path)
@@ -545,8 +538,7 @@ def validate_site(site: Path, base_path: str | None = None) -> list[str]:
 def build_site(root: Path, with_pdfs: bool = False) -> None:
     """Strictly build the staged site and fail on any rendered-link regression."""
     output = root / ".build/docs-site"
-    if output.is_symlink() or output.parent.is_symlink():
-        raise ValueError("Documentation build output must not be a symlink")
+    require_repository_path(root, output)
     with tempfile.TemporaryDirectory(prefix="unipd-docs-") as directory:
         stage = Path(directory)
         stage_documents(root, stage, with_pdfs=with_pdfs)

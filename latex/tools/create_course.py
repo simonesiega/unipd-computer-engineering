@@ -11,6 +11,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from repository_paths import require_repository_path
+
 DEGREE_START_YEAR = 2026
 VALID_YEARS = (1, 2, 3)
 VALID_SEMESTERS = (1, 2)
@@ -242,6 +244,7 @@ def create_course(root: Path, course: Course) -> Path:
         raise ValueError("Channel must use the canonical uppercase format")
 
     slug = kebab_case(course.name)
+    require_repository_path(root, root / str(course.year) / slug)
     duplicate = duplicate_directory(root, slug)
     if duplicate is not None:
         raise FileExistsError(
