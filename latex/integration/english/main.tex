@@ -23,7 +23,7 @@
 A bounded buffer decouples producers from consumers without allowing memory usage to grow indefinitely. The implementation considered here stores at most $N$ elements and protects every state transition with one mutex. Two counting semaphores record the number of occupied and free positions. This small model is representative of network queues, device drivers, and streaming applications.
 
 \begin{definition}
-A buffer state is a triple $(h,t,n)$, where $h$ is the next position to read, $t$ is the next position to write, and $n$ is the number of stored elements. Indices are interpreted modulo the capacity $N$.
+A buffer state is a triple $(h,t,n)$, where $h$ is the next position to read, $t$ is the next position to write, and $n$ is the number of stored elements. The capacity $N$ is a positive integer and indices are interpreted modulo $N$. Initially $h=t=n=0$, with $N$ free-position permits and no occupied-position permits.
 \end{definition}
 
 \begin{theorem}\label{thm:bounds}
@@ -152,17 +152,28 @@ The checks in \cref{lst:insert,lst:remove} turn invariant violations into immedi
   \Return{$q$}\;
 \end{algorithm}
 
-The validation pass in \cref{alg:validate} is intentionally read-only. It can run after each randomized operation in a model-based test, comparing the implementation state with a simple reference sequence.
+The validation pass in \cref{alg:validate} compares a quiescent queue with a zero-indexed reference sequence. It checks storage size, index bounds, occupancy, the head/tail relation, and element order without modifying the queue.
 
 \begin{algorithm}[H]
   \caption{Queue-state validation}\label{alg:validate}
-  \KwInput{A queue state $q$}
-  \KwOutput{True exactly when the state is valid}
-  \If{$q.count<0$ \KwOr $q.count>q.capacity$}{
+  \KwInput{A quiescent queue state $q$ and a reference sequence $s$}
+  \KwOutput{True exactly when $q$ represents $s$}
+  \If{$q.capacity\leq0$ \KwOr $\lvert q.data\rvert\ne q.capacity$}{
+    \Return{false}\;
+  }
+  \If{$q.count\ne\lvert s\rvert$ \KwOr $q.count>q.capacity$}{
+    \Return{false}\;
+  }
+  \If{$\neg(0\leq q.head<q.capacity)$ \KwOr $\neg(0\leq q.tail<q.capacity)$}{
+    \Return{false}\;
+  }
+  \If{$q.tail\ne(q.head+q.count)\bmod q.capacity$}{
     \Return{false}\;
   }
   \For{$i\gets 1$ \KwTo $q.count$}{
-    check the element at $(q.head+i-1)\bmod q.capacity$\;
+    \If{$q.data[(q.head+i-1)\bmod q.capacity]\ne s[i-1]$}{
+      \Return{false}\;
+    }
   }
   \Return{true}\;
 \end{algorithm}
