@@ -4,8 +4,6 @@
 
 The `latex/` directory holds the shared document class, reusable typesetting packages, bundled fonts, integration examples, and Python tooling. Course sources live separately under the repository's `1/`, `2/`, and `3/` directories.
 
-This page describes the directory structure only. Use the linked indexes for component interfaces, font details, tool behavior, and individual tests.
-
 ## Directory overview
 
 ```text
@@ -45,7 +43,7 @@ latex/
 
 ## Components
 
-Each directory below is one component. [COMPONENTS.md](components/COMPONENTS.md#component-structure) owns its internal package/example layout and API reference; the [component router](components/README.md#component-catalogue) links example sources.
+Each directory below contains one component. See [COMPONENTS.md](components/COMPONENTS.md#component-structure) for package layout and public interfaces, and the [component index](components/README.md#component-catalogue) for example sources.
 
 | Directory | Description |
 |---|---|
@@ -69,7 +67,7 @@ Each directory below is one component. [COMPONENTS.md](components/COMPONENTS.md#
 
 ## Fonts
 
-Font-family directories contain the OpenType files used by shared components. [FONTS.md](fonts/FONTS.md#font-catalogue) owns the individual-file catalogue and mappings; [FONT-LICENSE.md](fonts/FONT-LICENSE.md) owns attribution and license text.
+Font-family directories contain the OpenType files used by shared components. See [FONTS.md](fonts/FONTS.md#font-catalogue) for file mappings and [FONT-LICENSE.md](fonts/FONT-LICENSE.md) for attribution and license text.
 
 | Directory | Description |
 |---|---|

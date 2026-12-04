@@ -1,8 +1,8 @@
 # Font Reference and Maintenance
 
-[← Font router](README.md) · [Font licences](FONT-LICENSE.md) · [Component reference](../components/COMPONENTS.md)
+[← Font index](README.md) · [Font licences](FONT-LICENSE.md) · [Component reference](../components/COMPONENTS.md)
 
-This reference owns the bundled font files, their LaTeX mappings, and font-specific maintenance requirements. Directory locations are indexed in [LATEX.md](../LATEX.md#fonts); exact release attribution and legal notices remain in [FONT-LICENSE.md](FONT-LICENSE.md).
+This reference lists the bundled font files, their LaTeX mappings, and maintenance requirements. See [LATEX.md](../LATEX.md#fonts) for directory locations and [FONT-LICENSE.md](FONT-LICENSE.md) for release attribution and legal notices.
 
 ## Font system
 

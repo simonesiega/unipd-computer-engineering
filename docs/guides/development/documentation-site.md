@@ -2,7 +2,7 @@
 
 [← Documentation](../README.md) · [Architecture](architecture.md) · [Validation, tests, and CI](tool-test-and-ci.md)
 
-The site uses MkDocs Material and GitHub Pages, the same documentation stack as [European Tech Opportunities](https://github.com/simonesiega/european-tech-opportunities-2027). It renders this repository's Markdown rather than maintaining a second set of guides.
+MkDocs Material renders the repository's Markdown and GitHub Pages hosts the result.
 
 The configured address is **https://simonesiega.github.io/unipd-computer-engineering/**.
 
@@ -70,11 +70,11 @@ PDF selection reflects the catalogue at the last successful site deployment, not
 | Canonical published release PDFs | Downloaded only with `--with-pdfs`; disposable website copies stay outside Git history |
 | `.context/`, local environments/caches, `.build/` inputs, and source-adjacent course PDFs | Never copied into the site |
 
-`latex/tools/build_docs.py` owns staging, generated course/history indexes, and rendered checks. It preserves repository-relative paths where possible, adapting links only in temporary copies. License text is wrapped for display without changing its source. Hidden agent paths and the pull-request template receive public site paths so the Pages upload does not omit them.
+`latex/tools/build_docs.py` stages public files, generates course/history indexes, and checks rendered links. It preserves repository-relative paths where possible, adapting links only in temporary copies. License text is wrapped for display without changing its source. Hidden agent paths and the pull-request template receive public site paths so the Pages upload does not omit them.
 
 Never set MkDocs `docs_dir` to the repository root. The wrapper supplies `UNIPD_DOCS_DIR` to the allowlisted temporary tree; running MkDocs directly bypasses this boundary. Symlinked public inputs and unexpected documentation assets stop the build.
 
-`mkdocs.yml` owns navigation, appearance, and the site address. `docs/assets/site.css` holds the small UniPD color and responsive-image overrides. Built HTML, search indexes, and generated course lists must not be committed.
+`mkdocs.yml` configures navigation, appearance, and the site address. `docs/assets/site.css` holds the small UniPD color and responsive-image overrides. Built HTML, search indexes, and generated course lists must not be committed.
 
 When adding or moving a guide, update the source index, inbound links, and MkDocs navigation. New courses and changelogs are discovered automatically. To update MkDocs versions, keep `.github/requirements-docs.txt` and the pre-commit hook dependencies aligned.
 

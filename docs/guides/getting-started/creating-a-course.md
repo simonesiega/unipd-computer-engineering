@@ -57,11 +57,11 @@ py latex/tools/create_course.py `
 | `--date` | ISO `YYYY-MM-DD` | Course start date |
 | `--language` | `italian` or `english` | Document language |
 
-The generator derives the academic year from `--year`, converts the ISO `--date` to fixed localized text, and leaves omitted optional identifiers empty. [Metadata](../user-guide/metadata.md#course-specific-fields) owns the cohort mapping, field meanings, and display rules.
+The generator derives the academic year from `--year`, converts the ISO `--date` to fixed localized text, and leaves omitted optional identifiers empty. See [Metadata](../user-guide/metadata.md#course-specific-fields) for the cohort mapping, field meanings, and display rules.
 
 ## Generated course
 
-The tool converts the official name to lowercase ASCII kebab-case: `Corso di Esempio` becomes `1/corso-di-esempio/`. [Standard course layout](../user-guide/course-structure.md#standard-layout) owns the resulting file tree and distinguishes generated scaffold files from optional additions.
+The tool converts the official name to lowercase ASCII kebab-case: `Corso di Esempio` becomes `1/corso-di-esempio/`. See [Standard course layout](../user-guide/course-structure.md#standard-layout) for the generated files and optional additions.
 
 The generator validates metadata before writing, rejects duplicate slugs and symlinked destination paths, escapes LaTeX-sensitive input, and cleans up a partially created course if generation fails.
 

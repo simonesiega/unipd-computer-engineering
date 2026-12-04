@@ -2,7 +2,7 @@
 
 [← Documentation](../docs/README.md) · [Directory structure](LATEX.md)
 
-Use this router to navigate the shared LaTeX source tree. [LATEX.md](LATEX.md) owns the directory-by-directory structure; the references below own usage and maintenance instructions.
+Shared packages, fonts, examples, and tooling are linked below. See [LATEX.md](LATEX.md) for the directory layout.
 
 ## Folders
 

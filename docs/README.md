@@ -2,7 +2,7 @@
 
 [← Project README](../README.md) · [Guide index](guides/README.md)
 
-This is the project-wide documentation router. Choose a topic below; each destination owns its detailed instructions. Folder READMEs provide local navigation rather than another copy of those instructions.
+Find setup instructions, writing guides, LaTeX references, tooling, and project policies below.
 
 ## Start here
 
@@ -16,19 +16,19 @@ This is the project-wide documentation router. Choose a topic below; each destin
 
 ## Directory contents
 
-| Area | Router or reference |
+| Area | Reference |
 |---|---|
 | Contributor guides | [Guide index](guides/README.md): setup, writing, class usage, and repository development |
-| Shared LaTeX infrastructure | [LaTeX router](../latex/README.md): class, components, fonts, tools, and examples |
-| Components and isolated examples | [Component router](../latex/components/README.md) |
-| Bundled fonts | [Font router](../latex/fonts/README.md) |
+| Shared LaTeX infrastructure | [LaTeX overview](../latex/README.md): class, components, fonts, tools, and examples |
+| Components and isolated examples | [Component index](../latex/components/README.md) |
+| Bundled fonts | [Font index](../latex/fonts/README.md) |
 | English and Italian integration examples | [Integration directories](../latex/LATEX.md#integration-examples) |
 | Published editions | [Release archive](../RELEASES.md) |
 | Committed course history | [Generated changelogs](../CHANGELOG/) |
 
 ## Source references
 
-| Document | Owns |
+| Document | Contents |
 |---|---|
 | [LATEX.md](../latex/LATEX.md) | Physical structure of `latex/` and the purpose of its directories. |
 | [COMPONENTS.md](../latex/components/COMPONENTS.md) | Component interfaces, dependencies, example design, and extension rules. |
@@ -60,4 +60,4 @@ This is the project-wide documentation router. Choose a topic below; each destin
 
 ## Documentation site
 
-Browse the [website](https://simonesiega.github.io/unipd-computer-engineering/) once Pages is enabled. [Documentation site](guides/development/documentation-site.md) owns local builds, previews, public-file boundaries, PDF readers, and deployment instructions; the Markdown linked here is the website's source, not a second documentation set.
+The [website](https://simonesiega.github.io/unipd-computer-engineering/) renders these Markdown sources. See [Documentation site](guides/development/documentation-site.md) for local previews, PDF readers, public-file boundaries, and deployment.

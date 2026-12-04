@@ -1,8 +1,8 @@
 # Component Reference and Development
 
-[← Component router](README.md) · [Document class](../../docs/guides/reference/unipd-notes-class.md) · [Font reference](../fonts/FONTS.md)
+[← Component index](README.md) · [Document class](../../docs/guides/reference/unipd-notes-class.md) · [Font reference](../fonts/FONTS.md)
 
-This reference owns the shared packages' public-interface catalogue, dependency boundaries, and development requirements. For package directories and example sources, use the [component router](README.md#component-catalogue).
+This reference describes the shared packages' public interfaces, dependencies, and development requirements. See the [component index](README.md#component-catalogue) for package directories and example sources.
 
 ## Component structure
 
@@ -48,7 +48,7 @@ Courses load the [document class](../../docs/guides/reference/unipd-notes-class.
 | `table-of-contents` | `\makecoursetableofcontents` and Roman-numbered contents. |
 | `typography` | Text fonts, shared colors, paragraph spacing, and emphasis. |
 
-The class reference owns [document-level lifecycle commands](../../docs/guides/reference/unipd-notes-class.md#document-lifecycle); [Writing notes](../../docs/guides/user-guide/writing-notes.md) owns their pedagogical use.
+See the class reference for [document-level lifecycle commands](../../docs/guides/reference/unipd-notes-class.md#document-lifecycle).
 
 ## Responsibility boundaries
 
@@ -72,13 +72,13 @@ The [course compatibility contract](../../docs/guides/development/architecture.m
 
 An example should demonstrate the package's important public behavior with focused Computer Engineering material. Include labels, captions, numbering, references, localization, or long-line cases when relevant to the feature; do not turn it into an unrelated showcase.
 
-`example/main.pdf` is tool-owned and must be regenerated when its sources or package change. The [English and Italian integration documents](../LATEX.md#integration-examples) exercise interactions across components. [Building documents](../../docs/guides/getting-started/building-documents.md#review-the-output) owns fixture replacement and PDF-review instructions.
+`example/main.pdf` is tool-owned and must be regenerated when its sources or package change. The [English and Italian integration documents](../LATEX.md#integration-examples) exercise interactions across components. Follow [Building documents](../../docs/guides/getting-started/building-documents.md#review-the-output) to regenerate and review fixtures.
 
 ## Adding or changing a component
 
 1. Identify the owner and inspect its package, example, callers, and dependency order in [`unipd-notes.cls`](../unipd-notes.cls).
 2. Update the implementation and isolated example together, respecting the requirements above.
-3. For a genuinely new responsibility, add the standard component layout, register the package in the class, and update this catalogue, the [example router](README.md#component-catalogue), and [directory reference](../LATEX.md#components).
+3. For a genuinely new responsibility, add the standard component layout, register the package in the class, and update this catalogue, the [component index](README.md#component-catalogue), and [directory reference](../LATEX.md#components).
 4. Follow [Building documents](../../docs/guides/getting-started/building-documents.md) for compilation, visual review, and generated-state checks. The [affected-document rules](../../docs/guides/development/build-system.md#target-selection) determine the required scope.
 
 Font changes additionally follow [Changing the font system](../fonts/FONTS.md#changing-the-font-system). General documentation, tools, and course assets do not belong inside an individual component directory.

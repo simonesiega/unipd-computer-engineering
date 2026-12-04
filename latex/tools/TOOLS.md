@@ -1,8 +1,8 @@
 # Python Tool Index
 
-[← LaTeX router](../README.md) · [Documentation](../../docs/README.md) · [Test catalogue](test/TESTS.md)
+[← LaTeX overview](../README.md) · [Documentation](../../docs/README.md) · [Test catalogue](test/TESTS.md)
 
-This index identifies each top-level source file in `latex/tools/` and routes to the guide that owns its instructions. It does not duplicate command references or workflow policies.
+Command-line tools and shared modules in `latex/tools/`, with links to their usage guides.
 
 ## Files
 
@@ -20,7 +20,7 @@ This index identifies each top-level source file in `latex/tools/` and routes to
 | [`update_release_catalog.py`](update_release_catalog.py) | Updates the generated README catalogue and release archive from prepared release JSON. [Release-catalogue workflow](../../docs/guides/development/tool-test-and-ci.md#release-catalogue). |
 | `TOOLS.md` | This manually maintained file index. |
 
-The [`test/`](test/TESTS.md) directory owns the test catalogue. Local `__pycache__/` directories are disposable interpreter caches, not additional tools.
+See [`test/TESTS.md`](test/TESTS.md) for test coverage and commands. `__pycache__/` directories are disposable interpreter caches.
 
 ## Running the tools
 

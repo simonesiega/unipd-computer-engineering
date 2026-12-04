@@ -1,8 +1,8 @@
 # LaTeX Fonts
 
-[← LaTeX router](../README.md) · [Documentation](../../docs/README.md)
+[← LaTeX overview](../README.md) · [Documentation](../../docs/README.md)
 
-Use this router for the bundled fonts. Configuration and maintenance details live in [FONTS.md](FONTS.md); release-specific attribution and license text live in [FONT-LICENSE.md](FONT-LICENSE.md).
+The project bundles Libertinus, Source Sans 3, and IBM Plex Mono. See [FONTS.md](FONTS.md) for configuration and maintenance, and [FONT-LICENSE.md](FONT-LICENSE.md) for attribution and license text.
 
 ## References
 
