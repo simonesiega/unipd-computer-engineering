@@ -7,8 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from git_test_case import GitTestCase
 
-class GitignoreTests(unittest.TestCase):
+
+class GitignoreTests(GitTestCase):
     def test_local_context_and_only_generated_course_main_pdfs_are_ignored(self) -> None:
         repository_root = Path(__file__).resolve().parents[3]
         rules = (repository_root / ".gitignore").read_text(encoding="utf-8")

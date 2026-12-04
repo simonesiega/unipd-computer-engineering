@@ -30,9 +30,10 @@ from build import (
     resolve_document,
     validate_arguments,
 )
+from git_test_case import GitTestCase
 
 
-class BuildSelectionTests(unittest.TestCase):
+class BuildSelectionTests(GitTestCase):
     @staticmethod
     def create_document(root: Path, relative: str) -> Path:
         document = root / relative / "main.tex"
@@ -190,8 +191,6 @@ class BuildSelectionTests(unittest.TestCase):
     def git(root: Path, *arguments: str) -> bytes:
         environment = os.environ.copy()
         environment.update({
-            "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_CONFIG_GLOBAL": os.devnull,
             "GIT_AUTHOR_DATE": "2026-08-01T09:00:00Z",
             "GIT_COMMITTER_DATE": "2026-08-01T09:00:00Z",
         })

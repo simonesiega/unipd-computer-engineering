@@ -4,7 +4,7 @@
 
 This catalogue explains every `test_*` method in `latex/tools/test/`, grouped by source file. Each row describes one method; a method may cover several inputs through `subTest` cases. Fixture builders, setup helpers, and `unittest.main()` entry points are supporting code rather than separate tests.
 
-The suite uses standard-library `unittest`, temporary directories and Git repositories, and mocked compilation/network calls. It does not compile LaTeX, run MkDocs, download published assets, or visually review PDFs. This catalogue describes assertions, not the outcome of a test run.
+The suite uses standard-library `unittest`, temporary directories and Git repositories, and mocked compilation/network calls. Git-backed cases use [`git_test_case.py`](git_test_case.py) to exclude inherited Git paths, signing, hooks, and global ignore rules. The suite does not compile LaTeX, run MkDocs, download published assets, or visually review PDFs.
 
 ## Test files
 

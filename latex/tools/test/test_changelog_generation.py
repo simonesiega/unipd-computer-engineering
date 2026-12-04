@@ -22,16 +22,15 @@ from generate_changelog import (
     reset_baseline,
     write_changelogs,
 )
+from git_test_case import GitTestCase
 
 
-class ChangelogGenerationTests(unittest.TestCase):
+class ChangelogGenerationTests(GitTestCase):
     def test_real_git_history_preserves_quoted_paths_and_control_characters(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
             environment = {
                 **os.environ,
-                "GIT_CONFIG_NOSYSTEM": "1",
-                "GIT_CONFIG_GLOBAL": os.devnull,
                 "GIT_AUTHOR_DATE": "2026-08-01T09:00:00Z",
                 "GIT_COMMITTER_DATE": "2026-08-01T09:00:00Z",
             }
