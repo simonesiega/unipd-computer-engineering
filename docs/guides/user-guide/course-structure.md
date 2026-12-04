@@ -67,6 +67,6 @@ Follow [Sources and attribution](writing-notes.md#sources-and-attribution) for a
 
 ## Generated files
 
-[Review the output](../getting-started/building-documents.md#review-the-output) owns generated-file locations, PDF fixtures, and what may be committed. [Generated README content](../development/build-system.md#generated-readme-content) explains marker ownership and the distinction between local contents and published downloads. For hosted review copies, see [CI artifacts](../development/tool-test-and-ci.md#pull-requests-and-main).
+See [Review the output](../getting-started/building-documents.md#review-the-output) for generated-file locations, PDF fixtures, and what may be committed. [Generated README content](../development/build-system.md#generated-readme-content) explains marker ownership and the distinction between local contents and published downloads. For hosted review copies, see [CI artifacts](../development/tool-test-and-ci.md#pull-requests-and-main).
 
 Continue with [Writing notes](writing-notes.md) for content conventions or [Building documents](../getting-started/building-documents.md) for build and validation commands.

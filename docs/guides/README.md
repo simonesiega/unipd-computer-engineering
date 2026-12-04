@@ -45,7 +45,7 @@ Use the shared class and its existing interfaces before adding custom typesettin
 |---|---|
 | [Document class](reference/unipd-notes-class.md) | Class options, loaded components, document lifecycle, numbering, and public commands. |
 
-Shared component and font references are indexed by the [LaTeX router](../../latex/README.md).
+See the [LaTeX overview](../../latex/README.md) for component and font references.
 
 ## Repository development
 
@@ -62,4 +62,4 @@ Understand the infrastructure, run its checks, and prepare documentation or rele
 
 ## Project policies
 
-For policies, agent guidance, infrastructure indexes, and documentation assets, return to the [project-wide documentation router](../README.md#policies-and-agent-guidance).
+See the [documentation index](../README.md#policies-and-agent-guidance) for policies, agent guidance, and infrastructure references.

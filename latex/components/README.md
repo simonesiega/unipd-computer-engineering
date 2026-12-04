@@ -1,8 +1,8 @@
 # LaTeX Components
 
-[← LaTeX router](../README.md) · [Documentation](../../docs/README.md)
+[← LaTeX overview](../README.md) · [Documentation](../../docs/README.md)
 
-Use this router to find the shared packages and their isolated examples. Detailed interfaces and development rules live in [COMPONENTS.md](COMPONENTS.md), not in this index.
+Shared packages and isolated usage examples are listed below. See [COMPONENTS.md](COMPONENTS.md) for public interfaces and development requirements.
 
 ## Reference
 

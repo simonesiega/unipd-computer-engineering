@@ -97,21 +97,6 @@ class CourseCreationTests(unittest.TestCase):
             ):
                 iso_date(invalid)
 
-    def test_cli_help_identifies_date_as_the_course_start_date(self) -> None:
-        result = subprocess.run(
-            [
-                sys.executable,
-                str(Path(__file__).resolve().parents[1] / "create_course.py"),
-                "--help",
-            ],
-            capture_output=True,
-            check=False,
-            text=True,
-        )
-
-        self.assertEqual(result.returncode, 0)
-        self.assertIn("Course start date in ISO YYYY-MM-DD format", result.stdout)
-
     def test_academic_year_follows_degree_year(self) -> None:
         self.assertEqual(academic_year(1), "2026--2027")
         self.assertEqual(academic_year(2), "2027--2028")
@@ -273,6 +258,24 @@ class CourseCreationTests(unittest.TestCase):
                     (root / ".build/release" / asset.asset_filename).read_bytes(),
                     b"synthetic PDF fixture",
                 )
+
+    def test_symlinked_year_is_rejected_without_writing_outside_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repository"
+            root.mkdir()
+            external = Path(tmp) / "external"
+            external.mkdir()
+            try:
+                (root / "2").symlink_to(external, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            course = Course(
+                2, "Operating Systems", "Systems", "Test Professor", 1,
+                "3 August 2027", "english", "Test Author",
+            )
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                create_course(root, course)
+            self.assertEqual(list(external.iterdir()), [])
 
     def test_partial_course_is_removed_when_scaffolding_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

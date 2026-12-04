@@ -60,7 +60,7 @@ The requirements file installs pre-commit, not the individual check tools. The f
 
 ## Prepare the canonical TeX environment
 
-Follow [Prepare the environment](docker.md#prepare-the-environment) to pull and inspect the pinned container. [Docker builds](docker.md) owns container configuration, platform notes, cleanup, and troubleshooting.
+Follow [Prepare the environment](docker.md#prepare-the-environment) to pull and inspect the pinned container. See [Docker builds](docker.md) for container configuration, platform notes, cleanup, and troubleshooting.
 
 ## Verify the setup
 

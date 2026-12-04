@@ -80,7 +80,7 @@ Shared page and heading behavior should remain centralized in the class and its 
 
 ## Loaded components
 
-The class loads the shared packages in the dependency order recorded in [`unipd-notes.cls`](../../../latex/unipd-notes.cls). Use their public interfaces rather than loading `.sty` files directly. [COMPONENTS.md](../../../latex/components/COMPONENTS.md#component-catalogue) owns the API catalogue; the [component router](../../../latex/components/README.md#component-catalogue) links isolated examples.
+The class loads the shared packages in the dependency order recorded in [`unipd-notes.cls`](../../../latex/unipd-notes.cls). Use their public interfaces rather than loading `.sty` files directly. See the [API catalogue](../../../latex/components/COMPONENTS.md#component-catalogue) and [component examples](../../../latex/components/README.md#component-catalogue).
 
 ## Document lifecycle
 
@@ -114,9 +114,9 @@ Without an option list, `\printcourselists` prints all four lists. The [`front-b
 
 ## Minimal course document
 
-Use [Creating a course](../getting-started/creating-a-course.md) for a complete localized scaffold. [Metadata: course setup](../user-guide/metadata.md#course-setup) owns the illustrative `\unipdsetup` block and field reference; place that setup before the document environment.
+Use [Creating a course](../getting-started/creating-a-course.md) for a complete localized scaffold. [Metadata: course setup](../user-guide/metadata.md#course-setup) shows the `\unipdsetup` block and its fields. Place that setup before the document environment.
 
-For a complete composed example rather than another template here, inspect the [English integration source](../../../latex/integration/english/main.tex) or [Italian integration source](../../../latex/integration/italian/main.tex). [Writing notes](../user-guide/writing-notes.md) owns content conventions.
+For complete documents, see the [English](../../../latex/integration/english/main.tex) and [Italian](../../../latex/integration/italian/main.tex) integration examples. Follow [Writing notes](../user-guide/writing-notes.md) for content conventions.
 
 ## Numbering and contents
 

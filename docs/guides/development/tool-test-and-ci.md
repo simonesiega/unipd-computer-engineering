@@ -29,7 +29,7 @@ Dependabot monitors CI requirements, hooks, GitHub Actions, and the Docker image
 
 ## Python tool tests
 
-[TESTS.md](../../../latex/tools/test/TESTS.md) owns the file-by-file test catalogue, isolation contract, commands for all/focused tests, and coverage threshold. Its [Running tests](../../../latex/tools/test/TESTS.md#running-tests) section also explains the pinned coverage hook. This guide owns how those checks participate in local validation and CI.
+See [TESTS.md](../../../latex/tools/test/TESTS.md#running-tests) for the test catalogue, isolation rules, commands, and coverage threshold.
 
 ## Repository validation
 
@@ -63,7 +63,7 @@ It includes:
 - Markdown link and anchor validation;
 - a strict documentation-site build and rendered-link check.
 
-Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate.
+Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate. CI caches installed pre-commit environments by operating system, architecture, exact Python version, and dependency configuration; it still runs every check.
 
 ## CI workflows
 
@@ -78,11 +78,11 @@ The repository separates validation from publication:
 
 Validation jobs have read-only repository permissions. In `publish-notes.yml`, only the `publish` job receives `contents: write`; its responsibilities include release assets, tags, and catalogue commits. The separate `Course changelogs` workflow also has `contents: write` to commit its generated recap.
 
-The workflows do not use `pull_request_target`, do not expose repository secrets to pull-request code, and do not require custom publication secrets. [Documentation site](documentation-site.md#enable-github-pages) owns Pages permissions, setup, and post-publication refresh.
+The workflows do not use `pull_request_target`, do not expose repository secrets to pull-request code, and do not require custom publication secrets. See [Documentation site](documentation-site.md#enable-github-pages) for Pages permissions, setup, and post-publication refresh.
 
 ## Pull requests and `main`
 
-For pull requests and pushes to `main`, CI runs the complete quality pipeline and builds affected documents when possible.
+For pull requests and pushes to `main`, CI runs the complete quality pipeline. It selects affected documents on the host before pulling TeX Live, so changes that select no documents need no TeX container. Selected documents are still built from scratch with `--check-generated`; compiled outputs are not cached across CI runs.
 
 Successful PDFs are uploaded as temporary review artifacts:
 
@@ -117,7 +117,7 @@ Two publication modes are supported:
 | `rolling` | Refresh the moving `notes-latest` release with the current complete archive |
 | `snapshot` | Publish an immutable, maintainer-approved archive |
 
-Both modes run the complete quality checks, build every document with `--check-generated`, package course assets, check that the manifest parses and the release notes are non-empty, and verify checksums before publication. Stale README sections or tracked example PDFs must be regenerated and committed beforehand; publication does not repair them.
+After preflight accepts the request, both modes run the complete quality checks, build every document with `--check-generated`, package course assets, check that the manifest parses and the release notes are non-empty, and verify checksums before publication. Stale README sections or tracked example PDFs must be regenerated and committed beforehand; publication does not repair them.
 
 These automated checks do not review academic correctness or PDF layout. Complete those reviews before dispatching a snapshot.
 

@@ -87,7 +87,7 @@ A new course needs no registration in the class, build tool, or CI workflows. It
 
 ### Content capabilities
 
-The [component API catalogue](../../../latex/components/COMPONENTS.md#component-catalogue) supplies subject-independent primitives rather than one template per subject. Its [example router](../../../latex/components/README.md#component-catalogue) shows their use.
+The [component API catalogue](../../../latex/components/COMPONENTS.md#component-catalogue) supplies subject-independent primitives rather than one template per subject. The [component examples](../../../latex/components/README.md#component-catalogue) show their use.
 
 These capabilities do not prescribe a teaching sequence. Course-local organization follows [Course structure](../user-guide/course-structure.md#organizing-source-files) while retaining the same document hierarchy and build pipeline.
 

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -13,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from latex_source import is_escaped, strip_comments
+from repository_paths import require_repository_path, require_repository_tree
 
 START_MARKER = "<!-- GENERATED:START -->"
 END_MARKER = "<!-- GENERATED:END -->"
@@ -88,16 +91,28 @@ def parse_changed_paths(data: bytes) -> list[Path]:
     ]
 
 
-def changed_files(root: Path, base: str, head: str) -> list[Path]:
-    """Return changed paths, including both the old and new names of moved inputs."""
+def changed_files(root: Path, base: str, head: str | None = None) -> list[Path]:
+    """Compare tracked paths to a revision or the working tree, preserving moves."""
     result = subprocess.run(
         ["git", "diff", "--no-renames", "--name-only", "-z",
-         "--diff-filter=ACMRD", base, head, "--"],
+         "--diff-filter=ACMRDT", base, *([head] if head else []), "--"],
         cwd=root,
         check=True,
         stdout=subprocess.PIPE,
     )
     return parse_changed_paths(result.stdout)
+
+
+def local_changed_files(root: Path) -> list[Path]:
+    """Return staged, unstaged, and non-ignored untracked paths relative to HEAD."""
+    tracked = changed_files(root, "HEAD")
+    untracked = subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard", "-z"],
+        cwd=root,
+        check=True,
+        stdout=subprocess.PIPE,
+    )
+    return sorted(set(tracked + parse_changed_paths(untracked.stdout)))
 
 
 def read_changed_files(root: Path, filename: str) -> list[Path]:
@@ -127,6 +142,7 @@ def affected_documents(root: Path, paths: list[Path]) -> list[Path]:
             or path in {
                 Path("latex/tools/build.py"),
                 Path("latex/tools/latex_source.py"),
+                Path("latex/tools/repository_paths.py"),
             }
             or (
                 len(parts) >= 3
@@ -193,8 +209,57 @@ def build_directory(root: Path, document: Path) -> Path:
     return root / ".build" / relative_directory
 
 
+def compilation_context(
+    root: Path, command: list[str], environment: dict[str, str]
+) -> bytes:
+    """Identify compatible auxiliary state without replacing latexmk's input tracking."""
+    digest = hashlib.sha256()
+    values = [str(root), sys.platform, *command]
+    for key, value in sorted(environment.items()):
+        if key.startswith(("TEX", "BIB", "BST", "LUA", "MIKTEX", "LATEX")) or key in {
+            "PATH", "HOME", "OSFONTDIR", "SOURCE_DATE_EPOCH", "FORCE_SOURCE_DATE", "TZ",
+        }:
+            values.extend((key, value))
+    for name in ("latexmk", "lualatex", "biber"):
+        executable = shutil.which(name)
+        values.append(executable or "")
+        if executable and Path(executable).is_file():
+            path = Path(executable).resolve()
+            stat = path.stat()
+            values.extend((str(path), str(stat.st_size), str(stat.st_mtime_ns)))
+    for font in sorted((root / "latex/fonts").rglob("*")):
+        if font.suffix.lower() in {".otf", ".ttf"} and font.is_file():
+            stat = font.stat()
+            values.extend((str(font), str(stat.st_size), str(stat.st_mtime_ns)))
+    for value in values:
+        digest.update(os.fsencode(value) + b"\0")
+    for path in (
+        Path(__file__), Path(__file__).with_name("repository_paths.py"), root / "compose.yaml",
+    ):
+        digest.update(path.read_bytes() if path.is_file() else b"")
+        digest.update(b"\0")
+    return digest.hexdigest().encode("ascii") + b"\n"
+
+
+def prepare_build_directory(
+    root: Path, output_directory: Path, context: bytes, rebuild: bool
+) -> Path:
+    """Reuse compatible successful state, rejecting symlinks before cleanup or use."""
+    require_repository_tree(root, output_directory)
+
+    marker = output_directory / "main.build-context"
+    if output_directory.exists() and (
+        rebuild or not marker.is_file() or marker.read_bytes() != context
+    ):
+        shutil.rmtree(output_directory)
+    output_directory.mkdir(parents=True, exist_ok=True)
+    # Interrupted or failed builds must not leave reusable success markers.
+    marker.unlink(missing_ok=True)
+    return marker
+
+
 def compile_document(
-    root: Path, document: Path, publish: bool = True
+    root: Path, document: Path, publish: bool = True, rebuild: bool = False
 ) -> tuple[Path, Path]:
     """Compile a document and return its built PDF and table-of-contents paths."""
     latexmk = shutil.which("latexmk")
@@ -202,15 +267,6 @@ def compile_document(
         raise RuntimeError("latexmk was not found in PATH")
 
     output_directory = build_directory(root, document)
-    current = root
-    for part in output_directory.relative_to(root).parts:
-        current /= part
-        if current.is_symlink():
-            raise ValueError(f"Build output must not contain a symlink: {current}")
-    if output_directory.exists():
-        shutil.rmtree(output_directory)
-    output_directory.mkdir(parents=True, exist_ok=True)
-
     command = [
         latexmk,
         "-lualatex",
@@ -228,6 +284,17 @@ def compile_document(
     environment["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
     environment["FORCE_SOURCE_DATE"] = "1"
     environment["TZ"] = "UTC"
+    cache_directory = None
+    if environment.pop("UNIPD_TEXMF_CACHE", "0") == "1":
+        cache_key = compilation_context(root, [], environment).decode("ascii").strip()[:16]
+        cache_directory = root / ".build/texmf-cache" / cache_key
+        environment["TEXMFVAR"] = str(cache_directory)
+        environment["TEXMFCACHE"] = str(cache_directory)
+    context = compilation_context(root, command, environment)
+    marker = prepare_build_directory(root, output_directory, context, rebuild)
+    if cache_directory is not None:
+        require_repository_tree(root, cache_directory)
+        cache_directory.mkdir(parents=True, exist_ok=True)
     subprocess.run(command, cwd=document.parent, env=environment, check=True)
 
     built_pdf = output_directory / "main.pdf"
@@ -235,10 +302,12 @@ def compile_document(
 
     if not built_pdf.is_file():
         raise RuntimeError(f"Compilation did not produce {built_pdf}")
+    marker.write_bytes(context)
 
     if publish:
         final_pdf = document.parent / "main.pdf"
         temporary_pdf = final_pdf.with_suffix(".pdf.tmp")
+        require_repository_path(root, temporary_pdf)
         try:
             shutil.copy2(built_pdf, temporary_pdf)
             os.replace(temporary_pdf, final_pdf)
@@ -426,6 +495,7 @@ def is_component_example(root: Path, document: Path) -> bool:
 def generated_readme_content(directory: Path, generated_markdown: str) -> str:
     """Insert generated Markdown between README markers."""
     readme = directory / "README.md"
+    require_repository_path(directory, readme)
     if readme.exists():
         content = readme.read_text(encoding="utf-8")
     else:
@@ -454,7 +524,10 @@ def update_readme(directory: Path, generated_markdown: str) -> None:
     """Update a document README with generated Markdown."""
     content = generated_readme_content(directory, generated_markdown)
     readme = directory / "README.md"
+    if readme.is_file() and readme.read_text(encoding="utf-8") == content:
+        return
     temporary_readme = directory / ".README.md.tmp"
+    require_repository_path(directory, temporary_readme)
     try:
         temporary_readme.write_text(content, encoding="utf-8", newline="\n")
         os.replace(temporary_readme, readme)
@@ -465,7 +538,7 @@ def update_readme(directory: Path, generated_markdown: str) -> None:
 def generated_file_error(generated: Path, tracked: Path) -> str | None:
     """Return an error when generated content differs from its tracked fixture."""
     if not tracked.is_file():
-        return f"Generated fixture is not tracked: {tracked}"
+        return f"Generated fixture is missing: {tracked}"
     if generated.read_bytes() != tracked.read_bytes():
         return f"Generated fixture is stale: {tracked}"
     return None
@@ -494,6 +567,7 @@ def document_outputs(
     compile_enabled: bool,
     check_generated: bool,
     course_document: bool,
+    rebuild: bool = False,
 ) -> tuple[Path, Path]:
     """Compile a document or locate outputs that may be safely reused."""
     if not compile_enabled:
@@ -502,6 +576,7 @@ def document_outputs(
         root,
         document,
         publish=not check_generated and not course_document,
+        rebuild=rebuild or check_generated,
     )
 
 
@@ -520,6 +595,7 @@ def process_document(
     compile_enabled: bool,
     readme_enabled: bool,
     check_generated: bool,
+    rebuild: bool = False,
 ) -> None:
     """Compile one document, update its README, and verify generated files."""
     relative = document.relative_to(root)
@@ -532,6 +608,7 @@ def process_document(
         compile_enabled,
         check_generated,
         course_document,
+        rebuild,
     )
 
     generated_errors: list[str] = []
@@ -588,6 +665,11 @@ def parse_arguments() -> argparse.Namespace:
         "--all", action="store_true", help="Discover every repository document"
     )
     parser.add_argument(
+        "--changed",
+        action="store_true",
+        help="Build documents affected by staged, unstaged, or untracked local changes",
+    )
+    parser.add_argument(
         "--changed-from",
         metavar="REVISION",
         help="Build documents affected by files changed since this Git revision",
@@ -604,6 +686,11 @@ def parse_arguments() -> argparse.Namespace:
         help="Build documents affected by NUL-terminated repository-relative paths in FILE",
     )
     parser.add_argument(
+        "--list-targets",
+        action="store_true",
+        help="Print selected repository-relative main.tex paths as JSON, without building",
+    )
+    parser.add_argument(
         "--no-compile",
         action="store_true",
         help="Reuse an existing PDF and generated .toc data",
@@ -614,9 +701,14 @@ def parse_arguments() -> argparse.Namespace:
         help="Compile without updating generated README files",
     )
     parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="Discard selected documents' auxiliary state and compile from scratch",
+    )
+    parser.add_argument(
         "--clean",
         action="store_true",
-        help="Remove the external .build directory after success",
+        help="Remove the repository's .build directory after success",
     )
     parser.add_argument(
         "--keep-going",
@@ -637,10 +729,13 @@ def validate_arguments(arguments: argparse.Namespace) -> None:
         raise ValueError("--check-generated cannot be combined with --no-compile")
     if arguments.check_generated and arguments.no_readme:
         raise ValueError("--check-generated cannot be combined with --no-readme")
+    if arguments.rebuild and arguments.no_compile:
+        raise ValueError("--rebuild cannot be combined with --no-compile")
 
     selection_modes = sum(
         (
             bool(arguments.all),
+            bool(arguments.changed),
             bool(arguments.changed_from),
             bool(arguments.changed_file_list),
             bool(arguments.targets),
@@ -648,32 +743,36 @@ def validate_arguments(arguments: argparse.Namespace) -> None:
     )
     if selection_modes != 1:
         raise ValueError(
-            "Use exactly one of explicit targets, --all, --changed-from, "
+            "Use exactly one of explicit targets, --all, --changed, --changed-from, "
             "or --changed-file-list"
         )
 
 
 def select_documents(
-    root: Path, arguments: argparse.Namespace
+    root: Path, arguments: argparse.Namespace, *, quiet: bool = False
 ) -> list[Path] | None:
     """Select requested documents, returning None for a valid changed-file no-op."""
     if arguments.all:
         return discover_documents(root)
-    if not (arguments.changed_from or arguments.changed_file_list):
+    if not (arguments.changed or arguments.changed_from or arguments.changed_file_list):
         return [resolve_document(root, value) for value in arguments.targets]
 
-    if arguments.changed_from:
+    if arguments.changed:
+        paths = local_changed_files(root)
+    elif arguments.changed_from:
         paths = changed_files(root, arguments.changed_from, arguments.changed_to)
     else:
         paths = read_changed_files(root, arguments.changed_file_list)
     documents = affected_documents(root, paths)
     if not documents:
-        print("No changed files affect a LaTeX document.", flush=True)
+        if not quiet:
+            print("No changed files affect a LaTeX document.", flush=True)
         return None
-    print(
-        f"Selected {len(documents)} affected document(s) "
-        f"from {len(paths)} changed file(s)."
-    )
+    if not quiet:
+        print(
+            f"Selected {len(documents)} affected document(s) "
+            f"from {len(paths)} changed file(s)."
+        )
     return documents
 
 
@@ -690,6 +789,7 @@ def process_documents(
                 compile_enabled=not arguments.no_compile,
                 readme_enabled=not arguments.no_readme,
                 check_generated=arguments.check_generated,
+                rebuild=arguments.rebuild,
             )
         except (
             OSError,
@@ -721,7 +821,13 @@ def main() -> int:
     arguments = parse_arguments()
     validate_arguments(arguments)
     root = repository_root()
-    documents = select_documents(root, arguments)
+    documents = select_documents(root, arguments, quiet=arguments.list_targets)
+    if arguments.list_targets:
+        print(json.dumps(
+            [document.relative_to(root).as_posix() for document in documents or []],
+            ensure_ascii=True,
+        ))
+        return 0
     if documents is None:
         return 0
     if not documents:

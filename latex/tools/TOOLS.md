@@ -1,8 +1,8 @@
 # Python Tool Index
 
-[← LaTeX router](../README.md) · [Documentation](../../docs/README.md) · [Test catalogue](test/TESTS.md)
+[← LaTeX overview](../README.md) · [Documentation](../../docs/README.md) · [Test catalogue](test/TESTS.md)
 
-This index identifies each top-level source file in `latex/tools/` and routes to the guide that owns its instructions. It does not duplicate command references or workflow policies.
+Command-line tools and shared modules in `latex/tools/`, with links to their usage guides.
 
 ## Files
 
@@ -15,11 +15,12 @@ This index identifies each top-level source file in `latex/tools/` and routes to
 | [`generate_changelog.py`](generate_changelog.py) | Per-course committed histories and changelog baselines. [Changelog workflow](../../docs/guides/development/tool-test-and-ci.md#course-changelogs). |
 | [`latex_source.py`](latex_source.py) | Import-only helpers that detect escaping and strip unescaped LaTeX comments while preserving line boundaries. It neither interprets TeX nor writes files. |
 | [`package_notes.py`](package_notes.py) | Deterministic release assets from existing compiled course PDFs. [Packaging reference and staging ownership](../../docs/guides/development/build-system.md#release-packaging). |
+| [`repository_paths.py`](repository_paths.py) | Shared containment and symlink checks used before repository-owned filesystem operations. |
 | [`run_tool_tests.py`](run_tool_tests.py) | Coverage-enforced test entry point; saves Coverage.py data, normally as `.coverage` in the working directory. [Test commands and coverage contract](test/TESTS.md#running-tests). |
 | [`update_release_catalog.py`](update_release_catalog.py) | Updates the generated README catalogue and release archive from prepared release JSON. [Release-catalogue workflow](../../docs/guides/development/tool-test-and-ci.md#release-catalogue). |
 | `TOOLS.md` | This manually maintained file index. |
 
-The [`test/`](test/TESTS.md) directory owns the test catalogue. Local `__pycache__/` directories are disposable interpreter caches, not additional tools.
+See [`test/TESTS.md`](test/TESTS.md) for test coverage and commands. `__pycache__/` directories are disposable interpreter caches.
 
 ## Running the tools
 

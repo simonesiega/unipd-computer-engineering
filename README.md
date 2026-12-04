@@ -128,9 +128,9 @@ See [Installation](docs/guides/getting-started/installation.md), [Docker builds]
 
 ## Documentation
 
-The [project-wide documentation router](docs/README.md) links contributor guides, LaTeX references, tools, tests, policies, and agent instructions. Start there to find the most specific guide for a task.
+The [documentation index](docs/README.md) links contributor guides, LaTeX references, tools, tests, policies, and agent instructions.
 
-The [documentation site](https://simonesiega.github.io/unipd-computer-engineering/) adds search, navigation, course contents, and published-PDF readers after Pages is enabled. For local preview and deployment, use [Documentation site](docs/guides/development/documentation-site.md).
+The [website](https://simonesiega.github.io/unipd-computer-engineering/) provides search, navigation, course contents, and published-PDF readers. See [Documentation site](docs/guides/development/documentation-site.md) for local previews and deployment.
 
 ## Contributing
 

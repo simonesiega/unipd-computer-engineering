@@ -532,15 +532,13 @@ class DocumentationSiteTests(unittest.TestCase):
             root = Path(directory) / "repo"
             self.public_repository(root)
             source = root / "docs/guides/README.md"
-            original = Path.is_symlink
-            with (
-                patch.object(
-                    Path,
-                    "is_symlink",
-                    lambda path: path == root / "docs" or original(path),
-                ),
-                self.assertRaisesRegex(ValueError, "symlink"),
-            ):
+            external = Path(directory) / "external-docs"
+            (root / "docs").rename(external)
+            try:
+                (root / "docs").symlink_to(external, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            with self.assertRaisesRegex(ValueError, "symlink"):
                 build_docs.public_file(root, source)
 
     def test_missing_public_file_and_symlinked_tree_are_rejected(self) -> None:
@@ -548,10 +546,13 @@ class DocumentationSiteTests(unittest.TestCase):
             root = Path(directory)
             with self.assertRaisesRegex(ValueError, "Missing public documentation"):
                 build_docs.public_file(root, root / "missing.md")
-            with (
-                patch.object(Path, "is_symlink", lambda path: path == root / "docs"),
-                self.assertRaisesRegex(ValueError, "symlink"),
-            ):
+            external = root / "external"
+            external.mkdir()
+            try:
+                (root / "docs").symlink_to(external, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
+            with self.assertRaisesRegex(ValueError, "symlink"):
                 build_docs.tree_files(root, root / "docs")
 
     def test_link_traversal_outside_repository_is_rejected(self) -> None:
@@ -690,7 +691,7 @@ class DocumentationSiteTests(unittest.TestCase):
 
     def test_build_failures_and_symlinked_output_are_not_hidden(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory) / "repo"
             self.public_repository(root)
             with (
                 patch.object(
@@ -706,16 +707,19 @@ class DocumentationSiteTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "Missing site homepage"),
             ):
                 build_docs.build_site(root)
-            original = Path.is_symlink
+            external = Path(directory) / "external-build"
+            external.mkdir()
+            try:
+                (root / ".build").symlink_to(external, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"Symbolic links unavailable: {error}")
             with (
-                patch.object(
-                    Path,
-                    "is_symlink",
-                    lambda path: path == root / ".build" or original(path),
-                ),
+                patch.object(build_docs.subprocess, "run") as run,
                 self.assertRaisesRegex(ValueError, "symlink"),
             ):
                 build_docs.build_site(root)
+            run.assert_not_called()
+            self.assertEqual(list(external.iterdir()), [])
 
     def test_site_dependency_pins_match_the_precommit_hook(self) -> None:
         root = Path(__file__).resolve().parents[3]

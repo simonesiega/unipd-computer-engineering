@@ -108,4 +108,4 @@ Before contributing notes:
 - check citations and third-party licenses;
 - check that explanations, figures, and code agree and that no unverified claim is presented as established.
 
-Then follow [Building documents](../getting-started/building-documents.md) for compilation, PDF review, generated-state checks, and validation. [Metadata](metadata.md) owns document information.
+Then follow [Building documents](../getting-started/building-documents.md) for compilation, PDF review, generated-state checks, and validation. See [Metadata](metadata.md) for course and author fields.

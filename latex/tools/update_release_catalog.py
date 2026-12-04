@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from package_notes import course_metadata
+from repository_paths import require_repository_path
 
 START_MARKER = "<!-- RELEASE-CATALOG:START -->"
 END_MARKER = "<!-- RELEASE-CATALOG:END -->"
@@ -226,6 +227,7 @@ def render_catalog(root: Path, releases: list[PublishedRelease]) -> str:
 
 def update_readme(readme: Path, generated: str) -> bool:
     """Replace the generated catalogue and return whether content changed."""
+    require_repository_path(readme.parent, readme)
     content = readme.read_text(encoding="utf-8")
     if content.count(START_MARKER) != 1 or content.count(END_MARKER) != 1:
         raise ValueError(f"Expected exactly one release catalogue marker pair in {readme}")
@@ -235,6 +237,7 @@ def update_readme(readme: Path, generated: str) -> bool:
     if updated == content:
         return False
     temporary = readme.with_suffix(".md.tmp")
+    require_repository_path(readme.parent, temporary)
     try:
         temporary.write_text(updated, encoding="utf-8", newline="\n")
         os.replace(temporary, readme)
@@ -245,9 +248,11 @@ def update_readme(readme: Path, generated: str) -> bool:
 
 def update_archive(archive: Path, generated: str) -> bool:
     """Atomically replace the tool-owned archive only when content changes."""
+    require_repository_path(archive.parent, archive)
     if archive.is_file() and archive.read_text(encoding="utf-8") == generated:
         return False
     temporary = archive.with_suffix(".md.tmp")
+    require_repository_path(archive.parent, temporary)
     try:
         temporary.write_text(generated, encoding="utf-8", newline="\n")
         os.replace(temporary, archive)

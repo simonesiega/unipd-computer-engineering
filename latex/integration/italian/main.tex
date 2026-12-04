@@ -23,7 +23,7 @@
 Un buffer limitato separa la velocità dei produttori da quella dei consumatori senza consentire una crescita incontrollata della memoria. Il modello adottato contiene al massimo $N$ elementi, protegge le transizioni di stato con un mutex e usa due semafori contatori per rappresentare le posizioni occupate e quelle libere. La stessa struttura compare nelle code di rete, nei driver e nelle pipeline di elaborazione.
 
 \begin{definition}
-Lo stato del buffer è la tripla $(h,t,n)$: $h$ indica la prossima posizione da leggere, $t$ la prossima posizione da scrivere e $n$ il numero di elementi presenti. Gli indici sono calcolati modulo la capacità $N$.
+Lo stato del buffer è la tripla $(h,t,n)$: $h$ indica la prossima posizione da leggere, $t$ la prossima posizione da scrivere e $n$ il numero di elementi presenti. La capacità $N$ è un intero positivo e gli indici sono calcolati modulo $N$. All'inizio $h=t=n=0$, con $N$ permessi per le posizioni libere e nessun permesso per quelle occupate.
 \end{definition}
 
 \begin{theorem}\label{thm:bounds}
@@ -152,17 +152,28 @@ I controlli nei \cref{lst:insert,lst:remove} trasformano una violazione dell'inv
   \Return{$q$}\;
 \end{algorithm}
 
-La procedura nell'\cref{alg:validate} non modifica lo stato. Può essere eseguita dopo ogni operazione casuale di un test basato su modello, confrontando la coda reale con una semplice sequenza di riferimento.
+La procedura nell'\cref{alg:validate} confronta una coda quiescente con una sequenza di riferimento indicizzata da zero. Controlla dimensione dell'array, limiti degli indici, occupazione, relazione fra testa e coda e ordine degli elementi senza modificare lo stato.
 
 \begin{algorithm}[H]
   \caption{Validazione dello stato della coda}\label{alg:validate}
-  \KwInput{Lo stato di una coda $q$}
-  \KwOutput{Vero se e solo se lo stato è valido}
-  \If{$q.conteggio<0$ \KwOr $q.conteggio>q.capacita$}{
+  \KwInput{Lo stato quiescente di una coda $q$ e una sequenza di riferimento $s$}
+  \KwOutput{Vero se e solo se $q$ rappresenta $s$}
+  \If{$q.capacita\leq0$ \KwOr $\lvert q.dati\rvert\ne q.capacita$}{
+    \Return{falso}\;
+  }
+  \If{$q.conteggio\ne\lvert s\rvert$ \KwOr $q.conteggio>q.capacita$}{
+    \Return{falso}\;
+  }
+  \If{$\neg(0\leq q.testa<q.capacita)$ \KwOr $\neg(0\leq q.coda<q.capacita)$}{
+    \Return{falso}\;
+  }
+  \If{$q.coda\ne(q.testa+q.conteggio)\bmod q.capacita$}{
     \Return{falso}\;
   }
   \For{$i\gets 1$ \KwTo $q.conteggio$}{
-    controlla l'elemento in $(q.testa+i-1)\bmod q.capacita$\;
+    \If{$q.dati[(q.testa+i-1)\bmod q.capacita]\ne s[i-1]$}{
+      \Return{falso}\;
+    }
   }
   \Return{vero}\;
 \end{algorithm}

@@ -11,14 +11,14 @@
 
 La memoria di un calcolatore è organizzata in livelli che offrono compromessi diversi tra capacità, costo e tempo di accesso. I livelli più vicini alla CPU sono rapidi e di dimensione ridotta.
 
-\section{Principio di località}
+\section{Principio di località}\label{sec:locality}
 
 La località temporale descrive la tendenza a riutilizzare dati acceduti di recente; la località spaziale riguarda invece gli indirizzi vicini.
 
 \newpage
 \section{Memoria cache}\label{sec:header-target}
 
-Una cache conserva copie dei blocchi usati più frequentemente. Il tempo medio di accesso dipende dall'hit time, dal miss rate e dalla miss penalty; il principio discusso nella \cref{sec:header-target} si applica a più livelli.
+Una cache conserva copie dei blocchi usati più frequentemente. Il tempo medio di accesso dipende dall'hit time, dal miss rate e dalla miss penalty; il principio discusso nella \cref{sec:locality} si applica a più livelli.
 
 \subsection{Politiche di sostituzione}
 

@@ -4,7 +4,7 @@
 
 `latex/tools/build.py` is the repository's document build entry point. It discovers LaTeX documents, selects targets, compiles them into isolated output directories, updates generated README content, and verifies tracked generated fixtures.
 
-`latex/tools/package_notes.py` owns the separate packaging step that turns complete course build outputs into release-ready assets.
+`latex/tools/package_notes.py` packages complete course build outputs as release assets.
 
 ## Document discovery
 
@@ -20,7 +20,7 @@ latex/integration/
 
 Each discovered `main.tex` is treated as one buildable document.
 
-[Review the output](../getting-started/building-documents.md#review-the-output) owns output-path examples, course-PDF policy, and fixture replacement. This reference describes the underlying selection and generation behavior.
+See [Review the output](../getting-started/building-documents.md#review-the-output) for output locations, course-PDF policy, and fixture replacement.
 
 ## Target selection
 
@@ -30,20 +30,25 @@ Exactly one selection mode is required:
 |---|---|
 | Explicit target | One or more document directories or `main.tex` files |
 | `--all` | Every course, component example, and integration project |
+| `--changed` | Documents affected by staged, unstaged, and non-ignored untracked changes relative to `HEAD` |
 | `--changed-from REVISION` | Documents affected by changes from `REVISION` to `HEAD` |
 | `--changed-file-list FILE` | Documents affected by NUL-terminated repository-relative paths listed in a file |
 
 `--changed-to` may be used with `--changed-from` to change the end revision from its default of `HEAD`. Both revisions must be available locally. This selects from committed differences only; it does not discover staged, unstaged, or untracked edits. Compilation still reads the current working tree, not a checkout of the selected revision.
 
-Both changed-file modes preserve accented filenames, spaces, and embedded newlines. Moves are treated as a deletion plus an addition so both the original and receiving documents are selected. To prepare a file list outside the TeX container:
+`--changed` compares local files with `HEAD`, not the last build. After committing, use an explicit target or a revision comparison. A clean working tree is a valid no-op. Git metadata must be readable; for linked worktrees outside the Docker mount, `make changed` collects paths on the host.
+
+All changed-file modes preserve accented filenames, spaces, embedded newlines, and file-type changes. Moves are treated as a deletion plus an addition so both the original and receiving documents are selected. To prepare a file list outside the TeX container:
 
 ```bash
 mkdir -p .build
-git diff --no-renames --name-only -z --diff-filter=ACMRD origin/main HEAD -- \
+git diff --no-renames --name-only -z --diff-filter=ACMRDT origin/main HEAD -- \
   > .build/changed-files.nul
 ```
 
-Pass that file to `--changed-file-list .build/changed-files.nul`. Legacy newline-delimited lists must be regenerated with `-z`; they are rejected rather than silently misinterpreted. An empty file is a valid no-op.
+This is a POSIX-shell example; use Git Bash on Windows to preserve binary output. Pass the file to `--changed-file-list .build/changed-files.nul`. Newline-delimited lists are rejected; an empty file is a valid no-op.
+
+Add `--list-targets` to any selection command to print a JSON array of repository-relative `main.tex` paths without compiling, generating files, or cleaning outputs. CI uses this before starting the TeX container.
 
 Changed-file selection is intentionally conservative:
 
@@ -52,14 +57,22 @@ Changed-file selection is intentionally conservative:
 | File inside one course | That course |
 | File inside one component example | That example |
 | File inside one integration example | That integration project |
-| Shared class, `.sty` component package, `.otf`/`.ttf` font, `compose.yaml`, `build.py`, `latex_source.py`, or validation/publication workflow | Every document |
+| Shared class, `.sty` component package, `.otf`/`.ttf` font, `compose.yaml`, `build.py`, `latex_source.py`, `repository_paths.py`, `ci.yml`, or `publish-notes.yml` | Every document |
 | Unrelated documentation or policy | No LaTeX document |
 
 Complete archive publication uses `--all`; reduced selection is only an optimization for development and validation.
 
 ## Compilation
 
-Each selected document is compiled with `latexmk` and LuaLaTeX into a mirrored `.build/` directory. The tool rejects symlinks in that output path before deleting the document's previous output directory, so cleanup cannot follow a linked parent into unrelated files. Builds do not reuse auxiliary state. Compilation runs from the source directory, which keeps course-relative includes working.
+`latexmk` compiles each selected document with LuaLaTeX from its source directory into a mirrored `.build/` directory. Normal builds retain auxiliary files and the dependency database, so `latexmk` can skip unchanged targets and avoid unnecessary LaTeX or bibliography passes.
+
+A successful build writes a compatibility fingerprint to `main.build-context`, derived from the build tools, `compose.yaml`, compiler and bundled-font file metadata, platform, command, and TeX-related environment. Missing or incompatible context triggers a fresh build. Failed or interrupted compilations retain their logs; the next attempt discards their document auxiliaries. Symlinks and NTFS junctions in output paths and cached files are rejected before cleanup or reuse.
+
+The canonical container enables `UNIPD_TEXMF_CACHE=1`: `build.py` prepares a shared LuaLaTeX font cache under `.build/texmf-cache/<environment-key>/` and sets `TEXMFVAR` and `TEXMFCACHE` together. The key changes with the compiler, tools, configuration, or bundled-font metadata. Native builds retain their existing cache configuration unless explicitly opted in.
+
+`--rebuild` and `--check-generated` discard the selected documents' auxiliary state, not the shared font cache. `--clean` removes all of `.build/`, including font caches. CI starts with an empty workspace and does not restore document or font caches from previous runs. Do not build the same target concurrently or clean `.build/` while another build is running.
+
+This is not page-level caching: changing one `\input` can still require a complete document pass to update pagination, counters, references, and contents. Use `--rebuild` after native TeX changes not covered by the context or tracked inputs. Embedded generated inputs must overwrite their previous copies; for `filecontents`, use `[overwrite]` as in the [bibliography example](../../../latex/components/references/example/main.tex).
 
 The effective compilation uses:
 
@@ -97,7 +110,7 @@ For courses and integration projects, `build.py` reads the compiled `main.toc` a
 <!-- GENERATED:END -->
 ```
 
-Content outside those markers is preserved.
+Content outside those markers is preserved. If the complete README content is unchanged, its file and modification time are left untouched.
 
 Course README sections link to the stable asset name in the rolling `notes-latest` release and include non-empty `course-code` and `channel` metadata. The link does not guarantee that the asset has been published or matches the local build. Integration projects link to their tracked local PDF. Component examples do not receive generated README content.
 
@@ -107,7 +120,7 @@ Do not edit generated sections manually.
 
 ## Generated-state verification
 
-`--check-generated` recompiles and compares README content and example PDFs byte for byte against the working-tree fixtures. It does not modify those fixtures or check whether a fixture is staged; repository and Git review handle tracking separately.
+`--check-generated` recompiles from scratch and compares README content and example PDFs byte for byte against the working-tree fixtures. It does not modify those fixtures or check whether a fixture is staged; repository and Git review handle tracking separately.
 
 It checks:
 
@@ -123,13 +136,15 @@ Repository validation separately rejects generated course PDFs that are forced i
 
 | Option | Behavior |
 |---|---|
-| `--no-compile` | Reuse existing `.build/` PDF and `.toc`; examples may fall back to a source-adjacent PDF, and `.toc` may fall back to a source-adjacent file |
+| `--list-targets` | Print selected paths as JSON without compiling or modifying output |
+| `--rebuild` | Discard auxiliary state for selected documents and compile from scratch |
+| `--no-compile` | Reuse existing `.build/` PDF and `.toc` without checking freshness; examples may fall back to a source-adjacent PDF, and `.toc` may fall back to a source-adjacent file |
 | `--no-readme` | Compile without updating generated README content |
 | `--keep-going` | Continue through all selected documents and report failures afterward |
 | `--clean` | Remove the repository-level `.build/` directory after success |
 | `--check-generated` | Verify generated tracked state without replacing it |
 
-`--check-generated` cannot be combined with `--no-compile` or `--no-readme`.
+`--check-generated` cannot be combined with `--no-compile` or `--no-readme`. `--rebuild` cannot be combined with `--no-compile`.
 
 Without `--keep-going`, processing stops at the first failure.
 
@@ -151,7 +166,7 @@ The packaging step:
 - discovers direct course entry points under `1/`, `2/`, and `3/`;
 - requires the matching compiled PDF under `.build/`;
 - derives stable asset names such as `1-analisi-matematica-1.pdf`;
-- rejects invalid paths and naming collisions;
+- rejects invalid paths, symlinked build inputs or staging paths, and naming collisions;
 - copies the built PDF bytes without modifying them;
 - reads canonical course metadata from `\unipdsetup`;
 - creates a sorted manifest and release index;

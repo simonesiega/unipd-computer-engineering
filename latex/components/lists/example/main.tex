@@ -34,11 +34,11 @@
   \item[Byte] Una sequenza di otto bit.
 \end{description}
 \begin{steps}
-  \item Tradurre l'indirizzo virtuale mediante la tabella delle pagine.
-  \item Accedere al frame fisico e verificare i permessi.
+  \item Consultare la tabella delle pagine per l'indirizzo virtuale.
     \begin{steps}
       \item Controllare il bit di presenza.
       \item Verificare i permessi di lettura o scrittura.
     \end{steps}
+  \item Tradurre l'indirizzo e accedere al frame fisico solo se i controlli sono superati.
 \end{steps}
 \end{document}

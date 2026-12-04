@@ -291,6 +291,32 @@ class NotesPackagingTests(unittest.TestCase):
 
             self.assertTrue(marker.is_file())
 
+    def test_symlinked_build_input_is_not_copied_into_release(self) -> None:
+        for relative in (".build/1", ".build/1/course", ".build/1/course/main.pdf"):
+            with self.subTest(path=relative), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / "repository"
+                self.create_course(root, 1, "course", "Course", None)
+                external = Path(tmp) / "external"
+                external.mkdir()
+                if relative == ".build/1":
+                    pdf = external / "course/main.pdf"
+                else:
+                    pdf = external / "main.pdf"
+                pdf.parent.mkdir(parents=True, exist_ok=True)
+                pdf.write_bytes(b"not a repository build")
+                link = root / relative
+                link.parent.mkdir(parents=True, exist_ok=True)
+                file_link = relative.endswith(".pdf")
+                try:
+                    link.symlink_to(pdf if file_link else external, target_is_directory=not file_link)
+                except OSError as error:
+                    self.skipTest(f"Symbolic links unavailable: {error}")
+                output = root / ".build/release"
+                with self.assertRaisesRegex(ValueError, "symlink"):
+                    package_release(root, output, self.SOURCE_COMMIT, self.TIMESTAMP)
+                self.assertFalse((output / "1-course.pdf").exists())
+                self.assertEqual(pdf.read_bytes(), b"not a repository build")
+
     def test_empty_course_archive_generates_metadata_assets(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

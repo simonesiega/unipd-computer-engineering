@@ -21,9 +21,10 @@ from check_repository import (
     validate_source,
     validate_tracked_course_pdfs,
 )
+from git_test_case import GitTestCase
 
 
-class RepositoryValidationTests(unittest.TestCase):
+class RepositoryValidationTests(GitTestCase):
     @staticmethod
     def write_course(
         root: Path,

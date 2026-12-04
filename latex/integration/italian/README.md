@@ -7,6 +7,6 @@
 - 1 Modello di un buffer limitato — p. 1
 - 2 Architettura e misure — p. 2
 - 3 Scheduling e verifica — p. 3
-- Elenchi del documento — p. 4
-- A Lista di controllo per il laboratorio — p. 5
+- Elenchi del documento — p. 5
+- A Lista di controllo per il laboratorio — p. 6
 <!-- GENERATED:END -->
