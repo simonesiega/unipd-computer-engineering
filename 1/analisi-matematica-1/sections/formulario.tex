@@ -1,0 +1,169 @@
+\addchap{Formulario}
+
+\begingroup
+\small
+\setlength{\jot}{2pt}
+\newcommand{\formulariocolonne}[2]{%
+  \makebox[0.53\linewidth][l]{\(\displaystyle #1\)}%
+  \makebox[0.47\linewidth][l]{\(\displaystyle #2\)}%
+}
+\newcommand{\formularioriga}[1]{%
+  \makebox[\linewidth][l]{\(\displaystyle #1\)}%
+}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\section*{Sviluppi di Taylor e Maclaurin}
+\begin{flalign*}
+  & f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+  +o((x-x_0)^n),\qquad x\to x_0 &&
+\end{flalign*}
+\(f\in C^n\) in un intorno di \(x_0\), \(n\ge1\).
+Per gli sviluppi seguenti, \(x\to0\).
+\begin{flalign*}
+  & e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n) &&\\
+  & \log(1+x)=\sum_{k=1}^{n}\frac{(-1)^{k-1}x^k}{k}+o(x^n) &&\\
+  & \sin x=\sum_{k=0}^{n}\frac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2}) &&\\
+  & \cos x=\sum_{k=0}^{n}\frac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1}) &&\\
+  & (1+x)^\alpha=\sum_{k=0}^{n}\binom{\alpha}{k}x^k+o(x^n),\qquad \alpha\in\R\setminus\{0\} &&\\
+  & \binom{\alpha}{0}=1,\qquad \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},\quad k\ge1 &&
+\end{flalign*}
+\begin{flalign*}
+  & e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\frac{x^5}{5!}+o(x^5) &&\\
+  & \log(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\frac{x^5}{5}+o(x^5) &&\\
+  & \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+o(x^8) &&\\
+  & \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+o(x^7) &&\\
+  & \sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\frac{x^7}{7!}+o(x^8) &&\\
+  & \cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\frac{x^6}{6!}+o(x^7) &&\\
+  & \tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{17x^7}{315}+o(x^8) &&\\
+  & \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}-\frac{17x^7}{315}+o(x^8) &&\\
+  & \arcsin x=x+\frac{x^3}{6}+\frac{3x^5}{40}+\frac{5x^7}{112}+o(x^8) &&\\
+  & \arccos x=\frac{\pi}{2}-x-\frac{x^3}{6}-\frac{3x^5}{40}-\frac{5x^7}{112}+o(x^8) &&\\
+  & \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+o(x^8) &&\\
+  & (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2
+  +\frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3) &&\\
+  & \sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+o(x^3) &&\\
+  & (1+x)^{-1}=1-x+x^2-x^3+x^4+o(x^4) &&\\
+  & (1+x)^{-1/2}=1-\frac{x}{2}+\frac{3x^2}{8}-\frac{5x^3}{16}+o(x^3) &&
+\end{flalign*}
+
+\clearpage
+\section*{Derivate delle funzioni elementari}
+\begin{gather*}
+  \formulariocolonne{(c)'=0}{(x^n)'=nx^{n-1}}\\
+  \formulariocolonne{(x^{-n})'=-nx^{-n-1}}{(x^\alpha)'=\alpha x^{\alpha-1}}\\
+  \formulariocolonne{(\sqrt{x})'=\frac1{2\sqrt{x}}}{(\sqrt[n]{x})'=\frac1{n\sqrt[n]{x^{n-1}}}}\\
+  \formulariocolonne{(|x|)'=\frac{x}{|x|}}{(e^x)'=e^x}\\
+  \formulariocolonne{(a^x)'=a^x\log a}{(\log_a x)'=\frac1{x\log a}}\\
+  \formulariocolonne{(\log x)'=\frac1x}{(\log|x|)'=\frac1x}\\
+  \formulariocolonne{(\sin x)'=\cos x}{(\cos x)'=-\sin x}\\
+  \formulariocolonne{(\tan x)'=\frac1{\cos^2 x}=1+\tan^2 x}{(\cot x)'=-\frac1{\sin^2 x}}\\
+  \formulariocolonne{(\arcsin x)'=\frac1{\sqrt{1-x^2}}}{(\arccos x)'=-\frac1{\sqrt{1-x^2}}}\\
+  \formulariocolonne{(\arctan x)'=\frac1{1+x^2}}{(\tanh x)'=\frac1{\cosh^2 x}=1-\tanh^2 x}\\
+  \formulariocolonne{(\sinh x)'=\cosh x}{(\cosh x)'=\sinh x}
+\end{gather*}
+\(c,\alpha\in\R\), \(n\ge1\), \(a>0\) (\(a\ne1\) per il logaritmo).
+Le formule valgono nei rispettivi domini di derivabilità;
+per \(x^\alpha\) si assume \(x>0\); per \(\sqrt[n]{x}\), \(n\ge2\),
+si assume \(x>0\), oppure \(x<0\) se \(n\) è dispari.
+
+\section*{Identità trigonometriche e iperboliche}
+\begin{gather*}
+  \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
+  \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
+  \formulariocolonne{\cos(2x)=1-2\sin^2 x}{\cosh(2x)=1+2\sinh^2 x}\\
+  \formulariocolonne{1-\cos x=2\sin^2\frac{x}{2}}{\cosh x-1=2\sinh^2\frac{x}{2}}\\
+  \formulariocolonne{\tan x=\frac{\sin x}{\cos x}}{\tanh x=\frac{\sinh x}{\cosh x}}\\
+  \formulariocolonne{\arcsin x+\arccos x=\frac\pi2}{\sinh x=\frac{e^x-e^{-x}}2}\\
+  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\frac{e^x+e^{-x}}2}\\
+  \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}
+\end{gather*}
+
+\clearpage
+\section*{Regole di derivazione}
+\begin{flalign*}
+  & (af+bg)'=af'+bg' &&\\
+  & (fg)'=f'g+fg' &&\\
+  & \left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\quad g\ne0 &&\\
+  & (f\circ g)'(x)=f'(g(x))g'(x) &&\\
+  & (f^{-1})'(y)=\frac1{f'(f^{-1}(y))},\qquad f'(f^{-1}(y))\ne0 &&\\
+  & (f^\alpha)'=\alpha f^{\alpha-1}f',\quad f>0 &&\\
+  & (e^f)'=e^f f' &&\\
+  & (\log|f|)'=\frac{f'}f,\quad f\ne0 &&\\
+  & (|f|)'=\frac{f}{|f|}f',\quad f\ne0 &&\\
+  & (f^g)'=f^g\left(g'\log f+g\frac{f'}f\right),\qquad f>0 &&
+\end{flalign*}
+Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un intervallo
+\(I\), derivabile in \(x=f^{-1}(y)\in\operatorname{int}(I)\).
+
+\section*{Studio di funzione}
+\begin{flalign*}
+  & \text{Asintoto verticale:}\quad x=x_0,\quad \lim_{x\to x_0^\pm}f(x)\in\{-\infty,+\infty\}
+  \quad\text{(almeno un lato)} &&\\
+  & \text{Asintoto orizzontale:}\quad y=\ell_\pm,\quad \ell_\pm=\lim_{x\to\pm\infty}f(x)\in\R &&\\
+  & \text{Asintoto obliquo:}\quad y=m_\pm x+q_\pm,\quad m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x &&\\
+  & q_\pm=\lim_{x\to\pm\infty}(f(x)-m_\pm x),\quad m_\pm\ne0,\quad m_\pm,q_\pm\in\R &&
+\end{flalign*}
+I segni delle derivate si intendono su intervalli di derivabilità.
+\begin{gather*}
+  \formulariocolonne{f'>0\ \Longrightarrow\ \text{strettamente crescente}}{f'<0\ \Longrightarrow\ \text{strettamente decrescente}}\\
+  \formulariocolonne{f':\ -\ \to\ +\ \Longrightarrow\ \text{minimo locale}}{f':\ +\ \to\ -\ \Longrightarrow\ \text{massimo locale}}\\
+  \formulariocolonne{f''\ge0\ \Longrightarrow\ \text{convessa}}{f''\le0\ \Longrightarrow\ \text{concava}}
+\end{gather*}
+Per il criterio degli estremi locali, \(f\) è continua nel punto considerato e derivabile nei due intervalli adiacenti. Flesso: cambio di convessità (o concavità), verificando l'esistenza della tangente.
+
+\section*{Teorema di Bernoulli--de l'Hôpital}
+\[
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}
+  =\lim_{x\to x_0}\frac{f'(x)}{g'(x)},\qquad \frac00\ \text{o}\ \frac{\infty}{\infty}
+\]
+\(f,g\) derivabili in un intorno bucato (eventualmente unilaterale)
+di \(x_0\), \(g'\ne0\) e limite di \(f'/g'\) esistente nella retta reale estesa.
+
+\clearpage
+\section*{Limiti notevoli ed equivalenze asintotiche}
+Per \(x\to0\), salvo diversa indicazione.
+\begin{gather*}
+  \formulariocolonne{\frac{\sin x}{x}\to1}{\sin x\sim x}\\
+  \formulariocolonne{\frac{1-\cos x}{x^2}\to\frac12}{1-\cos x\sim\frac{x^2}{2}}\\
+  \formulariocolonne{\frac{\tan x}{x}\to1}{\tan x\sim x}\\
+  \formulariocolonne{\frac{\arcsin x}{x}\to1}{\arcsin x\sim x}\\
+  \formulariocolonne{\frac{\arctan x}{x}\to1}{\arctan x\sim x}\\
+  \formulariocolonne{\frac{\sinh x}{x}\to1}{\sinh x\sim x}\\
+  \formulariocolonne{\frac{\cosh x-1}{x^2}\to\frac12}{\cosh x-1\sim\frac{x^2}{2}}\\
+  \formulariocolonne{\frac{\tanh x}{x}\to1}{\tanh x\sim x}\\
+  \formulariocolonne{\frac{e^x-1}{x}\to1}{e^x-1\sim x}\\
+  \formulariocolonne{\frac{a^x-1}{x}\to\log a}{a^x-1\sim x\log a\quad(a>0,\ a\ne1)}\\
+  \formulariocolonne{\frac{\log(1+x)}{x}\to1}{\log(1+x)\sim x}\\
+  \formulariocolonne{\frac{(1+x)^\alpha-1}{x}\to\alpha}{(1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0)}
+\end{gather*}
+\begin{flalign*}
+  & \lim_{x\to0}(1+x)^{1/x}=e,\qquad \lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e &&
+\end{flalign*}
+
+\section*{Gerarchie di crescita e notazione asintotica}
+\begin{gather*}
+  \formulariocolonne{\lim_{x\to0^+}x^\alpha|\log x|^\beta=0}{\lim_{x\to+\infty}\frac{(\log x)^\beta}{x^\alpha}=0,\quad \alpha,\beta>0}\\
+  \formularioriga{\lim_{x\to+\infty}\frac{x^\alpha}{a^x}=0,\qquad a>1,\ \alpha\in\R}\\
+  \formulariocolonne{\lim_{n\to+\infty}\frac{a^n}{n!}=0}{\lim_{n\to+\infty}\frac{n!}{n^n}=0,\qquad a>0}\\
+  \formulariocolonne{\lim_{n\to+\infty}\sqrt[n]{a}=1}{\lim_{n\to+\infty}\sqrt[n]{n}=1,\qquad a>0}
+\end{gather*}
+Al limite considerato:
+\begin{gather*}
+  \formulariocolonne{f=o(1)\ \Longleftrightarrow\ f\to0}{f=O(1)\ \Longleftrightarrow\ f\text{ localmente limitata}}\\
+  \formularioriga{f=o(g)\ \Longleftrightarrow\ \frac fg\to0,\qquad
+  f\sim g\ \Longleftrightarrow\ \frac fg\to1\ \Longleftrightarrow\ f=g+o(g)}
+\end{gather*}
+Nelle equivalenze con il rapporto \(f/g\), \(g\) è definitivamente non nulla.
+\begin{flalign*}
+  & f^g=e^{g\log f},\qquad f>0. &&
+\end{flalign*}
+Per \(x\to0^+\):
+\begin{gather*}
+  \formulariocolonne{o(x^p)+o(x^p)=o(x^p)}{x^q o(x^p)=o(x^{p+q})}\\
+  \formularioriga{o(x^q)=o(x^p)\quad(q>p)}
+\end{gather*}
+
+\endgroup
