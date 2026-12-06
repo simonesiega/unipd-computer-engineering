@@ -6,6 +6,104 @@ Committed changes for `1/analisi-matematica-1` and every file below it.
 
 Newest changes appear first.
 
+## 1/12/2026
+
+### [`acce9f1`](https://github.com/simonesiega/unipd-computer-engineering/commit/acce9f1505b521b3915cf79f0c2fdca1484f1793) — feat(analisi-1): add calculus 1 week 9 lectures (#43)
+
+- **Modified** `README.md`
+- **Renamed** `assets/grafici/funzioni/tipi-discontinuita.tex` → `assets/grafici/continuita/tipi-discontinuita.tex`
+- **Added** `assets/grafici/derivate/intorno-derivate-successive.tex`
+- **Renamed** `assets/grafici/funzioni/punti-non-derivabilita.tex` → `assets/grafici/derivate/punti-non-derivabilita.tex`
+- **Renamed** `assets/grafici/funzioni/rapporto-incrementale.tex` → `assets/grafici/derivate/rapporto-incrementale.tex`
+- **Renamed** `assets/grafici/funzioni/controimmagine-insiemi.tex` → `assets/grafici/funzioni/applicazioni/controimmagine-insiemi.tex`
+- **Renamed** `assets/grafici/funzioni/iniettivita-suriettivita.tex` → `assets/grafici/funzioni/applicazioni/iniettivita-suriettivita.tex`
+- **Renamed** `assets/grafici/funzioni/quadrato-immagine-controimmagine.tex` → `assets/grafici/funzioni/applicazioni/quadrato-immagine-controimmagine.tex`
+- **Renamed** `assets/grafici/funzioni/relazioni-applicazioni.tex` → `assets/grafici/funzioni/applicazioni/relazioni-applicazioni.tex`
+- **Renamed** `assets/grafici/funzioni/test-retta-verticale.tex` → `assets/grafici/funzioni/applicazioni/test-retta-verticale.tex`
+- **Renamed** `assets/grafici/funzioni/composizione-applicazioni.tex` → `assets/grafici/funzioni/composizione/composizione-applicazioni.tex`
+- **Renamed** `assets/grafici/funzioni/identita-composizione.tex` → `assets/grafici/funzioni/composizione/identita-composizione.tex`
+- **Renamed** `assets/grafici/funzioni/ceiling.tex` → `assets/grafici/funzioni/elementari/ceiling.tex`
+- **Renamed** `assets/grafici/funzioni/esponenziale-logaritmo.tex` → `assets/grafici/funzioni/elementari/esponenziale-logaritmo.tex`
+- **Renamed** `assets/grafici/funzioni/floor.tex` → `assets/grafici/funzioni/elementari/floor.tex`
+- **Added** `assets/grafici/funzioni/inverse/arccos-inversa.tex`
+- **Added** `assets/grafici/funzioni/inverse/arcsin-inversa.tex`
+- **Added** `assets/grafici/funzioni/inverse/arctan-inversa.tex`
+- **Renamed** `assets/grafici/funzioni/composizione-inversa.tex` → `assets/grafici/funzioni/inverse/composizione-inversa.tex`
+- **Renamed** `assets/grafici/funzioni/inversa-esponenziale-logaritmo.tex` → `assets/grafici/funzioni/inverse/inversa-esponenziale-logaritmo.tex`
+- **Renamed** `assets/grafici/funzioni/inversa-non-iniettiva.tex` → `assets/grafici/funzioni/inverse/inversa-non-iniettiva.tex`
+- **Added** `assets/grafici/funzioni/inverse/logaritmo-inversa.tex`
+- **Renamed** `assets/grafici/funzioni/pari-dispari.tex` → `assets/grafici/funzioni/trasformazioni-e-simmetrie/pari-dispari.tex`
+- **Renamed** `assets/grafici/funzioni/trasformazioni-orizzontali.tex` → `assets/grafici/funzioni/trasformazioni-e-simmetrie/trasformazioni-orizzontali.tex`
+- **Renamed** `assets/grafici/funzioni/trasformazioni-verticali.tex` → `assets/grafici/funzioni/trasformazioni-e-simmetrie/trasformazioni-verticali.tex`
+- **Renamed** `assets/grafici/funzioni/confronto-limiti-uguali.tex` → `assets/grafici/limiti/confronto/confronto-limiti-uguali.tex`
+- **Renamed** `assets/grafici/funzioni/confronto-seno.tex` → `assets/grafici/limiti/confronto/confronto-seno.tex`
+- **Renamed** `assets/grafici/funzioni/confronto-stretto-limiti-uguali.tex` → `assets/grafici/limiti/confronto/confronto-stretto-limiti-uguali.tex`
+- **Added** `assets/grafici/limiti/confronto/confronto-x-log-x.tex`
+- **Renamed** `assets/grafici/funzioni/tre-funzioni-seno-inverso.tex` → `assets/grafici/limiti/confronto/tre-funzioni-seno-inverso.tex`
+- **Renamed** `assets/grafici/funzioni/limite-finito.tex` → `assets/grafici/limiti/definizione/limite-finito.tex`
+- **Renamed** `assets/grafici/funzioni/limite-lineare.tex` → `assets/grafici/limiti/definizione/limite-lineare.tex`
+- **Renamed** `assets/grafici/retta-reale/limite-razionale-infinito.tex` → `assets/grafici/limiti/definizione/limite-razionale-infinito.tex`
+- **Renamed** `assets/grafici/retta-reale/accumulazione-infinito.tex` → `assets/grafici/retta-reale/accumulazione/accumulazione-infinito.tex`
+- **Renamed** `assets/grafici/retta-reale/accumulazione-intervallo.tex` → `assets/grafici/retta-reale/accumulazione/accumulazione-intervallo.tex`
+- **Renamed** `assets/grafici/retta-reale/accumulazione-unilaterale.tex` → `assets/grafici/retta-reale/accumulazione/accumulazione-unilaterale.tex`
+- **Renamed** `assets/grafici/retta-reale/intervallo-aperto.tex` → `assets/grafici/retta-reale/intervalli/intervallo-aperto.tex`
+- **Renamed** `assets/grafici/retta-reale/non-intervallo.tex` → `assets/grafici/retta-reale/intervalli/non-intervallo.tex`
+- **Renamed** `assets/grafici/retta-reale/intersezione-intorni-infinito.tex` → `assets/grafici/retta-reale/intorni/intersezione-intorni-infinito.tex`
+- **Renamed** `assets/grafici/retta-reale/intorni-disgiunti.tex` → `assets/grafici/retta-reale/intorni/intorni-disgiunti.tex`
+- **Renamed** `assets/grafici/retta-reale/intorno.tex` → `assets/grafici/retta-reale/intorni/intorno.tex`
+- **Renamed** `assets/grafici/retta-reale/caratterizzazione-inf.tex` → `assets/grafici/retta-reale/ordinamento/caratterizzazione-inf.tex`
+- **Renamed** `assets/grafici/retta-reale/caratterizzazione-sup.tex` → `assets/grafici/retta-reale/ordinamento/caratterizzazione-sup.tex`
+- **Renamed** `assets/grafici/retta-reale/densita-razionali.tex` → `assets/grafici/retta-reale/ordinamento/densita-razionali.tex`
+- **Renamed** `assets/grafici/funzioni/termini-dispari.tex` → `assets/grafici/successioni/termini-dispari.tex`
+- **Renamed** `assets/grafici/funzioni/termini-pari.tex` → `assets/grafici/successioni/termini-pari.tex`
+- **Modified** `assets/pseudocodice/funzioni/ceiling.tex`
+- **Modified** `assets/pseudocodice/funzioni/floor.tex`
+- **Modified** `main.tex`
+- **Modified** `sections/esercizi/argomenti.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/composizione-inversa-e-numerabilita.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/estremi-e-separazione.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/fattoriali-coefficienti-binomiali-e-bernoulli.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/induzione-e-somme-finite.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/intorni-e-punti-di-accumulazione.tex`
+- **Modified** `sections/esercizi/argomenti/fondamenti/prodotti-cartesiani-e-applicazioni.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/cambio-di-variabile.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/identita-trigonometriche.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-all-infinito.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-notevoli.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/limiti-unilateri-e-dominio.tex`
+- **Modified** `sections/esercizi/argomenti/limiti/semplificazioni-algebriche.tex`
+- **Added** `sections/esercizi/argomenti/limiti/verifica-mediante-definizione.tex`
+- **Modified** `sections/notazione.tex`
+- **Modified** `sections/settimana-01/02-lezione.tex`
+- **Modified** `sections/settimana-01/03-lezione.tex`
+- **Modified** `sections/settimana-01/04-lezione.tex`
+- **Modified** `sections/settimana-02/05-lezione.tex`
+- **Modified** `sections/settimana-03/06-lezione.tex`
+- **Modified** `sections/settimana-03/07-lezione.tex`
+- **Modified** `sections/settimana-03/08-lezione.tex`
+- **Modified** `sections/settimana-03/09-lezione.tex`
+- **Modified** `sections/settimana-04/10-lezione.tex`
+- **Modified** `sections/settimana-04/11-lezione.tex`
+- **Modified** `sections/settimana-04/12-lezione.tex`
+- **Modified** `sections/settimana-04/13-lezione.tex`
+- **Modified** `sections/settimana-05/14-lezione.tex`
+- **Modified** `sections/settimana-05/15-lezione.tex`
+- **Modified** `sections/settimana-05/16-lezione.tex`
+- **Modified** `sections/settimana-05/17-lezione.tex`
+- **Modified** `sections/settimana-06/18-lezione.tex`
+- **Modified** `sections/settimana-08/19-lezione.tex`
+- **Modified** `sections/settimana-08/20-lezione.tex`
+- **Modified** `sections/settimana-08/21-lezione.tex`
+- **Modified** `sections/settimana-08/22-lezione.tex`
+- **Modified** `sections/settimana-08/23-lezione.tex`
+- **Added** `sections/settimana-09/24-lezione.tex`
+- **Added** `sections/settimana-09/25-lezione.tex`
+- **Added** `sections/settimana-09/26-lezione.tex`
+- **Added** `sections/settimana-09/27-lezione.tex`
+- **Added** `sections/settimana-09/28-lezione.tex`
+- **Added** `sections/settimana-10/29-lezione.tex`
+- **Modified** `sections/tutorato/02-tutorato.tex`
+
 ## 23/11/2026
 
 ### [`aba8c8d`](https://github.com/simonesiega/unipd-computer-engineering/commit/aba8c8d86c0085660bafcdf3ff215ed824208ad2) — feat(analisi-1): add lectures 19–23 and limit exercises (#40)
