@@ -169,15 +169,17 @@
   - 32.3 Condizione necessaria di estremalità locale interna — p. 187
   - 32.4 Teoremi di Rolle e di Lagrange — p. 188
   - 32.5 Derivata prima e monotonia — p. 189
-- A Tutorato — p. 190
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 190
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 193
-- Formulario — p. 196
-- B Simulazioni d'esame — p. 202
-  - Scala di difficoltà degli esercizi — p. 202
-  - B.1 Studio di funzione — p. 203
-  - B.2 Limiti — p. 204
-  - B.3 Successioni e serie — p. 210
-  - B.4 Integrali — p. 211
-  - B.5 Equazioni differenziali — p. 212
+- 33 Lezione 33 --- 5 dicembre 2026 — p. 190
+  - 33.1 Esercizi sui limiti — p. 190
+- A Tutorato — p. 198
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 198
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 201
+- Formulario — p. 204
+- B Simulazioni d'esame — p. 210
+  - Scala di difficoltà degli esercizi — p. 210
+  - B.1 Studio di funzione — p. 211
+  - B.2 Limiti — p. 212
+  - B.3 Successioni e serie — p. 218
+  - B.4 Integrali — p. 219
+  - B.5 Equazioni differenziali — p. 220
 <!-- GENERATED:END -->

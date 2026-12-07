@@ -1,0 +1,582 @@
+\chapter[Lezione 33 --- 5 dicembre 2026]{Lezione 33: esercizi sul calcolo dei limiti mediante sviluppi di Maclaurin}
+\label{chap:lezione-33}
+
+\section{Esercizi sui limiti}
+\label{sec:lez33-esercizi-limiti}
+
+Si riprendono gli esercizi della \cref{sec:lez28-esercizi-taylor-limiti},
+utilizzando gli sviluppi di Maclaurin, l'algebra degli o piccoli
+(\cref{prop:lez27-algebra-o-piccoli}) e i confronti tra ordini
+di infinito della \cref{prop:lez30-gerarchia-funzioni}.
+
+\begin{exercise}[Differenza di infiniti dello stesso ordine]
+\label{ex:lez33-limite-logaritmo-seno-infinito}
+Calcolare
+\[
+  I:=\lim_{x\to+\infty}\left(x-x^2\log\left(1+\sin\frac1x\right)\right).
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Si ponga \(u:=1/x\), cosicché \(u\to0^+\) per
+\(x\to+\infty\). Per il \cref{thm:lez16-limite-sostituzione},
+è sufficiente calcolare
+\[
+  I=\lim_{u\to0^+}\left(\frac1u-\frac1{u^2}\log(1+\sin u)\right).
+\]
+Si consideri il secondo termine. Utilizzando i limiti notevoli
+(\cref{thm:lez17-limiti-notevoli,thm:lez20-limite-seno}), si ha
+\[
+  \frac{\log(1+\sin u)}{u^2}
+  =\frac{\sin u}{u}\cdot\frac1u
+    \cdot\frac{\log(1+\sin u)}{\sin u}
+  \sim\frac1u\qquad\text{per }u\to0^+.
+\]
+I due termini sono quindi infiniti dello stesso ordine e la
+loro differenza presenta la forma indeterminata \(+\infty-\infty\).
+Occorre determinare i termini di ordine successivo.
+
+Dall'\cref{eq:lez28-maclaurin-logaritmo}, per \(z\to0\),
+\[
+  \log(1+z)=z-\frac{z^2}{2}+o(z^2).
+\]
+Posto \(z=\sin u\), si ottiene
+\[
+  \log(1+\sin u)=\sin u-\frac{\sin^2 u}{2}+o(\sin^2 u).
+\]
+Poiché \(\sin u=u+o(u)\), si ha
+\[
+\begin{aligned}
+  o(\sin^2 u)
+  &=o\bigl((u+o(u))^2\bigr)
+  =o\bigl(u^2(1+o(1))^2\bigr)
+    =o(u^2),
+\end{aligned}
+\]
+dove l'ultima uguaglianza segue dall'equivalenza
+\(\sin^2 u\sim u^2\) e dalla
+\cref{def:lez26-o-piccolo}. Pertanto
+\[
+\begin{aligned}
+  \frac1u-\frac{\log(1+\sin u)}{u^2}
+  &=\frac1u-\frac{\sin u}{u^2}+\frac{\sin^2 u}{2u^2}+o(1)
+  =\frac1u\left(1-\frac{\sin u}{u}\right)
+    +\frac12\left(\frac{\sin u}{u}\right)^2+o(1).
+\end{aligned}
+\]
+Il secondo addendo tende a \(1/2\), mentre il primo
+presenta ancora una forma indeterminata. Dall'\cref{eq:lez28-maclaurin-seno}
+con \(n=1\),
+\[
+  \sin u=u-\frac{u^3}{6}+o(u^4)\qquad\text{per }u\to0.
+\]
+Sostituendo tale sviluppo, si ottiene
+\[
+\begin{aligned}
+  I&=\lim_{u\to0^+}\left[
+    \frac1u\left(1-\frac{u-u^3/6+o(u^4)}u\right)
+    +\frac12\left(\frac{\sin u}{u}\right)^2+o(1)\right]\\
+   &=\lim_{u\to0^+}\left[
+    \frac{u^3/6+o(u^4)}{u^2}
+    +\frac12\left(\frac{\sin u}{u}\right)^2+o(1)\right]\\
+   &=\lim_{u\to0^+}\left[
+    \frac u6+o(u^2)+\frac12\left(\frac{\sin u}{u}\right)^2+o(1)
+    \right]=\frac12.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{exercise}[Differenza di potenze a esponente variabile]
+\label{ex:lez33-limite-potenze-logaritmo}
+Calcolare il limite
+\[
+  I:=\lim_{x\to0^+}\frac{x^x-x^{\sin x}}{x(\log(1+x)-x)}.
+\]
+Successivamente, generalizzare il risultato determinando, al
+variare di \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to0^+}
+  \frac{x^x-x^{\sin x}}{x^\alpha(\log(1+x)-x)}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+\emph{Primo punto: calcolo di \(I\).}
+Si indichino con \(N(x)\) e \(D(x)\) il numeratore e il
+denominatore. Per \(x>0\), riscrivendo le potenze in forma
+esponenziale, si ha
+\[
+\begin{aligned}
+  N(x)&=e^{x\log x}-e^{\sin x\log x}\\
+      &=e^{x\log x}\left(1-e^{(\sin x-x)\log x}\right).
+\end{aligned}
+\]
+Per la \cref{prop:lez23-logaritmo-potenza},
+\(x\log x\to0\). Inoltre, dallo sviluppo del seno,
+\[
+  (\sin x-x)\log x
+  =\left(-\frac{x^3}{6}+o(x^4)\right)\log x
+  \longrightarrow0\qquad\text{per }x\to0^+,
+\]
+poiché \(x^\beta\log x\to0\) per ogni \(\beta>0\).
+Per continuità dell'esponenziale, \(N(x)\to0\).
+Anche \(D(x)\to0\), perciò il limite presenta la forma
+indeterminata \(0/0\).
+
+Posto \(y:=(\sin x-x)\log x\), si utilizza
+l'\cref{eq:lez28-maclaurin-esponenziale} con \(n=1\):
+\[
+  e^y=1+y+o(y),\qquad
+  1-e^y=-y+o(y)\qquad\text{per }y\to0.
+\]
+Segue che, per \(x\to0^+\),
+\[
+\begin{aligned}
+  1-e^{(\sin x-x)\log x}
+  &=(x-\sin x)\log x+o((\sin x-x)\log x)\\
+  &=\left(\frac{x^3}{6}+o(x^4)\right)\log x
+    +o(x^3\log x)\\
+  &=\frac{x^3}{6}\log x+o(x^3\log x).
+\end{aligned}
+\]
+Infatti \((\sin x-x)\log x\sim-x^3\log x/6\) e
+\(o(x^4)\log x=o(x^3\log x)\), come si verifica dividendo
+per \(x^3\log x\) e applicando la \cref{def:lez26-o-piccolo}.
+Pertanto
+\[
+  N(x)=e^{x\log x}\left(\frac{x^3}{6}\log x+o(x^3\log x)\right).
+\]
+Per il denominatore, dall'\cref{eq:lez28-maclaurin-logaritmo},
+\[
+\begin{aligned}
+  D(x)&=x(\log(1+x)-x)\\
+      &=x\left(x-\frac{x^2}{2}+o(x^2)-x\right)\\
+      &=-\frac{x^3}{2}+o(x^3).
+\end{aligned}
+\]
+Il denominatore è dunque un infinitesimo di ordine \(3\)
+nel senso della \cref{def:lez26-ordine-infinitesimo}.
+Dividendo numeratore e denominatore per \(x^3\), si ottiene
+\[
+\begin{aligned}
+  I&=\lim_{x\to0^+}e^{x\log x}
+    \frac{\frac{x^3}{6}\log x+o(x^3\log x)}{-\frac{x^3}{2}+o(x^3)}\\
+   &=\lim_{x\to0^+}e^{x\log x}
+    \frac{\frac16\log x+o(\log x)}{-\frac12+o(1)}\\
+   &=\lim_{x\to0^+}\log x\cdot
+    \frac{\frac16+o(1)}{-\frac12+o(1)}\cdot e^{x\log x}.
+\end{aligned}
+\]
+Il primo fattore tende a \(-\infty\), il secondo a \(-1/3\)
+e il terzo a \(1\). Per il \cref{thm:lez14-limite-prodotto},
+\[
+  I=+\infty.
+\]
+
+\emph{Secondo punto: generalizzazione al variare di \(\alpha\).}
+Il numeratore è quello del primo punto, mentre il denominatore
+assume la forma
+\[
+\begin{aligned}
+  D_\alpha(x)&=x^\alpha(\log(1+x)-x)\\
+    &=x^\alpha\left(-\frac{x^2}{2}+o(x^2)\right)\\
+    &=-\frac{x^{\alpha+2}}2+o(x^{\alpha+2}).
+\end{aligned}
+\]
+La relazione vale per ogni \(\alpha\in\R\), anche quando
+il denominatore non è un infinitesimo, poiché
+\(x^\alpha o(x^2)/x^{\alpha+2}\to0\).
+Si ottiene quindi
+\[
+\begin{aligned}
+  I_\alpha
+  &=\lim_{x\to0^+}x^{1-\alpha}\log x\cdot
+    \frac{\frac16+o(1)}{-\frac12+o(1)}\cdot e^{x\log x}.
+\end{aligned}
+\]
+Il prodotto degli ultimi due fattori tende a \(-1/3\).
+Si distinguono tre casi.
+\begin{enumerate}
+  \item Se \(\alpha<1\), allora \(1-\alpha>0\) e, per la
+  \cref{prop:lez23-logaritmo-potenza},
+  \[
+    \lim_{x\to0^+}x^{1-\alpha}\log x=0.
+  \]
+  Pertanto \(I_\alpha=0\).
+  \item Se \(\alpha=1\), si ricade nel primo punto e
+  \(I_\alpha=+\infty\).
+  \item Se \(\alpha>1\), si ha \(x^{1-\alpha}\to+\infty\)
+  e \(\log x\to-\infty\). Pertanto
+  \(x^{1-\alpha}\log x\to-\infty\) e \(I_\alpha=+\infty\).
+\end{enumerate}
+In conclusione,
+\[
+  I_\alpha=\begin{cases}
+    0, & \alpha<1,\\
+    +\infty, & \alpha\ge1.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Limite con due parametri e confronto esponenziale]
+\label{ex:lez33-limite-due-parametri-esponenziale}
+Calcolare, al variare di \(a>0\) e \(b\in\R\), il limite
+\[
+  I_{a,b}:=\lim_{x\to0^+}
+  \frac{\sin(x^a)-x-e^{-1/x^2}}{(e^x-b)^2}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Si indichino con \(N(x)\) e \(D(x)\) il numeratore e il
+denominatore. Poiché \(e^x\to1\) per \(x\to0^+\), si ha
+\[
+  \lim_{x\to0^+}D(x)=(1-b)^2
+  =\begin{cases}
+    0, & b=1,\\
+    (1-b)^2>0, & b\ne1.
+  \end{cases}
+\]
+Inoltre, per ogni \(a>0\), si ha \(x^a\to0\) e
+\(-1/x^2\to-\infty\). Per continuità del seno e per il limite
+dell'esponenziale all'infinito,
+\[
+  \lim_{x\to0^+}\sin(x^a)=0,\qquad
+  \lim_{x\to0^+}e^{-1/x^2}=0.
+\]
+Ne segue \(N(x)\to0\) per ogni \(a>0\).
+
+\emph{Primo caso: \(b\ne1\).}
+Il denominatore tende a \((1-b)^2>0\). Per il
+\cref{thm:lez14-limite-rapporto},
+\[
+  I_{a,b}=0\qquad\forall a>0.
+\]
+
+\emph{Secondo caso: \(b=1\).}
+Il limite presenta la forma indeterminata \(0/0\).
+Per il denominatore, dall'\cref{eq:lez28-maclaurin-esponenziale}
+e dall'algebra degli o piccoli,
+\[
+\begin{aligned}
+  D(x)&=(e^x-1)^2=(x+o(x))^2\\
+      &=x^2(1+o(1))^2=x^2(1+o(1))\\
+      &=x^2+o(x^2).
+\end{aligned}
+\]
+Per il numeratore, dall'\cref{eq:lez28-maclaurin-seno}, posto
+\(y:=x^a\), si ha
+\[
+  \sin y=y-\frac{y^3}{6}+o(y^4)\qquad\text{per }y\to0^+,
+\]
+e quindi
+\[
+  \sin(x^a)=x^a-\frac{x^{3a}}6+o(x^{4a})
+  \qquad\text{per }x\to0^+.
+\]
+Si determini ora l'ordine del termine esponenziale. Per ogni
+\(\beta>0\), posto \(u:=1/x^2\), si ottiene
+\[
+\begin{aligned}
+  \lim_{x\to0^+}\frac{e^{-1/x^2}}{x^\beta}
+  &=\lim_{u\to+\infty}\frac{e^{-u}}{(1/u)^{\beta/2}}\\
+  &=\lim_{u\to+\infty}\frac{u^{\beta/2}}{e^u}=0,
+\end{aligned}
+\]
+per la \cref{prop:lez30-gerarchia-funzioni}. Per la
+\cref{def:lez26-o-piccolo} si conclude che
+\begin{equation}
+  \label{eq:lez33-esponenziale-infinitesimo}
+  e^{-1/x^2}=o(x^\beta)\qquad\forall\beta>0,
+  \qquad x\to0^+.
+\end{equation}
+In particolare, scegliendo \(\beta=10\), si ha
+\[
+  N(x)=x^a-\frac{x^{3a}}6+o(x^{4a})-x+o(x^{10}).
+\]
+
+\clearpage
+
+Si distinguono ora i casi in base al valore di \(a\).
+\begin{enumerate}
+  \item Se \(0<a<1\), allora \(x=o(x^a)\), mentre
+  \(3a>a\), \(4a>a\) e \(10>a\). Ne segue
+  \(N(x)=x^a+o(x^a)\). Per il
+  \cref{thm:lez27-sostituzione-infinitesimi},
+  \[
+    I_{a,1}=\lim_{x\to0^+}\frac{x^a+o(x^a)}{x^2+o(x^2)}
+      =\lim_{x\to0^+}\frac1{x^{2-a}}=+\infty.
+  \]
+  \item Se \(a=1\), i termini di primo ordine si annullano e
+  \(N(x)=-x^3/6+o(x^3)\). Per il medesimo teorema,
+  \[
+    I_{1,1}=\lim_{x\to0^+}\frac{-x^3/6+o(x^3)}{x^2+o(x^2)}
+      =\lim_{x\to0^+}\left(-\frac x6\right)=0.
+  \]
+  \item Se \(a>1\), allora \(x^a=o(x)\) e tutti i termini
+  di ordine superiore al primo sono o piccoli di \(x\).
+  Ne segue \(N(x)=-x+o(x)\). Pertanto
+  \[
+    I_{a,1}=\lim_{x\to0^+}\frac{-x+o(x)}{x^2+o(x^2)}
+      =\lim_{x\to0^+}\left(-\frac1x\right)=-\infty.
+  \]
+\end{enumerate}
+Riunendo i risultati dei due casi, si ottiene
+\[
+  I_{a,b}=\begin{cases}
+    0, & b\ne1,\ a>0,\\
+    +\infty, & b=1,\ 0<a<1,\\
+    0, & b=1,\ a=1,\\
+    -\infty, & b=1,\ a>1.
+  \end{cases}
+\]
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{exercise}[Confronto tra potenze e logaritmi]
+\label{ex:lez33-limite-arcotangente-seno}
+Calcolare, al variare di \(\alpha>0\), il limite
+\[
+  I_\alpha:=\lim_{x\to0^+}
+  \frac{\arctan x-\sin x+x^{10/3}\log x}{x^\alpha(1-\cos^2 x)}.
+\]
+\end{exercise}
+
+L'esercizio coincide con l'\cref{ex:sim-limiti-2017-02-13-t1-e4},
+a cui si rimanda per lo svolgimento.
+
+\begin{exercise}[Funzioni iperboliche e infinitesimi di ordine superiore]
+\label{ex:lez33-limite-cosh-esponenziale-logaritmo}
+Calcolare, al variare di \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to0^+}
+  \frac{\cosh(\alpha x)-e^{x^2}+x\log(\cos x)}
+       {x-\sin x+e^{-1/x^2}}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Si determinino gli sviluppi del numeratore \(N(x)\) e del
+denominatore \(D(x)\) per \(x\to0^+\). In un intorno di zero
+il coseno è positivo, perciò \(\log(\cos x)\) è definito.
+
+\emph{Denominatore.}
+Dall'\cref{eq:lez28-maclaurin-seno} si ha
+\(x-\sin x=x^3/6+o(x^4)\). Per l'\cref{eq:lez33-esponenziale-infinitesimo},
+con \(\beta=3\), si ottiene
+\[
+  D(x)=\frac{x^3}{6}+o(x^4)+o(x^3)=\frac{x^3}{6}+o(x^3).
+\]
+
+\emph{Numeratore.}
+Dallo sviluppo dell'esponenziale
+(\cref{sec:lez28-maclaurin-esponenziale}) e dalla relazione
+\(\cosh t=(e^t+e^{-t})/2\), per \(\alpha\) fissato,
+\[
+\begin{aligned}
+  \cosh(\alpha x)&=1+\frac{\alpha^2x^2}{2}
+                      +\frac{\alpha^4x^4}{24}+o(x^5),\\
+  e^{x^2}&=1+x^2+\frac{x^4}{2}+o(x^4).
+\end{aligned}
+\]
+Per \(\alpha=0\), il primo sviluppo si riduce alla funzione
+costante \(1\) e la relazione rimane valida. Per il termine
+logaritmico si ponga
+\[
+  u:=\cos x-1=-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5),
+\]
+per l'\cref{eq:lez28-maclaurin-coseno}. Poiché \(u\sim-x^2/2\),
+si ha \(o(u)=o(x^2)\). Dallo sviluppo del logaritmo al primo
+ordine si ottiene
+\[
+\begin{aligned}
+  x\log(\cos x)&=x\log(1+u)=x(u+o(u))\\
+    &=x\left(-\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)+o(x^2)\right)\\
+    &=-\frac{x^3}{2}+o(x^3).
+\end{aligned}
+\]
+Trattenendo i termini fino all'ordine \(3\), mediante la
+\cref{prop:lez27-algebra-o-piccoli} si ricava
+\[
+\begin{aligned}
+  N(x)&=1+\frac{\alpha^2x^2}{2}+o(x^3)
+     -\bigl(1+x^2+o(x^3)\bigr)-\frac{x^3}{2}+o(x^3)\\
+    &=x^2\left(\frac{\alpha^2}{2}-1\right)
+     -\frac{x^3}{2}+o(x^3).
+\end{aligned}
+\]
+Dividendo per \(x^3\), si ottiene
+\[
+\begin{aligned}
+  I_\alpha
+  &=\lim_{x\to0^+}\frac{x^2(\alpha^2/2-1)-x^3/2+o(x^3)}
+                              {x^3/6+o(x^3)}\\
+  &=3\lim_{x\to0^+}\frac{x^2(\alpha^2-2)-x^3+o(x^3)}
+                              {x^3+o(x^3)}\\
+  &=3\lim_{x\to0^+}\frac{\frac{\alpha^2-2}{x}-1+o(1)}{1+o(1)}.
+\end{aligned}
+\]
+Il denominatore tende a \(1\). Se \(\alpha^2\ne2\), il limite
+è determinato dal segno di \(\alpha^2-2\), essendo \(x\to0^+\).
+Se \(\alpha^2=2\), il termine di ordine \(2\) del numeratore
+si annulla e il limite vale \(-3\). Pertanto
+\[
+  I_\alpha=\begin{cases}
+    -\infty, & |\alpha|<\sqrt2,\\
+    -3, & \alpha\in\{-\sqrt2,\sqrt2\},\\
+    +\infty, & |\alpha|>\sqrt2.
+  \end{cases}
+\]
+\end{proof}
+
+\begin{exercise}[Annullamento dei termini di ordine inferiore]
+\label{ex:lez33-limite-seno-esponenziale-coseno}
+Calcolare
+\[
+  I:=\lim_{x\to0}\frac{\sin x-xe^x+x^2\cos x}{x^3}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Il denominatore è un infinitesimo di ordine \(3\). Per
+sviluppare il numeratore fino al medesimo ordine, si utilizzano
+le formule di Maclaurin del seno, dell'esponenziale e del coseno:
+\[
+\begin{aligned}
+  \sin x&=x-\frac{x^3}{6}+o(x^4),\\
+  -xe^x&=-x\left(1+x+\frac{x^2}{2}+o(x^2)\right)
+      =-x-x^2-\frac{x^3}{2}+o(x^3),\\
+  x^2\cos x&=x^2(1+o(x))=x^2+o(x^3).
+\end{aligned}
+\]
+Sommando gli sviluppi, si ha
+\[
+\begin{aligned}
+  \sin x-xe^x+x^2\cos x
+  &=x-\frac{x^3}{6}+o(x^4)-x-x^2-\frac{x^3}{2}
+     +o(x^3)+x^2+o(x^3)\\
+  &=-\frac23 x^3+o(x^3).
+\end{aligned}
+\]
+I termini di primo e secondo ordine si annullano, mentre
+il termine di terzo ordine è non nullo. Si conclude che
+\[
+  I=\lim_{x\to0}\frac{-\frac23 x^3+o(x^3)}{x^3}
+   =\lim_{x\to0}\left(-\frac23+o(1)\right)=-\frac23.
+\]
+\end{proof}
+
+\begin{exercise}[Composizione di sviluppi fino al quarto ordine]
+\label{ex:lez33-limite-coseno-arcotangente}
+Calcolare
+\[
+  I:=\lim_{x\to0^+}
+  \frac{e^{-1/x^2}\log x+\cos(\arctan x)-e^{-x^2/2}}
+       {\log(1+x^2)-\sin(x^2)}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Si indichino con \(N(x)\) e \(D(x)\) il numeratore e il
+denominatore. Entrambi tendono a zero per \(x\to0^+\):
+in particolare, il prodotto esponenziale e logaritmico
+si può scrivere come
+\[
+  e^{-1/x^2}\log x=\bigl(x^{-1}e^{-1/x^2}\bigr)(x\log x)
+  \longrightarrow0,
+\]
+per l'\cref{eq:lez33-esponenziale-infinitesimo} e la
+\cref{prop:lez23-logaritmo-potenza}.
+
+\emph{Denominatore.}
+Posto \(u:=x^2\), dall'\cref{eq:lez28-maclaurin-logaritmo} e
+dall'\cref{eq:lez28-maclaurin-seno} si ottiene
+\[
+\begin{aligned}
+  \log(1+x^2)&=x^2-\frac{x^4}{2}+\frac{x^6}{3}+o(x^6)
+             =x^2-\frac{x^4}{2}+o(x^4),\\
+  \sin(x^2)&=x^2+o(x^4).
+\end{aligned}
+\]
+Pertanto, per \(x\to0^+\),
+\[
+  D(x)=x^2-\frac{x^4}{2}+o(x^4)-x^2+o(x^4)
+      =-\frac{x^4}{2}+o(x^4).
+\]
+Il denominatore è un infinitesimo di ordine \(4\).
+
+\emph{Numeratore.}
+Si consideri anzitutto il termine esponenziale e logaritmico.
+Per ogni \(\beta>0\), si ha
+\[
+  \frac{e^{-1/x^2}\log x}{x^\beta}
+  =\frac{e^{-1/x^2}}{x^{\beta+1}}\,x\log x\longrightarrow0,
+\]
+per i risultati già richiamati. In particolare,
+\[
+  e^{-1/x^2}\log x=o(x^4)\qquad\text{per }x\to0^+.
+\]
+Per il secondo esponenziale, posto \(t:=-x^2/2\),
+dall'\cref{eq:lez28-maclaurin-esponenziale} segue
+\[
+\begin{aligned}
+  e^{-x^2/2}&=1+t+\frac{t^2}{2}+o(t^2)\\
+            &=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4).
+\end{aligned}
+\]
+Resta da sviluppare la funzione composta \(\cos(\arctan x)\).
+Per il coseno, si utilizza l'\cref{eq:lez28-maclaurin-coseno}
+con \(n=2\), conservando il resto fino all'ordine \(4\):
+\[
+  \cos(\arctan x)=1-\frac{(\arctan x)^2}{2}
+                     +\frac{(\arctan x)^4}{24}+o(x^4),
+\]
+poiché \(\arctan x\sim x\). Applicando il
+\cref{thm:lez28-taylor-peano} alla funzione arcotangente,
+la cui derivata è data nella
+\cref{prop:lez25-derivate-trigonometriche-inverse}, si ha
+\[
+  \arctan x=x-\frac{x^3}{3}+o(x^3).
+\]
+Per il termine quadratico occorre tenere conto del termine
+cubico dell'arcotangente:
+\[
+\begin{aligned}
+  (\arctan x)^2
+  &=\left(x-\frac{x^3}{3}+o(x^3)\right)^2\\
+  &=x^2-\frac{2x^4}{3}+o(x^4).
+\end{aligned}
+\]
+Per il termine di quarto ordine è invece sufficiente
+\(\arctan x=x+o(x)\), da cui
+\[
+  (\arctan x)^4=(x+o(x))^4=x^4+o(x^4).
+\]
+Sostituendo i due sviluppi, si ottiene
+\[
+\begin{aligned}
+  \cos(\arctan x)
+  &=1-\frac12\left(x^2-\frac{2x^4}{3}+o(x^4)\right)
+     +\frac1{24}\left(x^4+o(x^4)\right)+o(x^4)\\
+  &=1-\frac{x^2}{2}+\frac{9x^4}{24}+o(x^4)\\
+  &=1-\frac{x^2}{2}+\frac{3x^4}{8}+o(x^4).
+\end{aligned}
+\]
+Combinando i tre sviluppi del numeratore, si ha
+\[
+\begin{aligned}
+  N(x)&=o(x^4)+1-\frac{x^2}{2}+\frac{3x^4}{8}+o(x^4)
+      -\left(1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4)\right)\\
+      &=\frac{x^4}{4}+o(x^4).
+\end{aligned}
+\]
+Si conclude, per il \cref{thm:lez27-sostituzione-infinitesimi},
+che
+\[
+  I=\lim_{x\to0^+}\frac{x^4/4+o(x^4)}{-x^4/2+o(x^4)}
+    =\lim_{x\to0^+}\frac{\frac14+o(1)}{-\frac12+o(1)}
+    =-\frac12.
+\]
+\end{proof}
