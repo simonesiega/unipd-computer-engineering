@@ -151,15 +151,20 @@
   - 29.2 Funzioni infinite e confronto di infiniti — p. 168
   - 29.3 Sostituzione degli infiniti di ordine inferiore — p. 169
   - 29.4 Infiniti fondamentali e ordine di infinito — p. 170
-- A Tutorato — p. 172
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 172
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 175
-- Formulario — p. 178
-- B Simulazioni d'esame — p. 182
-  - Scala di difficoltà degli esercizi — p. 182
-  - B.1 Studio di funzione — p. 183
-  - B.2 Limiti — p. 184
-  - B.3 Successioni e serie — p. 190
-  - B.4 Integrali — p. 191
-  - B.5 Equazioni differenziali — p. 192
+- 30 Lezione 30 --- 2 dicembre 2026 — p. 172
+  - 30.1 Gerarchia degli infiniti — p. 172
+  - 30.2 Formula di Stirling — p. 173
+  - 30.3 Derivata del polinomio di Taylor — p. 174
+  - 30.4 Ulteriori formule di Maclaurin — p. 174
+- A Tutorato — p. 177
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 177
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 180
+- Formulario — p. 183
+- B Simulazioni d'esame — p. 188
+  - Scala di difficoltà degli esercizi — p. 188
+  - B.1 Studio di funzione — p. 189
+  - B.2 Limiti — p. 190
+  - B.3 Successioni e serie — p. 196
+  - B.4 Integrali — p. 197
+  - B.5 Equazioni differenziali — p. 198
 <!-- GENERATED:END -->

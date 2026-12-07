@@ -1,0 +1,398 @@
+\chapter[Lezione 30 --- 2 dicembre 2026]{Lezione 30: gerarchia degli infiniti, formula di Stirling e ulteriori formule di Maclaurin}
+\label{chap:lezione-30}
+
+\section{Gerarchia degli infiniti}
+\label{sec:lez30-gerarchia-infiniti}
+
+Il confronto tra infiniti della \cref{def:lez29-confronto-infiniti}
+permette di ordinare alcune famiglie di funzioni infinite
+per \(x\to+\infty\) in base alla loro rapidità di crescita.
+Si considerino, su \((0,+\infty)\), le famiglie
+\[
+\begin{aligned}
+  A&:=\bigl\{x\mapsto|\log_a x|^\beta:a>1,\ \beta>0\bigr\},\\
+  B&:=\bigl\{x\mapsto|x|^\gamma:\gamma>0\bigr\},\\
+  C&:=\bigl\{x\mapsto b^x:b>1\bigr\}.
+\end{aligned}
+\]
+Tutte le funzioni appartenenti ad \(A\), \(B\) e \(C\)
+sono infinite per \(x\to+\infty\).
+
+\begin{proposition}[Gerarchia degli infiniti per le funzioni]
+\label{prop:lez30-gerarchia-funzioni}
+Per \(x\to+\infty\), ogni funzione di \(A\) è un infinito
+di ordine inferiore a ogni funzione di \(B\), e ogni
+funzione di \(B\) è un infinito di ordine inferiore a
+ogni funzione di \(C\). Pertanto, per ogni
+\(a,b>1\) e \(\beta,\gamma>0\),
+\[
+  \lim_{x\to+\infty}\frac{|\log_a x|^\beta}{|x|^\gamma}=0,
+  \qquad
+  \lim_{x\to+\infty}\frac{|x|^\gamma}{b^x}=0.
+\]
+\end{proposition}
+
+In ordine crescente di infinito, si ha dunque
+\[
+  \text{logaritmi}\ <\ \text{potenze}
+  \ <\ \text{esponenziali},
+\]
+dove per logaritmi si intendono anche le loro potenze
+positive e il simbolo \(<\) indica il confronto tra ordini
+di infinito, non una disuguaglianza puntuale tra funzioni.
+
+\subsection{Gerarchia degli infiniti per le successioni}
+\label{sec:lez30-gerarchia-successioni}
+
+Per le successioni si considerano analogamente, per \(n\ge1\),
+le famiglie
+\[
+\begin{aligned}
+  A&:=\bigl\{((\log_a n)^\beta)_{n\ge1}:a>1,\ \beta>0\bigr\},\\
+  B&:=\bigl\{(n^\gamma)_{n\ge1}:\gamma>0\bigr\},\\
+  C&:=\bigl\{(b^n)_{n\ge1}:b>1\bigr\},\\
+  D&:=\bigl\{(n!)_{n\ge1}\bigr\}.
+\end{aligned}
+\]
+
+\begin{proposition}[Gerarchia degli infiniti per le successioni]
+\label{prop:lez30-gerarchia-successioni}
+Per \(n\to+\infty\), ogni successione di \(A\) è un infinito
+di ordine inferiore a ogni successione di \(B\), ogni
+successione di \(B\) è un infinito di ordine inferiore a
+ogni successione di \(C\) e ogni successione di \(C\) è
+un infinito di ordine inferiore a \((n!)_{n\ge1}\).
+In particolare, per ogni \(a,b>1\) e \(\beta,\gamma>0\),
+\[
+\begin{aligned}
+  \lim_{n\to+\infty}\frac{(\log_a n)^\beta}{n^\gamma}&=0,
+  \lim_{n\to+\infty}\frac{n^\gamma}{b^n}&=0,
+  \lim_{n\to+\infty}\frac{b^n}{n!}&=0.
+\end{aligned}
+\]
+\end{proposition}
+
+I primi due confronti seguono dalla
+\cref{prop:lez30-gerarchia-funzioni} per il
+\cref{thm:lez17-teorema-ponte}, mentre il terzo è dato dalla
+\cref{prop:lez18-potenza-fattoriale}. La gerarchia delle
+successioni comprende quindi anche il fattoriale:
+\[
+  \text{logaritmi}\ <\ \text{potenze}
+  \ <\ \text{esponenziali}\ <\ \text{fattoriale}.
+\]
+
+\section{Formula di Stirling}
+\label{sec:lez30-formula-stirling}
+
+Il confronto tra esponenziali e fattoriale stabilisce
+l'ordine relativo delle due successioni. La formula di
+Stirling fornisce invece un equivalente asintotico di
+\(n!\).
+
+\begin{theorem}[Formula di Stirling]
+\label{thm:lez30-stirling}
+Si ha
+\[
+  \lim_{n\to+\infty}\frac{\sqrt{2\pi n}\,n^n e^{-n}}{n!}=1.
+\]
+\end{theorem}
+
+La dimostrazione del teorema non viene sviluppata in questa sede.
+
+Il limite presenta la forma indeterminata \(\infty/\infty\).
+Infatti, oltre a \(n!\to+\infty\), si ha
+\[
+  n^n e^{-n}=\left(\frac ne\right)^n
+  =e^{n\log(n/e)}=e^{n(\log n-1)}
+  \longrightarrow+\infty,
+\]
+poiché \(n(\log n-1)\to+\infty\) per \(n\to+\infty\).
+Per la \cref{def:lez26-equivalenza-asintotica}, la formula
+può essere espressa nella forma
+\[
+  n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n
+  \qquad\text{per }n\to+\infty.
+\]
+
+\begin{exercise}[Limite mediante la formula di Stirling]
+\label{ex:lez30-limite-stirling}
+Calcolare
+\[
+  \lim_{n\to+\infty}\frac{n!+\sqrt n}{e^n}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per la \cref{prop:lez30-gerarchia-successioni},
+\(\sqrt n=o(n!)\) per \(n\to+\infty\). Il principio di
+sostituzione degli infiniti di ordine inferiore, su cui
+si basa il \cref{thm:lez29-sostituzione-infiniti}, si
+applica in questo caso al solo numeratore: infatti
+\[
+  \frac{n!+\sqrt n}{e^n}=\frac{n!}{e^n}
+  \left(1+\frac{\sqrt n}{n!}\right),
+  \qquad \lim_{n\to+\infty}\left(1+\frac{\sqrt n}{n!}\right)=1.
+\]
+Per il \cref{thm:lez30-stirling} e il
+\cref{thm:lez14-limite-prodotto}, i seguenti limiti,
+se esiste quello dell'ultimo membro, sono uguali:
+\[
+\begin{aligned}
+  \lim_{n\to+\infty}\frac{n!+\sqrt n}{e^n}
+  &=\lim_{n\to+\infty}\frac{n!}{e^n}\\
+  &=\lim_{n\to+\infty}\left(
+    \frac{n!}{\sqrt{2\pi n}\,n^n e^{-n}}
+    \cdot\frac{\sqrt{2\pi n}\,n^n e^{-n}}{e^n}\right)\\
+  &=\lim_{n\to+\infty}\sqrt{2\pi n}\,\frac{n^n}{e^{2n}},
+\end{aligned}
+\]
+dove il primo fattore del prodotto intermedio tende a \(1\).
+Inoltre
+\[
+  \frac{n^n}{e^{2n}}=n^n e^{-2n}
+  =e^{n\log n-2n}=e^{n(\log n-2)}.
+\]
+Poiché \(n(\log n-2)\to+\infty\), il rapporto tende a
+\(+\infty\). Essendo anche \(\sqrt{2\pi n}\to+\infty\),
+per il \cref{thm:lez14-limite-prodotto},
+si conclude che
+\[
+  \lim_{n\to+\infty}\frac{n!+\sqrt n}{e^n}=+\infty.
+\]
+\end{proof}
+
+\section{Derivata del polinomio di Taylor}
+\label{sec:lez30-derivata-polinomio-taylor}
+
+A partire dalla \cref{def:lez28-polinomio-taylor-resto},
+si stabilisce una relazione tra il polinomio di Taylor
+di una funzione e quello della sua derivata prima.
+
+\begin{proposition}[Derivata del polinomio di Taylor]
+\label{prop:lez30-derivata-polinomio-taylor}
+Siano \(n\in\N\), \(f\in C^{n+1}(I)\), con
+\(I\subseteq\R\) intervallo, e \(x_0\) interno a \(I\).
+Allora
+\[
+  T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)'.
+\]
+\end{proposition}
+
+La dimostrazione della proposizione non viene sviluppata
+in questa sede.
+
+\begin{exercise}[Verifica per le funzioni seno e coseno]
+\label{ex:lez30-verifica-derivata-taylor}
+Verificare la \cref{prop:lez30-derivata-polinomio-taylor}
+per \(f(x)=\sin x\), \(f'(x)=\cos x\) e \(x_0=0\).
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Dalla \cref{sec:lez28-maclaurin-seno-coseno}, per ogni
+\(m\in\N\), si ha
+\[
+\begin{aligned}
+  T_{\sin,2m+1,0}(x)&=T_{\sin,2m+2,0}(x)
+    =\sum_{k=0}^{m}\frac{(-1)^k}{(2k+1)!}x^{2k+1},\\
+  T_{\cos,2m,0}(x)&=T_{\cos,2m+1,0}(x)
+    =\sum_{k=0}^{m}\frac{(-1)^k}{(2k)!}x^{2k}.
+\end{aligned}
+\]
+Derivando il polinomio di Maclaurin del seno, si ottiene
+\[
+\begin{aligned}
+  \bigl(T_{\sin,2m+1,0}(x)\bigr)'
+  &=\sum_{k=0}^{m}\frac{(-1)^k(2k+1)}{(2k+1)!}x^{2k}\\
+  &=\sum_{k=0}^{m}\frac{(-1)^k}{(2k)!}x^{2k}
+  =T_{\cos,2m,0}(x).
+\end{aligned}
+\]
+Poiché i polinomi di ordine \(2m+1\) e \(2m+2\) del seno
+coincidono, e quelli di ordine \(2m\) e \(2m+1\) del coseno
+coincidono, vale anche
+\[
+  \bigl(T_{\sin,2m+2,0}(x)\bigr)'=T_{\cos,2m+1,0}(x).
+\]
+Considerando rispettivamente \(n=2m\) e \(n=2m+1\),
+si verifica l'identità per ogni \(n\in\N\).
+\end{proof}
+
+\section{Ulteriori formule di Maclaurin}
+\label{sec:lez30-formule-maclaurin}
+
+Si completano le formule di Maclaurin della
+\cref{sec:lez28-formule-maclaurin} mediante la derivazione
+del polinomio di Taylor e alcuni casi particolari dello
+sviluppo della potenza a esponente reale.
+
+\subsection{Funzione \texorpdfstring{\(1/(1+x)\)}{1/(1+x)}}
+\label{sec:lez30-maclaurin-reciproco-somma}
+
+Si consideri \(f(x)=\log|1+x|\), la cui derivata,
+per \(x\ne-1\), è
+\[
+  f'(x)=\frac1{1+x}.
+\]
+Per la \cref{prop:lez30-derivata-polinomio-taylor},
+\[
+  T_{f',n,0}(x)=\bigl(T_{f,n+1,0}(x)\bigr)'.
+\]
+Dall'\cref{eq:lez28-maclaurin-logaritmo} e dal
+\cref{thm:lez28-taylor-peano}, per ogni \(n\ge1\),
+si ottiene
+\[
+\begin{aligned}
+  \frac1{1+x}
+  &=\left(\sum_{k=1}^{n+1}\frac{(-1)^{k-1}}k x^k\right)'
+    +o(x^n)\\
+  &=\sum_{k=1}^{n+1}(-1)^{k-1}x^{k-1}+o(x^n)
+  \qquad\text{per }x\to0.
+\end{aligned}
+\]
+Posto \(j:=k-1\), si ottiene quindi
+\begin{equation}
+  \label{eq:lez30-maclaurin-reciproco-somma}
+  \frac1{1+x}=\sum_{j=0}^{n}(-1)^j x^j+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+
+\subsection{Funzione \texorpdfstring{\(1/(1-x)\)}{1/(1-x)}}
+\label{sec:lez30-maclaurin-reciproco-differenza}
+
+Nell'\cref{eq:lez30-maclaurin-reciproco-somma}, posto
+\(u:=-x\), si ha \(u\to0\) per \(x\to0\). Per il
+\cref{thm:lez16-limite-sostituzione} applicato all'o piccolo
+e il primo punto della \cref{prop:lez27-algebra-o-piccoli},
+si ottiene
+\[
+\begin{aligned}
+  \frac1{1-x}
+  &=\sum_{j=0}^{n}(-1)^j(-x)^j+o((-x)^n)\\
+  &=\sum_{j=0}^{n}(-1)^{2j}x^j+o(x^n).
+\end{aligned}
+\]
+Pertanto, per ogni \(n\ge1\),
+\begin{equation}
+  \label{eq:lez30-maclaurin-reciproco-differenza}
+  \frac1{1-x}=\sum_{j=0}^{n}x^j+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+
+\subsection{Funzione \texorpdfstring{\(1/(1+x^2)\)}{1/(1+x^2)}}
+\label{sec:lez30-maclaurin-reciproco-quadrato}
+
+Analogamente, ponendo \(u:=x^2\)
+nell'\cref{eq:lez30-maclaurin-reciproco-somma}, si ricava lo
+sviluppo di ordine \(2n\), con resto \(o(x^{2n})\).
+Per il \cref{thm:lez28-taylor-conversa}, la parte
+polinomiale coincide con il polinomio di Taylor di
+ordine \(2n\). Poiché la funzione è pari e le sue derivate
+di ordine dispari in zero sono nulle, i polinomi di Taylor
+di ordine \(2n\) e \(2n+1\) coincidono.
+Per il \cref{thm:lez28-taylor-peano}, per ogni \(n\ge1\),
+\begin{equation}
+  \label{eq:lez30-maclaurin-reciproco-quadrato}
+  \frac1{1+x^2}=\sum_{j=0}^{n}(-1)^j x^{2j}
+  +o(x^{2n+1})\qquad\text{per }x\to0.
+\end{equation}
+
+\subsection{Radice quadrata}
+\label{sec:lez30-maclaurin-radice}
+
+La funzione \(\sqrt{1+x}=(1+x)^{1/2}\), per \(x>-1\),
+è un caso particolare della potenza a esponente reale
+trattata nella \cref{sec:lez28-maclaurin-potenza}.
+Per la \cref{def:lez28-binomiale-generalizzato}, il
+coefficiente di grado \(0\) è uguale a \(1\), mentre per
+\(k\ge2\) si ha
+\[
+\begin{aligned}
+  \binom{1/2}{k}
+  &=\frac1{k!}\left(\frac12\right)\left(-\frac12\right)
+    \left(-\frac32\right)\cdots\left(\frac12-k+1\right)\\
+  &=\frac{(-1)^{k-1}}{2^k k!}\bigl(1\cdot3\cdot5\cdots(2k-3)\bigr).
+\end{aligned}
+\]
+Per esprimere sinteticamente tali prodotti si introduce
+la seguente notazione.
+
+\begin{definition}[Doppio fattoriale]
+\label{def:lez30-doppio-fattoriale}
+Per ogni \(n\in\N\setminus\{0\}\), si definisce il
+\emph{doppio fattoriale} di \(n\) mediante
+\[
+  n!!:=\begin{cases}
+    1\cdot3\cdot5\cdots n, & n\text{ dispari},\\
+    2\cdot4\cdot6\cdots n, & n\text{ pari}.
+  \end{cases}
+\]
+Si adottano inoltre le convenzioni \(0!!=1\) e \((-1)!!=1\).
+\end{definition}
+
+Pertanto, anche per \(k=1\),
+\[
+  \binom{1/2}{k}=\frac{(-1)^{k-1}(2k-3)!!}{2^k k!}
+  \qquad\forall k\ge1.
+\]
+Dall'\cref{eq:lez28-maclaurin-potenza}, per ogni \(n\ge1\),
+segue
+\begin{equation}
+  \label{eq:lez30-maclaurin-radice-doppio-fattoriale}
+  \sqrt{1+x}=1+\sum_{k=1}^{n}
+  \frac{(-1)^{k-1}(2k-3)!!}{2^k k!}x^k+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+
+Osservando che
+\[
+  (2m)!!=2^m m!\qquad\forall m\in\N,
+\]
+e che, per ogni \(k\ge1\),
+\[
+  (2k-3)!!=\frac{(2k-2)!}{(2k-2)!!}
+    =\frac{(2k-2)!}{2^{k-1}(k-1)!},
+\]
+si può esprimere lo sviluppo mediante il solo fattoriale:
+\[
+\begin{aligned}
+  \sqrt{1+x}
+  &=1+\sum_{k=1}^{n}
+    \frac{(-1)^{k-1}(2k-2)!}{2^k\,2^{k-1}k!(k-1)!}x^k+o(x^n)\\
+  &=1+\sum_{k=1}^{n}(-1)^{k-1}
+    \frac{k}{(k!)^2}\frac{(2k-2)!}{2^{2k-1}}x^k+o(x^n),
+\end{aligned}
+\]
+poiché \(k!(k-1)!=(k!)^2/k\). Pertanto
+\begin{equation}
+  \label{eq:lez30-maclaurin-radice}
+  \sqrt{1+x}=1+\sum_{k=1}^{n}
+  \frac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+
+\subsection{Reciproco della radice quadrata}
+\label{sec:lez30-maclaurin-reciproco-radice}
+
+Ponendo \(\alpha=-1/2\) nell'\cref{eq:lez28-maclaurin-potenza},
+per ogni \(n\ge1\), si ottiene
+\begin{equation}
+  \label{eq:lez30-maclaurin-reciproco-radice}
+  \frac1{\sqrt{1+x}}=\sum_{k=0}^{n}
+  \frac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n)
+  \qquad\text{per }x\to0.
+\end{equation}
+Il calcolo dei coefficienti non viene sviluppato in questa sede.
+
+\subsection{Funzione \texorpdfstring{\(1/\sqrt{1-x^2}\)}{1/sqrt(1-x^2)}}
+\label{sec:lez30-maclaurin-reciproco-radice-quadrato}
+
+Dall'\cref{eq:lez30-maclaurin-reciproco-radice} si ottiene,
+per ogni \(n\ge1\), la formula
+\begin{equation}
+  \label{eq:lez30-maclaurin-reciproco-radice-quadrato}
+  \frac1{\sqrt{1-x^2}}=\sum_{k=0}^{n}
+  \frac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1})
+  \qquad\text{per }x\to0.
+\end{equation}
+I passaggi intermedi non vengono sviluppati in questa sede.

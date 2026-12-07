@@ -21,6 +21,9 @@
   +o((x-x_0)^n),\qquad x\to x_0 &&
 \end{flalign*}
 \(f\in C^n\) in un intorno di \(x_0\), \(n\ge1\).
+\begin{flalign*}
+  & T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',\qquad f\in C^{n+1},\quad n\ge0 &&
+\end{flalign*}
 Per gli sviluppi seguenti, \(x\to0\).
 \begin{flalign*}
   & e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n) &&\\
@@ -30,6 +33,21 @@ Per gli sviluppi seguenti, \(x\to0\).
   & (1+x)^\alpha=\sum_{k=0}^{n}\binom{\alpha}{k}x^k+o(x^n),\qquad \alpha\in\R\setminus\{0\} &&\\
   & \binom{\alpha}{0}=1,\qquad \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},\quad k\ge1 &&
 \end{flalign*}
+\begin{flalign*}
+  & \frac1{1+x}=\sum_{k=0}^{n}(-1)^k x^k+o(x^n) &&\\
+  & \frac1{1-x}=\sum_{k=0}^{n}x^k+o(x^n) &&\\
+  & \frac1{1+x^2}=\sum_{k=0}^{n}(-1)^k x^{2k}+o(x^{2n+1}) &&\\
+  & \sqrt{1+x}=1+\sum_{k=1}^{n}\frac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n) &&\\
+  & \frac1{\sqrt{1+x}}=\sum_{k=0}^{n}\frac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n) &&\\
+  & \frac1{\sqrt{1-x^2}}=\sum_{k=0}^{n}\frac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1}) &&
+\end{flalign*}
+\begin{flalign*}
+  & (2k)!!=2^k k!,\qquad 0!!=(-1)!!=1 &&
+\end{flalign*}
+
+\clearpage
+\section*{Sviluppi di Maclaurin: casi particolari}
+Per gli sviluppi seguenti, \(x\to0\).
 \begin{flalign*}
   & e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\frac{x^5}{5!}+o(x^5) &&\\
   & \log(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\frac{x^5}{5}+o(x^5) &&\\
@@ -46,7 +64,10 @@ Per gli sviluppi seguenti, \(x\to0\).
   +\frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3) &&\\
   & \sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+o(x^3) &&\\
   & (1+x)^{-1}=1-x+x^2-x^3+x^4+o(x^4) &&\\
-  & (1+x)^{-1/2}=1-\frac{x}{2}+\frac{3x^2}{8}-\frac{5x^3}{16}+o(x^3) &&
+  & (1+x)^{-1/2}=1-\frac{x}{2}+\frac{3x^2}{8}-\frac{5x^3}{16}+o(x^3) &&\\
+  & \frac1{1-x}=1+x+x^2+x^3+x^4+o(x^4) &&\\
+  & \frac1{1+x^2}=1-x^2+x^4-x^6+o(x^7) &&\\
+  & \frac1{\sqrt{1-x^2}}=1+\frac{x^2}{2}+\frac{3x^4}{8}+\frac{5x^6}{16}+o(x^7) &&
 \end{flalign*}
 
 \clearpage
@@ -148,7 +169,8 @@ Per \(x\to0\), salvo diversa indicazione.
   \formulariocolonne{\lim_{x\to0^+}x^\alpha|\log x|^\beta=0}{\lim_{x\to+\infty}\frac{(\log x)^\beta}{x^\alpha}=0,\quad \alpha,\beta>0}\\
   \formularioriga{\lim_{x\to+\infty}\frac{x^\alpha}{a^x}=0,\qquad a>1,\ \alpha\in\R}\\
   \formulariocolonne{\lim_{n\to+\infty}\frac{a^n}{n!}=0}{\lim_{n\to+\infty}\frac{n!}{n^n}=0,\qquad a>0}\\
-  \formulariocolonne{\lim_{n\to+\infty}\sqrt[n]{a}=1}{\lim_{n\to+\infty}\sqrt[n]{n}=1,\qquad a>0}
+  \formulariocolonne{\lim_{n\to+\infty}\sqrt[n]{a}=1}{\lim_{n\to+\infty}\sqrt[n]{n}=1,\qquad a>0}\\
+  \formularioriga{n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n,\qquad n\to+\infty\quad\text{(formula di Stirling)} }
 \end{gather*}
 Al limite considerato:
 \begin{gather*}
