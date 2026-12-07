@@ -1,0 +1,551 @@
+\chapter[Lezione 31 --- 3 dicembre 2026]{Lezione 31: punti estremali, sottosuccessioni e teorema di Weierstrass}
+\label{chap:lezione-31}
+
+\section{Punti estremali di funzioni di una variabile}
+\label{sec:lez31-punti-estremali}
+
+Le nozioni di massimo e minimo di un insieme, introdotte nella
+\cref{def:massimo-minimo}, permettono di definire gli estremi
+assunti da una funzione. Si distingue il comportamento della
+funzione in un intorno di un punto, nel senso della
+\cref{def:lez07-intorno-generale}, da quello sull'intero dominio.
+
+\begin{definition}[Punti di massimo e di minimo locale]
+\label{def:lez31-estremi-locali}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e \(x_0\in A\).
+\begin{enumerate}
+  \item Il punto \(x_0\) si dice \emph{punto di massimo locale}
+  per \(f\) se esiste un intorno \(U_{x_0}\) di \(x_0\)
+  tale che
+  \[
+    f(x)\le f(x_0)\qquad\forall x\in U_{x_0}\cap A.
+  \]
+  \item Il punto \(x_0\) si dice \emph{punto di minimo locale}
+  per \(f\) se esiste un intorno \(U_{x_0}\) di \(x_0\)
+  tale che
+  \[
+    f(x)\ge f(x_0)\qquad\forall x\in U_{x_0}\cap A.
+  \]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Punti di massimo e di minimo globale]
+\label{def:lez31-estremi-globali}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e \(x_0\in A\).
+\begin{enumerate}
+  \item Il punto \(x_0\) si dice \emph{punto di massimo globale}
+  per \(f\) se
+  \[
+    f(x)\le f(x_0)\qquad\forall x\in A.
+  \]
+  \item Il punto \(x_0\) si dice \emph{punto di minimo globale}
+  per \(f\) se
+  \[
+    f(x)\ge f(x_0)\qquad\forall x\in A.
+  \]
+\end{enumerate}
+\end{definition}
+
+Un punto di massimo o di minimo è detto \emph{punto estremale},
+locale o globale a seconda del caso. Per la
+\cref{def:massimo-minimo}, se \(x_0\) è un punto di massimo o di
+minimo globale, rispettivamente, si ha
+\[
+  f(x_0)=\max\operatorname{Im}(f),
+  \qquad\text{oppure}\qquad
+  f(x_0)=\min\operatorname{Im}(f).
+\]
+
+Ogni punto di massimo globale è anche un punto di massimo locale;
+analogamente, ogni punto di minimo globale è anche un punto di
+minimo locale. Le implicazioni inverse non valgono in generale,
+come illustrato nella \cref{fig:lez31-punti-estremali}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/derivate/punti-estremali}
+  \caption{Sul dominio \([a,b]\), \(x_1\) è un punto di
+  minimo globale, \(x_3\) e \(x_5\) sono punti di minimo locale,
+  mentre \(x_2\) e \(x_4\) sono punti di massimo locale.}
+  \label{fig:lez31-punti-estremali}
+\end{figure}
+
+\begin{example}[Estremi locali di una funzione polinomiale]
+\label{ex:lez31-estremi-polinomio}
+Si consideri \(f\colon\R\longrightarrow\R\), definita da
+\[
+  f(x):=x^3-6x.
+\]
+Per la \cref{prop:lez22-derivate-fondamentali}, la derivata prima
+si annulla nei punti
+\[
+  f'(x)=3x^2-6=0
+  \quad\Longleftrightarrow\quad x=\pm\sqrt2.
+\]
+Per verificare la natura estremale di tali punti, si osservi che
+\[
+\begin{aligned}
+  f(x)-f(-\sqrt2)&=(x+\sqrt2)^2(x-2\sqrt2),\\
+  f(x)-f(\sqrt2)&=(x-\sqrt2)^2(x+2\sqrt2).
+\end{aligned}
+\]
+In un intorno di \(-\sqrt2\) la prima differenza è non positiva,
+mentre in un intorno di \(\sqrt2\) la seconda è non negativa.
+Per la \cref{def:lez31-estremi-locali}, \(-\sqrt2\) è quindi un
+punto di massimo locale e \(\sqrt2\) un punto di minimo locale.
+\end{example}
+
+\begin{example}[Funzione priva di estremi globali]
+\label{ex:lez31-estremi-arcotangente}
+Si consideri \(f(x)=\arctan x\), con \(x\in\R\). Come illustrato
+nella \cref{fig:lez25-arctan}, la sua immagine è
+\[
+  \operatorname{Im}(f)=\left(-\frac\pi2,\frac\pi2\right).
+\]
+Si ha pertanto
+\[
+  \sup\operatorname{Im}(f)=\frac\pi2,
+  \qquad
+  \inf\operatorname{Im}(f)=-\frac\pi2.
+\]
+Poiché nessuno dei due estremi appartiene all'immagine,
+questa non ammette né massimo né minimo. La funzione non
+ammette quindi punti di massimo o di minimo globale.
+\end{example}
+
+\section{Successioni massimizzanti e minimizzanti}
+\label{sec:lez31-successioni-estremizzanti}
+
+Mediante la nozione di successione, introdotta nella
+\cref{def:lez17-successione}, si ottiene un'ulteriore
+caratterizzazione dell'estremo superiore e dell'estremo
+inferiore, a partire dai
+\cref{thm:caratterizzazione-sup,thm:caratterizzazione-inf}.
+
+\begin{proposition}[Successioni massimizzanti e minimizzanti]
+\label{prop:lez31-successioni-estremizzanti}
+Sia \(A\subseteq\R\) non vuoto. Allora esistono due successioni
+\((x_n)_{n\in\N}\) e \((y_n)_{n\in\N}\) a valori in \(A\) tali che
+\[
+  \lim_{n\to+\infty}x_n=\sup A,
+  \qquad
+  \lim_{n\to+\infty}y_n=\inf A.
+\]
+La successione \((x_n)_{n\in\N}\) è detta \emph{massimizzante},
+mentre \((y_n)_{n\in\N}\) è detta \emph{minimizzante}.
+I limiti si intendono in \(\overline{\R}\).
+\end{proposition}
+
+La dimostrazione non viene sviluppata in questa sede.
+
+\section{Sottosuccessioni}
+\label{sec:lez31-sottosuccessioni}
+
+Dalla definizione di successione reale e dalla nozione di
+composizione della \cref{def:lez09-composizione} si introduce
+la possibilità di estrarre soltanto alcuni termini di una successione,
+rispettandone l'ordine degli indici.
+
+\begin{definition}[Sottosuccessione o successione estratta]
+\label{def:lez31-sottosuccessione}
+Sia \((a_n)_{n\in\N}\) una successione reale. Una successione
+\((b_k)_{k\in\N}\) si dice \emph{sottosuccessione} o
+\emph{successione estratta} di \((a_n)_{n\in\N}\) se esiste
+una funzione strettamente crescente
+\(\varphi\colon\N\longrightarrow\N\) tale che
+\[
+  b_k=a_{\varphi(k)}\qquad\forall k\in\N.
+\]
+Posto \(n_k:=\varphi(k)\), si denota la sottosuccessione con
+\((a_{n_k})_{k\in\N}\).
+\end{definition}
+
+La successione originaria e la funzione degli indici sono,
+rispettivamente, le applicazioni
+\[
+  a\colon\N\longrightarrow\R,\quad n\longmapsto a_n,
+  \qquad
+  \varphi\colon\N\longrightarrow\N,\quad k\longmapsto\varphi(k).
+\]
+La sottosuccessione è quindi la composizione \(a\circ\varphi\):
+\[
+\begin{array}{ccccc}
+  \N & \xrightarrow{\ \varphi\ } & \N & \xrightarrow{\ a\ } & \R \\
+  k & \longmapsto & \varphi(k) & \longmapsto & a_{\varphi(k)}.
+\end{array}
+\]
+La stretta crescenza di \(\varphi\) garantisce che gli indici
+selezionati siano distinti e in ordine crescente:
+\[
+  n_0<n_1<n_2<\cdots.
+\]
+
+\begin{example}[Sottosuccessioni di indice pari e dispari]
+\label{ex:lez31-sottosuccessioni-pari-dispari}
+Si consideri \(\varphi(k)=2k\), per \(k\in\N\). La sottosuccessione
+\((a_{2k})_{k\in\N}\) è ottenuta selezionando soltanto i termini
+con indice pari, come mostrato nella
+\cref{fig:lez31-sottosuccessioni-pari-dispari}.
+Gli indici dispari non appartengono all'immagine di \(\varphi\).
+Con \(\varphi(k)=2k+1\) si ottiene invece \((a_{2k+1})_{k\in\N}\),
+costituita dai termini di indice dispari. Entrambe le funzioni
+degli indici sono strettamente crescenti.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/successioni/sottosuccessione-pari-dispari}
+  \caption{Estrazione delle sottosuccessioni di indice pari e di
+  indice dispari dalla successione originaria.}
+  \label{fig:lez31-sottosuccessioni-pari-dispari}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\subsection{Limiti di sottosuccessioni}
+\label{sec:lez31-limiti-sottosuccessioni}
+
+\begin{proposition}[Criterio mediante sottosuccessioni]
+\label{prop:lez31-limiti-sottosuccessioni}
+Siano \((a_n)_{n\in\N}\) una successione reale e
+\(\ell\in\overline{\R}\). Vale l'equivalenza
+\[
+  \lim_{n\to+\infty}a_n=\ell
+  \quad\Longleftrightarrow\quad
+  \lim_{k\to+\infty}a_{n_k}=\ell,
+\]
+dove la condizione a destra deve valere per ogni sottosuccessione
+\((a_{n_k})_{k\in\N}\) di \((a_n)_{n\in\N}\).
+\end{proposition}
+
+\begin{corollary}[Criterio delle sottosuccessioni di indice pari e dispari]
+\label{cor:lez31-limiti-pari-dispari}
+Siano \((a_n)_{n\in\N}\) una successione reale e
+\(\ell\in\overline{\R}\). Allora
+\[
+  \lim_{n\to+\infty}a_n=\ell
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    \displaystyle\lim_{k\to+\infty}a_{2k}=\ell,\\[6pt]
+    \displaystyle\lim_{k\to+\infty}a_{2k+1}=\ell.
+  \end{cases}
+\]
+\end{corollary}
+
+Le dimostrazioni della \cref{prop:lez31-limiti-sottosuccessioni}
+e del \cref{cor:lez31-limiti-pari-dispari} non vengono sviluppate
+in questa sede.
+
+Un enunciato analogo si ottiene considerando le tre sottosuccessioni
+\((a_{3k})_{k\in\N}\), \((a_{3k+1})_{k\in\N}\) e
+\((a_{3k+2})_{k\in\N}\). Infatti, ogni numero naturale è divisibile
+per \(3\) oppure dà resto \(1\) o \(2\) nella divisione per \(3\).
+Si ha dunque
+\[
+  \lim_{n\to+\infty}a_n=\ell
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    \displaystyle\lim_{k\to+\infty}a_{3k}=\ell,\\[6pt]
+    \displaystyle\lim_{k\to+\infty}a_{3k+1}=\ell,\\[6pt]
+    \displaystyle\lim_{k\to+\infty}a_{3k+2}=\ell.
+  \end{cases}
+\]
+
+Il \cref{cor:lez31-limiti-pari-dispari} può essere utilizzato anche
+per escludere l'esistenza di un limite, analogamente a quanto fatto
+mediante il teorema ponte nell'\cref{ex:lez17-seno-infinito}.
+
+\begin{example}[Non esistenza del limite di \((-1)^n\)]
+\label{ex:lez31-limite-meno-uno}
+Si consideri la successione \(a_n=(-1)^n\), per \(n\in\N\).
+Le sottosuccessioni di indice pari e dispari soddisfano
+\[
+  a_{2k}=1,\qquad a_{2k+1}=-1\qquad\forall k\in\N.
+\]
+Pertanto
+\[
+  \lim_{k\to+\infty}a_{2k}=1,
+  \qquad
+  \lim_{k\to+\infty}a_{2k+1}=-1.
+\]
+Se il limite di \((a_n)_{n\in\N}\) esistesse in \(\overline{\R}\),
+per il \cref{cor:lez31-limiti-pari-dispari} i due limiti dovrebbero
+coincidere, in contraddizione con \(1\ne-1\). Si conclude che
+\[
+  \nexists\lim_{n\to+\infty}(-1)^n.
+\]
+\end{example}
+
+\section{Teorema di Bolzano--Weierstrass}
+\label{sec:lez31-bolzano-weierstrass}
+
+Una successione reale si dice limitata se è limitata la sua immagine,
+nel senso della \cref{def:insieme-limitato}, ossia se esiste \(M>0\)
+tale che
+\[
+  |a_n|\le M\qquad\forall n\in\N.
+\]
+
+\begin{theorem}[Teorema di Bolzano--Weierstrass]
+\label{thm:lez31-bolzano-weierstrass}
+Sia \((a_n)_{n\in\N}\) una successione reale limitata. Allora esiste
+una sottosuccessione \((a_{n_k})_{k\in\N}\) convergente a un numero
+reale \(\ell\), ossia
+\[
+  \lim_{k\to+\infty}a_{n_k}=\ell\in\R.
+\]
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+
+\begin{example}[Successione non limitata]
+\label{ex:lez31-sottosuccessione-non-limitata}
+Si consideri
+\[
+  a_n:=\begin{cases}
+    0, & n\text{ pari},\\
+    n, & n\text{ dispari}.
+  \end{cases}
+\]
+Poiché \(\sup\{a_n:n\in\N\}=+\infty\), la successione non è
+limitata e il \cref{thm:lez31-bolzano-weierstrass} non è applicabile.
+Ciò non esclude l'esistenza di una sottosuccessione convergente:
+in questo caso \(a_{2k}=0\) per ogni \(k\in\N\).
+\end{example}
+
+\begin{example}[Successione limitata priva di limite]
+\label{ex:lez31-bolzano-weierstrass-meno-uno}
+Si riprenda la successione \(a_n=(-1)^n\) dell'\cref{ex:lez31-limite-meno-uno}. Poiché
+\[
+  |a_n|=1\qquad\forall n\in\N,
+\]
+la successione è limitata. Per il
+\cref{thm:lez31-bolzano-weierstrass} esiste quindi almeno una
+sottosuccessione convergente a un numero reale, anche se la
+successione originaria non ammette limite. In particolare,
+le sottosuccessioni \((a_{2k})_{k\in\N}\) e \((a_{2k+1})_{k\in\N}\)
+convergono rispettivamente a \(1\) e \(-1\).
+\end{example}
+
+\section{Carattere di una successione}
+\label{sec:lez31-carattere-successioni}
+
+In base alla nozione di limite della \cref{def:lez08-limite},
+si distinguono i seguenti casi.
+
+\begin{definition}[Carattere di convergenza di una successione]
+\label{def:lez31-carattere-successione}
+Sia \((c_n)_{n\in\N}\) una successione reale.
+\begin{enumerate}
+  \item La successione si dice \emph{convergente} a \(\ell\in\R\)
+  se e solo se
+  \[
+    \lim_{n\to+\infty}c_n=\ell.
+  \]
+  \item La successione si dice \emph{positivamente divergente}
+  o \emph{negativamente divergente} se e solo se, rispettivamente,
+  \[
+    \lim_{n\to+\infty}c_n=+\infty
+    \qquad\text{oppure}\qquad
+    \lim_{n\to+\infty}c_n=-\infty.
+  \]
+  \item La successione si dice \emph{indeterminata} se e solo se
+  non ammette limite nella retta reale estesa:
+  \[
+    \nexists\lim_{n\to+\infty}c_n.
+  \]
+\end{enumerate}
+\end{definition}
+
+\section{Teorema di Weierstrass}
+\label{sec:lez31-weierstrass}
+
+Le nozioni di punto estremale, successione massimizzante e
+minimizzante e il \cref{thm:lez31-bolzano-weierstrass} permettono
+di stabilire una condizione sufficiente per l'esistenza degli
+estremi globali di una funzione continua.
+
+\begin{theorem}[Teorema di Weierstrass]
+\label{thm:lez31-weierstrass}
+Siano \(a,b\in\R\), con \(a\le b\), e
+\(f\colon[a,b]\longrightarrow\R\) una funzione continua in \([a,b]\).
+Allora \(f\) ammette un punto di minimo globale e un punto di
+massimo globale in \([a,b]\), ossia esistono \(x_m,x_M\in[a,b]\)
+tali che
+\[
+  f(x_m)\le f(x)\le f(x_M)\qquad\forall x\in[a,b].
+\]
+In particolare,
+\[
+  f(x_m)=\min\operatorname{Im}(f),\qquad
+  f(x_M)=\max\operatorname{Im}(f).
+\]
+\end{theorem}
+
+\begin{proof}
+Se \(a=b\), la funzione è definita su un solo punto, che è sia
+un punto di minimo globale sia un punto di massimo globale.
+Si supponga quindi \(a<b\).
+
+\emph{Primo punto: esistenza del minimo globale.}
+Si ponga
+\[
+  \lambda:=\inf\operatorname{Im}(f)
+  =\inf\{f(x):x\in[a,b]\}.
+\]
+Per la \cref{prop:lez31-successioni-estremizzanti}, esiste una
+successione minimizzante \((y_n)_{n\in\N}\) a valori in
+\(\operatorname{Im}(f)\) tale che
+\[
+  \lim_{n\to+\infty}y_n=\lambda.
+\]
+A questo punto \(\lambda\) può essere anche \(-\infty\).
+Poiché \(y_n\in\operatorname{Im}(f)\), per ogni \(n\in\N\)
+si scelga \(x_n\in[a,b]\) tale che
+\[
+  f(x_n)=y_n.
+\]
+Si ottiene così una successione \((x_n)_{n\in\N}\) limitata, essendo
+\(a\le x_n\le b\) per ogni \(n\in\N\). Per il
+\cref{thm:lez31-bolzano-weierstrass}, esiste una sottosuccessione
+\((x_{n_k})_{k\in\N}\) tale che
+\[
+  \lim_{k\to+\infty}x_{n_k}=\ell\in\R.
+\]
+Poiché \(a\le x_{n_k}\le b\) per ogni \(k\in\N\), dal
+primo punto del \cref{thm:lez12-confronto-secondo} segue \(a\le\ell\le b\),
+ossia \(\ell\in[a,b]\).
+
+Si consideri ora la successione \((f(x_{n_k}))_{k\in\N}\).
+Poiché \(f(x_n)=y_n\) per ogni \(n\in\N\), essa coincide con
+la sottosuccessione \((y_{n_k})_{k\in\N}\) della successione
+minimizzante. Per la \cref{prop:lez31-limiti-sottosuccessioni},
+si ha
+\[
+  \lim_{k\to+\infty}f(x_{n_k})=\lambda.
+\]
+D'altra parte, poiché \(f\) è continua in \(\ell\in[a,b]\),
+per la \cref{def:lez21-continuita} e la seconda condizione del
+\cref{thm:lez16-limite-sostituzione} si ottiene
+\[
+  \lim_{k\to+\infty}f(x_{n_k})
+  =\lim_{u\to\ell}f(u)=f(\ell),
+\]
+dove il limite in \(u\) è relativo al dominio \([a,b]\).
+La continuità in \(\ell\) garantisce l'applicabilità del teorema
+anche se alcuni termini \(x_{n_k}\) coincidono con \(\ell\).
+
+Per il \cref{thm:lez11-unicita-limite}, si ha dunque
+\[
+  f(\ell)=\lambda=\inf\operatorname{Im}(f).
+\]
+Ne segue \(\lambda\in\operatorname{Im}(f)\subseteq\R\) e, per la
+\cref{prop:relazione-estremi-massimo-minimo},
+\(\lambda=\min\operatorname{Im}(f)\).
+Posto \(x_m:=\ell\), per la \cref{def:lez31-estremi-globali},
+\(x_m\) è un punto di minimo globale per \(f\) in \([a,b]\).
+
+\emph{Secondo punto: esistenza del massimo globale.}
+Si ponga
+\[
+  \Lambda:=\sup\operatorname{Im}(f)
+  =\sup\{f(x):x\in[a,b]\}.
+\]
+Per la \cref{prop:lez31-successioni-estremizzanti}, esiste una
+successione massimizzante \((y_n)_{n\in\N}\) a valori in
+\(\operatorname{Im}(f)\) tale che
+\[
+  \lim_{n\to+\infty}y_n=\Lambda.
+\]
+A questo punto \(\Lambda\) può essere anche \(+\infty\).
+Poiché \(y_n\in\operatorname{Im}(f)\), per ogni \(n\in\N\)
+si scelga \(x_n\in[a,b]\) tale che
+\[
+  f(x_n)=y_n.
+\]
+Si ottiene così una successione \((x_n)_{n\in\N}\) limitata, essendo
+\(a\le x_n\le b\) per ogni \(n\in\N\). Per il
+\cref{thm:lez31-bolzano-weierstrass}, esiste una sottosuccessione
+\((x_{n_k})_{k\in\N}\) tale che
+\[
+  \lim_{k\to+\infty}x_{n_k}=\ell\in\R.
+\]
+Poiché \(a\le x_{n_k}\le b\) per ogni \(k\in\N\), dal
+primo punto del \cref{thm:lez12-confronto-secondo} segue \(a\le\ell\le b\),
+ossia \(\ell\in[a,b]\).
+
+Si consideri ora la successione \((f(x_{n_k}))_{k\in\N}\).
+Poiché \(f(x_n)=y_n\) per ogni \(n\in\N\), essa coincide con
+la sottosuccessione \((y_{n_k})_{k\in\N}\) della successione
+massimizzante. Per la \cref{prop:lez31-limiti-sottosuccessioni},
+si ha
+\[
+  \lim_{k\to+\infty}f(x_{n_k})=\Lambda.
+\]
+D'altra parte, poiché \(f\) è continua in \(\ell\in[a,b]\),
+per la \cref{def:lez21-continuita} e la seconda condizione del
+\cref{thm:lez16-limite-sostituzione} si ottiene
+\[
+  \lim_{k\to+\infty}f(x_{n_k})
+  =\lim_{u\to\ell}f(u)=f(\ell),
+\]
+dove il limite in \(u\) è relativo al dominio \([a,b]\).
+La continuità in \(\ell\) garantisce l'applicabilità del teorema
+anche se alcuni termini \(x_{n_k}\) coincidono con \(\ell\).
+
+Per il \cref{thm:lez11-unicita-limite}, si ha dunque
+\[
+  f(\ell)=\Lambda=\sup\operatorname{Im}(f).
+\]
+Ne segue \(\Lambda\in\operatorname{Im}(f)\subseteq\R\) e, per la
+\cref{prop:relazione-estremi-massimo-minimo},
+\(\Lambda=\max\operatorname{Im}(f)\).
+Posto \(x_M:=\ell\), per la \cref{def:lez31-estremi-globali},
+\(x_M\) è un punto di massimo globale per \(f\) in \([a,b]\).
+\end{proof}
+
+\subsection{Teorema di Weierstrass generalizzato}
+\label{sec:lez31-weierstrass-generalizzato}
+
+L'ipotesi di dominio chiuso e limitato del
+\cref{thm:lez31-weierstrass} può essere sostituita, nel caso
+di intervalli con un solo estremo incluso, da un'opportuna
+condizione sul limite della funzione all'altro estremo.
+
+\begin{corollary}[Teorema di Weierstrass generalizzato]
+\label{cor:lez31-weierstrass-generalizzato}
+Sia \(f\colon I\longrightarrow\R\) una funzione continua
+in \(I\). Valgono le seguenti proprietà:
+\begin{enumerate}
+  \item Se \(I=(a,b]\), con \(a,b\in\R\) e \(a<b\), e
+  \[
+    \lim_{x\to a^+}f(x)=+\infty,
+  \]
+  allora \(f\) ammette un punto di minimo globale in \(I\).
+
+  \item Se \(I=(a,b]\), con \(a,b\in\R\) e \(a<b\), e
+  \[
+    \lim_{x\to a^+}f(x)=-\infty,
+  \]
+  allora \(f\) ammette un punto di massimo globale in \(I\).
+
+  \item Se \(I=(-\infty,b]\), con \(b\in\R\), e
+  \[
+    \lim_{x\to-\infty}f(x)=+\infty,
+  \]
+  allora \(f\) ammette un punto di minimo globale in \(I\).
+
+  \item Se \(I=(-\infty,b]\), con \(b\in\R\), e
+  \[
+    \lim_{x\to-\infty}f(x)=-\infty,
+  \]
+  allora \(f\) ammette un punto di massimo globale in \(I\).
+\end{enumerate}
+\end{corollary}
+
+Un enunciato analogo vale per gli intervalli \([a,b)\) e
+\([a,+\infty)\), considerando rispettivamente i limiti
+per \(x\to b^-\) e per \(x\to+\infty\).
+
+La dimostrazione non viene sviluppata in questa sede.

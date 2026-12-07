@@ -1,0 +1,41 @@
+\begin{tikzpicture}[unipd/diagram,x=1.2cm,y=0.82cm]
+  \draw[->,draw=unipd-muted] (-.25,0)--(8.7,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.2)--(0,3.8) node[above] {$y$};
+
+  \coordinate (pa) at (.85,3.15);
+  \coordinate (p1) at (2,.85);
+  \coordinate (p2) at (3.15,1.58);
+  \coordinate (p3) at (4.35,1.39);
+  \coordinate (p4) at (5.85,2.52);
+  \coordinate (p5) at (7.02,2.43);
+  \coordinate (pb) at (8.28,3.05);
+
+  \draw[densely dashed,draw=unipd-rule] (pa)--(pa|-0,0);
+  \draw[densely dashed,draw=unipd-rule] (pb)--(pb|-0,0);
+  \node[below,text=unipd-primary] at (pa|-0,0) {$a$};
+  \node[below,text=unipd-primary] at (pb|-0,0) {$b$};
+
+  \foreach \i/\col in {1/unipd-accent,2/unipd-primary,3/unipd-accent,4/unipd-primary,5/unipd-accent}{
+    \draw[densely dashed,draw=unipd-rule] (p\i)--(p\i|-0,0);
+    \draw[densely dashed,draw=unipd-rule] (p\i)--(p\i-|0,0);
+    \node[below,text=\col] at (p\i|-0,0) {$x_\i$};
+  }
+
+  \draw[very thick,draw=unipd-primary]
+    (pa) .. controls (.85,1.65) and (1.42,.85) .. (p1)
+    .. controls (2.54,.85) and (2.63,1.58) .. (p2)
+    .. controls (3.55,1.58) and (3.98,1.39) .. (p3)
+    .. controls (5.03,1.39) and (5.23,2.52) .. (p4)
+    .. controls (6.28,2.52) and (6.65,2.43) .. (p5)
+    .. controls (7.53,2.43) and (8.02,2.73) .. (pb);
+
+  \fill[unipd-primary] (pa) circle[radius=1.5pt];
+  \fill[unipd-primary] (pb) circle[radius=1.5pt];
+  \foreach \i in {1,3,5}{\fill[unipd-accent] (p\i) circle[radius=2pt];}
+  \foreach \i in {2,4}{\fill[unipd-primary] (p\i) circle[radius=2pt];}
+
+  \node[above right,text=unipd-primary] at (pb) {$f$};
+  \node[below left,text=unipd-accent] at (p1) {\scriptsize minimo globale};
+  \node[anchor=west,text=unipd-accent] at (1.4,-.78) {\scriptsize $\bullet$ minimi};
+  \node[anchor=west,text=unipd-primary] at (4.9,-.78) {\scriptsize $\bullet$ massimi};
+\end{tikzpicture}

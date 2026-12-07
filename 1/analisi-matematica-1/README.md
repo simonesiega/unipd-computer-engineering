@@ -156,15 +156,22 @@
   - 30.2 Formula di Stirling — p. 173
   - 30.3 Derivata del polinomio di Taylor — p. 174
   - 30.4 Ulteriori formule di Maclaurin — p. 174
-- A Tutorato — p. 177
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 177
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 180
-- Formulario — p. 183
-- B Simulazioni d'esame — p. 188
-  - Scala di difficoltà degli esercizi — p. 188
-  - B.1 Studio di funzione — p. 189
-  - B.2 Limiti — p. 190
-  - B.3 Successioni e serie — p. 196
-  - B.4 Integrali — p. 197
-  - B.5 Equazioni differenziali — p. 198
+- 31 Lezione 31 --- 3 dicembre 2026 — p. 177
+  - 31.1 Punti estremali di funzioni di una variabile — p. 177
+  - 31.2 Successioni massimizzanti e minimizzanti — p. 178
+  - 31.3 Sottosuccessioni — p. 178
+  - 31.4 Teorema di Bolzano--Weierstrass — p. 180
+  - 31.5 Carattere di una successione — p. 181
+  - 31.6 Teorema di Weierstrass — p. 181
+- A Tutorato — p. 184
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 184
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 187
+- Formulario — p. 190
+- B Simulazioni d'esame — p. 195
+  - Scala di difficoltà degli esercizi — p. 195
+  - B.1 Studio di funzione — p. 196
+  - B.2 Limiti — p. 197
+  - B.3 Successioni e serie — p. 203
+  - B.4 Integrali — p. 204
+  - B.5 Equazioni differenziali — p. 205
 <!-- GENERATED:END -->
