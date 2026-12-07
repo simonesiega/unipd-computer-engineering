@@ -1,0 +1,445 @@
+\chapter[Lezione 32 --- 4 dicembre 2026]{Lezione 32: zeri, valori intermedi, estremalità e monotonia}
+\label{chap:lezione-32}
+
+\section{Teorema degli zeri}
+\label{sec:lez32-teorema-zeri}
+
+Dalla continuità, introdotta nella \cref{def:lez21-continuita},
+segue una condizione sufficiente per l'esistenza di uno zero
+di una funzione in un intervallo.
+
+\begin{theorem}[Teorema degli zeri]
+\label{thm:lez32-zeri}
+Siano \(a,b\in\R\), con \(a<b\), e
+\(f\colon[a,b]\longrightarrow\R\) una funzione continua in
+\([a,b]\). Se
+\[
+  f(a)f(b)<0,
+\]
+allora esiste \(\bar x\in(a,b)\) tale che
+\[
+  f(\bar x)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Si supponga \(f(a)<0<f(b)\). Il caso opposto si riconduce
+al precedente considerando la funzione \(-f\), continua per
+la \cref{prop:lez21-operazioni-continuita} e avente gli stessi
+zeri di \(f\).
+
+Sia \(c:=(a+b)/2\) il punto medio dell'intervallo \([a,b]\).
+Si distinguono tre casi.
+\begin{enumerate}
+  \item Se \(f(c)=0\), la tesi è verificata con \(\bar x=c\).
+  \item Se \(f(c)<0\), si pongono \(a_1:=c\) e \(b_1:=b\).
+  \item Se \(f(c)>0\), si pongono \(a_1:=a\) e \(b_1:=c\).
+\end{enumerate}
+Nei due ultimi casi si ottiene un intervallo \([a_1,b_1]\)
+contenuto in \([a,b]\), tale che
+\[
+  f(a_1)<0<f(b_1),
+  \qquad b_1-a_1=\frac{b-a}{2}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/continuita/bisezione}
+  \caption{Suddivisione dell'intervallo \([a,b]\) mediante
+  il punto medio \(c=(a+b)/2\).}
+  \label{fig:lez32-bisezione}
+\end{figure}
+
+Si ripete il procedimento su \([a_1,b_1]\), ponendo
+\(c_1:=(a_1+b_1)/2\).
+\begin{enumerate}
+  \item Se \(f(c_1)=0\), la tesi è verificata con \(\bar x=c_1\).
+  \item Se \(f(c_1)<0\), si pongono \(a_2:=c_1\) e \(b_2:=b_1\).
+  \item Se \(f(c_1)>0\), si pongono \(a_2:=a_1\) e \(b_2:=c_1\).
+\end{enumerate}
+Nei due ultimi casi si ha nuovamente
+\[
+  f(a_2)<0<f(b_2),
+  \qquad b_2-a_2=\frac{b_1-a_1}{2}=\frac{b-a}{4}.
+\]
+
+Se il procedimento non termina dopo un numero finito di passi,
+si definiscono per induzione due successioni
+\((a_n)_{n\ge1}\) e \((b_n)_{n\ge1}\). A ogni passo si pone
+\(c_n:=(a_n+b_n)/2\) e si conserva il sottointervallo
+\([a_{n+1},b_{n+1}]\) ai cui estremi la funzione assume
+valori di segno opposto. Per costruzione, per ogni \(n\ge1\),
+\[
+  a\le a_n\le a_{n+1}<b_{n+1}\le b_n\le b,
+  \qquad f(a_n)<0<f(b_n).
+\]
+Inoltre, poiché \(b_1-a_1=(b-a)/2\) e
+\(b_{n+1}-a_{n+1}=(b_n-a_n)/2\), per il principio di
+induzione (\cref{thm:principio-induzione}) si ha
+\[
+  b_n-a_n=\frac{b-a}{2^n}\qquad\forall n\ge1.
+\]
+
+La successione \((a_n)_{n\ge1}\) è debolmente crescente e
+superiormente limitata, mentre \((b_n)_{n\ge1}\) è debolmente
+decrescente e inferiormente limitata. Applicando il
+\cref{thm:lez15-limiti-monotone} alle rispettive estensioni
+monotone \(x\mapsto a_{\lfloor x\rfloor}\) e
+\(x\mapsto b_{\lfloor x\rfloor}\), per \(x>1\), definite mediante
+la parte intera (\cref{def:floor}), e passando
+alle successioni mediante il \cref{thm:lez17-teorema-ponte},
+si ottiene
+\[
+  \lim_{n\to+\infty}a_n=\ell\in\R,
+  \qquad \lim_{n\to+\infty}b_n=m\in\R.
+\]
+Poiché \(a\le a_n\le b_n\le b\), dal primo punto del
+\cref{thm:lez12-confronto-secondo} segue che
+\(\ell,m\in[a,b]\).
+
+D'altra parte,
+\[
+  \lim_{n\to+\infty}(b_n-a_n)
+  =\lim_{n\to+\infty}\frac{b-a}{2^n}=0.
+\]
+Per i \cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
+lo stesso limite è uguale a \(m-\ell\). Pertanto \(m=\ell\).
+
+Poiché \(f\) è continua in \(\ell\in[a,b]\), anche se \(\ell\)
+coincide con un estremo dell'intervallo, per la seconda
+condizione del \cref{thm:lez16-limite-sostituzione} si ha
+\[
+  \lim_{n\to+\infty}f(a_n)=f(\ell),
+  \qquad \lim_{n\to+\infty}f(b_n)=f(\ell).
+\]
+Le disuguaglianze \(f(a_n)<0<f(b_n)\), valide per ogni
+\(n\ge1\), e il primo punto del
+\cref{thm:lez12-confronto-secondo} implicano rispettivamente
+\[
+  f(\ell)\le0,\qquad f(\ell)\ge0.
+\]
+Pertanto \(0\le f(\ell)\le0\), da cui \(f(\ell)=0\).
+Poiché \(f(a)\ne0\) e \(f(b)\ne0\), risulta \(\ell\in(a,b)\).
+Posto \(\bar x:=\ell\), segue la tesi.
+\end{proof}
+
+\subsection{Osservazioni sul teorema degli zeri}
+\label{subsec:lez32-osservazioni-zeri}
+
+\begin{enumerate}
+  \item Il procedimento utilizzato nella dimostrazione è detto
+  \emph{metodo di bisezione}. Per la monotonia delle successioni
+  \((a_n)_{n\ge1}\) e \((b_n)_{n\ge1}\), qualora il procedimento
+  non termini, il loro limite comune \(\ell\) appartiene a ogni
+  intervallo \([a_n,b_n]\). Fissato \(\varepsilon>0\), si scelga
+  \(n\ge1\) tale che
+  \[
+    b_n-a_n=\frac{b-a}{2^n}<\varepsilon.
+  \]
+  È quindi possibile approssimare lo zero \(\ell\) con un errore
+  minore di \(\varepsilon\), scegliendo un punto qualsiasi di
+  \([a_n,b_n]\).
+
+  \item Il \cref{thm:lez32-zeri} garantisce l'esistenza di almeno
+  uno zero, ma non la sua unicità. Se \(f\) è inoltre strettamente
+  monotona su \([a,b]\), per la \cref{def:lez10-monotonia} non
+  può assumere lo stesso valore in due punti distinti: lo zero
+  è quindi unico. Nella \cref{fig:lez32-zeri}, la funzione ha più
+  zeri su \([a,b]\), mentre ne ha uno solo nell'intervallo
+  \([a_2,b]\), in cui è strettamente crescente.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/continuita/teorema-zeri}
+  \caption{Una funzione continua con valori di segno opposto
+  agli estremi può annullarsi in più punti. Nell'intervallo
+  \([a_2,b]\), la stretta monotonia garantisce l'unicità dello zero.}
+  \label{fig:lez32-zeri}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\section{Teorema dei valori intermedi}
+\label{sec:lez32-valori-intermedi}
+
+\begin{theorem}[Teorema dei valori intermedi]
+\label{thm:lez32-valori-intermedi}
+Sia \(I\subseteq\R\) un intervallo non vuoto e sia
+\(f\colon I\longrightarrow\R\) una funzione continua in \(I\).
+Allora \(\operatorname{Im}(f)\) è un intervallo.
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+
+\subsection{Conseguenze e osservazioni}
+\label{subsec:lez32-valori-intermedi-osservazioni}
+
+\begin{enumerate}
+  \item Se \(I=[a,b]\), con \(a,b\in\R\) e \(a\le b\), per il
+  \cref{thm:lez31-weierstrass} esistono
+  \[
+    \lambda:=\min\operatorname{Im}(f)\in\R,
+    \qquad \Lambda:=\max\operatorname{Im}(f)\in\R.
+  \]
+  Poiché, per il \cref{thm:lez32-valori-intermedi}, l'immagine
+  è un intervallo, dalla \cref{def:intervallo-retta-reale} segue
+  \[
+    \operatorname{Im}(f)=[\lambda,\Lambda].
+  \]
+
+  \item Dai teoremi di Weierstrass e dei valori intermedi si
+  può ricavare il teorema degli zeri. Sia
+  \(f\colon[a,b]\longrightarrow\R\) continua in \([a,b]\),
+  con \(f(a)<0<f(b)\). Poiché \(f(a),f(b)\in\operatorname{Im}(f)\)
+  e l'immagine è un intervallo, si ha
+  \[
+    [f(a),f(b)]\subseteq\operatorname{Im}(f).
+  \]
+  In particolare \(0\in\operatorname{Im}(f)\), per cui, dalla
+  \cref{def:lez06-immagine}, esiste \(\bar x\in[a,b]\) tale
+  che \(f(\bar x)=0\). Poiché \(f(a)\) e \(f(b)\) sono non
+  nulli, necessariamente \(\bar x\in(a,b)\). Il caso
+  \(f(b)<0<f(a)\) è analogo.
+
+  \item Si consideri la funzione definita su
+  \[
+    A=[0,1]\cup\left[\frac32,3\right]
+  \]
+  mediante
+  \[
+    f(x):=\begin{cases}
+      x, & x\in[0,1],\\
+      2, & x\in[\frac32,3].
+    \end{cases}
+  \]
+  La funzione è continua in \(A\), poiché le sue restrizioni
+  ai due intervalli sono continue e gli intervalli sono
+  separati da una distanza positiva. Tuttavia, \(A\) non è
+  un intervallo e anche la sua immagine
+  \[
+    \operatorname{Im}(f)=[0,1]\cup\{2\}
+  \]
+  non è un intervallo. L'ipotesi sul dominio del
+  \cref{thm:lez32-valori-intermedi} non può dunque essere omessa.
+
+  \item A differenza del \cref{thm:lez32-valori-intermedi},
+  il \cref{thm:lez31-weierstrass} vale anche per funzioni
+  continue su un'unione finita di intervalli chiusi e limitati
+  disgiunti. Il minimo globale è il più piccolo dei minimi
+  delle restrizioni ai singoli intervalli, mentre il massimo
+  globale è il più grande dei rispettivi massimi.
+\end{enumerate}
+
+\section{Condizione necessaria di estremalità locale interna}
+\label{sec:lez32-estremalita-locale}
+
+Si riprendono le nozioni di punto estremale locale e di
+derivabilità, introdotte rispettivamente nelle
+\cref{def:lez31-estremi-locali,def:lez22-derivabilita}.
+
+\begin{theorem}[Condizione necessaria di estremalità locale interna]
+\label{thm:lez32-fermat}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\),
+e \(x_0\) un punto interno ad \(A\). Se \(x_0\) è un punto
+di minimo o di massimo locale per \(f\) e \(f\) è derivabile
+in \(x_0\), allora
+\[
+  f'(x_0)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Si supponga che \(x_0\) sia un punto di minimo locale. Per la
+\cref{def:lez31-estremi-locali} esiste \(\delta_1>0\) tale che
+\[
+  f(x_0)\le f(x)\qquad
+  \forall x\in(x_0-\delta_1,x_0+\delta_1)\cap A.
+\]
+Poiché \(x_0\) è interno ad \(A\), esiste inoltre \(\delta_2>0\)
+tale che
+\[
+  (x_0-\delta_2,x_0+\delta_2)\subseteq A.
+\]
+Posto \(\delta:=\min\{\delta_1,\delta_2\}>0\), si ha
+\((x_0-\delta,x_0+\delta)\subseteq A\) e
+\(f(x)-f(x_0)\ge0\) per ogni \(x\) in tale intervallo.
+
+Per \(x\in(x_0,x_0+\delta)\), si ha \(x-x_0>0\) e quindi
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}\ge0.
+\]
+Per la \cref{def:lez22-derivabilita}, il limite del rapporto
+incrementale esiste finito e, per il \cref{thm:lez14-limite-unilateri},
+coincide con entrambi i limiti unilaterali.
+Dal primo punto del \cref{thm:lez12-confronto-secondo} segue
+\[
+  f'(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}\ge0.
+\]
+
+Per \(x\in(x_0-\delta,x_0)\), si ha invece \(x-x_0<0\) e quindi
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}\le0.
+\]
+Analogamente, dal primo punto del
+\cref{thm:lez12-confronto-secondo} segue
+\[
+  f'(x_0)=\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}\le0.
+\]
+Pertanto \(0\le f'(x_0)\le0\), da cui \(f'(x_0)=0\).
+Il caso in cui \(x_0\) sia un punto di massimo locale si tratta
+analogamente, invertendo i versi delle disuguaglianze.
+\end{proof}
+
+\subsection{Osservazioni sulla condizione di estremalità}
+\label{subsec:lez32-osservazioni-estremalita}
+
+\begin{enumerate}
+  \item Il viceversa del \cref{thm:lez32-fermat} è falso.
+  Si consideri \(f(x)=x^3\), con \(x\in\R\). Si ha
+  \[
+    f'(x)=3x^2,\qquad f'(0)=0.
+  \]
+  Tuttavia \(f\) è strettamente crescente su \(\R\); il punto
+  \(x_0=0\) non è dunque né di massimo né di minimo locale.
+
+  \item L'ipotesi di derivabilità in \(x_0\) è essenziale.
+  Si consideri \(f(x)=|x|\), con \(x\in\R\). Il punto
+  \(x_0=0\) è di minimo globale, quindi anche locale, ma
+  \(f\) non è derivabile in \(0\), come verificato
+  nell'\cref{ex:lez22-valore-assoluto}.
+
+  \item L'ipotesi che \(x_0\) sia interno al dominio è essenziale.
+  Si consideri \(f\colon[0,1]\longrightarrow\R\), definita da
+  \(f(x)=x\). Il punto \(0\) è di minimo globale e il punto
+  \(1\) è di massimo globale, ma
+  \[
+    f'(x)=1\qquad\forall x\in(0,1).
+  \]
+  Anche i limiti del rapporto incrementale da destra in \(0\)
+  e da sinistra in \(1\) valgono \(1\).
+\end{enumerate}
+
+\begin{definition}[Punto stazionario o critico]
+\label{def:lez32-punto-stazionario}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\),
+e \(x_0\) un punto interno ad \(A\) in cui \(f\) è derivabile.
+Il punto \(x_0\) si dice \emph{punto stazionario} (o
+\emph{critico}) per \(f\) se
+\[
+  f'(x_0)=0.
+\]
+\end{definition}
+
+Il \cref{thm:lez32-fermat} afferma quindi che ogni punto
+estremale locale interno al dominio, in cui la funzione è
+derivabile, è un punto stazionario. Non vale in generale
+l'implicazione inversa.
+
+\Needspace{18\baselineskip}
+\section{Teoremi di Rolle e di Lagrange}
+\label{sec:lez32-rolle-lagrange}
+
+\subsection{Teorema di Rolle}
+\label{subsec:lez32-rolle}
+
+\begin{theorem}[Teorema di Rolle]
+\label{thm:lez32-rolle}
+Siano \(a,b\in\R\), con \(a<b\), e
+\(f\colon[a,b]\longrightarrow\R\) una funzione continua
+in \([a,b]\) e derivabile in \((a,b)\).
+Se \(f(a)=f(b)\), allora esiste \(\bar x\in(a,b)\) tale che
+\[
+  f'(\bar x)=0.
+\]
+\end{theorem}
+
+% DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
+La dimostrazione del \cref{thm:lez32-rolle} sarà sviluppata
+nella Lezione 34 (DA AGGIUNGERE LINK).
+
+\Needspace{9\baselineskip}
+\subsection{Teorema di Lagrange}
+\label{subsec:lez32-lagrange}
+
+\begin{theorem}[Teorema di Lagrange]
+\label{thm:lez32-lagrange}
+Siano \(a,b\in\R\), con \(a<b\), e
+\(f\colon[a,b]\longrightarrow\R\) una funzione continua
+in \([a,b]\) e derivabile in \((a,b)\).
+Allora esiste \(\bar x\in(a,b)\) tale che
+\[
+  f(b)-f(a)=f'(\bar x)(b-a),
+\]
+o, equivalentemente,
+\[
+  f'(\bar x)=\frac{f(b)-f(a)}{b-a}.
+\]
+\end{theorem}
+
+% DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
+La dimostrazione del \cref{thm:lez32-lagrange} sarà sviluppata
+nella Lezione 34 (DA AGGIUNGERE LINK).
+
+Dal punto di vista geometrico, il coefficiente angolare
+della retta secante al grafico nei punti \((a,f(a))\) e
+\((b,f(b))\) coincide con quello della retta tangente in
+almeno un punto di ascissa \(\bar x\in(a,b)\), secondo
+l'interpretazione geometrica della derivata introdotta nella
+\cref{sec:lez22-derivabilita}. Nella \cref{fig:lez32-lagrange}
+si individuano due punti \(\bar x_1\) e \(\bar x_2\) in cui
+le tangenti sono parallele alla secante.
+
+\clearpage
+
+\begin{figure}[htbp]
+  \centering
+  \input{assets/grafici/derivate/teorema-lagrange}
+  \caption{Le rette \(r_2\) e \(r_3\), tangenti al grafico, sono parallele
+  alla secante \(r_1\), per cui
+  \(m_{r_1}=m_{r_2}=m_{r_3}\).}
+  \label{fig:lez32-lagrange}
+\end{figure}
+
+\section{Derivata prima e monotonia}
+\label{sec:lez32-derivata-monotonia}
+
+Il \cref{thm:lez32-lagrange} consente di caratterizzare le
+funzioni costanti e la monotonia debole mediante la derivata
+prima. Si riprendono le nozioni della \cref{def:lez10-monotonia}.
+
+\begin{corollary}[Caratterizzazione delle funzioni costanti]
+\label{cor:lez32-derivata-nulla}
+Sia \(I\subseteq\R\) un intervallo non degenere e sia
+\(f\colon I\longrightarrow\R\) una funzione continua in \(I\)
+e derivabile in \(\operatorname{int}(I)\). Allora
+\[
+  f\text{ è costante in }I
+  \quad\Longleftrightarrow\quad
+  f'(x)=0\qquad\forall x\in\operatorname{int}(I).
+\]
+\end{corollary}
+
+% DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
+La dimostrazione del \cref{cor:lez32-derivata-nulla} sarà
+sviluppata nella Lezione 34 (DA AGGIUNGERE LINK).
+
+\begin{theorem}[Caratterizzazione della monotonia mediante la derivata]
+\label{thm:lez32-derivata-monotonia}
+Sia \(I\subseteq\R\) un intervallo non degenere e sia
+\(f\colon I\longrightarrow\R\) una funzione continua in \(I\)
+e derivabile in \(\operatorname{int}(I)\). Allora:
+\begin{enumerate}
+  \item \(f\) è debolmente crescente in \(I\) se e solo se
+  \[
+    f'(x)\ge0\qquad\forall x\in\operatorname{int}(I);
+  \]
+  \item \(f\) è debolmente decrescente in \(I\) se e solo se
+  \[
+    f'(x)\le0\qquad\forall x\in\operatorname{int}(I).
+  \]
+\end{enumerate}
+\end{theorem}
+
+% DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
+La dimostrazione del \cref{thm:lez32-derivata-monotonia} sarà
+sviluppata nella Lezione 34 (DA AGGIUNGERE LINK).

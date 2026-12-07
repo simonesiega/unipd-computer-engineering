@@ -1,0 +1,11 @@
+\begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
+  \draw[->,draw=unipd-muted] (-.25,0)--(6.7,0) node[right] {$\R$};
+  \draw[very thick,draw=unipd-primary] (.4,0)--(3.2,0);
+  \draw[very thick,draw=unipd-accent] (3.2,0)--(6,0);
+  \foreach \x/\lab in {.4/a,3.2/c,6/b}{
+    \draw[draw=unipd-primary] (\x,-.10)--(\x,.10);
+    \node[below=3pt] at (\x,0) {$\lab$};
+  }
+  \node[above,text=unipd-primary] at (1.8,.12) {$[a,c]$};
+  \node[above,text=unipd-accent] at (4.6,.12) {$[c,b]$};
+\end{tikzpicture}

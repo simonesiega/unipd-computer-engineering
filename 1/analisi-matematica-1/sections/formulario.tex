@@ -144,6 +144,49 @@ Per il criterio degli estremi locali, \(f\) è continua nel punto considerato e 
 di \(x_0\), \(g'\ne0\) e limite di \(f'/g'\) esistente nella retta reale estesa.
 
 \clearpage
+\section*{Teoremi sulle funzioni continue e derivabili}
+
+\emph{Teorema degli zeri.} Se \(f\) è continua in \([a,b]\), con \(a<b\),
+\begin{flalign*}
+  & f(a)f(b)<0\quad\Longrightarrow\quad\exists\bar x\in(a,b):f(\bar x)=0. &&
+\end{flalign*}
+Per il metodo di bisezione, dopo \(n\) passi, \(b_n-a_n=(b-a)/2^n\).
+Se il procedimento non termina, lo zero cercato appartiene a \([a_n,b_n]\).
+
+\emph{Teorema dei valori intermedi.} Se \(f\) è continua su un intervallo \(I\),
+allora \(\operatorname{Im}(f)\) è un intervallo. In particolare, per \(I=[a,b]\),
+\begin{flalign*}
+  & \operatorname{Im}(f)=[\min\operatorname{Im}(f),\max\operatorname{Im}(f)]. &&
+\end{flalign*}
+
+\emph{Condizione necessaria di estremalità locale interna.} Se \(x_0\) è un punto
+estremale locale interno al dominio e \(f\) è derivabile in \(x_0\),
+\begin{flalign*}
+  & f'(x_0)=0. &&
+\end{flalign*}
+Il viceversa non vale in generale.
+
+\emph{Teoremi di Rolle e di Lagrange.} Sia \(f\) continua in \([a,b]\),
+con \(a<b\), e derivabile in \((a,b)\).
+\begin{flalign*}
+  & \text{Rolle:}\quad f(a)=f(b)\quad\Longrightarrow\quad
+  \exists\bar x\in(a,b):f'(\bar x)=0. &&\\
+  & \text{Lagrange:}\quad \exists\bar x\in(a,b):
+  \quad f'(\bar x)=\frac{f(b)-f(a)}{b-a}. &&
+\end{flalign*}
+
+Per \(f\) continua in un intervallo non degenere \(I\) e derivabile
+in \(\operatorname{int}(I)\):
+\begin{flalign*}
+  & f\text{ costante in }I\quad\Longleftrightarrow\quad
+  f'(x)=0\quad\forall x\in\operatorname{int}(I) &&\\
+  & f\text{ debolmente crescente in }I\quad\Longleftrightarrow\quad
+  f'(x)\ge0\quad\forall x\in\operatorname{int}(I) &&\\
+  & f\text{ debolmente decrescente in }I\quad\Longleftrightarrow\quad
+  f'(x)\le0\quad\forall x\in\operatorname{int}(I) &&
+\end{flalign*}
+
+\clearpage
 \section*{Limiti notevoli ed equivalenze asintotiche}
 Per \(x\to0\), salvo diversa indicazione.
 \begin{gather*}

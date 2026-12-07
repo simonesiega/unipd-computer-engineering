@@ -163,15 +163,21 @@
   - 31.4 Teorema di Bolzano--Weierstrass — p. 180
   - 31.5 Carattere di una successione — p. 181
   - 31.6 Teorema di Weierstrass — p. 181
-- A Tutorato — p. 184
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 184
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 187
-- Formulario — p. 190
-- B Simulazioni d'esame — p. 195
-  - Scala di difficoltà degli esercizi — p. 195
-  - B.1 Studio di funzione — p. 196
-  - B.2 Limiti — p. 197
-  - B.3 Successioni e serie — p. 203
-  - B.4 Integrali — p. 204
-  - B.5 Equazioni differenziali — p. 205
+- 32 Lezione 32 --- 4 dicembre 2026 — p. 184
+  - 32.1 Teorema degli zeri — p. 184
+  - 32.2 Teorema dei valori intermedi — p. 186
+  - 32.3 Condizione necessaria di estremalità locale interna — p. 187
+  - 32.4 Teoremi di Rolle e di Lagrange — p. 188
+  - 32.5 Derivata prima e monotonia — p. 189
+- A Tutorato — p. 190
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 190
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 193
+- Formulario — p. 196
+- B Simulazioni d'esame — p. 202
+  - Scala di difficoltà degli esercizi — p. 202
+  - B.1 Studio di funzione — p. 203
+  - B.2 Limiti — p. 204
+  - B.3 Successioni e serie — p. 210
+  - B.4 Integrali — p. 211
+  - B.5 Equazioni differenziali — p. 212
 <!-- GENERATED:END -->
