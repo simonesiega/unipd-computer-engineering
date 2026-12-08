@@ -4,10 +4,6 @@
 \section[Verifica di un limite all'infinito]{Verifica di un limite per \(x\to+\infty\)}
 \label{sec:lez09-limite-infinito}
 
-Si prosegue con le verifiche della
-\cref{sec:lez08-esercizi-limiti}, considerando
-un limite finito per \(x\to+\infty\).
-
 \begin{exercise}[Verifica di un limite all'infinito]
 \label{ex:lez09-limite-razionale-infinito}
 Verificare mediante la \cref{def:lez08-limite} che
@@ -70,15 +66,6 @@ Poiché \(\varepsilon>0\) era arbitrario, per la
 
 \clearpage
 
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/limiti/definizione/limite-razionale-infinito}
-  \caption{La soglia \(k_\varepsilon=-2+7/\varepsilon\)
-  individua un intorno di \(+\infty\) nel quale
-  \(x+2>0\) e \(|f(x)-3|<\varepsilon\).}
-  \label{fig:lez09-limite-razionale-infinito}
-\end{figure}
-
 \section{Composizione di applicazioni}
 \label{sec:lez09-composizione}
 
@@ -138,8 +125,6 @@ la composizione non è, in generale, commutativa.
 Le due composizioni richiedono condizioni di definizione
 distinte, come mostra l'esempio seguente.
 
-\clearpage
-
 \begin{example}[Composizione definita in un solo ordine]
 \label{ex:lez09-composizione-non-definita}
 Siano
@@ -162,7 +147,6 @@ pertanto \(\operatorname{Im}(\varphi)\not\subseteq D(\psi)\)
 e la composizione \(\psi\circ\varphi\) non è definita
 su tutto \(\N\).
 \end{example}
-
 
 \section{Applicazione identità}
 \label{sec:lez09-identita}
@@ -236,9 +220,9 @@ Per la \cref{prop:lez09-identita-composizione}, si ha
 \section{Applicazione inversa}
 \label{sec:lez09-inversa}
 
-Per invertire un'applicazione occorre poter risalire
-in modo univoco da ogni elemento dell'immagine al suo
-antecedente. La \cref{def:lez06-iniettiva} assicura tale unicità.
+Per invertire un'applicazione occorre poter risalire in modo
+univoco da ogni elemento dell'immagine al suo antecedente.
+L'iniettività garantisce tale unicità.
 
 \begin{example}[Ostacolo all'esistenza dell'inversa]
 \label{ex:lez09-non-iniettiva-inversa}
@@ -279,9 +263,8 @@ dove \(a\in A\) è l'unico elemento tale che
 \(\varphi(a)=b\).
 \end{definition}
 
-L'esistenza di \(a\) segue dalla
-\cref{def:lez06-immagine}; l'unicità, dalla
-\cref{def:lez06-iniettiva}. In particolare,
+L'esistenza di \(a\) segue da \(b\in\operatorname{Im}(\varphi)\),
+l'unicità dall'iniettività di \(\varphi\). In particolare,
 \(D(\varphi^{-1})=\operatorname{Im}(\varphi)\) e
 \(C(\varphi^{-1})=A\).
 

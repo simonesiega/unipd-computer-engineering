@@ -4,10 +4,6 @@
 \section{Coefficienti binomiali}
 \label{sec:lez03-coefficienti-binomiali}
 
-A partire dal fattoriale, introdotto nella \cref{def:fattoriale},
-si definiscono i coefficienti binomiali per ogni coppia di
-numeri naturali.
-
 \begin{definition}[Coefficiente binomiale]
 \label{def:coefficiente-binomiale}
 Siano \(n,k\in\N\). Il \emph{coefficiente binomiale} è definito da
@@ -106,11 +102,9 @@ La proprietà viene qui enunciata senza dimostrazione.
 \section{Numeri reali}
 \label{sec:lez03-numeri-reali}
 
-Come mostrato nel \cref{thm:irrazionalita-radice-due},
-l'equazione \(x^2=2\) non ammette soluzioni razionali.
-Si introduce quindi l'insieme dei numeri reali \(\R\),
-che estende l'insieme dei numeri razionali della
-\cref{def:numeri-razionali}. Si ha quindi la catena di inclusioni
+L'equazione \(x^2=2\) non ammette soluzioni razionali
+(\cref{thm:irrazionalita-radice-due}). Si introduce l'insieme
+dei numeri reali \(\R\), che estende \(\Q\). Si ha quindi
 \[
   \N\subseteq\Z\subseteq\Q\subseteq\R.
 \]
@@ -141,14 +135,11 @@ Il numero \(\lambda\) si dice \emph{elemento separatore}
 di \(A\) e \(B\).
 \end{axiom}
 
-\clearpage
-
 \section{Proprietà archimedea}
 \label{sec:lez03-proprieta-archimedea}
 
-L'\cref{ass:assioma-separazione}
-permette di dimostrare che l'insieme dei numeri naturali non è
-superiormente limitato in \(\R\).
+Dall'assioma di separazione segue che \(\N\) non è superiormente
+limitato in \(\R\).
 
 \begin{theorem}[Proprietà archimedea]
 \label{thm:proprieta-archimedea}
@@ -207,10 +198,6 @@ tale che \(n>x\).
 \section{Parte intera, floor e ceiling}
 \label{sec:lez03-parte-intera}
 
-Il \cref{thm:proprieta-archimedea} conduce alla seguente
-proprietà, che colloca ogni numero reale tra due interi
-consecutivi.
-
 \begin{proposition}[Proprietà della parte intera]
 \label{prop:parte-intera}
 Per ogni \(x\in\R\) esiste un unico \(n\in\Z\) tale che
@@ -219,13 +206,9 @@ Per ogni \(x\in\R\) esiste un unico \(n\in\Z\) tale che
 \]
 \end{proposition}
 
-La dimostrazione della \cref{prop:parte-intera} non viene
-sviluppata in questa sede.
+La dimostrazione non viene sviluppata in questa sede.
 
-\clearpage
-
-L'unico intero della \cref{prop:parte-intera}
-è detto \emph{parte intera} di \(x\).
+L'intero così determinato è detto \emph{parte intera} di \(x\).
 
 \begin{definition}[Funzione floor]
 \label{def:floor}
@@ -250,23 +233,6 @@ per ogni \(n\in\Z\) si ha
   \quad\Longleftrightarrow\quad
   x\in[n,n+1).
 \]
-
-\begin{figure}[htbp]
-  \centering
-  \begin{minipage}[c]{0.56\textwidth}
-    \centering
-    \input{assets/grafici/funzioni/elementari/floor}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[c]{0.38\textwidth}
-    \small
-    \textbf{Esempi in Python}
-    \input{assets/pseudocodice/funzioni/floor}
-    \vspace{0.5em}
-  \end{minipage}
-  \caption{Grafico della funzione floor ed esempi d'uso in Python.}
-  \label{fig:floor}
-\end{figure}
 
 Applicando la \cref{prop:parte-intera} a \(-x\),
 per ogni \(x\in\R\) esiste un unico \(n\in\Z\) tale che
@@ -308,34 +274,30 @@ per ogni \(m\in\Z\) si ha
   x\in(m-1,m].
 \]
 
-\clearpage
-
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \begin{minipage}[c]{0.56\textwidth}
+  \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \input{assets/grafici/funzioni/elementari/ceiling}
+    \input{assets/grafici/funzioni/elementari/floor}
+    \caption{Grafico della funzione floor.}
+    \label{fig:floor}
   \end{minipage}
   \hfill
-  \begin{minipage}[c]{0.38\textwidth}
-    \small
-    \textbf{Esempi in Python}
-    \input{assets/pseudocodice/funzioni/ceiling}
-    \vspace{0.5em}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \input{assets/grafici/funzioni/elementari/ceiling}
+    \caption{Grafico della funzione ceiling.}
+    \label{fig:ceiling}
   \end{minipage}
-  \caption{Grafico della funzione ceiling ed esempi d'uso in Python.}
-  \label{fig:ceiling}
 \end{figure}
 
 \section[Cenno sulla radice quadrata di 2 nei reali]
 {Cenno su \(\sqrt{2}\in\R\setminus\Q\)}
 \label{sec:lez03-completezza-radice-due}
 
-Si riprende l'equazione \(x^2=2\), che per il
-\cref{thm:irrazionalita-radice-due} non ammette soluzioni
-razionali, per esaminare il ruolo
-dell'\cref{ass:assioma-separazione}
-nell'esistenza di una soluzione reale non negativa.
+L'\cref{ass:assioma-separazione} permette di studiare l'esistenza
+di una soluzione reale non negativa dell'equazione \(x^2=2\),
+che non ha soluzioni in \(\Q\).
 
 Si considerino gli insiemi
 \[

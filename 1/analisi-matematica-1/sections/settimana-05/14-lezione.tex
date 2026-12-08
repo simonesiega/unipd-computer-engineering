@@ -4,10 +4,6 @@
 \section{Teoremi sulle operazioni dei limiti}
 \label{sec:lez14-operazioni-limiti}
 
-Si studia il comportamento al limite di somme, prodotti
-e rapporti di funzioni, riprendendo le operazioni definite nelle
-\cref{def:lez07-somma,def:lez07-prodotto,def:lez07-quoziente}.
-
 \subsection{Limite della somma}
 \label{sec:lez14-limite-somma}
 
@@ -63,8 +59,8 @@ disuguaglianza triangolare segue
 \[
 \begin{aligned}
   |(f+g)(x)-(\ell_1+\ell_2)|
-    &=|(f(x)-\ell_1)+(g(x)-\ell_2)|\\
-    &\le |f(x)-\ell_1|+|g(x)-\ell_2|\\
+    &=|(f(x)-\ell_1)+(g(x)-\ell_2)|
+    \le |f(x)-\ell_1|+|g(x)-\ell_2|\\
     &<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
      =\varepsilon.
 \end{aligned}
@@ -124,15 +120,10 @@ Allora:
 \end{enumerate}
 \end{corollary}
 
-Le condizioni sugli estremi esprimono rispettivamente
-la limitatezza inferiore e superiore, secondo le
-\cref{def:estremo-inferiore,def:estremo-superiore}.
-In particolare, entrambe sono soddisfatte se \(g\) ammette
-un limite reale per \(x\to x_0\), per il
+Le condizioni sugli estremi esprimono rispettivamente la
+limitatezza inferiore e superiore. Entrambe sono soddisfatte
+se \(g\) ammette un limite reale per \(x\to x_0\), per il
 \cref{thm:lez11-limitatezza-locale}.
-
-La dimostrazione del \cref{cor:lez14-somma-localmente-limitata}
-non viene sviluppata in questa sede.
 
 \begin{example}[Somma con una funzione limitata]
 \label{ex:lez14-somma-seno}
@@ -149,8 +140,6 @@ Per il \cref{cor:lez14-somma-localmente-limitata}, si ottiene
 Gli stessi limiti sono stati ottenuti per confronto
 nell'\cref{ex:lez12-limite-x-seno}.
 \end{example}
-
-\clearpage
 
 \subsection{Limite del prodotto}
 \label{sec:lez14-limite-prodotto}
@@ -190,8 +179,7 @@ Allora:
 Le affermazioni valgono anche scambiando \(f\) e \(g\).
 \end{theorem}
 
-La dimostrazione del \cref{thm:lez14-limite-prodotto}
-non viene sviluppata in questa sede.
+La dimostrazione non viene sviluppata in questa sede.
 
 \begin{example}[Forma indeterminata \(0\cdot\infty\)]
 \label{ex:lez14-prodotto-indeterminato}
@@ -210,8 +198,6 @@ In tutti e tre i casi \(f(x)\to0\) e \(g(x)\to+\infty\);
 il prodotto tende invece rispettivamente a \(1\), \(0\)
 e \(+\infty\).
 \end{example}
-
-\clearpage
 
 \subsection{Limite del rapporto}
 \label{sec:lez14-limite-rapporto}
@@ -407,15 +393,6 @@ destro, ma non sinistro, e \(4\) è di accumulazione
 sinistro, ma non destro. Ogni \(x_0\in(3,4)\) è di
 accumulazione sia destro sia sinistro.
 \end{example}
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/retta-reale/accumulazione/accumulazione-unilaterale}
-  \caption{Per \(A=(3,4)\), il punto \(3\) è di
-  accumulazione destro, \(4\) è di accumulazione
-  sinistro e ogni \(x_0\in A\) è di entrambi i tipi.}
-  \label{fig:lez14-accumulazione-unilaterale}
-\end{figure}
 
 \begin{definition}[Limite destro e limite sinistro]
 \label{def:lez14-limiti-unilateri}

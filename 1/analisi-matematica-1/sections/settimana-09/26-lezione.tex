@@ -4,10 +4,6 @@
 \section{Infinitesimi e confronto di infinitesimi}
 \label{sec:lez26-infinitesimi}
 
-La \cref{def:lez08-limite} permette di caratterizzare le
-funzioni che tendono a zero e di confrontarne il comportamento
-in prossimità di un punto di accumulazione.
-
 \begin{definition}[Funzione infinitesima]
 \label{def:lez26-infinitesimo}
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
@@ -50,10 +46,6 @@ Si dice che \(f\) è un infinitesimo:
   \]
 \end{enumerate}
 \end{definition}
-
-Il confronto tra funzioni infinite, nel quale si scambiano
-le nozioni di ordine superiore e inferiore, è introdotto
-nella \cref{def:lez29-confronto-infiniti}.
 
 \begin{example}[Confronto tra infinitesimi]
 \label{ex:lez26-confronto-infinitesimi}
@@ -120,12 +112,9 @@ Viceversa, se il rapporto tende a zero, è sufficiente porre
 arbitrariamente \(\omega\) al resto di \(A\).
 La notazione vale anche per i limiti unilateri.
 
-In particolare, se \(f\) e \(g\) sono infinitesime e
-\(g\) soddisfa la condizione di non annullamento della
-\cref{def:lez26-confronto-infinitesimi}, la scrittura
-\(f(x)=o(g(x))\) esprime che \(f\) è di ordine superiore
-rispetto a \(g\). La corrispondente notazione di O grande
-è introdotta nella \cref{sec:lez29-o-grande}.
+Se \(f\) e \(g\) sono infinitesime e \(g\) è definitivamente
+non nulla, \(f(x)=o(g(x))\) significa che \(f\) è di ordine
+superiore rispetto a \(g\).
 
 \subsection{Teorema del differenziale nella notazione di o piccolo}
 \label{sec:lez26-differenziale-o-piccolo}
@@ -165,6 +154,8 @@ nella forma
   f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)
   \qquad\text{per }x\to x_0.
 \end{equation}
+
+\clearpage
 
 \section{Equivalenza asintotica}
 \label{sec:lez26-equivalenza-asintotica}
@@ -258,13 +249,11 @@ Pertanto \(g(x)\sim f(x)\) e, per la
   \qquad\text{per }x\to x_0.
 \]
 
-La scrittura \(f(x)=g(x)+o(g(x))\) separa il termine
-principale \(g(x)\) dall'errore, trascurabile rispetto a
-\(g(x)\) nel limite considerato.
-Per ogni costante \(k\in\R\setminus\{0\}\), la
-\cref{def:lez26-o-piccolo} implica inoltre che
-\(o(kg(x))=o(g(x))\), nel senso che le due notazioni
-individuano la stessa classe di funzioni.
+La scrittura \(f(x)=g(x)+o(g(x))\) separa il termine principale
+\(g(x)\) dall'errore, trascurabile rispetto a \(g(x)\).
+Per ogni costante \(k\in\R\setminus\{0\}\), si ha inoltre
+\(o(kg(x))=o(g(x))\): le due notazioni individuano la stessa
+classe di funzioni.
 
 \subsection{Applicazioni ai limiti notevoli}
 \label{sec:lez26-o-piccolo-limiti-notevoli}
@@ -599,9 +588,6 @@ rispetto a \(f\) sia rispetto a \(g\). Se la somma è
 identicamente nulla, si applica la \cref{def:lez26-o-piccolo}.
 \end{proof}
 
-Le operazioni tra infinitesimi di ordine numerico assegnato
-sono esaminate nella \cref{prop:lez27-ordine-prodotto-somma}.
-
 \begin{example}[Differenza di infinitesimi dello stesso ordine]
 \label{ex:lez26-differenza-infinitesimi}
 Si consideri il limite
@@ -619,7 +605,6 @@ derivati non nulli per \(x\ne0\), e utilizzando la
   \lim_{x\to0}\frac{1-\cos x-\frac{x^2}{2}}{x^4}
   &=\lim_{x\to0}\frac{\sin x-x}{4x^3}\\
   &=\lim_{x\to0}\frac{\cos x-1}{12x^2}\\
-  &=-\frac1{12}\lim_{x\to0}\frac{1-\cos x}{x^2}\\
   &=-\frac1{24}.
 \end{aligned}
 \]

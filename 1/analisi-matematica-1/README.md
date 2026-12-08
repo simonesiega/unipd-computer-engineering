@@ -21,165 +21,165 @@
 - 3 Lezione 3 --- 1 ottobre 2026 — p. 13
   - 3.1 Coefficienti binomiali — p. 13
   - 3.2 Numeri reali — p. 14
-  - 3.3 Proprietà archimedea — p. 15
+  - 3.3 Proprietà archimedea — p. 14
   - 3.4 Parte intera, floor e ceiling — p. 15
-  - 3.5 Cenno sulla radice quadrata di 2 nei reali — p. 17
-- 4 Lezione 4 --- 2 ottobre 2026 — p. 18
-  - 4.1 Densità dei numeri razionali — p. 18
-  - 4.2 Intervalli della retta reale — p. 18
-  - 4.3 Maggioranti, minoranti e insiemi limitati — p. 19
-  - 4.4 Massimo e minimo — p. 21
-  - 4.5 Estremo superiore ed estremo inferiore — p. 22
-  - 4.6 Caratterizzazione di estremo superiore e inferiore — p. 23
-- 5 Lezione 5 --- 6 ottobre 2026 — p. 25
-  - 5.1 Disuguaglianza di Bernoulli — p. 25
-  - 5.2 Binomio di Newton — p. 25
-  - 5.3 Esercizi sul fattoriale — p. 26
-  - 5.4 Esercizi sugli estremi — p. 27
-- 6 Lezione 6 --- 13 ottobre 2026 — p. 30
-  - 6.1 Esercizio sulla somma di insiemi — p. 30
-  - 6.2 Esercizio sugli insiemi separati — p. 31
-  - 6.3 Prodotto cartesiano e applicazioni — p. 31
-  - 6.4 Dominio, codominio e immagine — p. 33
-  - 6.5 Controimmagine di un sottoinsieme — p. 34
-  - 6.6 Applicazioni suriettive, iniettive e biiettive — p. 35
-  - 6.7 Tre applicazioni definite dal quadrato — p. 36
-- 7 Lezione 7 --- 14 ottobre 2026 — p. 37
-  - 7.1 Numerabilità degli insiemi — p. 37
-  - 7.2 Operazioni sulle funzioni — p. 38
-  - 7.3 Grafici e trasformazioni delle funzioni — p. 39
-  - 7.4 Intorni e punti di accumulazione — p. 42
-- 8 Lezione 8 --- 15 ottobre 2026 — p. 46
-  - 8.1 Punti isolati e accumulazione all'infinito — p. 46
-  - 8.2 Definizione generale di limite — p. 48
-  - 8.3 Esercizi sulla definizione di limite — p. 49
-- 9 Lezione 9 --- 16 ottobre 2026 — p. 52
-  - 9.1 Verifica di un limite all'infinito — p. 52
-  - 9.2 Composizione di applicazioni — p. 53
-  - 9.3 Applicazione identità — p. 54
-  - 9.4 Applicazione inversa — p. 55
-- 10 Lezione 10 --- 20 ottobre 2026 — p. 57
-  - 10.1 Dominio, immagine e grafico dell'applicazione inversa — p. 57
-  - 10.2 Monotonia delle funzioni — p. 58
-- 11 Lezione 11 --- 21 ottobre 2026 — p. 62
-  - 11.1 Intersezioni di intorni — p. 62
-  - 11.2 Unicità del limite — p. 63
-  - 11.3 Permanenza del segno — p. 65
-  - 11.4 Limitatezza locale — p. 65
-- 12 Lezione 12 --- 22 ottobre 2026 — p. 66
-  - 12.1 Primo teorema del confronto — p. 66
-  - 12.2 Secondo teorema del confronto — p. 68
-  - 12.3 Teorema delle tre funzioni — p. 70
-- 13 Lezione 13 --- 23 ottobre 2026 — p. 72
-  - 13.1 Funzione di Dirichlet — p. 72
-  - 13.2 Proprietà elementari dei limiti — p. 73
-- 14 Lezione 14 --- 27 ottobre 2026 — p. 75
-  - 14.1 Teoremi sulle operazioni dei limiti — p. 75
-  - 14.2 Avvicinamento al limite dall'alto e dal basso — p. 79
-  - 14.3 Limiti destri e sinistri — p. 79
-- 15 Lezione 15 --- 28 ottobre 2026 — p. 82
-  - 15.1 Limiti delle funzioni monotone — p. 82
-  - 15.2 Limiti di funzioni esponenziali e logaritmiche — p. 84
-- 16 Lezione 16 --- 29 ottobre 2026 — p. 87
-  - 16.1 Teorema sui limiti per sostituzione — p. 87
-- 17 Lezione 17 --- 30 ottobre 2026 — p. 90
-  - 17.1 Successioni — p. 90
-  - 17.2 Teorema ponte — p. 91
-  - 17.3 Limiti notevoli — p. 92
-  - 17.4 Limiti di successioni notevoli — p. 94
-- 18 Lezione 18 --- 3 novembre 2026 — p. 95
-  - 18.1 Limiti notevoli di successioni — p. 95
-  - 18.2 Limite dell'esponenziale in un punto reale — p. 96
-  - 18.3 Insiemi simmetrici e funzioni pari e dispari — p. 98
-- 19 Lezione 19 --- 17 novembre 2026 — p. 99
-  - 19.1 Parità e limiti unilateri — p. 99
-  - 19.2 Parità e coefficienti degli asintoti — p. 100
-  - 19.3 Limiti notevoli derivati dal numero di Nepero — p. 101
-  - 19.4 Limite notevole delle potenze in zero — p. 103
-- 20 Lezione 20 --- 18 novembre 2026 — p. 104
-  - 20.1 Disuguaglianze trigonometriche — p. 104
-  - 20.2 Limiti delle funzioni trigonometriche — p. 105
-  - 20.3 Limiti notevoli trigonometrici — p. 106
-  - 20.4 Limiti delle funzioni logaritmiche — p. 107
-- 21 Lezione 21 --- 19 novembre 2026 — p. 109
-  - 21.1 Continuità in un punto — p. 109
-  - 21.2 Continuità delle funzioni elementari — p. 109
-  - 21.3 Continuità unilaterale — p. 111
-  - 21.4 Classificazione delle discontinuità — p. 112
-  - 21.5 Operazioni con funzioni continue — p. 113
-  - 21.6 Continuità della funzione composta — p. 114
-  - 21.7 Continuità dell'applicazione inversa — p. 115
-- 22 Lezione 22 --- 20 novembre 2026 — p. 116
-  - 22.1 Rapporto incrementale e derivabilità — p. 116
-  - 22.2 Derivabilità e continuità — p. 117
-  - 22.3 Punti di non derivabilità — p. 117
-  - 22.4 Insiemi di continuità e derivabilità — p. 118
-  - 22.5 Funzione derivata prima — p. 118
-  - 22.6 Derivate delle funzioni fondamentali — p. 119
-- 23 Lezione 23 --- 21 novembre 2026 — p. 122
-  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 122
-  - 23.2 Esempi nella forma \(0/0\) — p. 122
-  - 23.3 Forme del teorema agli estremi e all'infinito — p. 124
-  - 23.4 Confronti di crescita — p. 125
-  - 23.5 Esercizio su continuità e derivabilità — p. 126
-- 24 Lezione 24 --- 24 novembre 2026 — p. 128
-  - 24.1 Operazioni sulle derivate — p. 128
-  - 24.2 Teorema del differenziale — p. 129
-  - 24.3 Derivata della funzione composta — p. 130
-- 25 Lezione 25 --- 25 novembre 2026 — p. 132
-  - 25.1 Derivata della funzione inversa — p. 132
-  - 25.2 Applicazioni del teorema dell'inversa — p. 132
-  - 25.3 Derivate delle funzioni potenza — p. 136
-- 26 Lezione 26 --- 26 novembre 2026 — p. 139
-  - 26.1 Infinitesimi e confronto di infinitesimi — p. 139
-  - 26.2 Notazione di o piccolo — p. 140
-  - 26.3 Equivalenza asintotica — p. 141
-  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 143
-  - 26.5 Prodotto e somma di infinitesimi — p. 144
-- 27 Lezione 27 --- 27 novembre 2026 — p. 147
-  - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 147
-  - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 149
-  - 27.3 Algebra degli o piccoli — p. 151
-- 28 Lezione 28 --- 28 novembre 2026 — p. 154
-  - 28.1 Derivate successive — p. 154
-  - 28.2 Formula di Taylor con resto di Peano — p. 154
-  - 28.3 Sviluppo di Maclaurin dell'esponenziale — p. 156
-  - 28.4 Altre formule di Maclaurin — p. 158
-  - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 162
-- 29 Lezione 29 --- 1 dicembre 2026 — p. 165
-  - 29.1 Notazione di O grande — p. 165
-  - 29.2 Funzioni infinite e confronto di infiniti — p. 168
-  - 29.3 Sostituzione degli infiniti di ordine inferiore — p. 169
-  - 29.4 Infiniti fondamentali e ordine di infinito — p. 170
-- 30 Lezione 30 --- 2 dicembre 2026 — p. 172
-  - 30.1 Gerarchia degli infiniti — p. 172
-  - 30.2 Formula di Stirling — p. 173
-  - 30.3 Derivata del polinomio di Taylor — p. 174
-  - 30.4 Ulteriori formule di Maclaurin — p. 174
-- 31 Lezione 31 --- 3 dicembre 2026 — p. 177
-  - 31.1 Punti estremali di funzioni di una variabile — p. 177
-  - 31.2 Successioni massimizzanti e minimizzanti — p. 178
-  - 31.3 Sottosuccessioni — p. 178
-  - 31.4 Teorema di Bolzano--Weierstrass — p. 180
-  - 31.5 Carattere di una successione — p. 181
-  - 31.6 Teorema di Weierstrass — p. 181
-- 32 Lezione 32 --- 4 dicembre 2026 — p. 184
-  - 32.1 Teorema degli zeri — p. 184
-  - 32.2 Teorema dei valori intermedi — p. 186
-  - 32.3 Condizione necessaria di estremalità locale interna — p. 187
-  - 32.4 Teoremi di Rolle e di Lagrange — p. 188
-  - 32.5 Derivata prima e monotonia — p. 189
-- 33 Lezione 33 --- 5 dicembre 2026 — p. 190
-  - 33.1 Esercizi sui limiti — p. 190
-- A Tutorato — p. 198
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 198
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 201
-- Formulario — p. 204
-- B Simulazioni d'esame — p. 210
-  - Scala di difficoltà degli esercizi — p. 210
-  - B.1 Studio di funzione — p. 211
-  - B.2 Limiti — p. 212
-  - B.3 Successioni e serie — p. 218
-  - B.4 Integrali — p. 219
-  - B.5 Equazioni differenziali — p. 220
+  - 3.5 Cenno sulla radice quadrata di 2 nei reali — p. 16
+- 4 Lezione 4 --- 2 ottobre 2026 — p. 17
+  - 4.1 Densità dei numeri razionali — p. 17
+  - 4.2 Intervalli della retta reale — p. 17
+  - 4.3 Maggioranti, minoranti e insiemi limitati — p. 18
+  - 4.4 Massimo e minimo — p. 20
+  - 4.5 Estremo superiore ed estremo inferiore — p. 20
+  - 4.6 Caratterizzazione di estremo superiore e inferiore — p. 21
+- 5 Lezione 5 --- 6 ottobre 2026 — p. 24
+  - 5.1 Disuguaglianza di Bernoulli — p. 24
+  - 5.2 Binomio di Newton — p. 24
+  - 5.3 Esercizi sul fattoriale — p. 25
+  - 5.4 Esercizi sugli estremi — p. 26
+- 6 Lezione 6 --- 13 ottobre 2026 — p. 29
+  - 6.1 Esercizio sulla somma di insiemi — p. 29
+  - 6.2 Esercizio sugli insiemi separati — p. 30
+  - 6.3 Prodotto cartesiano e applicazioni — p. 30
+  - 6.4 Dominio, codominio e immagine — p. 32
+  - 6.5 Controimmagine di un sottoinsieme — p. 33
+  - 6.6 Applicazioni suriettive, iniettive e biiettive — p. 34
+  - 6.7 Tre applicazioni definite dal quadrato — p. 35
+- 7 Lezione 7 --- 14 ottobre 2026 — p. 36
+  - 7.1 Numerabilità degli insiemi — p. 36
+  - 7.2 Operazioni sulle funzioni — p. 37
+  - 7.3 Grafici e trasformazioni delle funzioni — p. 38
+  - 7.4 Intorni e punti di accumulazione — p. 41
+- 8 Lezione 8 --- 15 ottobre 2026 — p. 45
+  - 8.1 Punti isolati e accumulazione all'infinito — p. 45
+  - 8.2 Definizione generale di limite — p. 47
+  - 8.3 Esercizi sulla definizione di limite — p. 48
+- 9 Lezione 9 --- 16 ottobre 2026 — p. 51
+  - 9.1 Verifica di un limite all'infinito — p. 51
+  - 9.2 Composizione di applicazioni — p. 52
+  - 9.3 Applicazione identità — p. 53
+  - 9.4 Applicazione inversa — p. 54
+- 10 Lezione 10 --- 20 ottobre 2026 — p. 56
+  - 10.1 Dominio, immagine e grafico dell'applicazione inversa — p. 56
+  - 10.2 Monotonia delle funzioni — p. 57
+- 11 Lezione 11 --- 21 ottobre 2026 — p. 61
+  - 11.1 Intersezioni di intorni — p. 61
+  - 11.2 Unicità del limite — p. 62
+  - 11.3 Permanenza del segno — p. 64
+  - 11.4 Limitatezza locale — p. 64
+- 12 Lezione 12 --- 22 ottobre 2026 — p. 65
+  - 12.1 Primo teorema del confronto — p. 65
+  - 12.2 Secondo teorema del confronto — p. 67
+  - 12.3 Teorema delle tre funzioni — p. 69
+- 13 Lezione 13 --- 23 ottobre 2026 — p. 71
+  - 13.1 Funzione di Dirichlet — p. 71
+  - 13.2 Proprietà elementari dei limiti — p. 72
+- 14 Lezione 14 --- 27 ottobre 2026 — p. 74
+  - 14.1 Teoremi sulle operazioni dei limiti — p. 74
+  - 14.2 Avvicinamento al limite dall'alto e dal basso — p. 77
+  - 14.3 Limiti destri e sinistri — p. 78
+- 15 Lezione 15 --- 28 ottobre 2026 — p. 81
+  - 15.1 Limiti delle funzioni monotone — p. 81
+  - 15.2 Limiti di funzioni esponenziali e logaritmiche — p. 83
+- 16 Lezione 16 --- 29 ottobre 2026 — p. 86
+  - 16.1 Teorema sui limiti per sostituzione — p. 86
+- 17 Lezione 17 --- 30 ottobre 2026 — p. 89
+  - 17.1 Successioni — p. 89
+  - 17.2 Teorema ponte — p. 90
+  - 17.3 Limiti notevoli — p. 91
+  - 17.4 Limiti di successioni notevoli — p. 93
+- 18 Lezione 18 --- 3 novembre 2026 — p. 94
+  - 18.1 Limiti notevoli di successioni — p. 94
+  - 18.2 Limite dell'esponenziale in un punto reale — p. 95
+  - 18.3 Insiemi simmetrici e funzioni pari e dispari — p. 97
+- 19 Lezione 19 --- 17 novembre 2026 — p. 98
+  - 19.1 Parità e limiti unilateri — p. 98
+  - 19.2 Parità e coefficienti degli asintoti — p. 99
+  - 19.3 Limiti notevoli derivati dal numero di Nepero — p. 100
+  - 19.4 Limite notevole delle potenze in zero — p. 102
+- 20 Lezione 20 --- 18 novembre 2026 — p. 103
+  - 20.1 Disuguaglianze trigonometriche — p. 103
+  - 20.2 Limiti delle funzioni trigonometriche — p. 104
+  - 20.3 Limiti notevoli trigonometrici — p. 105
+  - 20.4 Limiti delle funzioni logaritmiche — p. 106
+- 21 Lezione 21 --- 19 novembre 2026 — p. 108
+  - 21.1 Continuità in un punto — p. 108
+  - 21.2 Continuità delle funzioni elementari — p. 108
+  - 21.3 Continuità unilaterale — p. 110
+  - 21.4 Classificazione delle discontinuità — p. 111
+  - 21.5 Operazioni con funzioni continue — p. 112
+  - 21.6 Continuità della funzione composta — p. 113
+  - 21.7 Continuità dell'applicazione inversa — p. 113
+- 22 Lezione 22 --- 20 novembre 2026 — p. 114
+  - 22.1 Rapporto incrementale e derivabilità — p. 114
+  - 22.2 Derivabilità e continuità — p. 115
+  - 22.3 Punti di non derivabilità — p. 115
+  - 22.4 Insiemi di continuità e derivabilità — p. 116
+  - 22.5 Funzione derivata prima — p. 116
+  - 22.6 Derivate delle funzioni fondamentali — p. 117
+- 23 Lezione 23 --- 21 novembre 2026 — p. 120
+  - 23.1 Teorema di Bernoulli--de l'Hôpital — p. 120
+  - 23.2 Esempi nella forma \(0/0\) — p. 120
+  - 23.3 Forme del teorema agli estremi e all'infinito — p. 123
+  - 23.4 Confronti di crescita — p. 123
+  - 23.5 Esercizio su continuità e derivabilità — p. 124
+- 24 Lezione 24 --- 24 novembre 2026 — p. 126
+  - 24.1 Operazioni sulle derivate — p. 126
+  - 24.2 Teorema del differenziale — p. 127
+  - 24.3 Derivata della funzione composta — p. 128
+- 25 Lezione 25 --- 25 novembre 2026 — p. 130
+  - 25.1 Derivata della funzione inversa — p. 130
+  - 25.2 Applicazioni del teorema dell'inversa — p. 130
+  - 25.3 Derivate delle funzioni potenza — p. 134
+- 26 Lezione 26 --- 26 novembre 2026 — p. 137
+  - 26.1 Infinitesimi e confronto di infinitesimi — p. 137
+  - 26.2 Notazione di o piccolo — p. 138
+  - 26.3 Equivalenza asintotica — p. 139
+  - 26.4 Infinitesimi fondamentali e ordine di infinitesimo — p. 141
+  - 26.5 Prodotto e somma di infinitesimi — p. 142
+- 27 Lezione 27 --- 27 novembre 2026 — p. 144
+  - 27.1 Sostituzione degli infinitesimi di ordine superiore — p. 144
+  - 27.2 Operazioni con infinitesimi di ordine assegnato — p. 146
+  - 27.3 Algebra degli o piccoli — p. 148
+- 28 Lezione 28 --- 28 novembre 2026 — p. 151
+  - 28.1 Derivate successive — p. 151
+  - 28.2 Formula di Taylor con resto di Peano — p. 151
+  - 28.3 Sviluppo di Maclaurin dell'esponenziale — p. 153
+  - 28.4 Altre formule di Maclaurin — p. 155
+  - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 159
+- 29 Lezione 29 --- 1 dicembre 2026 — p. 162
+  - 29.1 Notazione di O grande — p. 162
+  - 29.2 Funzioni infinite e confronto di infiniti — p. 165
+  - 29.3 Sostituzione degli infiniti di ordine inferiore — p. 166
+  - 29.4 Infiniti fondamentali e ordine di infinito — p. 168
+- 30 Lezione 30 --- 2 dicembre 2026 — p. 169
+  - 30.1 Gerarchia degli infiniti — p. 169
+  - 30.2 Formula di Stirling — p. 170
+  - 30.3 Derivata del polinomio di Taylor — p. 171
+  - 30.4 Ulteriori formule di Maclaurin — p. 171
+- 31 Lezione 31 --- 3 dicembre 2026 — p. 174
+  - 31.1 Punti estremali di funzioni di una variabile — p. 174
+  - 31.2 Successioni massimizzanti e minimizzanti — p. 175
+  - 31.3 Sottosuccessioni — p. 175
+  - 31.4 Teorema di Bolzano--Weierstrass — p. 177
+  - 31.5 Carattere di una successione — p. 178
+  - 31.6 Teorema di Weierstrass — p. 178
+- 32 Lezione 32 --- 4 dicembre 2026 — p. 181
+  - 32.1 Teorema degli zeri — p. 181
+  - 32.2 Teorema dei valori intermedi — p. 183
+  - 32.3 Condizione necessaria di estremalità locale interna — p. 184
+  - 32.4 Teoremi di Rolle e di Lagrange — p. 185
+  - 32.5 Derivata prima e monotonia — p. 186
+- 33 Lezione 33 --- 5 dicembre 2026 — p. 187
+  - 33.1 Esercizi sui limiti — p. 187
+- A Tutorato — p. 195
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 195
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 198
+- Formulario — p. 201
+- B Simulazioni d'esame — p. 205
+  - Scala di difficoltà degli esercizi — p. 205
+  - B.1 Studio di funzione — p. 206
+  - B.2 Limiti — p. 207
+  - B.3 Successioni e serie — p. 213
+  - B.4 Integrali — p. 214
+  - B.5 Equazioni differenziali — p. 215
 <!-- GENERATED:END -->

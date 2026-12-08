@@ -4,10 +4,6 @@
 \section{Derivate successive}
 \label{sec:lez28-derivate-successive}
 
-Applicando la nozione di derivabilità alla funzione derivata
-prima, introdotta nella \cref{def:lez22-funzione-derivata},
-si definiscono le derivate di ordine superiore.
-
 Siano \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e \(x_0\) interno a \(I\). Si supponga che \(f\)
 sia derivabile in un intorno circolare \(U_{x_0}\subseteq I\)
@@ -47,11 +43,9 @@ nei punti in cui la derivata del membro destro esiste.
 \section{Formula di Taylor con resto di Peano}
 \label{sec:lez28-taylor-peano}
 
-La formulazione del teorema del differenziale mediante la
-notazione di o piccolo, data nell'\cref{eq:lez26-differenziale-o-piccolo},
-permette di approssimare una funzione derivabile in un punto
-mediante un polinomio di grado al più uno. Le derivate successive
-consentono di estendere tale approssimazione a ordini superiori.
+Il teorema del differenziale nella forma dell'\cref{eq:lez26-differenziale-o-piccolo}
+fornisce un'approssimazione polinomiale di grado al più uno.
+Le derivate successive consentono di estenderla a ordini superiori.
 
 \begin{theorem}[Formula di Taylor con resto di Peano]
 \label{thm:lez28-taylor-peano}
@@ -71,11 +65,10 @@ continua in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
 \end{equation}
 \end{theorem}
 
-Le condizioni di continuità delle derivate agli eventuali
-estremi inclusi in \(I\) si intendono per prolungamento
-continuo dai punti interni, poiché la derivabilità è stata
-definita nei punti interni nella \cref{def:lez22-derivabilita}.
-La dimostrazione del teorema non viene sviluppata in questa sede.
+Agli eventuali estremi inclusi in \(I\), la continuità delle
+derivate si intende per prolungamento continuo dai punti
+interni. La dimostrazione del teorema non viene sviluppata
+in questa sede.
 
 Per \(n=1\), essendo \(f^{(0)}=f\) e \(0!=1\),
 l'\cref{eq:lez28-taylor-peano} si riduce a
@@ -183,8 +176,7 @@ La dimostrazione del teorema non viene sviluppata in questa sede.
 
 Il polinomio di Taylor è dunque l'unico polinomio di grado
 al più \(n\) che approssima \(f\) in prossimità di \(x_0\)
-con un errore \(o((x-x_0)^n)\). In questo senso rappresenta
-la migliore approssimazione polinomiale di ordine \(n\).
+con un errore \(o((x-x_0)^n)\).
 
 \section{Sviluppo di Maclaurin dell'esponenziale}
 \label{sec:lez28-maclaurin-esponenziale}
@@ -507,11 +499,9 @@ Questi sviluppi saranno ricavati esplicitamente nella
 \subsection{Tangente e tangente iperbolica}
 \label{sec:lez28-maclaurin-tangente}
 
-Si consideri \(f(x)=\tan x\), con
-\(x\in(-\pi/2,\pi/2)\) e \(x_0=0\). Scrivendo
-\(\tan x=\sin x/\cos x\), per la
-\cref{prop:lez22-derivate-fondamentali} e i
-\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}, si ottiene
+Si consideri \(f(x)=\tan x\), con \(x\in(-\pi/2,\pi/2)\)
+e \(x_0=0\). Scrivendo \(\tan x=\sin x/\cos x\) e
+applicando le regole di derivazione, si ottiene
 \[
 \begin{aligned}
   f'(x)&=1+\tan^2 x, & f'(0)&=1,\\
@@ -720,6 +710,8 @@ Per \(n=0\), il risultato si riduce a \(f(x)=e^3+o(1)\)
 per continuità.
 \end{proof}
 
+\clearpage
+
 \begin{exercise}[Rapporto tra somme di infinitesimi]
 \label{ex:lez28-limite-tangente-seno}
 Calcolare
@@ -784,6 +776,8 @@ Poiché \(x^2/2+o(x^3)=o(x)\), per il
 \end{aligned}
 \]
 \end{proof}
+
+\clearpage
 
 \begin{exercise}[Differenza di infinitesimi dello stesso ordine]
 \label{ex:lez28-limite-logaritmo-seno}

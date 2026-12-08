@@ -4,11 +4,8 @@
 \section{Punti estremali di funzioni di una variabile}
 \label{sec:lez31-punti-estremali}
 
-Le nozioni di massimo e minimo di un insieme, introdotte nella
-\cref{def:massimo-minimo}, permettono di definire gli estremi
-assunti da una funzione. Si distingue il comportamento della
-funzione in un intorno di un punto, nel senso della
-\cref{def:lez07-intorno-generale}, da quello sull'intero dominio.
+Si distinguono gli estremi assunti da una funzione in un
+intorno di un punto da quelli assunti sull'intero dominio.
 
 \begin{definition}[Punti di massimo e di minimo locale]
 \label{def:lez31-estremi-locali}
@@ -66,9 +63,10 @@ come illustrato nella \cref{fig:lez31-punti-estremali}.
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/derivate/punti-estremali}
-  \caption{Sul dominio \([a,b]\), \(x_1\) è un punto di
-  minimo globale, \(x_3\) e \(x_5\) sono punti di minimo locale,
-  mentre \(x_2\) e \(x_4\) sono punti di massimo locale.}
+  \caption{Sul dominio \([a,b]\), \(x_1\) è un punto di minimo
+  globale e \(a\) un punto di massimo globale; \(x_3\) e \(x_5\)
+  sono punti di minimo locale, mentre \(x_2\), \(x_4\) e \(b\)
+  sono punti di massimo locale.}
   \label{fig:lez31-punti-estremali}
 \end{figure}
 
@@ -121,11 +119,9 @@ ammette quindi punti di massimo o di minimo globale.
 \section{Successioni massimizzanti e minimizzanti}
 \label{sec:lez31-successioni-estremizzanti}
 
-Mediante la nozione di successione, introdotta nella
-\cref{def:lez17-successione}, si ottiene un'ulteriore
-caratterizzazione dell'estremo superiore e dell'estremo
-inferiore, a partire dai
-\cref{thm:caratterizzazione-sup,thm:caratterizzazione-inf}.
+Le caratterizzazioni dell'estremo superiore e dell'estremo
+inferiore (\cref{thm:caratterizzazione-sup,thm:caratterizzazione-inf})
+si possono formulare anche in termini di successioni.
 
 \begin{proposition}[Successioni massimizzanti e minimizzanti]
 \label{prop:lez31-successioni-estremizzanti}
@@ -146,10 +142,8 @@ La dimostrazione non viene sviluppata in questa sede.
 \section{Sottosuccessioni}
 \label{sec:lez31-sottosuccessioni}
 
-Dalla definizione di successione reale e dalla nozione di
-composizione della \cref{def:lez09-composizione} si introduce
-la possibilità di estrarre soltanto alcuni termini di una successione,
-rispettandone l'ordine degli indici.
+Una sottosuccessione si ottiene estraendo alcuni termini di
+una successione, senza alterarne l'ordine degli indici.
 
 \begin{definition}[Sottosuccessione o successione estratta]
 \label{def:lez31-sottosuccessione}
@@ -255,9 +249,8 @@ Si ha dunque
   \end{cases}
 \]
 
-Il \cref{cor:lez31-limiti-pari-dispari} può essere utilizzato anche
-per escludere l'esistenza di un limite, analogamente a quanto fatto
-mediante il teorema ponte nell'\cref{ex:lez17-seno-infinito}.
+Due sottosuccessioni con limiti distinti permettono di
+escludere l'esistenza del limite della successione originaria.
 
 \begin{example}[Non esistenza del limite di \((-1)^n\)]
 \label{ex:lez31-limite-meno-uno}
@@ -334,9 +327,6 @@ convergono rispettivamente a \(1\) e \(-1\).
 \section{Carattere di una successione}
 \label{sec:lez31-carattere-successioni}
 
-In base alla nozione di limite della \cref{def:lez08-limite},
-si distinguono i seguenti casi.
-
 \begin{definition}[Carattere di convergenza di una successione]
 \label{def:lez31-carattere-successione}
 Sia \((c_n)_{n\in\N}\) una successione reale.
@@ -363,11 +353,6 @@ Sia \((c_n)_{n\in\N}\) una successione reale.
 
 \section{Teorema di Weierstrass}
 \label{sec:lez31-weierstrass}
-
-Le nozioni di punto estremale, successione massimizzante e
-minimizzante e il \cref{thm:lez31-bolzano-weierstrass} permettono
-di stabilire una condizione sufficiente per l'esistenza degli
-estremi globali di una funzione continua.
 
 \begin{theorem}[Teorema di Weierstrass]
 \label{thm:lez31-weierstrass}
@@ -420,17 +405,15 @@ Poiché \(a\le x_{n_k}\le b\) per ogni \(k\in\N\), dal
 primo punto del \cref{thm:lez12-confronto-secondo} segue \(a\le\ell\le b\),
 ossia \(\ell\in[a,b]\).
 
-Si consideri ora la successione \((f(x_{n_k}))_{k\in\N}\).
-Poiché \(f(x_n)=y_n\) per ogni \(n\in\N\), essa coincide con
-la sottosuccessione \((y_{n_k})_{k\in\N}\) della successione
-minimizzante. Per la \cref{prop:lez31-limiti-sottosuccessioni},
-si ha
+Poiché \(f(x_{n_k})=y_{n_k}\) per ogni \(k\in\N\), per la
+\cref{prop:lez31-limiti-sottosuccessioni} applicata alla
+successione minimizzante si ha
 \[
   \lim_{k\to+\infty}f(x_{n_k})=\lambda.
 \]
 D'altra parte, poiché \(f\) è continua in \(\ell\in[a,b]\),
-per la \cref{def:lez21-continuita} e la seconda condizione del
-\cref{thm:lez16-limite-sostituzione} si ottiene
+per il \cref{thm:lez16-limite-sostituzione} (seconda condizione)
+si ottiene
 \[
   \lim_{k\to+\infty}f(x_{n_k})
   =\lim_{u\to\ell}f(u)=f(\ell),
@@ -446,8 +429,8 @@ Per il \cref{thm:lez11-unicita-limite}, si ha dunque
 Ne segue \(\lambda\in\operatorname{Im}(f)\subseteq\R\) e, per la
 \cref{prop:relazione-estremi-massimo-minimo},
 \(\lambda=\min\operatorname{Im}(f)\).
-Posto \(x_m:=\ell\), per la \cref{def:lez31-estremi-globali},
-\(x_m\) è un punto di minimo globale per \(f\) in \([a,b]\).
+Posto \(x_m:=\ell\), si ha dunque un punto di minimo globale
+per \(f\) in \([a,b]\).
 
 \emph{Secondo punto: esistenza del massimo globale.}
 Si ponga
@@ -478,17 +461,15 @@ Poiché \(a\le x_{n_k}\le b\) per ogni \(k\in\N\), dal
 primo punto del \cref{thm:lez12-confronto-secondo} segue \(a\le\ell\le b\),
 ossia \(\ell\in[a,b]\).
 
-Si consideri ora la successione \((f(x_{n_k}))_{k\in\N}\).
-Poiché \(f(x_n)=y_n\) per ogni \(n\in\N\), essa coincide con
-la sottosuccessione \((y_{n_k})_{k\in\N}\) della successione
-massimizzante. Per la \cref{prop:lez31-limiti-sottosuccessioni},
-si ha
+Poiché \(f(x_{n_k})=y_{n_k}\) per ogni \(k\in\N\), per la
+\cref{prop:lez31-limiti-sottosuccessioni} applicata alla
+successione massimizzante si ha
 \[
   \lim_{k\to+\infty}f(x_{n_k})=\Lambda.
 \]
 D'altra parte, poiché \(f\) è continua in \(\ell\in[a,b]\),
-per la \cref{def:lez21-continuita} e la seconda condizione del
-\cref{thm:lez16-limite-sostituzione} si ottiene
+per il \cref{thm:lez16-limite-sostituzione} (seconda condizione)
+si ottiene
 \[
   \lim_{k\to+\infty}f(x_{n_k})
   =\lim_{u\to\ell}f(u)=f(\ell),
@@ -504,8 +485,8 @@ Per il \cref{thm:lez11-unicita-limite}, si ha dunque
 Ne segue \(\Lambda\in\operatorname{Im}(f)\subseteq\R\) e, per la
 \cref{prop:relazione-estremi-massimo-minimo},
 \(\Lambda=\max\operatorname{Im}(f)\).
-Posto \(x_M:=\ell\), per la \cref{def:lez31-estremi-globali},
-\(x_M\) è un punto di massimo globale per \(f\) in \([a,b]\).
+Posto \(x_M:=\ell\), si ha dunque un punto di massimo globale
+per \(f\) in \([a,b]\).
 \end{proof}
 
 \subsection{Teorema di Weierstrass generalizzato}

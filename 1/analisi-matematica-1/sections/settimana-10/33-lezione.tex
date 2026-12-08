@@ -4,11 +4,6 @@
 \section{Esercizi sui limiti}
 \label{sec:lez33-esercizi-limiti}
 
-Si riprendono gli esercizi della \cref{sec:lez28-esercizi-taylor-limiti},
-utilizzando gli sviluppi di Maclaurin, l'algebra degli o piccoli
-(\cref{prop:lez27-algebra-o-piccoli}) e i confronti tra ordini
-di infinito della \cref{prop:lez30-gerarchia-funzioni}.
-
 \begin{exercise}[Differenza di infiniti dello stesso ordine]
 \label{ex:lez33-limite-logaritmo-seno-infinito}
 Calcolare
@@ -24,17 +19,15 @@ Si ponga \(u:=1/x\), cosicché \(u\to0^+\) per
 \[
   I=\lim_{u\to0^+}\left(\frac1u-\frac1{u^2}\log(1+\sin u)\right).
 \]
-Si consideri il secondo termine. Utilizzando i limiti notevoli
-(\cref{thm:lez17-limiti-notevoli,thm:lez20-limite-seno}), si ha
+Per i limiti notevoli del seno e del logaritmo, si ha
 \[
   \frac{\log(1+\sin u)}{u^2}
   =\frac{\sin u}{u}\cdot\frac1u
     \cdot\frac{\log(1+\sin u)}{\sin u}
   \sim\frac1u\qquad\text{per }u\to0^+.
 \]
-I due termini sono quindi infiniti dello stesso ordine e la
-loro differenza presenta la forma indeterminata \(+\infty-\infty\).
-Occorre determinare i termini di ordine successivo.
+Si presenta quindi la forma indeterminata \(+\infty-\infty\),
+per la quale occorre sviluppare i termini di ordine successivo.
 
 Dall'\cref{eq:lez28-maclaurin-logaritmo}, per \(z\to0\),
 \[
@@ -154,8 +147,7 @@ Per il denominatore, dall'\cref{eq:lez28-maclaurin-logaritmo},
       &=-\frac{x^3}{2}+o(x^3).
 \end{aligned}
 \]
-Il denominatore è dunque un infinitesimo di ordine \(3\)
-nel senso della \cref{def:lez26-ordine-infinitesimo}.
+Il denominatore è un infinitesimo di ordine \(3\).
 Dividendo numeratore e denominatore per \(x^3\), si ottiene
 \[
 \begin{aligned}
@@ -344,8 +336,7 @@ Calcolare, al variare di \(\alpha>0\), il limite
 \]
 \end{exercise}
 
-L'esercizio coincide con l'\cref{ex:sim-limiti-2017-02-13-t1-e4},
-a cui si rimanda per lo svolgimento.
+Per lo svolgimento si rimanda all'\cref{ex:sim-limiti-2017-02-13-t1-e4}.
 
 \begin{exercise}[Funzioni iperboliche e infinitesimi di ordine superiore]
 \label{ex:lez33-limite-cosh-esponenziale-logaritmo}
@@ -526,17 +517,15 @@ dall'\cref{eq:lez28-maclaurin-esponenziale} segue
             &=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4).
 \end{aligned}
 \]
-Resta da sviluppare la funzione composta \(\cos(\arctan x)\).
-Per il coseno, si utilizza l'\cref{eq:lez28-maclaurin-coseno}
-con \(n=2\), conservando il resto fino all'ordine \(4\):
+Per la funzione composta \(\cos(\arctan x)\), si usa
+l'\cref{eq:lez28-maclaurin-coseno} con \(n=2\), conservando
+il resto fino all'ordine \(4\):
 \[
   \cos(\arctan x)=1-\frac{(\arctan x)^2}{2}
                      +\frac{(\arctan x)^4}{24}+o(x^4),
 \]
-poiché \(\arctan x\sim x\). Applicando il
-\cref{thm:lez28-taylor-peano} alla funzione arcotangente,
-la cui derivata è data nella
-\cref{prop:lez25-derivate-trigonometriche-inverse}, si ha
+poiché \(\arctan x\sim x\). Dallo sviluppo di Taylor
+dell'arcotangente si ha
 \[
   \arctan x=x-\frac{x^3}{3}+o(x^3).
 \]

@@ -4,10 +4,9 @@
 \section{Gerarchia degli infiniti}
 \label{sec:lez30-gerarchia-infiniti}
 
-Il confronto tra infiniti della \cref{def:lez29-confronto-infiniti}
-permette di ordinare alcune famiglie di funzioni infinite
-per \(x\to+\infty\) in base alla loro rapidità di crescita.
-Si considerino, su \((0,+\infty)\), le famiglie
+Le funzioni infinite per \(x\to+\infty\) si possono ordinare
+in base alla rapidità di crescita. Si considerino, su
+\((0,+\infty)\), le famiglie
 \[
 \begin{aligned}
   A&:=\bigl\{x\mapsto|\log_a x|^\beta:a>1,\ \beta>0\bigr\},\\
@@ -162,12 +161,10 @@ si conclude che
 \]
 \end{proof}
 
+\clearpage
+
 \section{Derivata del polinomio di Taylor}
 \label{sec:lez30-derivata-polinomio-taylor}
-
-A partire dalla \cref{def:lez28-polinomio-taylor-resto},
-si stabilisce una relazione tra il polinomio di Taylor
-di una funzione e quello della sua derivata prima.
 
 \begin{proposition}[Derivata del polinomio di Taylor]
 \label{prop:lez30-derivata-polinomio-taylor}
@@ -221,10 +218,9 @@ si verifica l'identità per ogni \(n\in\N\).
 \section{Ulteriori formule di Maclaurin}
 \label{sec:lez30-formule-maclaurin}
 
-Si completano le formule di Maclaurin della
-\cref{sec:lez28-formule-maclaurin} mediante la derivazione
-del polinomio di Taylor e alcuni casi particolari dello
-sviluppo della potenza a esponente reale.
+Gli sviluppi seguenti si ricavano da quelli del logaritmo
+e della potenza a esponente reale, anche mediante la
+derivazione del polinomio di Taylor.
 
 \subsection{Funzione \texorpdfstring{\(1/(1+x)\)}{1/(1+x)}}
 \label{sec:lez30-maclaurin-reciproco-somma}
@@ -260,11 +256,9 @@ Posto \(j:=k-1\), si ottiene quindi
 \subsection{Funzione \texorpdfstring{\(1/(1-x)\)}{1/(1-x)}}
 \label{sec:lez30-maclaurin-reciproco-differenza}
 
-Nell'\cref{eq:lez30-maclaurin-reciproco-somma}, posto
-\(u:=-x\), si ha \(u\to0\) per \(x\to0\). Per il
-\cref{thm:lez16-limite-sostituzione} applicato all'o piccolo
-e il primo punto della \cref{prop:lez27-algebra-o-piccoli},
-si ottiene
+Nell'\cref{eq:lez30-maclaurin-reciproco-somma} si ponga
+\(u:=-x\). Poiché \(u\to0\) per \(x\to0\) e
+\(o((-x)^n)=o(x^n)\), si ottiene
 \[
 \begin{aligned}
   \frac1{1-x}
@@ -300,12 +294,10 @@ Per il \cref{thm:lez28-taylor-peano}, per ogni \(n\ge1\),
 \subsection{Radice quadrata}
 \label{sec:lez30-maclaurin-radice}
 
-La funzione \(\sqrt{1+x}=(1+x)^{1/2}\), per \(x>-1\),
-è un caso particolare della potenza a esponente reale
-trattata nella \cref{sec:lez28-maclaurin-potenza}.
-Per la \cref{def:lez28-binomiale-generalizzato}, il
-coefficiente di grado \(0\) è uguale a \(1\), mentre per
-\(k\ge2\) si ha
+Per \(x>-1\), si ha \(\sqrt{1+x}=(1+x)^{1/2}\).
+Nell'\cref{eq:lez28-maclaurin-potenza}, si ponga
+\(\alpha=1/2\). Il coefficiente di grado \(0\) è uguale
+a \(1\), mentre per \(k\ge2\) si ha
 \[
 \begin{aligned}
   \binom{1/2}{k}

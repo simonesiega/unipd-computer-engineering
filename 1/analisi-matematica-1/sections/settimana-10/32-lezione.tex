@@ -4,10 +4,6 @@
 \section{Teorema degli zeri}
 \label{sec:lez32-teorema-zeri}
 
-Dalla continuità, introdotta nella \cref{def:lez21-continuita},
-segue una condizione sufficiente per l'esistenza di uno zero
-di una funzione in un intervallo.
-
 \begin{theorem}[Teorema degli zeri]
 \label{thm:lez32-zeri}
 Siano \(a,b\in\R\), con \(a<b\), e
@@ -187,8 +183,8 @@ La dimostrazione non viene sviluppata in questa sede.
     \operatorname{Im}(f)=[\lambda,\Lambda].
   \]
 
-  \item Dai teoremi di Weierstrass e dei valori intermedi si
-  può ricavare il teorema degli zeri. Sia
+  \item Dal teorema dei valori intermedi segue anche il teorema
+  degli zeri. Sia
   \(f\colon[a,b]\longrightarrow\R\) continua in \([a,b]\),
   con \(f(a)<0<f(b)\). Poiché \(f(a),f(b)\in\operatorname{Im}(f)\)
   e l'immagine è un intervallo, si ha
@@ -232,10 +228,6 @@ La dimostrazione non viene sviluppata in questa sede.
 
 \section{Condizione necessaria di estremalità locale interna}
 \label{sec:lez32-estremalita-locale}
-
-Si riprendono le nozioni di punto estremale locale e di
-derivabilità, introdotte rispettivamente nelle
-\cref{def:lez31-estremi-locali,def:lez22-derivabilita}.
 
 \begin{theorem}[Condizione necessaria di estremalità locale interna]
 \label{thm:lez32-fermat}
@@ -330,10 +322,9 @@ Il punto \(x_0\) si dice \emph{punto stazionario} (o
 \]
 \end{definition}
 
-Il \cref{thm:lez32-fermat} afferma quindi che ogni punto
-estremale locale interno al dominio, in cui la funzione è
-derivabile, è un punto stazionario. Non vale in generale
-l'implicazione inversa.
+Per il \cref{thm:lez32-fermat}, ogni punto estremale locale
+interno al dominio, in cui la funzione è derivabile, è
+stazionario.
 
 \Needspace{18\baselineskip}
 \section{Teoremi di Rolle e di Lagrange}
@@ -354,8 +345,7 @@ Se \(f(a)=f(b)\), allora esiste \(\bar x\in(a,b)\) tale che
 \end{theorem}
 
 % DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
-La dimostrazione del \cref{thm:lez32-rolle} sarà sviluppata
-nella Lezione 34 (DA AGGIUNGERE LINK).
+La dimostrazione è rinviata alla Lezione 34.
 
 \Needspace{9\baselineskip}
 \subsection{Teorema di Lagrange}
@@ -377,17 +367,13 @@ o, equivalentemente,
 \end{theorem}
 
 % DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
-La dimostrazione del \cref{thm:lez32-lagrange} sarà sviluppata
-nella Lezione 34 (DA AGGIUNGERE LINK).
+La dimostrazione è rinviata alla Lezione 34.
 
-Dal punto di vista geometrico, il coefficiente angolare
-della retta secante al grafico nei punti \((a,f(a))\) e
-\((b,f(b))\) coincide con quello della retta tangente in
-almeno un punto di ascissa \(\bar x\in(a,b)\), secondo
-l'interpretazione geometrica della derivata introdotta nella
-\cref{sec:lez22-derivabilita}. Nella \cref{fig:lez32-lagrange}
-si individuano due punti \(\bar x_1\) e \(\bar x_2\) in cui
-le tangenti sono parallele alla secante.
+Geometricamente, la retta secante al grafico nei punti
+\((a,f(a))\) e \((b,f(b))\) è parallela alla retta tangente
+in almeno un punto di ascissa \(\bar x\in(a,b)\). Nella
+\cref{fig:lez32-lagrange} sono rappresentati due punti,
+\(\bar x_1\) e \(\bar x_2\), in cui ciò accade.
 
 \clearpage
 
@@ -403,9 +389,9 @@ le tangenti sono parallele alla secante.
 \section{Derivata prima e monotonia}
 \label{sec:lez32-derivata-monotonia}
 
-Il \cref{thm:lez32-lagrange} consente di caratterizzare le
-funzioni costanti e la monotonia debole mediante la derivata
-prima. Si riprendono le nozioni della \cref{def:lez10-monotonia}.
+Dal \cref{thm:lez32-lagrange} si ricavano le caratterizzazioni
+delle funzioni costanti e della monotonia debole mediante
+la derivata prima.
 
 \begin{corollary}[Caratterizzazione delle funzioni costanti]
 \label{cor:lez32-derivata-nulla}
@@ -420,8 +406,7 @@ e derivabile in \(\operatorname{int}(I)\). Allora
 \end{corollary}
 
 % DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
-La dimostrazione del \cref{cor:lez32-derivata-nulla} sarà
-sviluppata nella Lezione 34 (DA AGGIUNGERE LINK).
+La dimostrazione è rinviata alla Lezione 34.
 
 \begin{theorem}[Caratterizzazione della monotonia mediante la derivata]
 \label{thm:lez32-derivata-monotonia}
@@ -441,5 +426,4 @@ e derivabile in \(\operatorname{int}(I)\). Allora:
 \end{theorem}
 
 % DA AGGIUNGERE LINK: dimostrazione nella Lezione 34.
-La dimostrazione del \cref{thm:lez32-derivata-monotonia} sarà
-sviluppata nella Lezione 34 (DA AGGIUNGERE LINK).
+La dimostrazione è rinviata alla Lezione 34.

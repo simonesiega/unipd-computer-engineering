@@ -16,59 +16,79 @@
 \setlength{\belowdisplayshortskip}{4pt}
 
 \section*{Sviluppi di Taylor e Maclaurin}
+\begingroup
+\setlength{\jot}{3pt}
+
 \begin{flalign*}
-  & f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
-  +o((x-x_0)^n),\qquad x\to x_0 &&
-\end{flalign*}
-\(f\in C^n\) in un intorno di \(x_0\), \(n\ge1\).
-\begin{flalign*}
-  & T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',\qquad f\in C^{n+1},\quad n\ge0 &&
-\end{flalign*}
-Per gli sviluppi seguenti, \(x\to0\).
-\begin{flalign*}
-  & e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n) &&\\
-  & \log(1+x)=\sum_{k=1}^{n}\frac{(-1)^{k-1}x^k}{k}+o(x^n) &&\\
-  & \sin x=\sum_{k=0}^{n}\frac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2}) &&\\
-  & \cos x=\sum_{k=0}^{n}\frac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1}) &&\\
-  & (1+x)^\alpha=\sum_{k=0}^{n}\binom{\alpha}{k}x^k+o(x^n),\qquad \alpha\in\R\setminus\{0\} &&\\
-  & \binom{\alpha}{0}=1,\qquad \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},\quad k\ge1 &&
-\end{flalign*}
-\begin{flalign*}
-  & \frac1{1+x}=\sum_{k=0}^{n}(-1)^k x^k+o(x^n) &&\\
-  & \frac1{1-x}=\sum_{k=0}^{n}x^k+o(x^n) &&\\
-  & \frac1{1+x^2}=\sum_{k=0}^{n}(-1)^k x^{2k}+o(x^{2n+1}) &&\\
-  & \sqrt{1+x}=1+\sum_{k=1}^{n}\frac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n) &&\\
-  & \frac1{\sqrt{1+x}}=\sum_{k=0}^{n}\frac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n) &&\\
-  & \frac1{\sqrt{1-x^2}}=\sum_{k=0}^{n}\frac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1}) &&
-\end{flalign*}
-\begin{flalign*}
-  & (2k)!!=2^k k!,\qquad 0!!=(-1)!!=1 &&
+  & f(x)=\sum\nolimits_{k=0}^{n}
+    \tfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+    +o((x-x_0)^n),\quad x\to x_0,
+    \quad f\in C^n\text{ in un intorno di }x_0,\quad n\ge1 &&\\
+  & T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',
+    \qquad f\in C^{n+1},\quad n\ge0 &&
 \end{flalign*}
 
-\clearpage
-\section*{Sviluppi di Maclaurin: casi particolari}
 Per gli sviluppi seguenti, \(x\to0\).
 \begin{flalign*}
-  & e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\frac{x^5}{5!}+o(x^5) &&\\
-  & \log(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\frac{x^5}{5}+o(x^5) &&\\
-  & \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+o(x^8) &&\\
-  & \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+o(x^7) &&\\
-  & \sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\frac{x^7}{7!}+o(x^8) &&\\
-  & \cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\frac{x^6}{6!}+o(x^7) &&\\
-  & \tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{17x^7}{315}+o(x^8) &&\\
-  & \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}-\frac{17x^7}{315}+o(x^8) &&\\
-  & \arcsin x=x+\frac{x^3}{6}+\frac{3x^5}{40}+\frac{5x^7}{112}+o(x^8) &&\\
-  & \arccos x=\frac{\pi}{2}-x-\frac{x^3}{6}-\frac{3x^5}{40}-\frac{5x^7}{112}+o(x^8) &&\\
-  & \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+o(x^8) &&\\
-  & (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2
-  +\frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3) &&\\
-  & \sqrt{1+x}=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}+o(x^3) &&\\
-  & (1+x)^{-1}=1-x+x^2-x^3+x^4+o(x^4) &&\\
-  & (1+x)^{-1/2}=1-\frac{x}{2}+\frac{3x^2}{8}-\frac{5x^3}{16}+o(x^3) &&\\
-  & \frac1{1-x}=1+x+x^2+x^3+x^4+o(x^4) &&\\
-  & \frac1{1+x^2}=1-x^2+x^4-x^6+o(x^7) &&\\
-  & \frac1{\sqrt{1-x^2}}=1+\frac{x^2}{2}+\frac{3x^4}{8}+\frac{5x^6}{16}+o(x^7) &&
+  & e^x=\sum\nolimits_{k=0}^{n}\tfrac{x^k}{k!}+o(x^n)
+    \overset{n=5}{=}1+x+\frac{x^2}{2!}+\frac{x^3}{3!}
+    +\frac{x^4}{4!}+\frac{x^5}{5!}+o(x^5) &&\\
+  & \log(1+x)=\sum\nolimits_{k=1}^{n}
+    \tfrac{(-1)^{k-1}x^k}{k}+o(x^n)
+    \overset{n=5}{=}x-\frac{x^2}{2}+\frac{x^3}{3}
+    -\frac{x^4}{4}+\frac{x^5}{5}+o(x^5) &&\\
+  & \sin x=\sum\nolimits_{k=0}^{n}
+    \tfrac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2})
+    \overset{n=3}{=}x-\frac{x^3}{3!}+\frac{x^5}{5!}
+    -\frac{x^7}{7!}+o(x^8) &&\\
+  & \cos x=\sum\nolimits_{k=0}^{n}
+    \tfrac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1})
+    \overset{n=3}{=}1-\frac{x^2}{2!}+\frac{x^4}{4!}
+    -\frac{x^6}{6!}+o(x^7) &&\\
+  & \sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}
+    +\frac{x^7}{7!}+o(x^8) &&\\
+  & \cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}
+    +\frac{x^6}{6!}+o(x^7) &&\\
+  & \tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}
+    +\frac{17x^7}{315}+o(x^8) &&\\
+  & \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}
+    -\frac{17x^7}{315}+o(x^8) &&\\
+  & \arcsin x=x+\frac{x^3}{6}+\frac{3x^5}{40}
+    +\frac{5x^7}{112}+o(x^8) &&\\
+  & \arccos x=\frac{\pi}{2}-x-\frac{x^3}{6}
+    -\frac{3x^5}{40}-\frac{5x^7}{112}+o(x^8) &&\\
+  & \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}
+    -\frac{x^7}{7}+o(x^8) &&\\
+  & (1+x)^\alpha=\sum\nolimits_{k=0}^{n}
+    \tbinom{\alpha}{k}x^k+o(x^n)
+    \overset{n=3}{=}1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2
+    +\frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3) &&\\
+  & \tbinom{\alpha}{0}=1,\qquad
+    \tbinom{\alpha}{k}=
+    \tfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},
+    \quad k\ge1,\quad \alpha\in\R\setminus\{0\} &&\\
+  & \tfrac1{1+x}=\sum\nolimits_{k=0}^{n}(-1)^k x^k+o(x^n)
+    \overset{n=4}{=}1-x+x^2-x^3+x^4+o(x^4) &&\\
+  & \tfrac1{1-x}=\sum\nolimits_{k=0}^{n}x^k+o(x^n)
+    \overset{n=4}{=}1+x+x^2+x^3+x^4+o(x^4) &&\\
+  & \tfrac1{1+x^2}=\sum\nolimits_{k=0}^{n}
+    (-1)^k x^{2k}+o(x^{2n+1})
+    \overset{n=3}{=}1-x^2+x^4-x^6+o(x^7) &&\\
+  & \sqrt{1+x}=1+\sum\nolimits_{k=1}^{n}
+    \tfrac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n)
+    \overset{n=3}{=}1+\frac{x}{2}-\frac{x^2}{8}
+    +\frac{x^3}{16}+o(x^3) &&\\
+  & \tfrac1{\sqrt{1+x}}=\sum\nolimits_{k=0}^{n}
+    \tfrac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n)
+    \overset{n=3}{=}1-\frac{x}{2}+\frac{3x^2}{8}
+    -\frac{5x^3}{16}+o(x^3) &&\\
+  & \tfrac1{\sqrt{1-x^2}}=\sum\nolimits_{k=0}^{n}
+    \tfrac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1})
+    \overset{n=3}{=}1+\frac{x^2}{2}+\frac{3x^4}{8}
+    +\frac{5x^6}{16}+o(x^7) &&\\
+  & (2k)!!=2^k k!,\qquad 0!!=(-1)!!=1 &&
 \end{flalign*}
+\endgroup
 
 \clearpage
 \section*{Derivate delle funzioni elementari}
@@ -90,19 +110,6 @@ Le formule valgono nei rispettivi domini di derivabilità;
 per \(x^\alpha\) si assume \(x>0\); per \(\sqrt[n]{x}\), \(n\ge2\),
 si assume \(x>0\), oppure \(x<0\) se \(n\) è dispari.
 
-\section*{Identità trigonometriche e iperboliche}
-\begin{gather*}
-  \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
-  \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
-  \formulariocolonne{\cos(2x)=1-2\sin^2 x}{\cosh(2x)=1+2\sinh^2 x}\\
-  \formulariocolonne{1-\cos x=2\sin^2\frac{x}{2}}{\cosh x-1=2\sinh^2\frac{x}{2}}\\
-  \formulariocolonne{\tan x=\frac{\sin x}{\cos x}}{\tanh x=\frac{\sinh x}{\cosh x}}\\
-  \formulariocolonne{\arcsin x+\arccos x=\frac\pi2}{\sinh x=\frac{e^x-e^{-x}}2}\\
-  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\frac{e^x+e^{-x}}2}\\
-  \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}
-\end{gather*}
-
-\clearpage
 \section*{Regole di derivazione}
 \begin{flalign*}
   & (af+bg)'=af'+bg' &&\\
@@ -119,6 +126,19 @@ si assume \(x>0\), oppure \(x<0\) se \(n\) è dispari.
 Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un intervallo
 \(I\), derivabile in \(x=f^{-1}(y)\in\operatorname{int}(I)\).
 
+\clearpage
+\section*{Identità trigonometriche e iperboliche}
+\begin{gather*}
+  \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
+  \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
+  \formulariocolonne{\cos(2x)=1-2\sin^2 x}{\cosh(2x)=1+2\sinh^2 x}\\
+  \formulariocolonne{1-\cos x=2\sin^2\frac{x}{2}}{\cosh x-1=2\sinh^2\frac{x}{2}}\\
+  \formulariocolonne{\tan x=\frac{\sin x}{\cos x}}{\tanh x=\frac{\sinh x}{\cosh x}}\\
+  \formulariocolonne{\arcsin x+\arccos x=\frac\pi2}{\sinh x=\frac{e^x-e^{-x}}2}\\
+  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\frac{e^x+e^{-x}}2}\\
+  \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}
+\end{gather*}
+
 \section*{Studio di funzione}
 \begin{flalign*}
   & \text{Asintoto verticale:}\quad x=x_0,\quad \lim_{x\to x_0^\pm}f(x)\in\{-\infty,+\infty\}
@@ -127,13 +147,16 @@ Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un in
   & \text{Asintoto obliquo:}\quad y=m_\pm x+q_\pm,\quad m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x &&\\
   & q_\pm=\lim_{x\to\pm\infty}(f(x)-m_\pm x),\quad m_\pm\ne0,\quad m_\pm,q_\pm\in\R &&
 \end{flalign*}
-I segni delle derivate si intendono su intervalli di derivabilità.
+I criteri si applicano su intervalli di derivabilità, con
+continuità di \(f\) agli eventuali estremi inclusi.
 \begin{gather*}
   \formulariocolonne{f'>0\ \Longrightarrow\ \text{strettamente crescente}}{f'<0\ \Longrightarrow\ \text{strettamente decrescente}}\\
   \formulariocolonne{f':\ -\ \to\ +\ \Longrightarrow\ \text{minimo locale}}{f':\ +\ \to\ -\ \Longrightarrow\ \text{massimo locale}}\\
   \formulariocolonne{f''\ge0\ \Longrightarrow\ \text{convessa}}{f''\le0\ \Longrightarrow\ \text{concava}}
 \end{gather*}
-Per il criterio degli estremi locali, \(f\) è continua nel punto considerato e derivabile nei due intervalli adiacenti. Flesso: cambio di convessità (o concavità), verificando l'esistenza della tangente.
+Per il criterio degli estremi, \(f\) è continua nel punto e
+derivabile nei due intervalli adiacenti. Un flesso si individua
+dal cambio di convessità, verificando l'esistenza della tangente.
 
 \section*{Teorema di Bernoulli--de l'Hôpital}
 \[
@@ -142,49 +165,6 @@ Per il criterio degli estremi locali, \(f\) è continua nel punto considerato e 
 \]
 \(f,g\) derivabili in un intorno bucato (eventualmente unilaterale)
 di \(x_0\), \(g'\ne0\) e limite di \(f'/g'\) esistente nella retta reale estesa.
-
-\clearpage
-\section*{Teoremi sulle funzioni continue e derivabili}
-
-\emph{Teorema degli zeri.} Se \(f\) è continua in \([a,b]\), con \(a<b\),
-\begin{flalign*}
-  & f(a)f(b)<0\quad\Longrightarrow\quad\exists\bar x\in(a,b):f(\bar x)=0. &&
-\end{flalign*}
-Per il metodo di bisezione, dopo \(n\) passi, \(b_n-a_n=(b-a)/2^n\).
-Se il procedimento non termina, lo zero cercato appartiene a \([a_n,b_n]\).
-
-\emph{Teorema dei valori intermedi.} Se \(f\) è continua su un intervallo \(I\),
-allora \(\operatorname{Im}(f)\) è un intervallo. In particolare, per \(I=[a,b]\),
-\begin{flalign*}
-  & \operatorname{Im}(f)=[\min\operatorname{Im}(f),\max\operatorname{Im}(f)]. &&
-\end{flalign*}
-
-\emph{Condizione necessaria di estremalità locale interna.} Se \(x_0\) è un punto
-estremale locale interno al dominio e \(f\) è derivabile in \(x_0\),
-\begin{flalign*}
-  & f'(x_0)=0. &&
-\end{flalign*}
-Il viceversa non vale in generale.
-
-\emph{Teoremi di Rolle e di Lagrange.} Sia \(f\) continua in \([a,b]\),
-con \(a<b\), e derivabile in \((a,b)\).
-\begin{flalign*}
-  & \text{Rolle:}\quad f(a)=f(b)\quad\Longrightarrow\quad
-  \exists\bar x\in(a,b):f'(\bar x)=0. &&\\
-  & \text{Lagrange:}\quad \exists\bar x\in(a,b):
-  \quad f'(\bar x)=\frac{f(b)-f(a)}{b-a}. &&
-\end{flalign*}
-
-Per \(f\) continua in un intervallo non degenere \(I\) e derivabile
-in \(\operatorname{int}(I)\):
-\begin{flalign*}
-  & f\text{ costante in }I\quad\Longleftrightarrow\quad
-  f'(x)=0\quad\forall x\in\operatorname{int}(I) &&\\
-  & f\text{ debolmente crescente in }I\quad\Longleftrightarrow\quad
-  f'(x)\ge0\quad\forall x\in\operatorname{int}(I) &&\\
-  & f\text{ debolmente decrescente in }I\quad\Longleftrightarrow\quad
-  f'(x)\le0\quad\forall x\in\operatorname{int}(I) &&
-\end{flalign*}
 
 \clearpage
 \section*{Limiti notevoli ed equivalenze asintotiche}
