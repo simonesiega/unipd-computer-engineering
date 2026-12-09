@@ -171,15 +171,22 @@
   - 32.5 Derivata prima e monotonia — p. 186
 - 33 Lezione 33 --- 5 dicembre 2026 — p. 187
   - 33.1 Esercizi sui limiti — p. 187
-- A Tutorato — p. 195
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 195
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 198
-- Formulario — p. 201
-- B Simulazioni d'esame — p. 205
-  - Scala di difficoltà degli esercizi — p. 205
-  - B.1 Studio di funzione — p. 206
-  - B.2 Limiti — p. 207
-  - B.3 Successioni e serie — p. 213
-  - B.4 Integrali — p. 214
-  - B.5 Equazioni differenziali — p. 215
+- 34 Lezione 34 --- 9 dicembre 2026 — p. 195
+  - 34.1 Dimostrazioni dei teoremi di Rolle e di Lagrange — p. 195
+  - 34.2 Derivata prima e monotonia — p. 196
+  - 34.3 Condizioni sufficienti di estremalità locale del primo ordine — p. 197
+  - 34.4 Punti di estremo locale forte — p. 198
+  - 34.5 Condizioni di estremalità locale del secondo ordine — p. 199
+  - 34.6 Teorema delle derivate successive — p. 200
+- A Tutorato — p. 201
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 201
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 204
+- Formulario — p. 207
+- B Simulazioni d'esame — p. 212
+  - Scala di difficoltà degli esercizi — p. 212
+  - B.1 Studio di funzione — p. 213
+  - B.2 Limiti — p. 214
+  - B.3 Successioni e serie — p. 220
+  - B.4 Integrali — p. 221
+  - B.5 Equazioni differenziali — p. 222
 <!-- GENERATED:END -->

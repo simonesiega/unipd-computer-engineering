@@ -1,0 +1,13 @@
+\begin{tikzpicture}[unipd/diagram,x=.86cm,y=.86cm]
+  \path[use as bounding box] (-.25,-.6) rectangle (5.45,3.55);
+  \coordinate (pa) at (.95,1.8);
+  \coordinate (pb) at (4.65,1.8);
+  \draw[->,draw=unipd-muted] (-.15,0)--(5.1,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.15)--(0,3.1) node[above] {$y$};
+  \draw[densely dashed,draw=unipd-rule] (pa)--(.95,0) (pb)--(4.65,0);
+  \draw[very thick,draw=unipd-primary] (pa)--(pb);
+  \foreach \p in {pa,pb}{\fill[unipd-primary] (\p) circle[radius=1.6pt];}
+  \node[below=2pt] at (.95,0) {$a$};
+  \node[below=2pt] at (4.65,0) {$b$};
+  \node[above,text=unipd-primary] at (2.8,1.8) {$f(x)=f(a)=f(b)$};
+\end{tikzpicture}

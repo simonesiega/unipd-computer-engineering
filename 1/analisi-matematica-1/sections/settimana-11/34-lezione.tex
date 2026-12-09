@@ -1,0 +1,462 @@
+\chapter[Lezione 34 --- 9 dicembre 2026]{Lezione 34: teoremi di Rolle e di Lagrange, monotonia ed estremalità locale}
+\label{chap:lezione-34}
+
+\section{Dimostrazioni dei teoremi di Rolle e di Lagrange}
+\label{sec:lez34-rolle-lagrange}
+
+\subsection{Dimostrazione del teorema di Rolle}
+\label{subsec:lez34-dimostrazione-rolle}
+
+\begin{proof}[Dimostrazione del \cref{thm:lez32-rolle}]
+Per il \cref{thm:lez31-weierstrass}, \(f\) ammette un punto
+\(x_1\) di minimo globale e un punto \(x_2\) di massimo globale
+in \([a,b]\), per cui
+\[
+  f(x_1)\le f(x)\le f(x_2)
+  \qquad\forall x\in[a,b].
+\]
+Si distinguono due casi.
+
+\noindent
+\begin{minipage}[t]{0.57\linewidth}
+  \vspace{0pt}
+  \emph{Primo caso: \(x_1,x_2\in\{a,b\}\).}
+  Poiché \(f(a)=f(b)\), si ha
+  \[
+    f(x_1)=f(a)=f(x_2).
+  \]
+  Dalle disuguaglianze precedenti segue
+  \[
+    f(x)=f(a)\qquad\forall x\in[a,b].
+  \]
+  La funzione è costante e quindi
+  \(f'(x)=0\) per ogni \(x\in(a,b)\).
+  È sufficiente scegliere un qualsiasi
+  \(\bar x\in(a,b)\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}
+  \vspace{0pt}
+  \centering
+  \input{assets/grafici/derivate/rolle-costante}
+  \captionof{figure}{Caso di funzione costante.}
+  \label{fig:lez34-rolle-costante}
+\end{minipage}
+
+\medskip
+
+\noindent
+\begin{minipage}[t]{0.39\linewidth}
+  \vspace{0pt}
+  \centering
+  \input{assets/grafici/derivate/rolle-estremo-interno}
+  \captionof{figure}{Massimo globale interno.}
+  \label{fig:lez34-rolle-estremo-interno}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}
+  \vspace{0pt}
+  \emph{Secondo caso: almeno uno tra \(x_1\) e \(x_2\)
+  appartiene a \((a,b)\).}
+  Si supponga \(x_1\in(a,b)\). Essendo un punto di minimo
+  globale, \(x_1\) è anche un punto di minimo locale. Per il
+  \cref{thm:lez32-fermat}, poiché \(f\) è derivabile in
+  \((a,b)\), si ha
+  \[
+    f'(x_1)=0.
+  \]
+  Se invece \(x_2\in(a,b)\), si procede analogamente per il
+  massimo locale, ottenendo \(f'(x_2)=0\).
+  In entrambi i casi si individua un punto
+  \(\bar x\in(a,b)\) in cui \(f'(\bar x)=0\).
+\end{minipage}
+\end{proof}
+
+\subsection{Dimostrazione del teorema di Lagrange}
+\label{subsec:lez34-dimostrazione-lagrange}
+
+\begin{proof}[Dimostrazione del \cref{thm:lez32-lagrange}]
+Si consideri la funzione \(\varphi\colon[a,b]\longrightarrow\R\)
+definita da
+\[
+  \varphi(x):=(f(x)-f(a))(b-a)-(f(b)-f(a))(x-a).
+\]
+Poiché \(f\) è continua in \([a,b]\) e derivabile in \((a,b)\),
+anche \(\varphi\) è continua in \([a,b]\) e derivabile in \((a,b)\).
+Inoltre, posto \(c:=(f(b)-f(a))(b-a)\), si ha
+\[
+  \varphi(a)=0-0=0,
+  \qquad \varphi(b)=c-c=0.
+\]
+Per il \cref{thm:lez32-rolle}, esiste \(\bar x\in(a,b)\) tale
+che \(\varphi'(\bar x)=0\).
+Per ogni \(x\in(a,b)\), applicando le regole di derivazione,
+si ottiene
+\[
+  \varphi'(x)=f'(x)(b-a)-(f(b)-f(a)).
+\]
+In particolare,
+\[
+  0=\varphi'(\bar x)=f'(\bar x)(b-a)-(f(b)-f(a)),
+\]
+da cui
+\[
+  f(b)-f(a)=f'(\bar x)(b-a).
+\]
+\end{proof}
+
+\section{Derivata prima e monotonia}
+\label{sec:lez34-derivata-monotonia}
+
+\subsection{Dimostrazione del criterio di monotonia debole}
+\label{subsec:lez34-dimostrazione-monotonia}
+
+\begin{proof}[Dimostrazione del primo punto del \cref{thm:lez32-derivata-monotonia}]
+\emph{Prima implicazione (\(\Rightarrow\)).}
+Si supponga che \(f\) sia debolmente crescente in \(I\) e sia
+\(x_0\in\operatorname{int}(I)\).
+Per ogni \(x\in I\) con \(x>x_0\), si ha \(f(x)\ge f(x_0)\)
+e \(x-x_0>0\), per cui
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}\ge0.
+\]
+Per ogni \(x\in I\) con \(x<x_0\), si ha invece \(f(x)\le f(x_0)\)
+e \(x-x_0<0\), dunque
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}\ge0.
+\]
+Poiché \(f\) è derivabile in \(x_0\), dal primo punto del
+\cref{thm:lez12-confronto-secondo} segue
+\[
+  f'(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}\ge0,
+  \qquad
+  f'(x_0)=\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}\ge0.
+\]
+Essendo \(x_0\) arbitrario, si ottiene \(f'(x)\ge0\) per ogni
+\(x\in\operatorname{int}(I)\).
+
+\emph{Seconda implicazione (\(\Leftarrow\)).}
+Si supponga che \(f'(x)\ge0\) per ogni \(x\in\operatorname{int}(I)\).
+Siano \(x_1,x_2\in I\), con \(x_1<x_2\). Poiché \(I\) è un
+intervallo, si ha \([x_1,x_2]\subseteq I\). La funzione \(f\)
+è continua in \([x_1,x_2]\) e derivabile in \((x_1,x_2)\).
+Per il \cref{thm:lez32-lagrange}, esiste
+\(\bar x\in(x_1,x_2)\) tale che
+\[
+  f(x_2)-f(x_1)=\underbrace{f'(\bar x)}_{\ge0}
+  \underbrace{(x_2-x_1)}_{>0}\ge0.
+\]
+Pertanto \(f(x_1)\le f(x_2)\). Per l'arbitrarietà di \(x_1\) e
+\(x_2\), \(f\) è debolmente crescente in \(I\).
+\end{proof}
+
+\begin{exercise}[Monotonia debole decrescente]
+\label{ex:lez34-monotonia-debole-decrescente}
+Dimostrare il secondo punto del \cref{thm:lez32-derivata-monotonia}.
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+\emph{Prima implicazione (\(\Rightarrow\)).}
+Si supponga che \(f\) sia debolmente decrescente in \(I\) e sia
+\(x_0\in\operatorname{int}(I)\). Per \(x>x_0\) il numeratore
+\(f(x)-f(x_0)\) è non positivo e il denominatore \(x-x_0\)
+è positivo; per \(x<x_0\) il numeratore è non negativo e il
+denominatore è negativo. In entrambi i casi,
+\[
+  \frac{f(x)-f(x_0)}{x-x_0}\le0
+  \qquad\forall x\in I\setminus\{x_0\}.
+\]
+Passando al limite, si ottiene \(f'(x_0)\le0\) per ogni
+\(x_0\in\operatorname{int}(I)\).
+
+\emph{Seconda implicazione (\(\Leftarrow\)).}
+Si supponga che \(f'(x)\le0\) per ogni \(x\in\operatorname{int}(I)\).
+Per ogni \(x_1,x_2\in I\), con \(x_1<x_2\), si applica il
+\cref{thm:lez32-lagrange} a \(f\) in \([x_1,x_2]\): esiste
+\(\bar x\in(x_1,x_2)\) tale che
+\[
+  f(x_2)-f(x_1)=\underbrace{f'(\bar x)}_{\le0}
+  \underbrace{(x_2-x_1)}_{>0}\le0.
+\]
+Pertanto \(f(x_1)\ge f(x_2)\) e \(f\) è debolmente decrescente
+in \(I\).
+\end{proof}
+
+\subsection{Dimostrazione della caratterizzazione delle funzioni costanti}
+\label{subsec:lez34-dimostrazione-derivata-nulla}
+
+\begin{proof}[Dimostrazione del \cref{cor:lez32-derivata-nulla}]
+Una funzione è costante in \(I\) se e solo se è al contempo
+debolmente crescente e debolmente decrescente in \(I\).
+Per il \cref{thm:lez32-derivata-monotonia}, ciò equivale a
+\[
+  f'(x)\ge0\quad\text{e}\quad f'(x)\le0
+  \qquad\forall x\in\operatorname{int}(I),
+\]
+ossia a \(f'(x)=0\) per ogni \(x\in\operatorname{int}(I)\).
+\end{proof}
+
+\subsection{Condizioni sufficienti di monotonia stretta}
+\label{subsec:lez34-monotonia-stretta}
+
+\begin{theorem}[Criterio di monotonia stretta mediante la derivata]
+\label{thm:lez34-monotonia-stretta}
+Sia \(I\subseteq\R\) un intervallo non degenere e sia
+\(f\colon I\longrightarrow\R\) una funzione continua in \(I\)
+e derivabile in \(\operatorname{int}(I)\). Allora:
+\begin{enumerate}
+  \item se \(f'(x)>0\) per ogni \(x\in\operatorname{int}(I)\),
+  \(f\) è strettamente crescente in \(I\);
+  \item se \(f'(x)<0\) per ogni \(x\in\operatorname{int}(I)\),
+  \(f\) è strettamente decrescente in \(I\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Dimostrazione del primo punto]
+Siano \(x_1,x_2\in I\), con \(x_1<x_2\). Poiché \(I\) è un
+intervallo, \([x_1,x_2]\subseteq I\). La funzione è continua in
+\([x_1,x_2]\) e derivabile in \((x_1,x_2)\).
+Per il \cref{thm:lez32-lagrange}, esiste
+\(\bar x\in(x_1,x_2)\) tale che
+\[
+  f(x_2)-f(x_1)=\underbrace{f'(\bar x)}_{>0}
+  \underbrace{(x_2-x_1)}_{>0}>0.
+\]
+Pertanto \(f(x_1)<f(x_2)\). Per l'arbitrarietà di \(x_1\) e
+\(x_2\), \(f\) è strettamente crescente in \(I\).
+\end{proof}
+
+\begin{exercise}[Monotonia stretta decrescente]
+\label{ex:lez34-monotonia-stretta-decrescente}
+Dimostrare il secondo punto del \cref{thm:lez34-monotonia-stretta}.
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Siano \(x_1,x_2\in I\), con \(x_1<x_2\). Applicando il
+\cref{thm:lez32-lagrange} in \([x_1,x_2]\), esiste
+\(\bar x\in(x_1,x_2)\) tale che
+\[
+  f(x_2)-f(x_1)=\underbrace{f'(\bar x)}_{<0}
+  \underbrace{(x_2-x_1)}_{>0}<0.
+\]
+Pertanto \(f(x_1)>f(x_2)\) e \(f\) è strettamente decrescente
+in \(I\).
+\end{proof}
+
+\Needspace{13\baselineskip}
+\section{Condizioni sufficienti di estremalità locale del primo ordine}
+\label{sec:lez34-estremalita-primo-ordine}
+
+\begin{theorem}[Condizioni sufficienti di estremalità locale del primo ordine]
+\label{thm:lez34-estremalita-primo-ordine}
+Sia \(I\subseteq\R\) un intervallo, sia
+\(x_0\in\operatorname{int}(I)\) e sia \(f\colon I\longrightarrow\R\)
+continua in \(I\) e derivabile in \(\operatorname{int}(I)\setminus\{x_0\}\).
+Allora:
+\begin{enumerate}
+  \item se esiste \(\delta>0\), con \((x_0-\delta,x_0+\delta)\subseteq I\),
+  tale che
+  \[
+    f'(x)\ge0\quad\forall x\in(x_0-\delta,x_0),
+    \qquad
+    f'(x)\le0\quad\forall x\in(x_0,x_0+\delta),
+  \]
+  allora \(x_0\) è un punto di massimo locale per \(f\);
+  \item se esiste \(\delta>0\), con \((x_0-\delta,x_0+\delta)\subseteq I\),
+  tale che
+  \[
+    f'(x)\le0\quad\forall x\in(x_0-\delta,x_0),
+    \qquad
+    f'(x)\ge0\quad\forall x\in(x_0,x_0+\delta),
+  \]
+  allora \(x_0\) è un punto di minimo locale per \(f\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Dimostrazione del primo punto]
+Sia \(x\in(x_0-\delta,x_0)\). La funzione \(f\) è continua
+in \([x,x_0]\) e derivabile in \((x,x_0)\). Per il
+\cref{thm:lez32-lagrange}, esiste \(\bar x_1\in(x,x_0)\)
+tale che
+\[
+  f(x_0)-f(x)=\underbrace{f'(\bar x_1)}_{\ge0}
+  \underbrace{(x_0-x)}_{>0}\ge0.
+\]
+Pertanto \(f(x)\le f(x_0)\) per ogni \(x\in(x_0-\delta,x_0)\).
+
+Sia ora \(x\in(x_0,x_0+\delta)\). La funzione \(f\) è continua
+in \([x_0,x]\) e derivabile in \((x_0,x)\). Per il medesimo
+teorema, esiste \(\bar x_2\in(x_0,x)\) tale che
+\[
+  f(x)-f(x_0)=\underbrace{f'(\bar x_2)}_{\le0}
+  \underbrace{(x-x_0)}_{>0}\le0.
+\]
+Pertanto \(f(x)\le f(x_0)\) per ogni \(x\in(x_0,x_0+\delta)\).
+In conclusione,
+\[
+  f(x)\le f(x_0)\qquad\forall x\in(x_0-\delta,x_0+\delta).
+\]
+Per la \cref{def:lez31-estremi-locali}, \(x_0\) è un punto di
+massimo locale per \(f\).
+\end{proof}
+
+\begin{exercise}[Condizione sufficiente del primo ordine per il minimo locale]
+\label{ex:lez34-minimo-primo-ordine}
+Dimostrare il secondo punto del \cref{thm:lez34-estremalita-primo-ordine}.
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Sia \(x\in(x_0-\delta,x_0)\). Per il \cref{thm:lez32-lagrange}
+applicato in \([x,x_0]\), esiste \(\bar x_1\in(x,x_0)\) tale che
+\[
+  f(x_0)-f(x)=\underbrace{f'(\bar x_1)}_{\le0}
+  \underbrace{(x_0-x)}_{>0}\le0.
+\]
+Pertanto \(f(x)\ge f(x_0)\) per ogni \(x\in(x_0-\delta,x_0)\).
+
+Sia ora \(x\in(x_0,x_0+\delta)\). Per il medesimo teorema
+applicato in \([x_0,x]\), esiste \(\bar x_2\in(x_0,x)\) tale che
+\[
+  f(x)-f(x_0)=\underbrace{f'(\bar x_2)}_{\ge0}
+  \underbrace{(x-x_0)}_{>0}\ge0.
+\]
+Pertanto \(f(x)\ge f(x_0)\) per ogni \(x\in(x_0,x_0+\delta)\).
+In conclusione,
+\[
+  f(x)\ge f(x_0)\qquad\forall x\in(x_0-\delta,x_0+\delta).
+\]
+Per la \cref{def:lez31-estremi-locali}, \(x_0\) è un punto di
+minimo locale per \(f\).
+\end{proof}
+
+\section{Punti di estremo locale forte}
+\label{sec:lez34-estremi-locali-forti}
+
+\begin{definition}[Punti di massimo e di minimo locale forte]
+\label{def:lez34-estremi-locali-forti}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e \(x_0\in A\).
+\begin{enumerate}
+  \item Il punto \(x_0\) si dice \emph{punto di massimo locale forte}
+  per \(f\) se esiste un intorno \(U_{x_0}\) di \(x_0\) tale che
+  \[
+    f(x)<f(x_0)\qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+  \]
+  \item Il punto \(x_0\) si dice \emph{punto di minimo locale forte}
+  per \(f\) se esiste un intorno \(U_{x_0}\) di \(x_0\) tale che
+  \[
+    f(x)>f(x_0)\qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+  \]
+\end{enumerate}
+\end{definition}
+
+\clearpage
+
+\section{Condizioni di estremalità locale del secondo ordine}
+\label{sec:lez34-estremalita-secondo-ordine}
+
+\begin{theorem}[Condizioni di estremalità locale del secondo ordine]
+\label{thm:lez34-estremalita-secondo-ordine}
+Sia \(I\subseteq\R\) un intervallo, sia
+\(x_0\in\operatorname{int}(I)\) e sia \(f\colon I\longrightarrow\R\)
+derivabile in \(\operatorname{int}(I)\). Si supponga che esista
+\(f''(x_0)\). Allora:
+\begin{enumerate}
+  \item \emph{Condizione sufficiente.} Se \(f'(x_0)=0\) e
+  \(f''(x_0)>0\) (risp. \(f''(x_0)<0\)), allora \(x_0\) è un
+  punto di minimo (risp. massimo) locale forte per \(f\).
+  \item \emph{Condizione necessaria.} Se \(x_0\) è un punto di minimo
+  (risp. massimo) locale per \(f\), allora
+  \[
+    f'(x_0)=0,\qquad f''(x_0)\ge0\quad\text{(risp. }f''(x_0)\le0\text{)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Primo punto: condizione sufficiente.}
+Si supponga \(f'(x_0)=0\) e \(f''(x_0)>0\).
+Si considera la formula di Taylor con resto di Peano di ordine
+\(2\), centrata in \(x_0\). Per giustificarne l'applicabilità anche
+quando \(f'\) non è continua in un intero intorno di \(x_0\),
+si osserva che, per il \cref{thm:lez23-hopital-zero},
+\[
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)-f'(x_0)(x-x_0)}{(x-x_0)^2}
+  =\frac12\lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{x-x_0}
+  =\frac{f''(x_0)}2.
+\]
+Infatti, il rapporto è della forma \(0/0\), la derivata del
+denominatore è non nulla per \(x\ne x_0\) e il rapporto delle
+derivate ammette limite finito per l'esistenza di \(f''(x_0)\).
+Segue lo sviluppo nella forma del \cref{thm:lez28-taylor-peano}:
+\[
+  f(x)=f(x_0)+\underbrace{f'(x_0)}_{=0}(x-x_0)
+  +\frac{f''(x_0)}2(x-x_0)^2+o((x-x_0)^2)
+  \qquad\text{per }x\to x_0.
+\]
+Pertanto, per \(x\ne x_0\),
+\[
+  \frac{f(x)-f(x_0)}{(x-x_0)^2}
+  =\frac{f''(x_0)}2+o(1),
+\]
+e quindi
+\[
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)}{(x-x_0)^2}
+  =\frac{f''(x_0)}2>0.
+\]
+Per il \cref{thm:lez11-permanenza-segno}, esiste un intorno
+\(U_{x_0}\) di \(x_0\) tale che
+\[
+  \frac{f(x)-f(x_0)}{(x-x_0)^2}>0
+  \qquad\forall x\in(U_{x_0}\cap I)\setminus\{x_0\}.
+\]
+Poiché \((x-x_0)^2>0\) per \(x\ne x_0\), segue
+\[
+  f(x)>f(x_0)
+  \qquad\forall x\in(U_{x_0}\cap I)\setminus\{x_0\}.
+\]
+Per la \cref{def:lez34-estremi-locali-forti}, \(x_0\) è un punto
+di minimo locale forte. Nel caso \(f''(x_0)<0\), invertendo i
+versi delle disuguaglianze si ottiene un punto di massimo
+locale forte.
+
+\emph{Secondo punto: condizione necessaria.}
+Si supponga che \(x_0\) sia un punto di minimo locale per \(f\).
+Per il \cref{thm:lez32-fermat}, si ha \(f'(x_0)=0\).
+Se fosse \(f''(x_0)<0\), per il primo punto \(x_0\) sarebbe
+un punto di massimo locale forte, ossia esisterebbe un intorno
+\(U_{x_0}\) tale che
+\[
+  f(x)<f(x_0)
+  \qquad\forall x\in(U_{x_0}\cap I)\setminus\{x_0\}.
+\]
+Ciò contraddice l'ipotesi di minimo locale, poiché \(x_0\) è
+interno a \(I\) e l'intersezione dei due intorni contiene punti
+di \(I\) distinti da \(x_0\). Pertanto \(f''(x_0)\ge0\).
+Analogamente, se \(x_0\) è un punto di massimo locale, si
+ottiene \(f'(x_0)=0\) e \(f''(x_0)\le0\).
+\end{proof}
+
+\clearpage
+
+\section{Teorema delle derivate successive}
+\label{sec:lez34-derivate-successive}
+
+\begin{theorem}[Teorema delle derivate successive]
+\label{thm:lez34-derivate-successive}
+Siano \(n\in\N\), con \(n\ge1\), \(I\subseteq\R\) un
+intervallo, \(f\in C^{n-1}(I)\) e \(x_0\in\operatorname{int}(I)\).
+Si supponga che esista \(f^{(n)}(x_0)\) e che
+\[
+  f^{(k)}(x_0)=0\qquad\text{per }k=1,2,\ldots,n-1,
+  \qquad f^{(n)}(x_0)\ne0.
+\]
+Allora:
+\begin{enumerate}
+  \item se \(n\) è pari e \(f^{(n)}(x_0)>0\) (risp.
+  \(f^{(n)}(x_0)<0\)), \(x_0\) è un punto di minimo (risp.
+  massimo) locale forte per \(f\);
+  \item se \(n\) è dispari, \(x_0\) non è né un punto di massimo
+  locale né un punto di minimo locale per \(f\).
+\end{enumerate}
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.

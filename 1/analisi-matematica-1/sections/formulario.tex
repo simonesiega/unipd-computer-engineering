@@ -147,16 +147,31 @@ Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un in
   & \text{Asintoto obliquo:}\quad y=m_\pm x+q_\pm,\quad m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x &&\\
   & q_\pm=\lim_{x\to\pm\infty}(f(x)-m_\pm x),\quad m_\pm\ne0,\quad m_\pm,q_\pm\in\R &&
 \end{flalign*}
-I criteri si applicano su intervalli di derivabilità, con
-continuità di \(f\) agli eventuali estremi inclusi.
+Per \(f\) continua in \(I\) e derivabile in \(\operatorname{int}(I)\):
 \begin{gather*}
+  \formulariocolonne{f'\ge0\ \Longleftrightarrow\ \text{debolmente crescente}}{f'\le0\ \Longleftrightarrow\ \text{debolmente decrescente}}\\
   \formulariocolonne{f'>0\ \Longrightarrow\ \text{strettamente crescente}}{f'<0\ \Longrightarrow\ \text{strettamente decrescente}}\\
-  \formulariocolonne{f':\ -\ \to\ +\ \Longrightarrow\ \text{minimo locale}}{f':\ +\ \to\ -\ \Longrightarrow\ \text{massimo locale}}\\
+  \formularioriga{f'=0\ \Longleftrightarrow\ f\text{ costante in }I}
+\end{gather*}
+Sia \(x_0\) interno al dominio, con \(f\) continua in \(x_0\)
+e derivabile nei due intervalli adiacenti.
+\begin{gather*}
+  \formulariocolonne{f':\ \le0\ \to\ \ge0\ \Longrightarrow\ \text{minimo locale}}{f':\ \ge0\ \to\ \le0\ \Longrightarrow\ \text{massimo locale}}\\
+  \formulariocolonne{f'(x_0)=0,\ f''(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{f'(x_0)=0,\ f''(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
+  \formulariocolonne{\text{Minimo locale}\ \Longrightarrow\ f''(x_0)\ge0}{\text{Massimo locale}\ \Longrightarrow\ f''(x_0)\le0}
+\end{gather*}
+Per un estremo locale interno, \(f'(x_0)=0\) se esiste la derivata;
+le condizioni su \(f''(x_0)\) valgono se esiste anche la derivata seconda.
+Se \(n\ge1\), \(f\in C^{n-1}(I)\), \(f^{(k)}(x_0)=0\) per \(1\le k<n\) e \(f^{(n)}(x_0)\ne0\):
+\begin{gather*}
+  \formulariocolonne{n\text{ pari},\ f^{(n)}(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{n\text{ pari},\ f^{(n)}(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
+  \formularioriga{n\text{ dispari}\ \Longrightarrow\ \text{nessun estremo locale}}
+\end{gather*}
+Su un intervallo di derivabilità seconda:
+\begin{gather*}
   \formulariocolonne{f''\ge0\ \Longrightarrow\ \text{convessa}}{f''\le0\ \Longrightarrow\ \text{concava}}
 \end{gather*}
-Per il criterio degli estremi, \(f\) è continua nel punto e
-derivabile nei due intervalli adiacenti. Un flesso si individua
-dal cambio di convessità, verificando l'esistenza della tangente.
+Un flesso si individua dal cambio di convessità, verificando l'esistenza della tangente.
 
 \section*{Teorema di Bernoulli--de l'Hôpital}
 \[
