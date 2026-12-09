@@ -17,10 +17,9 @@ Tema 1, esercizio 3 (8 punti), p. 2 della raccolta.\par}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Poiché \(1-\alpha x-x^2\to1\) per \(x\to0^+\),
-l'argomento del logaritmo è definitivamente positivo.
-Posto \(t:=-\alpha x-x^2\), si ha
-\(t\sim-\alpha x\) e quindi \(o(t^2)=o(x^2)\).
+Per \(x\to0^+\), l'argomento del logaritmo tende a \(1\)
+ed è quindi definitivamente positivo. Posto \(t:=-\alpha x-x^2\),
+si ha \(t\sim-\alpha x\) e quindi \(o(t^2)=o(x^2)\).
 Dallo sviluppo di Maclaurin del logaritmo si ottiene
 \[
 \begin{aligned}
@@ -30,13 +29,13 @@ Dallo sviluppo di Maclaurin del logaritmo si ottiene
   &=-\alpha x-\left(1+\frac{\alpha^2}{2}\right)x^2+o(x^2).
 \end{aligned}
 \]
-Inoltre, utilizzando gli sviluppi del seno e del coseno iperbolico,
+Inoltre,
 \[
   \sin x=x+o(x^2),
   \qquad
   \cosh x-1=\frac{x^2}{2}+o(x^2).
 \]
-Sommando gli sviluppi al numeratore e dividendo per \(x^2\), si ottiene
+Sostituendo gli sviluppi e semplificando il fattore \(x^2\), si ottiene
 \[
 \begin{aligned}
   I_\alpha
@@ -48,10 +47,10 @@ Sommando gli sviluppi al numeratore e dividendo per \(x^2\), si ottiene
          {1+o(1)}.
 \end{aligned}
 \]
-Poiché \(x\to0^+\) e il denominatore tende a \(1\), il limite
-è determinato dal segno di \(1-\alpha\) quando \(\alpha\ne1\).
-Per \(\alpha=1\), il termine \((1-\alpha)/x\) si annulla e
-il limite vale \(2(-1-1/2)=-3\). Pertanto
+Per \(\alpha\ne1\), il termine \((1-\alpha)/x\) diverge con il
+segno di \(1-\alpha\). Per \(\alpha=1\), tale termine si annulla e
+il limite vale \(2(-1-1/2)=-3\).
+Pertanto
 \[
   I_\alpha
   =\begin{cases}
@@ -77,31 +76,30 @@ Tema 1, esercizio 3 (8 punti), p. 5 della raccolta.\par}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(x\to0^+\), si utilizzano gli sviluppi di Maclaurin di ordine \(3\):
+Per \(x\to0^+\), si utilizzano gli sviluppi di Maclaurin
 \[
   \sin x=x-\frac{x^3}{6}+o(x^3),
   \qquad
   \arcsin x=x+\frac{x^3}{6}+o(x^3).
 \]
-In particolare, \(\arcsin x-x\sim x^3/6\). Sostituendo gli
-sviluppi e raccogliendo \(x\) al numeratore, si ha
+Sostituendo gli sviluppi e raccogliendo \(x\) al numeratore,
+si ottiene
 \[
 \begin{aligned}
   I_a
   &=\lim_{x\to0^+}
     \frac{x-x^a-\frac{x^3}{6}+o(x^3)}{\frac{x^3}{6}+o(x^3)}\\
   &=6\lim_{x\to0^+}
-    \frac{1-x^{a-1}-\frac{x^2}{6}+o(x^2)}{x^2(1+o(1))}.
+    \frac{1-x^{a-1}-\frac{x^2}{6}+o(x^2)}{\underbrace{x^2(1+o(1))}_{\to0^+}}.
 \end{aligned}
 \]
-Poiché il denominatore tende a \(0^+\), se \(0<a<1\), allora
-\(x^{a-1}\to+\infty\) e il numeratore tende a \(-\infty\);
-se \(a>1\), invece, \(x^{a-1}\to0\) e il numeratore tende a \(1\).
-Nel caso \(a=1\), i termini costanti si cancellano e si ottiene
+Per \(0<a<1\), si ha \(x^{a-1}\to+\infty\) e il numeratore tende
+a \(-\infty\); per \(a>1\), si ha \(x^{a-1}\to0\) e il numeratore
+tende a \(1\). Per \(a=1\), i termini costanti si cancellano e
+si ottiene
 \[
-  6\lim_{x\to0^+}
-  \frac{-\frac{x^2}{6}+o(x^2)}{x^2(1+o(1))}
-  =6\lim_{x\to0^+}\frac{-\frac16+o(1)}{1+o(1)}=-1.
+  I_1=6\lim_{x\to0^+}
+  \frac{-\frac16+o(1)}{1+o(1)}=-1.
 \]
 Pertanto
 \[
@@ -135,30 +133,28 @@ Per \(x\to0^+\), dallo sviluppo di Maclaurin del seno si ottiene
 \begin{aligned}
   \sin x-\alpha x+\frac{\alpha x^3}{6}
   &=x-\frac{x^3}{6}-\alpha x+\frac{\alpha x^3}{6}+o(x^3)\\
-  &=(\alpha-1)\left(\frac{x^3}{6}-x\right)+o(x^3).
+  &=(1-\alpha)x+\frac{\alpha-1}{6}x^3+o(x^3).
 \end{aligned}
 \]
-Al denominatore, poiché \(x^2+4x^3\to0\) e
-\(\arctan t\sim t\) per \(t\to0\), si ha
+Al denominatore, poiché \(\arctan t\sim t\) per \(t\to0\), si ha
 \[
   \arctan(x^2+4x^3)\sim x^2+4x^3\sim x^2,
 \]
 ossia \(\arctan(x^2+4x^3)=x^2(1+o(1))\).
-Dividendo numeratore e denominatore per \(x^2\), si ottiene
+Sostituendo gli sviluppi e semplificando il fattore \(x^2\), si ottiene
 \[
 \begin{aligned}
   I_\alpha
   &=\lim_{x\to0^+}
-    \frac{(\alpha-1)\left(\frac{x^3}{6}-x\right)+o(x^3)}
+    \frac{(1-\alpha)x+\frac{\alpha-1}{6}x^3+o(x^3)}
          {x^2(1+o(1))}\\
   &=\lim_{x\to0^+}
-    \frac{(\alpha-1)\left(\frac{x}{6}-\frac1x\right)+o(x)}
+    \frac{\frac{1-\alpha}{x}+\underbrace{\frac{\alpha-1}{6}x+o(x)}_{o(1)}}
          {1+o(1)}.
 \end{aligned}
 \]
-Poiché \(x/6-1/x\to-\infty\) per \(x\to0^+\), per
-\(\alpha\ne1\) il limite dipende dal segno di \(\alpha-1\).
-Per \(\alpha=1\), il numeratore si riduce a \(o(x)\), quindi
+Per \(\alpha\ne1\), il termine \((1-\alpha)/x\) diverge con il
+segno di \(1-\alpha\). Per \(\alpha=1\), tale termine si annulla e
 il limite è nullo. Pertanto
 \[
   I_\alpha
@@ -186,37 +182,34 @@ Tema 1, esercizio 4 (7 punti), p. 33 della raccolta.\par}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(x\to0^+\), si utilizzano gli sviluppi
+Per \(x\to0^+\), si utilizzano gli sviluppi di Maclaurin
 \[
   \arctan x=x-\frac{x^3}{3}+o(x^3),
   \qquad
   \sin x=x-\frac{x^3}{6}+o(x^3).
 \]
-Poiché \(1-\cos^2 x=\sin^2 x\sim x^2\), si ha
+Al denominatore,
+\(1-\cos^2 x=\sin^2 x\sim x^2\).
+Sostituendo gli sviluppi e raccogliendo le potenze di \(x\), si ottiene
 \[
 \begin{aligned}
   I_\alpha
   &=\lim_{x\to0^+}
     \frac{-\frac{x^3}{6}+x^{10/3}\log x+o(x^3)}{x^\alpha\sin^2 x}\\
   &=\lim_{x\to0^+}x^{1-\alpha}
-    \frac{-\frac16+x^{1/3}\log x+o(1)}{1+o(1)}.
+    \frac{-\frac16+\underbrace{x^{1/3}\log x}_{\to0}+o(1)}{1+o(1)}.
 \end{aligned}
 \]
 Per la \cref{prop:lez23-logaritmo-potenza},
-\(\lim_{x\to0^+}x^\beta\log x=0\) per ogni \(\beta>0\).
-In particolare,
-\[
-  \lim_{x\to0^+}x^{1/3}\log x=0.
-\]
-Il secondo fattore tende quindi a \(-1/6\). Per
-\(0<\alpha<1\), si ha \(x^{1-\alpha}\to0\); per
-\(\alpha=1\), si ha \(x^{1-\alpha}=1\); per
-\(\alpha>1\), si ha \(x^{1-\alpha}\to+\infty\).
-Pertanto
+\(\lim_{x\to0^+}x^\beta\log x=0\) per ogni \(\beta>0\),
+in particolare per \(\beta=1/3\).
+Il secondo fattore tende quindi a \(-1/6\), mentre il primo tende
+rispettivamente a \(0\), \(1\) o \(+\infty\) a seconda che
+\(\alpha<1\), \(\alpha=1\) o \(\alpha>1\). Pertanto
 \[
   I_\alpha
   =\begin{cases}
-    0, & 0<\alpha<1,\\
+    0, & 0<\alpha<1,\\[4pt]
     -\dfrac16, & \alpha=1,\\[4pt]
     -\infty, & \alpha>1.
   \end{cases}
@@ -239,23 +232,19 @@ Tema 1, esercizio 4 (7 punti), p. 37 della raccolta.\par}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(t\to0\), si ha
-\[
-  \arctan t=t-\frac{t^3}{3}+o(t^3).
-\]
-Posto \(t:=\sin x\), poiché \(\sin x\sim x\), si ottiene
+Per \(x\to0^+\), posto \(t:=\sin x\sim x\), dallo sviluppo
+di Maclaurin dell'arcotangente si ottiene
 \[
   \arctan(\sin x)=\sin x-\frac{\sin^3 x}{3}+o(x^3).
 \]
-Inoltre, per \(x\to0^+\),
+Inoltre,
 \[
   \sin x=x-\frac{x^3}{6}+o(x^3),
   \qquad
   \sinh x=x+\frac{x^3}{6}+o(x^3),
-  \qquad
-  \sin^3 x=x^3+o(x^3).
 \]
-Sostituendo gli sviluppi al numeratore, segue
+e, poiché \(\sin x\sim x\), si ha \(\sin^3 x=x^3+o(x^3)\).
+Al numeratore si ottiene quindi
 \[
 \begin{aligned}
   \arctan(\sin x)-\sinh x
@@ -264,25 +253,23 @@ Sostituendo gli sviluppi al numeratore, segue
   &=-\frac23 x^3+o(x^3).
 \end{aligned}
 \]
-Al denominatore, \(1-\cos^2 x=\sin^2 x=x^2(1+o(1))\).
-Raccogliendo le potenze di \(x\), si ottiene
+Al denominatore, \(1-\cos^2 x=\sin^2 x\sim x^2\).
+Sostituendo gli sviluppi e raccogliendo le potenze di \(x\), si ottiene
 \[
 \begin{aligned}
   I_\alpha
   &=\lim_{x\to0^+}
     \frac{-\frac23 x^3+o(x^3)}{x^{\alpha+2}(1+o(1))}\\
-  &=\lim_{x\to0^+}x^{1-\alpha}\frac{-\frac23+o(1)}{1+o(1)}.
+  &=\lim_{x\to0^+}x^{1-\alpha}
+    \underbrace{\frac{-\frac23+o(1)}{1+o(1)}}_{\to-\frac23}.
 \end{aligned}
 \]
-Il secondo fattore tende a \(-2/3\). Per
-\(0<\alpha<1\), si ha \(x^{1-\alpha}\to0\); per
-\(\alpha=1\), si ha \(x^{1-\alpha}=1\); per
-\(\alpha>1\), si ha \(x^{1-\alpha}\to+\infty\).
-Pertanto
+Il primo fattore tende rispettivamente a \(0\), \(1\) o \(+\infty\)
+a seconda che \(\alpha<1\), \(\alpha=1\) o \(\alpha>1\). Pertanto
 \[
   I_\alpha
   =\begin{cases}
-    0, & 0<\alpha<1,\\
+    0, & 0<\alpha<1,\\[4pt]
     -\dfrac23, & \alpha=1,\\[4pt]
     -\infty, & \alpha>1.
   \end{cases}
@@ -304,22 +291,17 @@ Tema 1, esercizio 6 (7 punti), p. 57 della raccolta.\par}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(t\to0\), lo sviluppo di Maclaurin di ordine \(3\)
-del coseno iperbolico è
-\[
-  \cosh t=1+\frac{t^2}{2}+o(t^3).
-\]
-Si ottiene dunque, per \(x\to0^+\),
+Per \(x\to0^+\), dallo sviluppo di Maclaurin del coseno
+iperbolico all'ordine \(3\) si ottiene
 \[
   \cosh(\alpha x)=1+\frac{\alpha^2x^2}{2}+o(x^3).
 \]
-Per ottenere lo sviluppo di ordine \(3\) di \(\cosh(e^{2x}-1)\)
-basta sviluppare l'esponenziale all'ordine \(2\):
+Per sviluppare \(\cosh(e^{2x}-1)\) allo stesso ordine è sufficiente
+sviluppare l'esponenziale all'ordine \(2\):
 \[
   e^{2x}-1=2x+2x^2+o(x^2)\sim2x.
 \]
-Elevando al quadrato e assorbendo nel resto i termini di ordine
-superiore al terzo, si ha
+Elevando al quadrato, si ha
 \[
 \begin{aligned}
   (e^{2x}-1)^2
@@ -327,8 +309,8 @@ superiore al terzo, si ha
   &=4x^2+8x^3+o(x^3).
 \end{aligned}
 \]
-Poiché \(e^{2x}-1\sim2x\), il resto \(o((e^{2x}-1)^3)\)
-è anche \(o(x^3)\). Pertanto
+Poiché \(e^{2x}-1\sim2x\), si ha \(o((e^{2x}-1)^3)=o(x^3)\).
+Pertanto
 \[
 \begin{aligned}
   \cosh(e^{2x}-1)
@@ -336,7 +318,7 @@ Poiché \(e^{2x}-1\sim2x\), il resto \(o((e^{2x}-1)^3)\)
   &=1+2x^2+4x^3+o(x^3).
 \end{aligned}
 \]
-Sottraendo gli sviluppi e dividendo per \(x^3\), si ottiene
+Sostituendo gli sviluppi e semplificando il fattore \(x^3\), si ottiene
 \[
 \begin{aligned}
   I_\alpha
@@ -345,17 +327,329 @@ Sottraendo gli sviluppi e dividendo per \(x^3\), si ottiene
   &=\lim_{x\to0^+}\left(\frac{\alpha^2-4}{2x}-4+o(1)\right).
 \end{aligned}
 \]
-Poiché \(x\to0^+\), per \(\alpha\ne2\) il limite dipende
-dal segno di \(\alpha^2-4\), negativo per \(0<\alpha<2\)
-e positivo per \(\alpha>2\). Per \(\alpha=2\), il termine
-\((\alpha^2-4)/(2x)\) si annulla e il limite vale \(-4\).
-Pertanto
+Per \(\alpha\ne2\), il termine \((\alpha^2-4)/(2x)\) diverge con il
+segno di \(\alpha^2-4\). Per \(\alpha=2\), tale termine si annulla e
+il limite vale \(-4\). Pertanto
 \[
   I_\alpha
   =\begin{cases}
     -\infty, & 0<\alpha<2,\\
     -4, & \alpha=2,\\[2pt]
     +\infty, & \alpha>2.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Cancellazione di termini di ordine quattro]
+\label{ex:sim-limiti-2018-02-16-t1-e4}
+\difficoltaesercizio{3}
+Calcolare, per ogni \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to0}
+  \frac{(4\cos x-\alpha)^2-4x^4}{x^4\sin^2 x}.
+\]
+{\footnotesize\emph{Fonte:} Appello del 16 febbraio 2018,
+Tema 1, esercizio 4 (6 punti), p. 45 della raccolta.\par}
+\rimandoteoria{thm:lez20-limite-seno,def:lez26-equivalenza-asintotica,prop:lez27-algebra-o-piccoli,thm:lez28-taylor-peano,sec:lez28-maclaurin-seno-coseno}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per \(x\to0\), poiché \(\sin x\sim x\), si ha
+\[
+  x^4\sin^2 x=x^6(1+o(1))\to0^+.
+\]
+Per \(\alpha\ne4\), il numeratore tende a \((4-\alpha)^2>0\),
+quindi il limite vale \(+\infty\).
+
+Per \(\alpha=4\), si utilizza lo sviluppo di Maclaurin
+\[
+  \cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4).
+\]
+Sostituendo al numeratore e sviluppando il quadrato, si ottiene
+\[
+\begin{aligned}
+  (4\cos x-4)^2-4x^4
+  &=\left(-2x^2+\frac{x^4}{6}+o(x^4)\right)^2-4x^4\\
+  &=4x^4-\frac23x^6+o(x^6)-4x^4\\
+  &=-\frac23x^6+o(x^6).
+\end{aligned}
+\]
+Per \(\alpha=4\), si ottiene
+\[
+  I_4=\lim_{x\to0}\frac{-\frac23x^6+o(x^6)}{x^6(1+o(1))}
+     =-\frac23.
+\]
+Pertanto
+\[
+  I_\alpha
+  =\begin{cases}
+    -\dfrac23, & \alpha=4,\\[4pt]
+    +\infty, & \alpha\ne4.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Differenza di logaritmi al quadrato]
+\label{ex:sim-limiti-2018-07-09-t1-e3}
+\difficoltaesercizio{3}
+Calcolare, per ogni \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to+\infty}
+  \frac{\left(\log(1+x)-\log x-\frac{\alpha}{x}\right)^2}
+       {\left(1-\cos\frac1x\right)^2+e^{-x}}.
+\]
+{\footnotesize\emph{Fonte:} Appello del 9 luglio 2018,
+Tema 1, esercizio 3 (6 punti), p. 49 della raccolta.\par}
+\rimandoteoria{prop:lez23-esponenziale-potenza,prop:lez27-algebra-o-piccoli,sec:lez28-maclaurin-logaritmo,sec:lez28-maclaurin-seno-coseno}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Posto \(t:=1/x\), per \(x\to+\infty\) si ha \(t\to0^+\).
+Dallo sviluppo di Maclaurin del logaritmo si ottiene
+\[
+\begin{aligned}
+  \log(1+x)-\log x-\frac{\alpha}{x}
+  &=\log(1+t)-\alpha t\\
+  &=(1-\alpha)t-\frac{t^2}{2}+o(t^2).
+\end{aligned}
+\]
+Il numeratore è quindi uguale a
+\[
+  t^4\left(\frac{1-\alpha}{t}-\frac12+o(1)\right)^2.
+\]
+Al denominatore, poiché \(1-\cos t\sim t^2/2\), si ha
+\[
+  (1-\cos t)^2=\frac{t^4}{4}+o(t^4).
+\]
+Per la \cref{prop:lez23-esponenziale-potenza},
+\(e^{-x}=o(x^{-\beta})\) per ogni \(\beta>0\), in particolare
+\(e^{-x}=o(t^4)\). Pertanto il denominatore è uguale a
+\(t^4(1/4+o(1))\).
+Sostituendo gli sviluppi e semplificando il fattore \(t^4\), si ottiene
+\[
+  I_\alpha=\lim_{t\to0^+}
+  \frac{\left(\frac{1-\alpha}{t}-\frac12+o(1)\right)^2}
+       {\frac14+o(1)}.
+\]
+Per \(\alpha\ne1\), il numeratore tende a \(+\infty\).
+Per \(\alpha=1\), il termine \((1-\alpha)/t\) si annulla e il
+numeratore tende a \(1/4\). Pertanto
+\[
+  I_\alpha
+  =\begin{cases}
+    1, & \alpha=1,\\[2pt]
+    +\infty, & \alpha\ne1.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Differenza di radicali all'infinito]
+\label{ex:sim-limiti-2019-07-08-t1-e5}
+\difficoltaesercizio{3}
+Calcolare, al variare di \(\alpha>0\), il limite
+\[
+  I_\alpha:=\lim_{x\to+\infty}
+  x^\alpha\left(\sqrt[8]{x^2-2}-\sqrt[4]{x+1}\right).
+\]
+{\footnotesize\emph{Fonte:} Appello dell'8 luglio 2019,
+Tema 1, esercizio 5 (6 punti), p. 61 della raccolta.\par}
+\rimandoteoria{def:lez26-equivalenza-asintotica,prop:lez27-algebra-o-piccoli,thm:lez28-taylor-peano,sec:lez28-maclaurin-potenza}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per \(x\to+\infty\), raccogliendo la potenza di grado massimo
+sotto ciascuna radice, si ha
+\[
+\begin{aligned}
+  I_\alpha
+  &=\lim_{x\to+\infty}x^\alpha
+    \left(\sqrt[8]{x^2\left(1-\frac2{x^2}\right)}
+    -\sqrt[4]{x\left(1+\frac1x\right)}\right)\\
+  &=\lim_{x\to+\infty}x^{\alpha+\frac14}
+    \left[\left(1-\frac2{x^2}\right)^{\frac18}
+    -\left(1+\frac1x\right)^{\frac14}\right].
+\end{aligned}
+\]
+Dallo sviluppo di Maclaurin \((1+t)^\beta=1+\beta t+o(t)\)
+per \(t\to0\), si ottiene
+\[
+\begin{aligned}
+  \left(1-\frac2{x^2}\right)^{\frac18}
+  &=1-\frac1{4x^2}+o\left(\frac1{x^2}\right),\\
+  \left(1+\frac1x\right)^{\frac14}
+  &=1+\frac1{4x}+o\left(\frac1x\right).
+\end{aligned}
+\]
+Sostituendo gli sviluppi e raccogliendo le potenze di \(x\), si ottiene
+\[
+\begin{aligned}
+  I_\alpha
+  &=\lim_{x\to+\infty}x^{\alpha+\frac14}
+    \left[-\frac1{4x^2}-\frac1{4x}+o\left(\frac1x\right)\right]\\
+  &=\lim_{x\to+\infty}x^{\alpha-\frac34}
+    \underbrace{\left(-\frac14-\frac1{4x}+o(1)\right)}_{\to-\frac14}.
+\end{aligned}
+\]
+Il secondo fattore tende a \(-1/4\), mentre il primo tende
+rispettivamente a \(0\), \(1\) o \(+\infty\) a seconda che
+\(\alpha<3/4\), \(\alpha=3/4\) o \(\alpha>3/4\). Pertanto
+\[
+  I_\alpha
+  =\begin{cases}
+    0, & 0<\alpha<\dfrac34,\\[4pt]
+    -\dfrac14, & \alpha=\dfrac34,\\[4pt]
+    -\infty, & \alpha>\dfrac34.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Composizione trigonometrica ed esponenziale]
+\label{ex:sim-limiti-2018-01-29-t1-e4}
+\difficoltaesercizio{4}
+Calcolare, per ogni \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to+\infty}
+  \frac{\log(x+3)-\log(x+1)-\sin\frac2x}
+       {\cos\left(\sin\frac1{2x}\right)-e^{\alpha/x^2}-e^{-x}}.
+\]
+{\footnotesize\emph{Fonte:} Appello del 29 gennaio 2018,
+Tema 1, esercizio 4 (7 punti), p. 41 della raccolta.\par}
+\rimandoteoria{prop:lez23-esponenziale-potenza,prop:lez27-algebra-o-piccoli,thm:lez28-taylor-peano,sec:lez28-maclaurin-esponenziale,sec:lez28-maclaurin-logaritmo,sec:lez28-maclaurin-seno-coseno}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Posto \(t:=1/x\), per \(x\to+\infty\) si ha \(t\to0^+\).
+Al numeratore, utilizzando gli sviluppi di Maclaurin del logaritmo
+e del seno, si ottiene
+\[
+\begin{aligned}
+  \log(x+3)-\log(x+1)
+  &=\log(1+3t)-\log(1+t)\\
+  &=2t-4t^2+o(t^2),\\
+  \sin(2t)&=2t+o(t^2).
+\end{aligned}
+\]
+Il numeratore si riduce quindi a \(-4t^2+o(t^2)\).
+
+Al denominatore, posto \(u:=\sin(t/2)\sim t/2\), si ha
+\[
+  u=\frac t2-\frac{t^3}{48}+o(t^3),\qquad
+  u^2=\frac{t^2}{4}-\frac{t^4}{48}+o(t^4),\qquad
+  u^4=\frac{t^4}{16}+o(t^4).
+\]
+Dallo sviluppo di Maclaurin del coseno si ottiene
+\[
+\begin{aligned}
+  \cos u
+  &=1-\frac{u^2}{2}+\frac{u^4}{24}+o(t^4)\\
+  &=1-\frac{t^2}{8}+\frac{5t^4}{384}+o(t^4).
+\end{aligned}
+\]
+Inoltre, per lo sviluppo dell'esponenziale e la
+\cref{prop:lez23-esponenziale-potenza},
+\[
+  e^{\alpha t^2}=1+\alpha t^2+\frac{\alpha^2t^4}{2}+o(t^4),
+  \qquad e^{-x}=o(t^4).
+\]
+Sostituendo gli sviluppi e semplificando il fattore \(t^2\), si ottiene
+\[
+  I_\alpha=\lim_{t\to0^+}
+  \frac{-4+o(1)}{-\frac18-\alpha+
+    \underbrace{\left(\frac5{384}-\frac{\alpha^2}{2}\right)t^2+o(t^2)}_{o(1)}}.
+\]
+Per \(\alpha\ne-1/8\), il denominatore tende a \(-1/8-\alpha\ne0\).
+Per \(\alpha=-1/8\), il termine costante si annulla e si ottiene
+\[
+  I_{-1/8}=\lim_{t\to0^+}
+  \frac{-4+o(1)}{\underbrace{\frac{t^2}{192}+o(t^2)}_{\to0^+}}=-\infty.
+\]
+Pertanto
+\[
+  I_\alpha
+  =\begin{cases}
+    -\infty, & \alpha=-\dfrac18,\\[4pt]
+    \dfrac{32}{1+8\alpha}, & \alpha\ne-\dfrac18.
+  \end{cases}
+\]
+\end{proof}
+
+\clearpage
+
+\begin{exercise}[Composizione trigonometrica e iperbolica]
+\label{ex:sim-limiti-2018-01-29-t3-e4}
+\difficoltaesercizio{4}
+Calcolare, per ogni \(\alpha\in\R\), il limite
+\[
+  I_\alpha:=\lim_{x\to+\infty}
+  \frac{\log(x-2)-\log(x-1)+\arctan\frac1x}
+       {\cos\left(\sinh\frac2x\right)-\cos\frac{\alpha}{x}-e^{-x/2}}.
+\]
+{\footnotesize\emph{Fonte:} Appello del 29 gennaio 2018,
+Tema 3, esercizio 4 (7 punti), p. 43 della raccolta.\par}
+\rimandoteoria{prop:lez23-esponenziale-potenza,prop:lez25-derivate-trigonometriche-inverse,prop:lez27-algebra-o-piccoli,thm:lez28-taylor-peano,sec:lez28-maclaurin-logaritmo,sec:lez28-maclaurin-seno-coseno}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Posto \(t:=1/x\), per \(x\to+\infty\) si ha \(t\to0^+\).
+Al numeratore, utilizzando gli sviluppi di Maclaurin del logaritmo
+e dell'arcotangente, si ottiene
+\[
+\begin{aligned}
+  \log(x-2)-\log(x-1)
+  &=\log(1-2t)-\log(1-t)\\
+  &=-t-\frac32t^2+o(t^2),\\
+  \arctan t&=t+o(t^2).
+\end{aligned}
+\]
+Il numeratore si riduce quindi a \(-3t^2/2+o(t^2)\).
+
+Al denominatore, posto \(u:=\sinh(2t)\sim2t\), si ha
+\[
+  u=2t+\frac43t^3+o(t^3),\qquad
+  u^2=4t^2+\frac{16}{3}t^4+o(t^4),\qquad
+  u^4=16t^4+o(t^4).
+\]
+Dallo sviluppo di Maclaurin del coseno si ottiene
+\[
+\begin{aligned}
+  \cos u
+  &=1-\frac{u^2}{2}+\frac{u^4}{24}+o(t^4)\\
+  &=1-2t^2-2t^4+o(t^4).
+\end{aligned}
+\]
+Inoltre, per lo sviluppo del coseno e la
+\cref{prop:lez23-esponenziale-potenza},
+\[
+  \cos(\alpha t)=1-\frac{\alpha^2t^2}{2}
+  +\frac{\alpha^4t^4}{24}+o(t^4),\qquad
+  e^{-x/2}=o(t^4).
+\]
+Sostituendo gli sviluppi e semplificando il fattore \(t^2\), si ottiene
+\[
+  I_\alpha=\lim_{t\to0^+}
+  \frac{-\frac32+o(1)}{\frac{\alpha^2-4}{2}
+    +\underbrace{\left(-\frac{\alpha^4+48}{24}t^2+o(t^2)\right)}_{o(1)}}.
+\]
+Per \(\alpha\ne\pm2\), il denominatore tende a \((\alpha^2-4)/2\ne0\).
+Per \(\alpha=\pm2\), il termine costante si annulla e si ottiene
+\[
+  I_{\pm2}=\lim_{t\to0^+}
+  \frac{-\frac32+o(1)}{\underbrace{-\frac83t^2+o(t^2)}_{\to0^-}}=+\infty.
+\]
+Pertanto
+\[
+  I_\alpha
+  =\begin{cases}
+    +\infty, & \alpha=\pm2,\\[4pt]
+    -\dfrac3{\alpha^2-4}, & \alpha\ne\pm2.
   \end{cases}
 \]
 \end{proof}

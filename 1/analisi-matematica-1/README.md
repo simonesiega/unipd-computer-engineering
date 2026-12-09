@@ -182,11 +182,11 @@
   - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 201
   - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 204
 - Formulario — p. 207
-- B Simulazioni d'esame — p. 212
-  - Scala di difficoltà degli esercizi — p. 212
-  - B.1 Studio di funzione — p. 213
-  - B.2 Limiti — p. 214
-  - B.3 Successioni e serie — p. 220
-  - B.4 Integrali — p. 221
-  - B.5 Equazioni differenziali — p. 222
+- B Simulazioni d'esame — p. 211
+  - Scala di difficoltà degli esercizi — p. 211
+  - B.1 Studio di funzione — p. 212
+  - B.2 Limiti — p. 213
+  - B.3 Successioni e serie — p. 224
+  - B.4 Integrali — p. 225
+  - B.5 Equazioni differenziali — p. 226
 <!-- GENERATED:END -->
