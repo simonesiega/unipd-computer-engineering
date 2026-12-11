@@ -237,4 +237,39 @@ Per \(x\to0^+\):
   \formularioriga{o(x^q)=o(x^p)\quad(q>p)}
 \end{gather*}
 
+
+\clearpage
+\section*{Primitive elementari}
+Le formule valgono su un intervallo del dominio considerato,
+con \(C\in\R\) arbitraria.
+\begin{gather*}
+  \formulariocolonne{\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}+C}{\int\frac1x\,dx=\log|x|+C}\\
+  \formulariocolonne{\int e^x\,dx=e^x+C}{\int a^{\alpha x}\,dx=\frac{a^{\alpha x}}{\alpha\log a}+C}\\
+  \formulariocolonne{\int\cos x\,dx=\sin x+C}{\int\sin x\,dx=-\cos x+C}\\
+  \formulariocolonne{\int\frac1{1+x^2}\,dx=\arctan x+C}{\int\frac1{\sqrt{1-x^2}}\,dx=\arcsin x+C}\\
+  \formulariocolonne{\int\frac{-1}{\sqrt{1-x^2}}\,dx=\arccos x+C}{\int\sin^2 x\,dx=\frac x2-\frac{\sin(2x)}4+C}\\
+  \formularioriga{\int\cos^2 x\,dx=\frac x2+\frac{\sin(2x)}4+C}
+\end{gather*}
+Per la potenza, \(\alpha\ne-1\) e \(x>0\) (oppure altri punti
+ammessi per esponenti interi); per il reciproco, \(x\ne0\);
+per arcoseno e arcocoseno, \(|x|<1\); per l'esponenziale in
+base \(a\), \(a>0\), \(a\ne1\), \(\alpha\ne0\).
+
+\section*{Regole di integrazione}
+Su un intervallo, si opera sulle primitive sottintendendo la
+costante arbitraria nei passaggi intermedi.
+\begin{flalign*}
+  & F'=f\quad\Longrightarrow\quad\int f(x)\,dx=F(x)+C &&\\
+  & \int(af+bg)(x)\,dx=a\int f(x)\,dx+b\int g(x)\,dx &&\\
+  & \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C,
+    \qquad p(x)=\sum_{k=0}^n a_kx^k &&\\
+  & \text{Integrazione per parti:}\quad\int f'(x)g(x)\,dx
+    =f(x)g(x)-\int f(x)g'(x)\,dx &&\\
+  & \int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\quad n\ge1 &&\\
+  & \int x^na^{\alpha x}\,dx=\frac1{\alpha\log a}
+    \left(x^na^{\alpha x}-n\int x^{n-1}a^{\alpha x}\,dx\right),\quad n\ge1 &&\\
+  & \int f(x)\,dx=L(x)+k\int f(x)\,dx
+    \quad\Longrightarrow\quad\int f(x)\,dx=\frac{L(x)}{1-k}+C,\quad k\ne1 &&
+\end{flalign*}
+
 \endgroup

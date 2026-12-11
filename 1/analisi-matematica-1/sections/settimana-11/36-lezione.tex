@@ -1,0 +1,373 @@
+\chapter[Lezione 36 --- 11 dicembre 2026]{Lezione 36: funzioni primitive e integrazione indefinita}
+\label{chap:lezione-36}
+
+\section{Funzioni primitive}
+\label{sec:lez36-primitive}
+
+\begin{definition}[Funzione primitiva]
+\label{def:lez36-primitiva}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto. Una funzione \(F\colon A\longrightarrow\R\)
+si dice \emph{primitiva} di \(f\) in \(A\) se è derivabile
+in \(A\) e
+\[
+  F'(x)=f(x)\qquad\forall x\in A.
+\]
+\end{definition}
+
+\begin{theorem}[Caratterizzazione delle primitive su un intervallo]
+\label{thm:lez36-caratterizzazione-primitive}
+Sia \(I\subseteq\R\) un intervallo e sia \(F\) una primitiva
+di \(f\) in \(I\). Allora tutte e sole le primitive di \(f\)
+in \(I\) sono le funzioni
+\[
+  F+C,\qquad C\in\R.
+\]
+\end{theorem}
+
+\begin{proof}
+Per ogni \(C\in\R\), dalla linearità della derivazione si ha
+\[
+  (F+C)'(x)=F'(x)+0=f(x)\qquad\forall x\in I.
+\]
+Pertanto \(F+C\) è una primitiva di \(f\) in \(I\).
+
+Viceversa, sia \(G\) una primitiva di \(f\) in \(I\).
+La funzione \(G-F\) è derivabile in \(I\) e
+\[
+  (G-F)'(x)=G'(x)-F'(x)=f(x)-f(x)=0
+  \qquad\forall x\in I.
+\]
+Per il \cref{cor:lez32-derivata-nulla}, conseguenza del
+teorema di Lagrange, esiste \(C\in\R\) tale che
+\[
+  G(x)-F(x)=C\qquad\forall x\in I,
+\]
+ossia \(G(x)=F(x)+C\) per ogni \(x\in I\).
+\end{proof}
+
+\begin{example}[Primitive su un dominio che non è un intervallo]
+\label{ex:lez36-primitive-reciproco}
+Si consideri la funzione \(f(x)=1/x\), con dominio
+\(A=\R\setminus\{0\}\). La funzione \(F(x)=\log|x|\)
+è una primitiva di \(f\) in \(A\), poiché
+\[
+  (\log|x|)'=\frac1x\qquad\forall x\in A.
+\]
+Non tutte le primitive di \(f\) in \(A\) sono però della forma
+\(\log|x|+C\), con un'unica costante \(C\in\R\).
+Infatti, la funzione
+\[
+  G(x):=\begin{cases}
+    \log x+1, & x>0,\\
+    \log(-x)-3, & x<0,
+  \end{cases}
+\]
+è una primitiva di \(f\) in \(A\), ma
+\[
+  G(x)-F(x)=\begin{cases}
+    1, & x>0,\\
+    -3, & x<0,
+  \end{cases}
+\]
+non è costante in \(A\).
+
+Applicando il \cref{thm:lez36-caratterizzazione-primitive}
+agli intervalli \((0,+\infty)\) e \((-\infty,0)\), 
+si ottengono tutte e sole le primitive
+\[
+  H(x)=\begin{cases}
+    \log x+C_1, & x>0,\\
+    \log(-x)+C_2, & x<0,
+  \end{cases}
+  \qquad C_1,C_2\in\R.
+\]
+Le due costanti sono indipendenti.
+\end{example}
+
+\section{Integrale indefinito}
+\label{sec:lez36-integrale-indefinito}
+
+\begin{definition}[Integrale indefinito]
+\label{def:lez36-integrale-indefinito}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto. Si definisce \emph{integrale indefinito} di \(f\)
+in \(A\) l'insieme di tutte le sue primitive in \(A\):
+\[
+  \int f(x)\,dx
+  :=\{F\colon A\longrightarrow\R:F\text{ è una primitiva di }f\text{ in }A\}.
+\]
+\end{definition}
+
+Se \(A=I\) è un intervallo e \(F\) è una primitiva di \(f\)
+in \(I\), per il \cref{thm:lez36-caratterizzazione-primitive}
+si ha
+\[
+  \int f(x)\,dx=\{F+C:C\in\R\}.
+\]
+Nelle formule di calcolo si usa la notazione
+\[
+  \int f(x)\,dx=F(x)+C,\qquad C\in\R,
+\]
+operando sulle singole primitive e sottintendendo, nei passaggi
+intermedi, la costante arbitraria da esplicitare nel risultato.
+
+Esistono funzioni elementari le cui primitive non sono
+esprimibili mediante funzioni elementari (teoria di Liouville).
+Ne sono esempi, sui rispettivi intervalli di definizione,
+\[
+  e^{-x^2},\qquad \frac{e^x}{x},\qquad \frac1{\log x},\qquad
+  \frac{\sin x}{x},\qquad \frac{\cos x}{x},\qquad
+  \cos(x^2),\qquad \sin(x^2).
+\]
+Questo risultato viene qui richiamato senza dimostrazione.
+
+\Needspace{19\baselineskip}
+\section{Primitive elementari}
+\label{sec:lez36-primitive-elementari}
+
+Le seguenti primitive si ricavano dalle formule di derivazione
+delle funzioni elementari (\cref{prop:lez22-derivate-fondamentali,prop:lez25-derivate-trigonometriche-inverse,prop:lez25-derivata-potenza-reale}).
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.55}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \(f(x)\) & Una primitiva \(F(x)\) & Condizioni \\
+    \midrule
+    \(x^\alpha\) & \(\displaystyle\frac{x^{\alpha+1}}{\alpha+1}\)
+      & \(\alpha\in\R\setminus\{-1\},\ x>0\) \\
+    \(\displaystyle\frac1x\) & \(\log|x|\) & \(x\ne0\) \\
+    \(\displaystyle\frac1{1+x^2}\) & \(\arctan x\) & \(x\in\R\) \\
+    \(\displaystyle\frac1{\sqrt{1-x^2}}\) & \(\arcsin x\) & \(x\in(-1,1)\) \\
+    \(\displaystyle-\frac1{\sqrt{1-x^2}}\) & \(\arccos x\) & \(x\in(-1,1)\) \\
+    \(\cos x\) & \(\sin x\) & \(x\in\R\) \\
+    \(\sin x\) & \(-\cos x\) & \(x\in\R\) \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+Per gli esponenti interi, la formula della potenza vale anche
+nei restanti punti del suo dominio di derivabilità; in particolare,
+per \(\alpha\in\N\) vale su tutta \(\R\).
+
+\section{Linearità dell'integrazione}
+\label{sec:lez36-linearita}
+
+\begin{proposition}[Linearità delle primitive]
+\label{prop:lez36-linearita-primitive}
+Siano \(f,g\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e siano \(a,b\in\R\). Se \(F\) e \(G\) sono
+rispettivamente primitive di \(f\) e \(g\) in \(A\),
+allora \(aF+bG\) è una primitiva di \(af+bg\) in \(A\).
+\end{proposition}
+
+\begin{proof}
+Per la linearità della derivazione, illustrata nell'
+\cref{ex:lez24-applicazioni-derivate}, si ha
+\[
+  (aF+bG)'=aF'+bG'=af+bg
+\]
+in \(A\).
+\end{proof}
+
+La proprietà è detta \emph{linearità dell'integrazione} e si
+esprime, nella notazione di calcolo delle primitive, mediante
+\[
+  \int (af+bg)(x)\,dx
+  =a\int f(x)\,dx+b\int g(x)\,dx.
+\]
+Su un intervallo si aggiunge al risultato una costante arbitraria,
+anche quando entrambi i coefficienti sono nulli.
+
+\Needspace{8\baselineskip}
+\begin{example}[Integrazione dei polinomi]
+\label{ex:lez36-integrazione-polinomi}
+Sia \(p(x)=\sum_{k=0}^n a_kx^k\), con \(n\in\N\) e
+\(a_k\in\R\). Per linearità, integrando termine a termine
+si ottiene
+\[
+\begin{aligned}
+  \int p(x)\,dx
+  &=\sum_{k=0}^n a_k\int x^k\,dx\\
+  &=\sum_{k=0}^n \frac{a_k}{k+1}x^{k+1}+C,
+  \qquad x\in\R,\quad C\in\R.
+\end{aligned}
+\]
+\end{example}
+
+\begin{example}[Integrazione dei quadrati del seno e del coseno]
+\label{ex:lez36-integrali-seno-coseno-quadrato}
+\begin{enumerate}
+  \item Dalla formula di duplicazione del coseno,
+  \(\cos(2x)=1-2\sin^2 x\), si ricava
+  \[
+  \begin{aligned}
+    \int\sin^2 x\,dx
+    &=\int\frac{1-\cos(2x)}2\,dx\\
+    &=\frac{x}{2}-\frac12\int\cos(2x)\,dx\\
+    &=\frac{x}{2}-\frac14\int 2\cos(2x)\,dx\\
+    &=\frac{x}{2}-\frac14\sin(2x)+C,
+    \qquad C\in\R.
+  \end{aligned}
+  \]
+
+  \item Dall'identità \(\sin^2 x+\cos^2 x=1\) e dal
+  punto precedente segue
+  \[
+  \begin{aligned}
+    \int\cos^2 x\,dx
+    &=\int(1-\sin^2 x)\,dx\\
+    &=x-\left(\frac{x}{2}-\frac14\sin(2x)\right)+C\\
+    &=\frac{x}{2}+\frac14\sin(2x)+C,
+    \qquad C\in\R.
+  \end{aligned}
+  \]
+\end{enumerate}
+Entrambe le formule valgono per ogni \(x\in\R\).
+\end{example}
+
+\section{Integrazione per parti}
+\label{sec:lez36-integrazione-parti}
+
+\begin{theorem}[Integrazione per parti]
+\label{thm:lez36-integrazione-parti}
+Siano \(f,g\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, derivabili in \(A\). Sia \(H\) una primitiva di
+\(fg'\) in \(A\). Allora \(f'g\) ammette una primitiva in
+\(A\) e una di esse è \(fg-H\).
+\end{theorem}
+
+\begin{proof}
+Per la formula di derivazione del prodotto del
+\cref{thm:lez24-operazioni-derivate}, si ha
+\[
+  (fg-H)'=f'g+fg'-H'=f'g+fg'-fg'=f'g
+\]
+in \(A\).
+\end{proof}
+
+La formula di integrazione per parti si scrive
+\[
+  \int \underbrace{f'(x)}_{\text{fattore differenziale}}
+  \underbrace{g(x)}_{\text{fattore finito}}\,dx
+  =f(x)g(x)-\int f(x)g'(x)\,dx.
+\]
+
+\Needspace{17\baselineskip}
+\begin{example}[Integrazione di un prodotto con l'esponenziale]
+\label{ex:lez36-integrale-polinomio-esponenziale}
+Sia \(n\in\N\), con \(n\ge1\). Si scelgano \(f'(x)=e^x\)
+e \(g(x)=x^n\), da cui \(f(x)=e^x\) e
+\(g'(x)=nx^{n-1}\). Applicando il
+\cref{thm:lez36-integrazione-parti}, si ottiene
+\[
+  \int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx.
+\]
+Per \(n\ge3\), reiterando il procedimento, si ha
+\[
+\begin{aligned}
+  \int x^ne^x\,dx
+  &=x^ne^x-n\left(x^{n-1}e^x-(n-1)\int x^{n-2}e^x\,dx\right)\\
+  &=x^ne^x-nx^{n-1}e^x
+  &\quad+n(n-1)\left(x^{n-2}e^x-(n-2)\int x^{n-3}e^x\,dx\right)\\
+  &\quad\cdots
+\end{aligned}
+\]
+A ogni applicazione si riduce di uno l'esponente della potenza,
+fino a ricondursi all'integrazione di \(e^x\).
+\end{example}
+
+\begin{exercise}[Integrazione per parti ripetuta]
+\label{ex:lez36-integrale-x-cubo-esponenziale}
+Calcolare \(\displaystyle\int x^3e^x\,dx\).
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Applicando il procedimento dell'
+\cref{ex:lez36-integrale-polinomio-esponenziale}, si ha
+\[
+\begin{aligned}
+  \int x^3e^x\,dx
+  &=x^3e^x-3\int x^2e^x\,dx\\
+  &=x^3e^x-3x^2e^x+6\int xe^x\,dx\\
+  &=x^3e^x-3x^2e^x+6xe^x-6\int e^x\,dx\\
+  &=e^x(x^3-3x^2+6x-6)+C,
+  \qquad C\in\R.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{example}[Prodotto con un esponenziale in base arbitraria]
+\label{ex:lez36-integrale-polinomio-base-a}
+Siano \(n\in\N\), \(n\ge1\), \(\alpha\ne0\) e \(a>0\),
+con \(a\ne1\). Poiché
+\[
+  \left(\frac{a^{\alpha x}}{\alpha\log a}\right)'=a^{\alpha x},
+\]
+applicando l'integrazione per parti si ottiene
+\[
+  \int x^na^{\alpha x}\,dx
+  =\frac1{\alpha\log a}\left(x^na^{\alpha x}
+  -n\int x^{n-1}a^{\alpha x}\,dx\right).
+\]
+\end{example}
+
+\begin{example}[Integrazione di \(x\cos x\)]
+\label{ex:lez36-integrale-x-coseno}
+Si scelgano \(f'(x)=\cos x\) e \(g(x)=x\). Si ha
+\[
+\begin{aligned}
+  \int x\cos x\,dx
+  &=x\sin x-\int\sin x\,dx\\
+  &=x\sin x+\cos x+C,
+  \qquad C\in\R.
+\end{aligned}
+\]
+\end{example}
+
+\Needspace{12\baselineskip}
+\subsection{Integrazione per parti con ricomparsa dell'integrale iniziale}
+\label{subsec:lez36-integrale-ricorrente}
+
+Può accadere che, dopo alcune applicazioni dell'integrazione
+per parti, si ottenga su un intervallo \(I\) una relazione
+della forma
+\[
+  \int f(x)\,dx=L(x)+k\int f(x)\,dx,
+  \qquad k\in\R\setminus\{1\}.
+\]
+Raccogliendo l'integrale al primo membro, a meno di una costante,
+si ottiene
+\[
+  (1-k)\int f(x)\,dx=L(x),
+\]
+da cui
+\[
+  \int f(x)\,dx=\frac{L(x)}{1-k}+C,
+  \qquad x\in I,\quad C\in\R.
+\]
+
+\begin{example}[Integrazione di \(e^x\sin x\)]
+\label{ex:lez36-integrale-esponenziale-seno}
+Si applica due volte l'integrazione per parti, scegliendo
+in entrambi i casi \(e^x\) come fattore differenziale:
+\[
+\begin{aligned}
+  \int e^x\sin x\,dx
+  &=e^x\sin x-\int e^x\cos x\,dx\\
+  &=e^x\sin x-\left(e^x\cos x+\int e^x\sin x\,dx\right)\\
+  &=e^x(\sin x-\cos x)-\int e^x\sin x\,dx.
+\end{aligned}
+\]
+Si è ottenuta una relazione del tipo precedente, con \(k=-1\).
+Pertanto
+\[
+  2\int e^x\sin x\,dx=e^x(\sin x-\cos x)
+\]
+a meno di una costante, e quindi
+\[
+  \int e^x\sin x\,dx=\frac12e^x(\sin x-\cos x)+C,
+  \qquad x\in\R,\quad C\in\R.
+\]
+\end{example}

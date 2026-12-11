@@ -184,15 +184,21 @@
   - 35.3 Convessità e concavità — p. 203
   - 35.4 Punti di flesso — p. 205
   - 35.5 Studio di funzione — p. 206
-- A Tutorato — p. 207
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 207
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 210
-- Formulario — p. 213
-- B Simulazioni d'esame — p. 217
-  - Scala di difficoltà degli esercizi — p. 217
-  - B.1 Studio di funzione — p. 218
-  - B.2 Limiti — p. 219
-  - B.3 Successioni e serie — p. 230
-  - B.4 Integrali — p. 231
-  - B.5 Equazioni differenziali — p. 232
+- 36 Lezione 36 --- 11 dicembre 2026 — p. 207
+  - 36.1 Funzioni primitive — p. 207
+  - 36.2 Integrale indefinito — p. 208
+  - 36.3 Primitive elementari — p. 208
+  - 36.4 Linearità dell'integrazione — p. 209
+  - 36.5 Integrazione per parti — p. 210
+- A Tutorato — p. 212
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 212
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 215
+- Formulario — p. 218
+- B Simulazioni d'esame — p. 223
+  - Scala di difficoltà degli esercizi — p. 223
+  - B.1 Studio di funzione — p. 224
+  - B.2 Limiti — p. 225
+  - B.3 Successioni e serie — p. 236
+  - B.4 Integrali — p. 237
+  - B.5 Equazioni differenziali — p. 238
 <!-- GENERATED:END -->

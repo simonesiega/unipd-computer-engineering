@@ -119,6 +119,10 @@
 \newcourseterm{polinomio-taylor}{\ensuremath{T_{f,n,x_0}(x)}}{Polinomio di Taylor di ordine $n$ di $f$, centrato in $x_0$}
 \newcourseterm{resto-peano}{\ensuremath{R_{f,n,x_0}(x)}}{Resto di Peano di ordine $n$: $f(x)-T_{f,n,x_0}(x)=o((x-x_0)^n)$ per $x\to x_0$}
 
+% Integrazione indefinita
+\newcourseterm{integrale-indefinito}{\ensuremath{\int f(x)\,dx}}{Insieme delle primitive di $f$ nel dominio considerato}
+\newcourseterm{costante-integrazione}{\ensuremath{C\in\R}}{Costante arbitraria di integrazione su un intervallo}
+
 % Stampa delle convenzioni e della notazione (nel corpo del documento).
 \newcommand{\coursenotationheading}[1]{%
   \multicolumn{2}{@{}l@{}}{\textbf{#1}}\\*[0.25em]%
@@ -260,6 +264,10 @@
     \coursenotationheading{Formula di Taylor}
     \coursenotationentrykept{polinomio-taylor}
     \coursenotationentry{resto-peano}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Integrazione indefinita}
+    \coursenotationentry{integrale-indefinito}
+    \coursenotationentry{costante-integrazione}
   \end{longtable}%
   \endgroup
 }
