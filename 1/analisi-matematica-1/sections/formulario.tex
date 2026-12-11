@@ -127,6 +127,12 @@ Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un in
 \(I\), derivabile in \(x=f^{-1}(y)\in\operatorname{int}(I)\).
 
 \clearpage
+\begingroup
+\setlength{\jot}{1pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
 \section*{Identità trigonometriche e iperboliche}
 \begin{gather*}
   \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
@@ -141,8 +147,12 @@ Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un in
 
 \section*{Studio di funzione}
 \begin{flalign*}
+  & \text{Periodicità:}\quad x\pm T\in D(f),\quad f(x+T)=f(x)\quad\forall x\in D(f),\quad T>0 &&\\
+  & p=\min\{T>0:T\text{ è un periodo}\}\text{ (se esiste)},\qquad \text{minimo periodo di }f(ux):\ p/|u|,\quad u\ne0 &&
+\end{flalign*}
+\begin{flalign*}
   & \text{Asintoto verticale:}\quad x=x_0,\quad \lim_{x\to x_0^\pm}f(x)\in\{-\infty,+\infty\}
-  \quad\text{(almeno un lato)} &&\\
+  \quad\text{(destro o sinistro)} &&\\
   & \text{Asintoto orizzontale:}\quad y=\ell_\pm,\quad \ell_\pm=\lim_{x\to\pm\infty}f(x)\in\R &&\\
   & \text{Asintoto obliquo:}\quad y=m_\pm x+q_\pm,\quad m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x &&\\
   & q_\pm=\lim_{x\to\pm\infty}(f(x)-m_\pm x),\quad m_\pm\ne0,\quad m_\pm,q_\pm\in\R &&
@@ -167,18 +177,20 @@ Se \(n\ge1\), \(f\in C^{n-1}(I)\), \(f^{(k)}(x_0)=0\) per \(1\le k<n\) e \(f^{(n
   \formulariocolonne{n\text{ pari},\ f^{(n)}(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{n\text{ pari},\ f^{(n)}(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
   \formularioriga{n\text{ dispari}\ \Longrightarrow\ \text{nessun estremo locale}}
 \end{gather*}
-Su un intervallo di derivabilità seconda:
+Per \(x_1,x_2\in I\), \(t\in[0,1]\), \(x_0\in\operatorname{int}(I)\), \(x\in I\):
+\begin{flalign*}
+  & \text{Convessità:}\quad f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2) &&\\
+  & \text{Criterio della tangente:}\quad f(x)\ge f(x_0)+f'(x_0)(x-x_0)
+    \quad\text{(versi opposti per la concavità)} &&
+\end{flalign*}
+Per \(f\) continua in \(I\), con le derivate considerate esistenti in \(\operatorname{int}(I)\):
 \begin{gather*}
-  \formulariocolonne{f''\ge0\ \Longrightarrow\ \text{convessa}}{f''\le0\ \Longrightarrow\ \text{concava}}
+  \formulariocolonne{f'\text{ debolmente crescente}\ \Longleftrightarrow\ \text{convessa}}{f'\text{ debolmente decrescente}\ \Longleftrightarrow\ \text{concava}}\\
+  \formulariocolonne{f''\ge0\ \Longleftrightarrow\ \text{convessa}}{f''\le0\ \Longleftrightarrow\ \text{concava}}\\
+  \formularioriga{\text{Flesso interno in }x_0\ \Longrightarrow\ f''(x_0)=0\quad\text{(se esiste la derivata seconda in un intorno)}}
 \end{gather*}
-
-\section*{Teorema di Bernoulli--de l'Hôpital}
-\[
-  \lim_{x\to x_0}\frac{f(x)}{g(x)}
-  =\lim_{x\to x_0}\frac{f'(x)}{g'(x)},\qquad \frac00\ \text{o}\ \frac{\infty}{\infty}
-\]
-\(f,g\) derivabili in un intorno bucato (eventualmente unilaterale)
-di \(x_0\), \(g'\ne0\) e limite di \(f'/g'\) esistente nella retta reale estesa.
+La condizione per il flesso non è sufficiente: si verifica il cambio di concavità.
+\endgroup
 
 \clearpage
 \section*{Limiti notevoli ed equivalenze asintotiche}

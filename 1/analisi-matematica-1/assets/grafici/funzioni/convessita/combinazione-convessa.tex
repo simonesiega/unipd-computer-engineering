@@ -1,0 +1,11 @@
+\begin{tikzpicture}[unipd/diagram,x=1.15cm,y=.9cm]
+  \draw[very thick,draw=unipd-primary] (0,0)--(6,0);
+  \foreach \xx/\lab/\val in {0/{$x_1$}/{$t=0$},6/{$x_2$}/{$t=1$}}{
+    \draw[draw=unipd-primary,thick] (\xx,-.12)--(\xx,.12);
+    \node[above] at (\xx,.13) {\lab};
+    \node[below] at (\xx,-.13) {\val};
+  }
+  \draw[draw=unipd-accent,very thick] (2.6,-.12)--(2.6,.12);
+  \node[above,text=unipd-accent] at (2.6,.13) {$x(t)$};
+  \node[below,text=unipd-accent] at (2.6,-.13) {$t\in(0,1)$};
+\end{tikzpicture}

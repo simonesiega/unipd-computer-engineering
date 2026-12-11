@@ -1,0 +1,10 @@
+\begin{tikzpicture}[unipd/diagram,x=.99cm,y=.90cm]
+  \path[use as bounding box] (-.35,-.52) rectangle (4.38,3.8);
+  \draw[->,draw=unipd-muted] (-.16,0)--(4.05,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.18)--(0,3.52) node[above] {$y$};
+  \draw[densely dashed,thick,draw=unipd-accent] (0,1)--(3.9,1);
+  \node[left,text=unipd-accent] at (0,1) {$\ell$};
+  \draw[very thick,draw=unipd-primary,domain=.15:3.9,samples=70]
+    plot (\x,{1+2.25*exp(-1.1*\x)});
+  \node[above,text=unipd-primary] at (1.25,1.8) {$f$};
+\end{tikzpicture}

@@ -174,19 +174,25 @@
 - 34 Lezione 34 --- 9 dicembre 2026 — p. 195
   - 34.1 Dimostrazioni dei teoremi di Rolle e di Lagrange — p. 195
   - 34.2 Derivata prima e monotonia — p. 196
-  - 34.3 Condizioni sufficienti di estremalità locale del primo ordine — p. 197
-  - 34.4 Punti di estremo locale forte — p. 198
+  - 34.3 Condizioni sufficienti di estremalità locale del primo ordine — p. 198
+  - 34.4 Punti di estremo locale forte — p. 199
   - 34.5 Condizioni di estremalità locale del secondo ordine — p. 199
   - 34.6 Teorema delle derivate successive — p. 200
-- A Tutorato — p. 201
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 201
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 204
-- Formulario — p. 207
-- B Simulazioni d'esame — p. 211
-  - Scala di difficoltà degli esercizi — p. 211
-  - B.1 Studio di funzione — p. 212
-  - B.2 Limiti — p. 213
-  - B.3 Successioni e serie — p. 224
-  - B.4 Integrali — p. 225
-  - B.5 Equazioni differenziali — p. 226
+- 35 Lezione 35 --- 10 dicembre 2026 — p. 201
+  - 35.1 Periodicità — p. 201
+  - 35.2 Asintoti — p. 202
+  - 35.3 Convessità e concavità — p. 203
+  - 35.4 Punti di flesso — p. 205
+  - 35.5 Studio di funzione — p. 206
+- A Tutorato — p. 207
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 207
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 210
+- Formulario — p. 213
+- B Simulazioni d'esame — p. 217
+  - Scala di difficoltà degli esercizi — p. 217
+  - B.1 Studio di funzione — p. 218
+  - B.2 Limiti — p. 219
+  - B.3 Successioni e serie — p. 230
+  - B.4 Integrali — p. 231
+  - B.5 Equazioni differenziali — p. 232
 <!-- GENERATED:END -->

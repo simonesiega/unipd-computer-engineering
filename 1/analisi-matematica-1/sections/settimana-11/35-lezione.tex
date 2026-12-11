@@ -1,0 +1,426 @@
+\chapter[Lezione 35 --- 10 dicembre 2026]{Lezione 35: periodicità, asintoti, convessità e studio di funzione}
+\label{chap:lezione-35}
+
+\section{Periodicità}
+\label{sec:lez35-periodicita}
+
+\begin{definition}[Periodo e minimo periodo]
+\label{def:lez35-periodo}
+Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e \(T>0\). Si dice che \(T\) è un \emph{periodo}
+per \(f\) se, per ogni \(x\in A\), si ha
+\[
+  x-T,x+T\in A,\qquad f(x+T)=f(x).
+\]
+Se esiste il minimo
+\[
+  p:=\min\{T>0:T\text{ è un periodo per }f\},
+\]
+esso si dice \emph{minimo periodo} di \(f\). Una funzione che
+ammette minimo periodo \(p>0\) si dice \emph{periodica di periodo}
+\(p\), o semplicemente \emph{di periodo} \(p\).
+\end{definition}
+
+Per esempio, per la funzione seno, \(2\pi\) e \(4\pi\) sono
+entrambi periodi, ma il minimo periodo è \(2\pi\).
+
+\begin{figure}[H]
+  \centering
+  \input{assets/grafici/funzioni/periodicita-seno}
+  \caption{Il seno ha minimo periodo \(2\pi\); anche \(4\pi\)
+  è un periodo, ma non il minimo.}
+  \label{fig:lez35-periodicita-seno}
+\end{figure}
+
+\subsection{Proprietà delle funzioni periodiche}
+\label{subsec:lez35-proprieta-periodicita}
+
+\begin{enumerate}
+  \item Le funzioni costanti definite su \(\R\) ammettono ogni
+  \(T>0\) come periodo. Non esiste un minimo periodo positivo,
+  poiché l'insieme dei periodi è \((0,+\infty)\), il cui estremo
+  inferiore è \(0\). Nel senso della \cref{def:lez35-periodo},
+  tali funzioni non hanno un minimo periodo.
+
+  \item Se \(f\) ha periodo \(p>0\), per ogni \(x\in A\)
+  e ogni \(k\in\Z\) si ha \(x+kp\in A\) e
+  \(f(x+kp)=f(x)\). Pertanto \(D(f)\) è illimitato sia
+  superiormente sia inferiormente e \(f\) non è iniettiva.
+
+  \item Fissato \(x_0\in D(f)\), è sufficiente studiare \(f\)
+  in \([x_0,x_0+p]\cap D(f)\). Il grafico sull'intero dominio
+  si ottiene da quello della restrizione mediante traslazioni
+  orizzontali di ampiezza \(kp\), con \(k\in\Z\).
+
+  \item Se \(f\) ha periodo \(p>0\) e \(u\in\R\setminus\{0\}\),
+  la funzione \(g(x):=f(ux)\), definita per \(ux\in D(f)\),
+  ha periodo \(p/|u|\). Infatti, per ogni \(x\in D(g)\),
+  \(ux\pm u p/|u|\in D(f)\) e
+  \[
+  \begin{aligned}
+    g\left(x+\frac{p}{|u|}\right)
+    &=f\left(ux+\frac{u}{|u|}p\right)
+    =f(ux)=g(x).
+  \end{aligned}
+  \]
+  Se \(p\) è il minimo periodo di \(f\), allora \(p/|u|\)
+  è il minimo periodo di \(g\): un periodo minore di \(g\)
+  darebbe, moltiplicandolo per \(|u|\), un periodo di \(f\)
+  minore di \(p\).
+
+  \item Se \(f\) e \(g\) hanno un periodo comune \(p>0\),
+  anche \(f+g\), \(fg\) e \(f/g\) (ove definite su un dominio
+  non vuoto, con \(g\ne0\) nel caso del rapporto) ammettono
+  \(p\) come periodo. Se il loro minimo periodo esiste,
+  esso è minore o uguale a \(p\).
+
+  \item Se \(f\) ha periodo \(p>0\) e \(g\) è componibile
+  con \(f\), anche \(g\circ f\) ammette \(p\) come periodo;
+  se esiste il suo minimo periodo, esso è minore o uguale a \(p\).
+\end{enumerate}
+
+Le dimostrazioni degli ultimi due punti non vengono sviluppate
+in questa sede.
+
+\section{Asintoti}
+\label{sec:lez35-asintoti}
+
+\subsection{Asintoti verticali e orizzontali}
+\label{subsec:lez35-asintoti-verticali-orizzontali}
+
+\begin{definition}[Asintoto verticale]
+\label{def:lez35-asintoto-verticale}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e sia \(x_0\in\R\) un punto di accumulazione a destra
+(risp. a sinistra) per \(A\).
+La retta di equazione \(x=x_0\) si dice \emph{asintoto verticale
+destro} (risp. \emph{sinistro}) per \(f\) se e solo se
+\[
+  \lim_{x\to x_0^+}f(x)\in\{-\infty,+\infty\}
+  \quad\left(\text{risp. }\lim_{x\to x_0^-}f(x)
+    \in\{-\infty,+\infty\}\right).
+\]
+Se la retta è un asintoto verticale sia destro sia sinistro,
+si dice semplicemente \emph{asintoto verticale}.
+\end{definition}
+
+\begin{definition}[Asintoto orizzontale]
+\label{def:lez35-asintoto-orizzontale}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e sia \(+\infty\) (risp. \(-\infty\)) un punto
+di accumulazione per \(A\). La retta di equazione \(y=\ell\),
+con \(\ell\in\R\), si dice \emph{asintoto orizzontale a}
+\(+\infty\) (risp. \(-\infty\)) per \(f\) se e solo se
+\[
+  \lim_{x\to+\infty}f(x)=\ell
+  \qquad\left(\text{risp. }\lim_{x\to-\infty}f(x)=\ell\right).
+\]
+\end{definition}
+
+\subsection{Asintoti obliqui}
+\label{subsec:lez35-asintoti-obliqui}
+
+\begin{definition}[Asintoto obliquo]
+\label{def:lez35-asintoto-obliquo}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e sia \(+\infty\) (risp. \(-\infty\)) un punto
+di accumulazione per \(A\). La retta di equazione \(y=mx+q\),
+con \(m,q\in\R\) e \(m\ne0\), si dice \emph{asintoto obliquo a}
+\(+\infty\) (risp. \(-\infty\)) per \(f\) se e solo se
+\[
+  \lim_{x\to+\infty}\bigl(f(x)-(mx+q)\bigr)=0
+  \quad\left(\text{risp. }\lim_{x\to-\infty}\bigl(f(x)-(mx+q)\bigr)=0\right).
+\]
+\end{definition}
+
+Dalla definizione si ricavano i coefficienti dell'asintoto.
+Supponendo che esista un asintoto obliquo per \(x\to\pm\infty\),
+si ha
+\[
+\begin{aligned}
+  0&=\lim_{x\to\pm\infty}\frac{f(x)-(mx+q)}x\\
+   &=\lim_{x\to\pm\infty}\left(\frac{f(x)}x-m
+      -\underbrace{\frac qx}_{\to0}\right),
+\end{aligned}
+\]
+da cui
+\[
+  m=\lim_{x\to\pm\infty}\frac{f(x)}x\in\R\setminus\{0\}.
+\]
+Inoltre,
+\[
+  \lim_{x\to\pm\infty}\bigl(f(x)-mx\bigr)
+  =\lim_{x\to\pm\infty}\Bigl(\underbrace{f(x)-(mx+q)}_{\to0}+q\Bigr)
+  =q\in\R.
+\]
+Viceversa, se esistono finiti i due limiti così definiti e
+\(m\ne0\), allora \(f(x)-(mx+q)\to0\) per l'estremo considerato,
+quindi la retta è un asintoto obliquo. I coefficienti possono
+essere diversi a \(+\infty\) e a \(-\infty\), come nell'\cref{ex:lez19-coefficienti-asintotici}.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.31\linewidth}
+    \centering
+    \input{assets/grafici/funzioni/asintoti/verticale}
+    \caption{Asintoto verticale \(x=x_0\).}
+    \label{fig:lez35-asintoto-verticale}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \centering
+    \input{assets/grafici/funzioni/asintoti/orizzontale}
+    \caption{Asintoto orizzontale \(y=\ell\).}
+    \label{fig:lez35-asintoto-orizzontale}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\linewidth}
+    \centering
+    \input{assets/grafici/funzioni/asintoti/obliquo}
+    \caption{Asintoto obliquo \(y=mx+q\).}
+    \label{fig:lez35-asintoto-obliquo}
+  \end{minipage}
+\end{figure}
+
+\section{Convessità e concavità}
+\label{sec:lez35-convessita}
+
+\subsection{Combinazioni convesse}
+\label{subsec:lez35-combinazioni-convesse}
+
+\begin{definition}[Combinazione convessa]
+\label{def:lez35-combinazione-convessa}
+Sia \(I\subseteq\R\) un intervallo e siano \(x_1,x_2\in I\),
+con \(x_1<x_2\). Si dice \emph{combinazione convessa} di
+\(x_1\) e \(x_2\) la quantità
+\[
+  x(t):=(1-t)x_1+tx_2,\qquad t\in[0,1].
+\]
+\end{definition}
+
+Poiché \(x(t)=x_1+t(x_2-x_1)\), al variare di \(t\) in
+\([0,1]\) il punto \(x(t)\) percorre l'intero intervallo
+\([x_1,x_2]\subseteq I\).
+
+\begin{figure}[H]
+  \centering
+  \input{assets/grafici/funzioni/convessita/combinazione-convessa}
+  \caption{Combinazione convessa di \(x_1\) e \(x_2\):
+  agli estremi \(t=0\) e \(t=1\) corrispondono rispettivamente
+  \(x_1\) e \(x_2\).}
+  \label{fig:lez35-combinazione-convessa}
+\end{figure}
+
+\subsection{Funzioni convesse e concave}
+\label{subsec:lez35-funzioni-convesse-concave}
+
+\begin{definition}[Funzione convessa e funzione concava]
+\label{def:lez35-convessita}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. La funzione \(f\) si dice \emph{convessa} in \(I\)
+se e solo se, per ogni \(x_1,x_2\in I\) con \(x_1<x_2\)
+e per ogni \(t\in[0,1]\), si ha
+\[
+  f\bigl((1-t)x_1+tx_2\bigr)\le(1-t)f(x_1)+tf(x_2).
+\]
+La funzione \(f\) si dice \emph{concava} in \(I\) se e solo se
+\(-f\) è convessa in \(I\), ossia se, nelle medesime ipotesi,
+\[
+  f\bigl((1-t)x_1+tx_2\bigr)\ge(1-t)f(x_1)+tf(x_2).
+\]
+\end{definition}
+
+Geometricamente, per ogni coppia \(x_1<x_2\), il grafico di
+una funzione convessa (risp. concava) nell'intervallo
+\([x_1,x_2]\) giace al di sotto (risp. al di sopra) o sulla
+retta secante passante per i punti \((x_1,f(x_1))\) e
+\((x_2,f(x_2))\).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \input{assets/grafici/funzioni/convessita/convessa}
+    \caption{Funzione convessa: il grafico non supera la secante.}
+    \label{fig:lez35-convessa}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \input{assets/grafici/funzioni/convessita/concava}
+    \caption{Funzione concava: il grafico non scende sotto la secante.}
+    \label{fig:lez35-concava}
+  \end{minipage}
+\end{figure}
+
+\begin{theorem}[Funzioni contemporaneamente convesse e concave]
+\label{thm:lez35-funzioni-affini}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Se \(f\) è sia convessa sia concava in \(I\),
+allora esistono \(a,b\in\R\) tali che
+\[
+  f(x)=ax+b\qquad\forall x\in I.
+\]
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+
+\begin{theorem}[Continuità delle funzioni convesse]
+\label{thm:lez35-convessita-continuita}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Se \(f\) è convessa in \(I\), allora è continua
+in ogni punto interno a \(I\).
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+
+\Needspace{15\baselineskip}
+\subsection{Caratterizzazione mediante le derivate}
+\label{subsec:lez35-convessita-derivate}
+
+\begin{theorem}[Caratterizzazione della convessità mediante la derivata prima]
+\label{thm:lez35-convessita-derivata-prima}
+Sia \(I\subseteq\R\) un intervallo non degenere e sia
+\(f\colon I\longrightarrow\R\) continua in \(I\) e derivabile
+in \(\operatorname{int}(I)\). Le seguenti condizioni sono equivalenti:
+\begin{enumerate}
+  \item \(f\) è convessa (risp. concava) in \(I\);
+  \item per ogni \(x_0\in\operatorname{int}(I)\) e \(x\in I\),
+  \[
+    f(x)\ge f(x_0)+f'(x_0)(x-x_0)
+    \quad\text{(risp. }f(x)\le f(x_0)+f'(x_0)(x-x_0)\text{)};
+  \]
+  \item \(f'\) è debolmente crescente (risp. debolmente
+  decrescente) in \(\operatorname{int}(I)\).
+\end{enumerate}
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+La condizione del secondo punto confronta il grafico di \(f\)
+con la retta tangente in \((x_0,f(x_0))\), la cui equazione
+è stata ricavata nella \cref{sec:lez22-derivabilita}.
+
+\begin{theorem}[Caratterizzazione della convessità mediante la derivata seconda]
+\label{thm:lez35-convessita-derivata-seconda}
+Sia \(I\subseteq\R\) un intervallo non degenere e sia
+\(f\colon I\longrightarrow\R\) continua in \(I\) e derivabile
+due volte in \(\operatorname{int}(I)\). Allora:
+\begin{enumerate}
+  \item \(f\) è convessa in \(I\) se e solo se
+  \[
+    f''(x)\ge0\qquad\forall x\in\operatorname{int}(I);
+  \]
+  \item \(f\) è concava in \(I\) se e solo se
+  \[
+    f''(x)\le0\qquad\forall x\in\operatorname{int}(I).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Dimostrazione del primo punto]
+Per il \cref{thm:lez35-convessita-derivata-prima}, \(f\) è
+convessa in \(I\) se e solo se \(f'\) è debolmente crescente
+in \(\operatorname{int}(I)\). Poiché \(f'\) è derivabile
+in tale intervallo, per il \cref{thm:lez32-derivata-monotonia}
+questa condizione equivale a
+\[
+  (f')'(x)=f''(x)\ge0\qquad\forall x\in\operatorname{int}(I).
+\]
+\end{proof}
+
+Il secondo punto si dimostra analogamente, applicando i due
+teoremi al caso della concavità e della monotonia debole decrescente.
+
+\section{Punti di flesso}
+\label{sec:lez35-flessi}
+
+\begin{definition}[Punto di flesso]
+\label{def:lez35-flesso}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Un punto \(x_0\in I\) si dice \emph{punto di flesso}
+per \(f\) se e solo se esiste \(\delta>0\), con
+\((x_0-\delta,x_0+\delta)\subseteq I\), tale che \(f\) sia
+convessa in \((x_0-\delta,x_0)\) e concava in
+\((x_0,x_0+\delta)\), o viceversa.
+\end{definition}
+
+\noindent
+\begin{minipage}[t]{0.57\linewidth}
+  \vspace{0pt}
+  La funzione \(f(x)=x^3\), per esempio, è concava per \(x<0\)
+  e convessa per \(x>0\), poiché \(f''(x)=6x\).
+  L'origine è quindi un punto di flesso.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}
+  \vspace{0pt}
+  \centering
+  \input{assets/grafici/funzioni/convessita/flesso-cubica}
+  \captionof{figure}{Il flesso di \(f(x)=x^3\) in \(x_0=0\).}
+  \label{fig:lez35-flesso-cubica}
+\end{minipage}
+
+\begin{theorem}[Condizione necessaria per un punto di flesso]
+\label{thm:lez35-condizione-necessaria-flesso}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Se \(f\) è derivabile due volte in
+\(\operatorname{int}(I)\) e \(x_0\) è un punto di flesso interno
+a \(I\), allora
+\[
+  f''(x_0)=0.
+\]
+\end{theorem}
+
+La dimostrazione non viene sviluppata in questa sede.
+La condizione è necessaria, ma non sufficiente.
+
+\Needspace{9\baselineskip}
+\begin{example}[Annullamento della derivata seconda senza flesso]
+\label{ex:lez35-flesso-non-sufficienza}
+Si consideri \(f(x)=x^4\), con \(x\in\R\). Poiché
+\[
+  f'(x)=4x^3,\qquad f''(x)=12x^2,
+\]
+si ha \(f''(0)=0\). Tuttavia, \(f''(x)>0\) per ogni \(x\ne0\)
+e la funzione è convessa su \(\R\), senza cambio di concavità
+nell'origine. Il punto \(x_0=0\) è un punto di minimo globale,
+non di flesso.
+\end{example}
+
+\clearpage
+
+\section{Studio di funzione}
+\label{sec:lez35-studio-funzione}
+
+Per studiare una funzione \(f\colon A\longrightarrow\R\), si procede
+secondo il seguente schema.
+
+\begin{enumerate}
+  \item \textbf{Dominio.} Determinare \(D(f)\).
+
+  \item \textbf{Simmetrie, periodicità e segno.} Verificare
+  l'eventuale parità, disparità e periodicità di \(f\).
+  Quando possibile, determinarne il segno e gli zeri;
+  se \(0\in D(f)\), calcolare \(f(0)\).
+
+  \item \textbf{Limiti e asintoti.} Calcolare i limiti rilevanti
+  nei punti di accumulazione del dominio, anche unilateri e
+  all'infinito. Determinare gli eventuali asintoti e dedurre
+  informazioni sulla limitatezza superiore e inferiore di \(f\).
+
+  \item \textbf{Continuità e derivabilità.} Determinare
+  \(D_{\mathrm{cont}}(f)\) e \(D_{\mathrm{der}}(f)\),
+  classificando gli eventuali punti di discontinuità e di non derivabilità.
+
+  \item \textbf{Monotonia e punti critici.} Mediante il segno di \(f'\),
+  determinare gli intervalli di monotonia debole e stretta;
+  individuare i punti critici (\cref{def:lez32-punto-stazionario}).
+
+  \item \textbf{Estremi locali e globali.} Tra i punti critici,
+  i punti di non derivabilità e gli eventuali estremi inclusi del
+  dominio, individuare i punti di estremo locale. Studiare
+  l'esistenza degli estremi globali, anche mediante il
+  \cref{thm:lez31-weierstrass} e le sue generalizzazioni.
+
+  \item \textbf{Convessità e flessi.} Determinare gli intervalli
+  di convessità e concavità e gli eventuali punti di flesso.
+
+  \item \textbf{Grafico.} Tracciare l'andamento qualitativo di
+  \(G(f)\) sulla base delle informazioni ottenute nei punti precedenti.
+\end{enumerate}

@@ -184,14 +184,28 @@ in \(I\).
 \label{subsec:lez34-dimostrazione-derivata-nulla}
 
 \begin{proof}[Dimostrazione del \cref{cor:lez32-derivata-nulla}]
-Una funzione è costante in \(I\) se e solo se è al contempo
-debolmente crescente e debolmente decrescente in \(I\).
-Per il \cref{thm:lez32-derivata-monotonia}, ciò equivale a
+\emph{Prima implicazione (\(\Rightarrow\)).}
+Se \(f\) è costante in \(I\), per ogni
+\(x_0\in\operatorname{int}(I)\) si ha
 \[
-  f'(x)\ge0\quad\text{e}\quad f'(x)\le0
-  \qquad\forall x\in\operatorname{int}(I),
+  f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=0.
 \]
-ossia a \(f'(x)=0\) per ogni \(x\in\operatorname{int}(I)\).
+
+\emph{Seconda implicazione (\(\Leftarrow\)).}
+Si supponga che \(f'(x)=0\) per ogni \(x\in\operatorname{int}(I)\).
+Fissato \(x_0\in I\), sia \(x\in I\) con \(x>x_0\).
+Poiché \(I\) è un intervallo, \([x_0,x]\subseteq I\).
+La funzione \(f\) è continua in \([x_0,x]\) e derivabile
+in \((x_0,x)\); per il \cref{thm:lez32-lagrange}, esiste
+\(\bar x\in(x_0,x)\) tale che
+\[
+  f(x)-f(x_0)=\underbrace{f'(\bar x)}_{=0}(x-x_0)=0.
+\]
+Pertanto \(f(x)=f(x_0)\) per ogni \(x\in I\) con \(x>x_0\).
+Per \(x<x_0\) si ripete il ragionamento applicando il teorema
+in \([x,x_0]\). L'uguaglianza vale banalmente anche per \(x=x_0\).
+Dunque \(f(x)=f(x_0)\) per ogni \(x\in I\) e \(f\) è costante
+in \(I\).
 \end{proof}
 
 \subsection{Condizioni sufficienti di monotonia stretta}
@@ -348,8 +362,6 @@ non vuoto, e \(x_0\in A\).
 \end{enumerate}
 \end{definition}
 
-\clearpage
-
 \section{Condizioni di estremalità locale del secondo ordine}
 \label{sec:lez34-estremalita-secondo-ordine}
 
@@ -434,8 +446,6 @@ di \(I\) distinti da \(x_0\). Pertanto \(f''(x_0)\ge0\).
 Analogamente, se \(x_0\) è un punto di massimo locale, si
 ottiene \(f'(x_0)=0\) e \(f''(x_0)\le0\).
 \end{proof}
-
-\clearpage
 
 \section{Teorema delle derivate successive}
 \label{sec:lez34-derivate-successive}
