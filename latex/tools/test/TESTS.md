@@ -14,7 +14,7 @@ The suite uses standard-library `unittest`, temporary directories and Git reposi
 | [test_changelog_generation.py](#changelog-generation) | Committed history, baselines, per-course changes, renames, and directory placeholders. |
 | [test_course_creation.py](#course-creation) | Metadata validation, localized scaffolds, CLI behavior, cleanup, and cross-tool integration. |
 | [test_documentation_site.py](#documentation-site) | Public staging, readers, published-PDF copying, link rewriting, and rendered-output validation. |
-| [test_gitignore.py](#git-ignore-rules) | Local-context and generated-course-PDF ignore boundaries. |
+| [test_gitignore.py](#git-ignore-rules) | Local-context/generated-PDF ignore boundaries and lossless binary tracking for tablet exports. |
 | [test_notes_packaging.py](#notes-packaging) | Stable assets, release metadata, checksums, deterministic output, and staging safety. |
 | [test_release_catalog.py](#release-catalogue) | Published-release parsing, coverage selection, recent releases, and archive updates. |
 | [test_repository_paths.py](#repository-paths) | Shared containment, symlink, and NTFS-junction checks. |
@@ -192,11 +192,12 @@ These tests use temporary public-source fixtures and synthetic HTML. MkDocs subp
 
 Source: [test_gitignore.py](test_gitignore.py) · Class: `GitignoreTests`.
 
-This test applies the repository's actual ignore rules inside a temporary Git repository.
+These tests apply the repository's actual ignore rules inside temporary Git repositories.
 
 | Test | What it checks |
 |---|---|
 | `test_local_context_and_only_generated_course_main_pdfs_are_ignored` | Ignores `.context/` and generated course `main.pdf` files in all three years, but not reference PDFs or component PDF fixtures. |
+| `test_annotation_pdfs_are_trackable_and_preserved_as_binary` | Adds tablet PDFs from all three years without forcing ignored files, treats mixed-case extensions as binary, and preserves their exact bytes in the Git index. |
 
 ## Notes packaging
 

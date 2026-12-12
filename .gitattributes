@@ -5,9 +5,8 @@
 *.py linguist-detectable=false
 Makefile linguist-detectable=false
 
-# Tracked example/reference PDFs and bundled assets are binary.
-# Generated course PDFs are ignored rather than tracked or stored with Git LFS.
-*.pdf binary
+# Tracked annotated/example/reference PDFs and bundled assets are binary.
+*.[pP][dD][fF] binary
 *.png binary
 *.jpg binary
 *.jpeg binary

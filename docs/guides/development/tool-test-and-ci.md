@@ -63,7 +63,7 @@ It includes:
 - Markdown link and anchor validation;
 - a strict documentation-site build and rendered-link check.
 
-Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate. CI caches installed pre-commit environments by operating system, architecture, exact Python version, and dependency configuration; it still runs every check.
+Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate, including uppercase filename extensions. CI caches installed pre-commit environments by operating system, architecture, exact Python version, and dependency configuration; it still runs every check.
 
 ## CI workflows
 

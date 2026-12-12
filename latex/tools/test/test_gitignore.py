@@ -1,4 +1,4 @@
-"""Test repository ignore rules for generated course PDFs."""
+"""Test repository ignore rules and binary PDF tracking."""
 
 from __future__ import annotations
 
@@ -40,6 +40,42 @@ class GitignoreTests(GitTestCase):
             ).stdout.splitlines()
 
             self.assertEqual(ignored, list(paths[:4]))
+
+    def test_annotation_pdfs_are_trackable_and_preserved_as_binary(self) -> None:
+        repository_root = Path(__file__).resolve().parents[3]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in (".gitignore", ".gitattributes"):
+                (root / name).write_bytes((repository_root / name).read_bytes())
+            subprocess.run(("git", "init", "--quiet"), cwd=root, check=True)
+            exports = (
+                "annotations/1/calculus/annotated.pdf",
+                "annotations/2/algorithms/Study copy.PDF",
+                "annotations/3/networks/annotated.PdF",
+            )
+            content = b"%PDF-1.7\r\n\x00handwriting  \r\n%%EOF\r\n"
+            for name in exports:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+            result = subprocess.run(
+                ("git", "check-ignore", *exports), cwd=root,
+                check=False, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, "")
+            subprocess.run(("git", "add", "--", *exports), cwd=root, check=True)
+            for name in exports:
+                with self.subTest(path=name):
+                    attributes = subprocess.check_output(
+                        ("git", "check-attr", "-z", "diff", "merge", "text", "--", name),
+                        cwd=root,
+                    ).split(b"\0")
+                    self.assertEqual(attributes[2:-1:3], [b"unset"] * 3)
+                    self.assertEqual(
+                        subprocess.check_output(("git", "show", f":{name}"), cwd=root),
+                        content,
+                    )
 
 
 if __name__ == "__main__":

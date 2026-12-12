@@ -16,12 +16,12 @@ repos:
         args: [--unsafe]
         files: '^mkdocs\.yml$'
       - id: end-of-file-fixer
-        exclude: '\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
+        exclude: '(?i)\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
       - id: mixed-line-ending
         args: [--fix=lf]
-        exclude: '\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
+        exclude: '(?i)\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
       - id: trailing-whitespace
-        exclude: '\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
+        exclude: '(?i)\.(?:otf|ttf|pdf|png|jpe?g|gif|webp|bmp)$'
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
