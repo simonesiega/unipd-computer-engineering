@@ -12,6 +12,7 @@ strict: true
 nav:
   - Notes and PDFs: README.md
   - Courses: courses.md
+  - Annotated study PDFs: annotations/README.md
   - Documentation index: docs/README.md
   - Guides:
       - Start here: docs/guides/README.md
@@ -24,6 +25,7 @@ nav:
           - Course structure: docs/guides/user-guide/course-structure.md
           - Writing notes: docs/guides/user-guide/writing-notes.md
           - Metadata: docs/guides/user-guide/metadata.md
+          - Annotated notes: docs/guides/user-guide/annotated-notes.md
       - LaTeX reference:
           - Overview: latex/README.md
           - Directory structure: latex/LATEX.md

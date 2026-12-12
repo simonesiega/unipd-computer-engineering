@@ -14,7 +14,7 @@ The suite uses standard-library `unittest`, temporary directories and Git reposi
 | [test_changelog_generation.py](#changelog-generation) | Committed history, baselines, per-course changes, renames, and directory placeholders. |
 | [test_course_creation.py](#course-creation) | Metadata validation, localized scaffolds, CLI behavior, cleanup, and cross-tool integration. |
 | [test_documentation_site.py](#documentation-site) | Public staging, readers, published-PDF copying, link rewriting, and rendered-output validation. |
-| [test_gitignore.py](#git-ignore-rules) | Local-context and generated-course-PDF ignore boundaries. |
+| [test_gitignore.py](#git-ignore-rules) | Local-context/generated-PDF ignore boundaries and lossless binary tracking for tablet exports. |
 | [test_notes_packaging.py](#notes-packaging) | Stable assets, release metadata, checksums, deterministic output, and staging safety. |
 | [test_release_catalog.py](#release-catalogue) | Published-release parsing, coverage selection, recent releases, and archive updates. |
 | [test_repository_paths.py](#repository-paths) | Shared containment, symlink, and NTFS-junction checks. |
@@ -88,7 +88,7 @@ These tests exercise `build.py` with temporary sources, real temporary Git histo
 | `test_course_change_selects_only_that_course` | Maps a course-section edit to its owning course only. |
 | `test_shared_changes_select_every_document` | Selects all documents for shared environment, workflow, build-helper, class, package, or font changes. |
 | `test_component_change_selects_only_its_example` | Selects only the owning component example for an example-source edit. |
-| `test_unrelated_change_selects_no_documents` | Leaves the affected-document set empty for an unrelated root README edit. |
+| `test_unrelated_change_selects_no_documents` | Selects no LaTeX documents for a root README edit or an annotated PDF upload. |
 | `test_generated_readme_uses_document_language` | Renders English/Italian PDF labels, contents headings, entries, and empty-state text. |
 | `test_document_language_ignores_commented_class_declarations` | Detects the active class language rather than a commented-out declaration. |
 | `test_toc_parser_handles_nested_formatting_and_ignores_unknown_levels` | Converts nested formatting and escaped title characters into contents text while ignoring unsupported heading levels. |
@@ -153,6 +153,7 @@ These tests use temporary public-source fixtures and synthetic HTML. MkDocs subp
 |---|---|
 | `test_stage_excludes_private_state_sources_fonts_and_pdfs` | Stages public course/license/asset/index pages without copying private state, font binaries, or source-adjacent course PDFs. |
 | `test_latex_structure_tools_and_test_catalogues_are_public_pages` | Stages the LaTeX landing page and scoped component/font/tool/test references, keeps their index links local and original sources unchanged, routes test-source links to GitHub, and excludes unlisted tooling files. |
+| `test_annotation_index_links_to_github_without_copying_pdfs` | Publishes the annotation index with GitHub folder/PDF links, without copying PDFs or directory placeholders into the site. |
 | `test_nested_private_directories_are_not_published` | Prunes excluded local/private directories even when nested inside otherwise public trees. |
 | `test_long_fences_preserve_nested_examples_and_resume_prose` | Leaves nested fenced examples literal and resumes link rewriting only after a valid closing fence. |
 | `test_links_resolve_to_staged_pages_or_github_sources` | Rewrites Markdown/HTML links to local public pages or GitHub implementations while preserving remote links, literal fenced examples, and source content. |
@@ -192,11 +193,12 @@ These tests use temporary public-source fixtures and synthetic HTML. MkDocs subp
 
 Source: [test_gitignore.py](test_gitignore.py) · Class: `GitignoreTests`.
 
-This test applies the repository's actual ignore rules inside a temporary Git repository.
+These tests apply the repository's actual ignore rules inside temporary Git repositories.
 
 | Test | What it checks |
 |---|---|
 | `test_local_context_and_only_generated_course_main_pdfs_are_ignored` | Ignores `.context/` and generated course `main.pdf` files in all three years, but not reference PDFs or component PDF fixtures. |
+| `test_annotation_pdfs_are_trackable_and_preserved_as_binary` | Adds tablet PDFs from all three years without forcing ignored files, treats mixed-case extensions as binary, and preserves their exact bytes in the Git index. |
 
 ## Notes packaging
 
@@ -211,6 +213,7 @@ These tests use synthetic compiled bytes to check packaging and output ownership
 | `test_packaging_rejects_missing_or_malformed_course_metadata` | Rejects missing, unclosed, or empty course-name metadata. |
 | `test_release_timestamp_must_be_an_iso_datetime_with_offset` | Accepts a trimmed offset-aware ISO timestamp and rejects blank, date-only, naive, or malformed values. |
 | `test_manifest_checksums_and_ordering_are_deterministic` | Produces byte-identical reruns with deterministic course order, manifest provenance/size/hash fields, sorted checksums, and release-note content. |
+| `test_annotation_pdfs_do_not_enter_clean_release_packages` | Leaves clean release bytes and metadata unchanged when annotations exist, including clean-looking filenames, and preserves the study copies. |
 | `test_cli_main_packages_description_and_explicit_release_metadata` | Packages through the CLI entry point with explicit provenance/title and a repository-relative description file. |
 | `test_missing_compiled_pdf_fails_without_partial_assets` | Clears stale staging and fails on a missing compiled PDF without leaving partial release assets. |
 | `test_invalid_course_paths_are_rejected` | Rejects course entry points nested below the supported direct course layout. |
@@ -254,8 +257,8 @@ These tests construct valid and invalid source/layout fixtures and inspect the v
 | Test | What it checks |
 |---|---|
 | `test_valid_course_entry_point_passes` | Accepts a complete course entry point with valid metadata and ordered README markers. |
-| `test_source_only_course_has_no_tracked_pdf_error` | Accepts a source-only course and an index containing no generated course PDF. |
-| `test_tracked_generated_course_pdf_is_rejected_with_removal_guidance` | Rejects an indexed course PDF and provides local-build, release-download, and index-removal guidance. |
+| `test_source_only_course_has_no_tracked_pdf_error` | Accepts a source-only course alongside tracked annotated PDFs from all three degree years. |
+| `test_tracked_generated_course_pdf_is_rejected_with_removal_guidance` | Rejects an indexed generated course PDF in every degree year and provides local-build, release-download, and index-removal guidance. |
 | `test_invalid_course_location_and_incomplete_document_are_reported` | Reports nested entry points, missing class/document structure, and invalid directory names. |
 | `test_optional_course_code_and_channel_formats_are_validated` | Reports malformed optional identifiers. |
 | `test_generated_latex_escapes_are_valid_metadata_values` | Accepts escaped punctuation and nested LaTeX metadata commands produced by the generator. |

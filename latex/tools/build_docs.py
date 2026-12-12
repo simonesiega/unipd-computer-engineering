@@ -35,6 +35,7 @@ ROOT_DOCUMENTS = (
     "LICENSE-MIT",
 )
 REFERENCE_DOCUMENTS = (
+    "annotations/README.md",
     "latex/README.md",
     "latex/LATEX.md",
     "latex/tools/TOOLS.md",

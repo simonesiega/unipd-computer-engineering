@@ -57,7 +57,7 @@ The preview shows an example of a note created with the custom LaTeX layout prov
 
 This archive collects notes for the 2026–2029 Computer Engineering cohort at the [University of Padua](https://www.unipd.it/). Courses are organized by degree year and use a shared LaTeX class.
 
-Source files live here; compiled course PDFs are published through GitHub Releases where they can be downloaded or viewed on the [notes website](https://simonesiega.github.io/unipd-computer-engineering/). You do not need to clone or build the repository to read a published edition.
+Source files live here; clean compiled course PDFs are published through GitHub Releases where they can be downloaded or viewed on the [notes website](https://simonesiega.github.io/unipd-computer-engineering/). You do not need to clone or build the repository to read a published edition.
 
 ## Browse the notes
 
@@ -74,6 +74,13 @@ Choose a snapshot for a fixed edition, or the rolling `notes-latest` release, wh
 Pull-request PDFs are temporary GitHub Actions artifacts for review. If the material you need has not been published, build it locally.
 
 Weekly generated changelogs under [`CHANGELOG/`](CHANGELOG/) record committed course-source changes and link them to the corresponding commits.
+
+### Clean or annotated?
+
+| Copy | Where to go |
+|---|---|
+| Clean, compiled notes | [Notes website](https://simonesiega.github.io/unipd-computer-engineering/) or the published editions below |
+| Annotated course PDFs | [Annotation archive](annotations/README.md) — PDF files tracked in Git under `annotations/` |
 
 ## Coverage
 
@@ -156,6 +163,7 @@ The University of Padua name, logo, and related marks belong to their respective
 |---|---|
 | Study notes and academic materials under `1/`, `2/`, and `3/` | [CC BY-SA 4.0](LICENSE) |
 | Compiled note PDFs distributed through GitHub Releases | Generated distributions of their corresponding [CC BY-SA 4.0](LICENSE) sources |
+| Annotated study PDFs derived from these notes | [CC BY-SA 4.0](LICENSE); retain original attribution and identify annotation authors and changes |
 | Shared LaTeX system, build and validation tools, release packaging, documentation except `CODE_OF_CONDUCT.md`, CI configuration, and other supporting project files | [MIT](LICENSE-MIT) |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Adapted from the Contributor Covenant and distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Third-party fonts, assets, and bundled resources | Subject to their respective licenses. See [`latex/fonts/FONT-LICENSE.md`](latex/fonts/FONT-LICENSE.md) for font licensing information. |

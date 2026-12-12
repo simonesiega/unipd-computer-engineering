@@ -876,7 +876,9 @@ class BuildSelectionTests(GitTestCase):
             root = Path(temporary_directory)
             self.create_document(root, "1/course")
 
-            self.assertEqual(affected_documents(root, [Path("README.md")]), [])
+            for name in ("README.md", "annotations/1/course/annotated.pdf"):
+                with self.subTest(path=name):
+                    self.assertEqual(affected_documents(root, [Path(name)]), [])
 
     def test_generated_readme_uses_document_language(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

@@ -27,6 +27,7 @@ Open an issue first for substantial work such as adding a course, reorganizing a
 | Reorganize a course | [Course structure](docs/guides/user-guide/course-structure.md) |
 | Update metadata | [Metadata](docs/guides/user-guide/metadata.md) |
 | Build and validate documents | [Building documents](docs/guides/getting-started/building-documents.md) |
+| Contribute annotated course PDFs | [Annotated notes](docs/guides/user-guide/annotated-notes.md) |
 | Modify the document class | [Document class](docs/guides/reference/unipd-notes-class.md) |
 | Modify shared components | [LaTeX components](latex/components/COMPONENTS.md#adding-or-changing-a-component) |
 | Modify bundled fonts | [LaTeX fonts](latex/fonts/FONTS.md#changing-the-font-system) |
@@ -119,7 +120,7 @@ GitHub automatically loads [the Pull Request template](.github/PULL_REQUEST_TEMP
 
 The Pull Request description should explain what changed, identify the affected course or repository area, cite relevant sources when needed, and state how the change was validated.
 
-Include generated README changes and affected tracked example outputs when required, but never include generated course PDFs.
+Include generated README changes and affected tracked example outputs when required, but never include generated clean course PDFs.
 
 Draft Pull Requests are welcome for substantial work that would benefit from early feedback.
 

@@ -2,7 +2,7 @@
 
 [← Documentation](../README.md) · [Course structure](../user-guide/course-structure.md) · [Document class](../reference/unipd-notes-class.md) · [Build system](build-system.md) · [Validation, tests, and CI](tool-test-and-ci.md)
 
-The repository separates course-owned material from shared typesetting, tooling, generated output, documentation, and automation. Course sources remain reproducible in Git, while compiled course PDFs are treated as build and release artifacts.
+The repository separates course-owned material from shared typesetting, tooling, generated output, documentation, and automation. Course sources remain reproducible in Git, while clean compiled course PDFs are treated as build and release artifacts.
 
 ## System overview
 
@@ -41,6 +41,7 @@ The shared LaTeX layer is reusable across every course. Repository tools discove
 | Layer | Location | Responsibility |
 |---|---|---|
 | Course archives | `1/`, `2/`, `3/` | Course-specific LaTeX sources, assets, references, and course README files. |
+| Annotated study copies | `annotations/` | Final annotated course PDFs tracked in Git, separate from clean build outputs. |
 | Shared document class | `latex/unipd-notes.cls` | Common document defaults and shared component loading. |
 | LaTeX components | `latex/components/` | Reusable, focused typesetting features with isolated examples. |
 | Integration examples | `latex/integration/` | End-to-end verification of the shared LaTeX system. |
@@ -57,7 +58,7 @@ The repository distinguishes between files edited by contributors and files owne
 
 | Class | Examples | Ownership |
 |---|---|---|
-| Source-owned | Course sources, `latex/`, `docs/`, tools, workflows, configuration | Edited and reviewed through normal Git history. |
+| Source-owned | Course sources, `annotations/`, `latex/`, `docs/`, tools, workflows, configuration | Edited and reviewed through normal Git history. |
 | Tracked generated content | Generated README sections, `RELEASES.md`, `CHANGELOG/`, tracked component and integration fixtures | Updated only through the tool that owns them. |
 | Build-owned output | `.build/<document>/`, `.build/docs-site/` | Disposable document and website output; never treated as source. |
 | Release staging | `.build/release/` | Temporary packaging area owned by the release tooling. |
@@ -107,6 +108,7 @@ This does not guarantee compatibility with every additional package. New languag
 | Topic | Canonical guide |
 |---|---|
 | Course directory layout and file responsibilities | [Course structure](../user-guide/course-structure.md) |
+| Annotated study PDFs and uploads | [Annotated notes](../user-guide/annotated-notes.md) |
 | Shared class, options, lifecycle, and component loading | [Document class](../reference/unipd-notes-class.md) |
 | Document discovery, selection, compilation, generated README content, and packaging | [Build system](build-system.md) |
 | Repository checks, tests, CI artifacts, workflows, and release publication | [Validation, tests, and CI](tool-test-and-ci.md) |

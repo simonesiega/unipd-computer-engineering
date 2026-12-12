@@ -38,7 +38,7 @@ See [TESTS.md](../../../latex/tools/test/TESTS.md#running-tests) for the test ca
 | Area | Main checks |
 |---|---|
 | Courses | Direct course layout, kebab-case names, supported language/class, required metadata, optional `course-code`/`channel` formats, cohort-consistent academic year, and generated README markers |
-| Course outputs | No tracked `1/**/main.pdf`, `2/**/main.pdf`, or `3/**/main.pdf` |
+| Course outputs | No tracked `1/**/main.pdf`, `2/**/main.pdf`, or `3/**/main.pdf`; annotated PDFs under `annotations/` may be tracked |
 | Components | Expected package and isolated tracked example structure |
 | Integration examples | Both language directories, source language option, required README/PDF files, and no unexpected entries |
 | LaTeX and bibliography sources | UTF-8, LF line endings, final newlines, and no tabs, trailing whitespace, or merge-conflict markers |
@@ -63,7 +63,7 @@ It includes:
 - Markdown link and anchor validation;
 - a strict documentation-site build and rendered-link check.
 
-Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate. CI caches installed pre-commit environments by operating system, architecture, exact Python version, and dependency configuration; it still runs every check.
+Binary fonts, PDFs, and images are excluded from text-only fixers where appropriate, including uppercase filename extensions. CI caches installed pre-commit environments by operating system, architecture, exact Python version, and dependency configuration; it still runs every check.
 
 ## CI workflows
 

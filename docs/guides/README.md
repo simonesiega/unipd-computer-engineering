@@ -9,6 +9,7 @@ These guides explain how to read, contribute to, and maintain the 2026–2029 Co
 | Task | Starting point |
 |---|---|
 | Read the notes | Use [Browse the notes](../../README.md#browse-the-notes). |
+| Archive an annotated course PDF | Follow [Annotated notes](user-guide/annotated-notes.md). |
 | Set up the repository | Start with [Installation](getting-started/installation.md), then use [Docker builds](getting-started/docker.md) for the canonical PDF workflow. |
 | Add a course | Follow [Creating a course](getting-started/creating-a-course.md), then read [Writing notes](user-guide/writing-notes.md). |
 | Contribute a change | Read [Contributing](../../CONTRIBUTING.md) and [Building documents](getting-started/building-documents.md). |
@@ -36,6 +37,7 @@ Organize course material and keep its prose, notation, and metadata consistent.
 | [Course structure](user-guide/course-structure.md) | Course directories, entry points, sections, assets, and generated-file ownership. |
 | [Writing notes](user-guide/writing-notes.md) | Language, headings, mathematics, code, figures, exercises, references, and review. |
 | [Metadata](user-guide/metadata.md) | Course and author fields, academic-year rules, shared defaults, and metadata commands. |
+| [Annotated notes](user-guide/annotated-notes.md) | Archive layout, contribution procedure, and publication requirements for annotated course PDFs. |
 
 ## LaTeX reference
 

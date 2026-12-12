@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository archives University of Padua Computer Engineering note sources, shared LaTeX infrastructure, Python tooling, documentation, and automation. Compiled course PDFs are distributed outside normal Git history.
+This repository archives University of Padua Computer Engineering note sources, shared LaTeX infrastructure, Python tooling, documentation, and automation. Clean compiled course PDFs are distributed outside normal Git history; annotated course PDFs are tracked separately under `annotations/`.
 
 ## Global rules
 
@@ -27,6 +27,8 @@ Do not manually edit:
 - compiled PDFs or other generated outputs.
 
 Course PDFs under `1/**/main.pdf`, `2/**/main.pdf`, and `3/**/main.pdf` are protected build outputs: keep them under `.build/` or obtain them from CI artifacts/releases, and never stage or commit them. Tracked component and integration example PDFs remain tool-owned fixtures. `latex/tools/package_notes.py` exclusively owns `.build/release/`, including release PDFs, manifests, checksums, and release notes.
+
+Hand-annotated PDFs under `annotations/` are authored study material and may be tracked in Git. Preserve them rather than regenerating them with LaTeX; see [Annotated notes](docs/guides/user-guide/annotated-notes.md).
 
 Do not change covered-exam status or counts without explicit maintainer approval.
 
