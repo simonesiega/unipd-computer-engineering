@@ -68,32 +68,41 @@ class RepositoryValidationTests(GitTestCase):
             root = Path(temporary_directory)
             subprocess.run(("git", "init", "--quiet"), cwd=root, check=True)
             main = self.write_course(root)
-            subprocess.run(("git", "add", "1/course/main.tex"), cwd=root, check=True)
+            exports = (
+                "annotations/1/course/annotated.pdf",
+                "annotations/2/algorithms/annotated.PDF",
+                "annotations/3/networks/annotated.pdf",
+            )
+            for name in exports:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"study copy")
+            subprocess.run(
+                ("git", "add", "--", "1/course/main.tex", *exports), cwd=root, check=True
+            )
 
             self.assertEqual(validate_course(main, root), [])
             self.assertEqual(validate_tracked_course_pdfs(root), [])
 
     def test_tracked_generated_course_pdf_is_rejected_with_removal_guidance(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary_directory:
-            root = Path(temporary_directory)
-            subprocess.run(("git", "init", "--quiet"), cwd=root, check=True)
-            pdf = root / "2" / "algorithms" / "main.pdf"
-            pdf.parent.mkdir(parents=True)
-            pdf.write_bytes(b"pdf")
-            subprocess.run(
-                ("git", "add", "-f", "2/algorithms/main.pdf"), cwd=root, check=True
-            )
+        for year in (1, 2, 3):
+            with self.subTest(year=year), tempfile.TemporaryDirectory() as temporary_directory:
+                root = Path(temporary_directory)
+                subprocess.run(("git", "init", "--quiet"), cwd=root, check=True)
+                relative = f"{year}/algorithms/main.pdf"
+                pdf = root / relative
+                pdf.parent.mkdir(parents=True)
+                pdf.write_bytes(b"pdf")
+                subprocess.run(("git", "add", "-f", relative), cwd=root, check=True)
 
-            errors = validate_tracked_course_pdfs(root)
+                errors = validate_tracked_course_pdfs(root)
 
-            self.assertEqual(len(errors), 1)
-            self.assertIn("2/algorithms/main.pdf", errors[0])
-            self.assertIn("must not be committed", errors[0])
-            self.assertIn("build the PDF locally", errors[0])
-            self.assertIn("notes-latest release", errors[0])
-            self.assertIn(
-                "git rm --cached -- 2/algorithms/main.pdf", errors[0]
-            )
+                self.assertEqual(len(errors), 1)
+                self.assertIn(relative, errors[0])
+                self.assertIn("must not be committed", errors[0])
+                self.assertIn("build the PDF locally", errors[0])
+                self.assertIn("notes-latest release", errors[0])
+                self.assertIn(f"git rm --cached -- {relative}", errors[0])
 
     def test_invalid_course_location_and_incomplete_document_are_reported(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

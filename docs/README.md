@@ -9,6 +9,7 @@ Find setup instructions, writing guides, LaTeX references, tooling, and project 
 | Task | Starting point |
 |---|---|
 | Read published notes or browse course archives | [Project README](../README.md#browse-the-notes) |
+| Archive an annotated course PDF | [Annotated notes](guides/user-guide/annotated-notes.md) |
 | Set up a local checkout | [Installation](guides/getting-started/installation.md) |
 | Write, build, or maintain notes | [Guide index](guides/README.md) |
 | Understand the shared source tree | [LaTeX overview](../latex/README.md) |

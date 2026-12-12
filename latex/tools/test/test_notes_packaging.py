@@ -199,6 +199,31 @@ class NotesPackagingTests(unittest.TestCase):
                 release_notes.index("2-zoology.pdf"),
             )
 
+    def test_annotation_pdfs_do_not_enter_clean_release_packages(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.create_course(root, 1, "calculus", "Calculus", b"clean PDF")
+            output = root / ".build/release"
+            package_release(root, output, self.SOURCE_COMMIT, self.TIMESTAMP)
+            before = {path.name: path.read_bytes() for path in output.iterdir()}
+            exports = (
+                "annotations/1/calculus/annotated.pdf",
+                "annotations/1/calculus/1-calculus.pdf",
+            )
+            for name in exports:
+                pdf = root / name
+                pdf.parent.mkdir(parents=True, exist_ok=True)
+                pdf.write_bytes(b"handwriting")
+
+            package_release(root, output, self.SOURCE_COMMIT, self.TIMESTAMP)
+
+            self.assertEqual(
+                {path.name: path.read_bytes() for path in output.iterdir()}, before
+            )
+            self.assertEqual((output / "1-calculus.pdf").read_bytes(), b"clean PDF")
+            for name in exports:
+                self.assertEqual((root / name).read_bytes(), b"handwriting")
+
     def test_cli_main_packages_description_and_explicit_release_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
