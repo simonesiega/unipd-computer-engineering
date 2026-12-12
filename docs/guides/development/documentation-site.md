@@ -14,7 +14,7 @@ The configured address is **https://simonesiega.github.io/unipd-computer-enginee
 - Course changelogs, agent instructions, and component references.
 - Light/dark modes and copy buttons for commands.
 
-GitHub Releases remains the canonical PDF distribution. The site build copies the latest catalogued PDF for each course into disposable website output for inline viewing; it never compiles notes, commits PDF bytes, or changes covered-exam status. A course's source contents can be newer than its published PDF.
+GitHub Releases remains the canonical clean-note PDF distribution. The site build copies the latest catalogued PDF for each course into disposable website output for inline viewing; it never compiles notes, commits PDF bytes, or changes covered-exam status. A course's source contents can be newer than its published PDF.
 
 ## Build and review locally
 
@@ -67,6 +67,7 @@ PDF selection reflects the catalogue at the last successful site deployment, not
 | Shared LaTeX README files, structure/tool/test indexes, and font-license notice | Published as reference pages |
 | Root policies, licenses, agent skills, pull-request template, and changelogs | Published as supporting documentation |
 | LaTeX implementations, examples, fonts, workflows, and other source links | Link to their GitHub location instead of copying implementation files |
+| Annotated study copies | Only `annotations/README.md` is staged; course folders and PDFs link to GitHub rather than being copied into the site. See [Annotated notes](../user-guide/annotated-notes.md). |
 | Canonical published release PDFs | Downloaded only with `--with-pdfs`; disposable website copies stay outside Git history |
 | `.context/`, local environments/caches, `.build/` inputs, and source-adjacent course PDFs | Never copied into the site |
 

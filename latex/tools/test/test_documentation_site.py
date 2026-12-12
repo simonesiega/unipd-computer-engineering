@@ -33,6 +33,7 @@ class DocumentationSiteTests(unittest.TestCase):
             "site_name: Test\nsite_url: https://example.com/project/\n",
         )
         self.write(root, "docs/guides/README.md")
+        self.write(root, "annotations/README.md")
         self.write(root, "docs/assets/logo.png", "image")
         self.write(root, "docs/assets/site.css", "body {}\n")
         self.write(root, ".agents/skills/example/SKILL.md")
@@ -128,6 +129,39 @@ class DocumentationSiteTests(unittest.TestCase):
             )
             self.assertFalse((stage / "latex/tools/private.md").exists())
             self.assertFalse((stage / "latex/tools/test/test_build_selection.py").exists())
+
+    def test_annotation_index_links_to_github_without_copying_pdfs(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            stage = Path(directory) / "stage"
+            self.public_repository(root)
+            self.write(root, "README.md", "# Home\n[Annotated PDFs](annotations/)\n")
+            self.write(
+                root, "annotations/README.md",
+                "# Study copies\n[Course](1/example/)\n"
+                "[PDF](1/example/annotated.PDF?raw=true)\n",
+            )
+            self.write(root, "annotations/1/example/.gitkeep", "")
+            self.write(root, "annotations/1/example/annotated.PDF", "study copy")
+
+            build_docs.stage_documents(root, stage)
+
+            self.assertIn(
+                "(annotations/README.md)",
+                (stage / "README.md").read_text(encoding="utf-8"),
+            )
+            landing = (stage / "annotations/README.md").read_text(encoding="utf-8")
+            self.assertIn(
+                f"{build_docs.REPOSITORY_URL}/tree/main/annotations/1/example", landing
+            )
+            self.assertIn(
+                f"{build_docs.REPOSITORY_URL}/blob/main/annotations/1/example/annotated.PDF?raw=true",
+                landing,
+            )
+            self.assertEqual(
+                list((stage / "annotations").rglob("*")),
+                [stage / "annotations/README.md"],
+            )
 
     def test_nested_private_directories_are_not_published(self) -> None:
         for name in (

@@ -153,6 +153,7 @@ These tests use temporary public-source fixtures and synthetic HTML. MkDocs subp
 |---|---|
 | `test_stage_excludes_private_state_sources_fonts_and_pdfs` | Stages public course/license/asset/index pages without copying private state, font binaries, or source-adjacent course PDFs. |
 | `test_latex_structure_tools_and_test_catalogues_are_public_pages` | Stages the LaTeX landing page and scoped component/font/tool/test references, keeps their index links local and original sources unchanged, routes test-source links to GitHub, and excludes unlisted tooling files. |
+| `test_annotation_index_links_to_github_without_copying_pdfs` | Publishes the annotation index with GitHub folder/PDF links, without copying PDFs or directory placeholders into the site. |
 | `test_nested_private_directories_are_not_published` | Prunes excluded local/private directories even when nested inside otherwise public trees. |
 | `test_long_fences_preserve_nested_examples_and_resume_prose` | Leaves nested fenced examples literal and resumes link rewriting only after a valid closing fence. |
 | `test_links_resolve_to_staged_pages_or_github_sources` | Rewrites Markdown/HTML links to local public pages or GitHub implementations while preserving remote links, literal fenced examples, and source content. |
