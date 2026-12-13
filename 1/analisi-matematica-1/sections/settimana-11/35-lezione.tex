@@ -7,18 +7,19 @@
 \begin{definition}[Periodo e minimo periodo]
 \label{def:lez35-periodo}
 Siano \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto, e \(T>0\). Si dice che \(T\) è un \emph{periodo}
+non vuoto, e \(T>0\). Il numero \(T\) è un \emph{periodo}
 per \(f\) se, per ogni \(x\in A\), si ha
 \[
   x-T,x+T\in A,\qquad f(x+T)=f(x).
 \]
-Se esiste il minimo
+Una funzione che ammette almeno un periodo si dice
+\emph{periodica}. Se esiste il minimo
 \[
   p:=\min\{T>0:T\text{ è un periodo per }f\},
 \]
-esso si dice \emph{minimo periodo} di \(f\). Una funzione che
-ammette minimo periodo \(p>0\) si dice \emph{periodica di periodo}
-\(p\), o semplicemente \emph{di periodo} \(p\).
+esso prende il nome di \emph{minimo periodo} di \(f\).
+In tal caso, \(f\) è detta \emph{periodica di periodo} \(p\),
+o semplicemente \emph{di periodo} \(p\).
 \end{definition}
 
 Per esempio, per la funzione seno, \(2\pi\) e \(4\pi\) sono
@@ -38,9 +39,8 @@ entrambi periodi, ma il minimo periodo è \(2\pi\).
 \begin{enumerate}
   \item Le funzioni costanti definite su \(\R\) ammettono ogni
   \(T>0\) come periodo. Non esiste un minimo periodo positivo,
-  poiché l'insieme dei periodi è \((0,+\infty)\), il cui estremo
-  inferiore è \(0\). Nel senso della \cref{def:lez35-periodo},
-  tali funzioni non hanno un minimo periodo.
+  poiché l'insieme dei periodi è \((0,+\infty)\),
+  che non ammette minimo.
 
   \item Se \(f\) ha periodo \(p>0\), per ogni \(x\in A\)
   e ogni \(k\in\Z\) si ha \(x+kp\in A\) e
@@ -100,8 +100,8 @@ destro} (risp. \emph{sinistro}) per \(f\) se e solo se
   \quad\left(\text{risp. }\lim_{x\to x_0^-}f(x)
     \in\{-\infty,+\infty\}\right).
 \]
-Se la retta è un asintoto verticale sia destro sia sinistro,
-si dice semplicemente \emph{asintoto verticale}.
+La retta si dice \emph{asintoto verticale} per \(f\) se è
+un asintoto verticale destro o sinistro, eventualmente entrambi.
 \end{definition}
 
 \begin{definition}[Asintoto orizzontale]
@@ -335,9 +335,10 @@ teoremi al caso della concavità e della monotonia debole decrescente.
 \label{def:lez35-flesso}
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo. Un punto \(x_0\in I\) si dice \emph{punto di flesso}
-per \(f\) se e solo se esiste \(\delta>0\), con
-\((x_0-\delta,x_0+\delta)\subseteq I\), tale che \(f\) sia
-convessa in \((x_0-\delta,x_0)\) e concava in
+per \(f\) se e solo se \(f\) è continua in \(x_0\) ed esiste
+\(\delta>0\), con \((x_0-\delta,x_0+\delta)\subseteq I\),
+tale che \(f\) sia strettamente convessa in
+\((x_0-\delta,x_0)\) e strettamente concava in
 \((x_0,x_0+\delta)\), o viceversa.
 \end{definition}
 

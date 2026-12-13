@@ -160,10 +160,11 @@ mentre, per una funzione dispari,
 \]
 \end{proof}
 
-Quando i limiti indicati esistono, le rette
-\(y=m_+x+q_+\) e \(y=m_-x+q_-\) descrivono
-il comportamento asintotico della funzione,
-rispettivamente per \(x\to+\infty\) e \(x\to-\infty\).
+Quando i limiti indicati esistono e sono finiti, le rette
+\(y=m_+x+q_+\) e \(y=m_-x+q_-\) sono asintoti della funzione,
+rispettivamente per \(x\to+\infty\) e \(x\to-\infty\),
+orizzontali se il rispettivo coefficiente angolare è nullo
+e obliqui altrimenti \cref{sec:lez35-asintoti}.
 
 \clearpage
 
@@ -254,13 +255,11 @@ Posto \(t:=-x\), si ha \(t\to+\infty\) e, per \(t>1\),
   \left(1+\frac1x\right)^x
   &=\left(1-\frac1t\right)^{-t}
    =\left(\frac{t}{t-1}\right)^t\\
-  &=\left(1+\frac1{t-1}\right)^{t-1}
-    \left(1+\frac1{t-1}\right).
+  &=\underbrace{\left(1+\frac1{t-1}\right)^{t-1}}_{\to e}
+    \underbrace{\left(1+\frac1{t-1}\right)}_{\to1}.
 \end{aligned}
 \]
-Il primo fattore tende a \(e\) per il limite
-appena dimostrato, mentre il secondo tende a \(1\).
-Per il \cref{thm:lez14-limite-prodotto},
+Per il caso precedente e il \cref{thm:lez14-limite-prodotto},
 si conclude
 \[
   \lim_{x\to-\infty}\left(1+\frac1x\right)^x=e.

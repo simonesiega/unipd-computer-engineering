@@ -78,11 +78,11 @@ in \(x_0\).
 Per ogni \(x\in I\setminus\{x_0\}\), si ha
 \[
   f(x)-f(x_0)
-  =\frac{f(x)-f(x_0)}{x-x_0}(x-x_0).
+  =\underbrace{\frac{f(x)-f(x_0)}{x-x_0}}_{\to f'(x_0)}
+   \underbrace{(x-x_0)}_{\to0}.
 \]
-Per la \cref{def:lez22-derivabilita}, il primo fattore
-tende a \(f'(x_0)\in\R\), mentre il secondo tende
-a \(0\). Dal \cref{thm:lez14-limite-prodotto} segue
+Poiché \(f'(x_0)\in\R\), dal \cref{thm:lez14-limite-prodotto}
+segue
 \[
   \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)
   =f'(x_0)\cdot0=0.

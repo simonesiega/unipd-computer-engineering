@@ -155,12 +155,12 @@ Dividendo numeratore e denominatore per \(x^3\), si ottiene
     \frac{\frac{x^3}{6}\log x+o(x^3\log x)}{-\frac{x^3}{2}+o(x^3)}\\
    &=\lim_{x\to0^+}e^{x\log x}
     \frac{\frac16\log x+o(\log x)}{-\frac12+o(1)}\\
-   &=\lim_{x\to0^+}\log x\cdot
-    \frac{\frac16+o(1)}{-\frac12+o(1)}\cdot e^{x\log x}.
+   &=\lim_{x\to0^+}\underbrace{\log x}_{\to-\infty}\cdot
+    \underbrace{\frac{\frac16+o(1)}{-\frac12+o(1)}}_{\to-1/3}
+    \cdot\underbrace{e^{x\log x}}_{\to1}.
 \end{aligned}
 \]
-Il primo fattore tende a \(-\infty\), il secondo a \(-1/3\)
-e il terzo a \(1\). Per il \cref{thm:lez14-limite-prodotto},
+Per il \cref{thm:lez14-limite-prodotto},
 \[
   I=+\infty.
 \]

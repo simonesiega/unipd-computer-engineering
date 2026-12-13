@@ -19,13 +19,14 @@
 \begingroup
 \setlength{\jot}{3pt}
 
+Per \(x_0\in\operatorname{int}(I)\), con \(I\subseteq\R\) intervallo:
 \begin{flalign*}
   & f(x)=\sum\nolimits_{k=0}^{n}
     \tfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k
     +o((x-x_0)^n),\quad x\to x_0,
-    \quad f\in C^n\text{ in un intorno di }x_0,\quad n\ge1 &&\\
+    \quad f\in C^{n-1}(I),\quad f^{(n)}(x_0)\text{ esiste},\quad n\ge1 &&\\
   & T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',
-    \qquad f\in C^{n+1},\quad n\ge0 &&
+    \qquad f\in C^{n+1}(I),\quad n\ge0 &&
 \end{flalign*}
 
 Per gli sviluppi seguenti, \(x\to0\).
@@ -172,24 +173,26 @@ e derivabile nei due intervalli adiacenti.
 \end{gather*}
 Per un estremo locale interno, \(f'(x_0)=0\) se esiste la derivata;
 le condizioni su \(f''(x_0)\) valgono se esiste anche la derivata seconda.
-Se \(n\ge1\), \(f\in C^{n-1}(I)\), \(f^{(k)}(x_0)=0\) per \(1\le k<n\) e \(f^{(n)}(x_0)\ne0\):
+Per \(n\ge1\), \(f\in C^{n-1}(I)\), \(x_0\in\operatorname{int}(I)\),
+\(f^{(k)}(x_0)=0\) per \(1\le k<n\) e \(f^{(n)}(x_0)\ne0\):
 \begin{gather*}
   \formulariocolonne{n\text{ pari},\ f^{(n)}(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{n\text{ pari},\ f^{(n)}(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
   \formularioriga{n\text{ dispari}\ \Longrightarrow\ \text{nessun estremo locale}}
 \end{gather*}
 Per \(x_1,x_2\in I\), \(t\in[0,1]\), \(x_0\in\operatorname{int}(I)\), \(x\in I\):
 \begin{flalign*}
-  & \text{Convessità:}\quad f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2) &&\\
-  & \text{Criterio della tangente:}\quad f(x)\ge f(x_0)+f'(x_0)(x-x_0)
-    \quad\text{(versi opposti per la concavità)} &&
+  & \text{Convessità:}\quad f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2)
+    \quad\text{(verso opposto per la concavità)} &&
 \end{flalign*}
 Per \(f\) continua in \(I\), con le derivate considerate esistenti in \(\operatorname{int}(I)\):
 \begin{gather*}
+  \formularioriga{\text{Criterio della tangente:}\quad f(x)\ge f(x_0)+f'(x_0)(x-x_0)
+    \quad\text{(verso opposto per la concavità)}}\\
   \formulariocolonne{f'\text{ debolmente crescente}\ \Longleftrightarrow\ \text{convessa}}{f'\text{ debolmente decrescente}\ \Longleftrightarrow\ \text{concava}}\\
   \formulariocolonne{f''\ge0\ \Longleftrightarrow\ \text{convessa}}{f''\le0\ \Longleftrightarrow\ \text{concava}}\\
   \formularioriga{\text{Flesso interno in }x_0\ \Longrightarrow\ f''(x_0)=0\quad\text{(se esiste la derivata seconda in un intorno)}}
 \end{gather*}
-La condizione per il flesso non è sufficiente: si verifica il cambio di concavità.
+La condizione non è sufficiente: occorrono continuità in \(x_0\) e un cambio di concavità in senso stretto.
 \endgroup
 
 \clearpage
@@ -234,7 +237,7 @@ Nelle equivalenze con il rapporto \(f/g\), \(g\) è definitivamente non nulla.
 Per \(x\to0^+\):
 \begin{gather*}
   \formulariocolonne{o(x^p)+o(x^p)=o(x^p)}{x^q o(x^p)=o(x^{p+q})}\\
-  \formularioriga{o(x^q)=o(x^p)\quad(q>p)}
+  \formularioriga{f(x)=o(x^q)\ \Longrightarrow\ f(x)=o(x^p)\quad(q>p)}
 \end{gather*}
 
 
@@ -260,14 +263,15 @@ Su un intervallo, si opera sulle primitive sottintendendo la
 costante arbitraria nei passaggi intermedi.
 \begin{flalign*}
   & F'=f\quad\Longrightarrow\quad\int f(x)\,dx=F(x)+C &&\\
-  & \int(af+bg)(x)\,dx=a\int f(x)\,dx+b\int g(x)\,dx &&\\
+  & F'=f,\ G'=g\quad\Longrightarrow\quad
+    \int(af+bg)(x)\,dx=aF(x)+bG(x)+C &&\\
   & \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C,
     \qquad p(x)=\sum_{k=0}^n a_kx^k &&\\
   & \text{Integrazione per parti:}\quad\int f'(x)g(x)\,dx
     =f(x)g(x)-\int f(x)g'(x)\,dx &&\\
   & \int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\quad n\ge1 &&\\
   & \int x^na^{\alpha x}\,dx=\frac1{\alpha\log a}
-    \left(x^na^{\alpha x}-n\int x^{n-1}a^{\alpha x}\,dx\right),\quad n\ge1 &&\\
+    \left(x^na^{\alpha x}-n\int x^{n-1}a^{\alpha x}\,dx\right),\quad n\ge1,\quad a>0,\ a\ne1,\ \alpha\ne0 &&\\
   & \int f(x)\,dx=L(x)+k\int f(x)\,dx
     \quad\Longrightarrow\quad\int f(x)\,dx=\frac{L(x)}{1-k}+C,\quad k\ne1 &&
 \end{flalign*}

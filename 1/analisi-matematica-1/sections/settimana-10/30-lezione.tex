@@ -141,12 +141,11 @@ se esiste quello dell'ultimo membro, sono uguali:
   \lim_{n\to+\infty}\frac{n!+\sqrt n}{e^n}
   &=\lim_{n\to+\infty}\frac{n!}{e^n}\\
   &=\lim_{n\to+\infty}\left(
-    \frac{n!}{\sqrt{2\pi n}\,n^n e^{-n}}
+    \underbrace{\frac{n!}{\sqrt{2\pi n}\,n^n e^{-n}}}_{\to1}
     \cdot\frac{\sqrt{2\pi n}\,n^n e^{-n}}{e^n}\right)\\
-  &=\lim_{n\to+\infty}\sqrt{2\pi n}\,\frac{n^n}{e^{2n}},
+  &=\lim_{n\to+\infty}\sqrt{2\pi n}\,\frac{n^n}{e^{2n}}.
 \end{aligned}
 \]
-dove il primo fattore del prodotto intermedio tende a \(1\).
 Inoltre
 \[
   \frac{n^n}{e^{2n}}=n^n e^{-2n}

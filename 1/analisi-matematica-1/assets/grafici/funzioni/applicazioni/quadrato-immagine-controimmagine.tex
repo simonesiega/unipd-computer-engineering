@@ -17,6 +17,14 @@
     \draw[unipd-muted] (.07,\y) -- (-.07,\y)
       node[left] {\(\y\)};
   }
+  \foreach \x/\y in {-2/4,-1/1,1/1,2/4} {
+    \draw[unipd-rule,densely dashed] (\x,0) -- (\x,\y);
+    \fill[unipd-accent] (\x,0) circle[radius=1.6pt];
+    \fill[unipd-primary] (\x,\y) circle[radius=1.6pt];
+  }
+  \foreach \y in {1,4} {
+    \fill[unipd-accent] (0,\y) circle[radius=1.6pt];
+  }
   \node[anchor=west] at (2.45,3.8) {\(S=[1,4]\)};
   \node[anchor=west,text=unipd-primary] at (1.05,4.55)
     {\(y=x^2\)};

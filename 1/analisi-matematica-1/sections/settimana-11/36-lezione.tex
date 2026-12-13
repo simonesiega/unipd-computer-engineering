@@ -7,7 +7,7 @@
 \begin{definition}[Funzione primitiva]
 \label{def:lez36-primitiva}
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto. Una funzione \(F\colon A\longrightarrow\R\)
+aperto e non vuoto. Una funzione \(F\colon A\longrightarrow\R\)
 si dice \emph{primitiva} di \(f\) in \(A\) se è derivabile
 in \(A\) e
 \[
@@ -17,7 +17,7 @@ in \(A\) e
 
 \begin{theorem}[Caratterizzazione delle primitive su un intervallo]
 \label{thm:lez36-caratterizzazione-primitive}
-Sia \(I\subseteq\R\) un intervallo e sia \(F\) una primitiva
+Sia \(I\subseteq\R\) un intervallo aperto e sia \(F\) una primitiva
 di \(f\) in \(I\). Allora tutte e sole le primitive di \(f\)
 in \(I\) sono le funzioni
 \[
@@ -38,8 +38,7 @@ La funzione \(G-F\) è derivabile in \(I\) e
   (G-F)'(x)=G'(x)-F'(x)=f(x)-f(x)=0
   \qquad\forall x\in I.
 \]
-Per il \cref{cor:lez32-derivata-nulla}, conseguenza del
-teorema di Lagrange, esiste \(C\in\R\) tale che
+Per il \cref{cor:lez32-derivata-nulla}, esiste \(C\in\R\) tale che
 \[
   G(x)-F(x)=C\qquad\forall x\in I,
 \]
@@ -54,9 +53,8 @@ Si consideri la funzione \(f(x)=1/x\), con dominio
 \[
   (\log|x|)'=\frac1x\qquad\forall x\in A.
 \]
-Non tutte le primitive di \(f\) in \(A\) sono però della forma
-\(\log|x|+C\), con un'unica costante \(C\in\R\).
-Infatti, la funzione
+Non tutte le primitive di \(f\) in \(A\) sono della forma
+\(\log|x|+C\), con un'unica costante \(C\in\R\). Infatti, la funzione
 \[
   G(x):=\begin{cases}
     \log x+1, & x>0,\\
@@ -73,8 +71,8 @@ Infatti, la funzione
 non è costante in \(A\).
 
 Applicando il \cref{thm:lez36-caratterizzazione-primitive}
-agli intervalli \((0,+\infty)\) e \((-\infty,0)\), 
-si ottengono tutte e sole le primitive
+ai due intervalli \((0,+\infty)\) e \((-\infty,0)\) si ottengono
+tutte e sole le primitive
 \[
   H(x)=\begin{cases}
     \log x+C_1, & x>0,\\
@@ -91,7 +89,7 @@ Le due costanti sono indipendenti.
 \begin{definition}[Integrale indefinito]
 \label{def:lez36-integrale-indefinito}
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto. Si definisce \emph{integrale indefinito} di \(f\)
+aperto e non vuoto. Si definisce \emph{integrale indefinito} di \(f\)
 in \(A\) l'insieme di tutte le sue primitive in \(A\):
 \[
   \int f(x)\,dx
@@ -157,13 +155,13 @@ per \(\alpha\in\N\) vale su tutta \(\R\).
 \begin{proposition}[Linearità delle primitive]
 \label{prop:lez36-linearita-primitive}
 Siano \(f,g\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto, e siano \(a,b\in\R\). Se \(F\) e \(G\) sono
+aperto e non vuoto, e siano \(a,b\in\R\). Se \(F\) e \(G\) sono
 rispettivamente primitive di \(f\) e \(g\) in \(A\),
 allora \(aF+bG\) è una primitiva di \(af+bg\) in \(A\).
 \end{proposition}
 
 \begin{proof}
-Per la linearità della derivazione, illustrata nell'
+Per la linearità della derivazione, illustrata nell'%
 \cref{ex:lez24-applicazioni-derivate}, si ha
 \[
   (aF+bG)'=aF'+bG'=af+bg
@@ -177,8 +175,8 @@ esprime, nella notazione di calcolo delle primitive, mediante
   \int (af+bg)(x)\,dx
   =a\int f(x)\,dx+b\int g(x)\,dx.
 \]
-Su un intervallo si aggiunge al risultato una costante arbitraria,
-anche quando entrambi i coefficienti sono nulli.
+La formula va intesa a meno di una costante arbitraria su ogni
+intervallo, anche quando \(a=b=0\).
 
 \Needspace{8\baselineskip}
 \begin{example}[Integrazione dei polinomi]
@@ -233,7 +231,7 @@ Entrambe le formule valgono per ogni \(x\in\R\).
 \begin{theorem}[Integrazione per parti]
 \label{thm:lez36-integrazione-parti}
 Siano \(f,g\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto, derivabili in \(A\). Sia \(H\) una primitiva di
+aperto e non vuoto, derivabili in \(A\). Sia \(H\) una primitiva di
 \(fg'\) in \(A\). Allora \(f'g\) ammette una primitiva in
 \(A\) e una di esse è \(fg-H\).
 \end{theorem}
@@ -269,13 +267,12 @@ Per \(n\ge3\), reiterando il procedimento, si ha
 \begin{aligned}
   \int x^ne^x\,dx
   &=x^ne^x-n\left(x^{n-1}e^x-(n-1)\int x^{n-2}e^x\,dx\right)\\
-  &=x^ne^x-nx^{n-1}e^x
+  &=x^ne^x-nx^{n-1}e^x\\
   &\quad+n(n-1)\left(x^{n-2}e^x-(n-2)\int x^{n-3}e^x\,dx\right)\\
-  &\quad\cdots
+  &\quad\vdots
 \end{aligned}
 \]
-A ogni applicazione si riduce di uno l'esponente della potenza,
-fino a ricondursi all'integrazione di \(e^x\).
+L'esponente si riduce di uno a ogni applicazione, fino a integrare \(e^x\).
 \end{example}
 
 \begin{exercise}[Integrazione per parti ripetuta]
@@ -284,7 +281,7 @@ Calcolare \(\displaystyle\int x^3e^x\,dx\).
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Applicando il procedimento dell'
+Applicando il procedimento dell'%
 \cref{ex:lez36-integrale-polinomio-esponenziale}, si ha
 \[
 \begin{aligned}

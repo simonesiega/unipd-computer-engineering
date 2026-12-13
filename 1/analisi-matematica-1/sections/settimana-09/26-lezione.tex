@@ -403,14 +403,12 @@ introdotto nella \cref{def:lez29-infinito-fondamentale}.
   \begin{aligned}
     \lim_{x\to1}\frac{|\log x|}{|x-1|^\alpha}
     &=\lim_{u\to0}\frac{|\log(1+u)|}{|u|^\alpha}
-    &=\lim_{u\to0}\left|\frac{\log(1+u)}{u}\right|
+    &=\lim_{u\to0}\underbrace{\left|\frac{\log(1+u)}{u}\right|}_{\to1}
       |u|^{1-\alpha}.
   \end{aligned}
   \]
   Per il quarto punto del \cref{thm:lez17-limiti-notevoli}
-  e per il terzo punto della \cref{prop:lez13-proprieta-limiti},
-  il primo fattore tende a \(1\). Per il
-  \cref{thm:lez14-limite-prodotto}, si ottiene quindi
+  e il \cref{thm:lez14-limite-prodotto}, si ottiene
   \[
     \lim_{x\to1}\frac{|\log x|}{|x-1|^\alpha}
     =\begin{cases}
