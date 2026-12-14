@@ -190,15 +190,17 @@
   - 36.3 Primitive elementari — p. 207
   - 36.4 Linearità dell'integrazione — p. 208
   - 36.5 Integrazione per parti — p. 209
-- A Tutorato — p. 211
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 211
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 214
-- Formulario — p. 217
-- B Simulazioni d'esame — p. 222
-  - Scala di difficoltà degli esercizi — p. 222
-  - B.1 Studio di funzione — p. 223
-  - B.2 Limiti — p. 224
-  - B.3 Successioni e serie — p. 235
-  - B.4 Integrali — p. 236
-  - B.5 Equazioni differenziali — p. 237
+- 37 Lezione 37 --- 13 dicembre 2026 — p. 211
+  - 37.1 Esercizi sullo studio di funzione — p. 211
+- A Tutorato — p. 219
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 219
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 222
+- Formulario — p. 225
+- B Simulazioni d'esame — p. 230
+  - Scala di difficoltà degli esercizi — p. 230
+  - B.1 Studio di funzione — p. 231
+  - B.2 Limiti — p. 232
+  - B.3 Successioni e serie — p. 243
+  - B.4 Integrali — p. 244
+  - B.5 Equazioni differenziali — p. 245
 <!-- GENERATED:END -->

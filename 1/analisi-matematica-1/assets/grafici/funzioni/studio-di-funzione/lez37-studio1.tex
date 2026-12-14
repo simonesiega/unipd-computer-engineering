@@ -1,0 +1,35 @@
+\begin{tikzpicture}[unipd/diagram]
+  \begin{axis}[
+    width=.96\linewidth,height=6.8cm,
+    axis lines=middle,axis line style={draw=unipd-muted,->},
+    xmin=-5.85,xmax=3.5,ymin=-6.5,ymax=.85,
+    xlabel={$x$},ylabel={$y$},
+    xtick={-5,-4.5,-4,0,2},
+    xticklabels={$-5$,$-\frac92$,$-4$,$0$,$2$},
+    ytick={-6,-4,-2,-1},
+    tick label style={font=\footnotesize,text=unipd-muted},
+    tick style={draw=unipd-muted},
+    grid=major,grid style={draw=unipd-rule!65,line width=.25pt},
+    clip=true,clip mode=individual,
+    samples=300,unbounded coords=jump,
+  ]
+    \addplot[densely dashed,thick,draw=unipd-accent]
+      coordinates {(-5,-6.5) (-5,.65)};
+    \addplot[densely dashed,thick,draw=unipd-accent]
+      coordinates {(-4,-6.5) (-4,.65)};
+    \addplot[densely dashed,thick,draw=unipd-accent]
+      coordinates {(-5,-1) (3.5,-1)};
+    \addplot[very thick,draw=unipd-primary,domain=-4.999:-4.003]
+      {ln(-(x+5)/(x+4))+(x+5)/(x+4)};
+    \addplot[very thick,draw=unipd-primary,domain=-3.997:3.5]
+      {ln((x+5)/(x+4))-(x+5)/(x+4)};
+    \addplot[only marks,mark=*,mark size=1.8pt,draw=unipd-accent,fill=unipd-accent]
+      coordinates {(-4.5,-1) (0,-1.0268564487)};
+    \draw[draw=unipd-accent,thin] (axis cs:-4.5,-1)--(axis cs:-3.5,-.35)
+      node[right,fill=white,inner sep=1pt] {$(-\frac92,-1)$};
+    \draw[draw=unipd-accent,thin] (axis cs:0,-1.0268564487)--(axis cs:.65,-2.05)
+      node[right,fill=white,inner sep=1pt] {$\log\frac54-\frac54$};
+    \node[above,text=unipd-accent,fill=white,inner sep=1pt] at (axis cs:2.55,-1) {$y=-1$};
+    \node[below,text=unipd-primary] at (axis cs:2.65,-1.15) {$f$};
+  \end{axis}
+\end{tikzpicture}

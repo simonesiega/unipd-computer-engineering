@@ -1,0 +1,35 @@
+\begin{tikzpicture}[unipd/diagram]
+  \begin{axis}[
+    width=.96\linewidth,height=7cm,
+    axis lines=middle,axis line style={draw=unipd-muted,->},
+    xmin=-7.6,xmax=5.7,ymin=-8.5,ymax=5.5,
+    xlabel={$x$},ylabel={$y$},
+    xtick={-6,-4,-2,-1,0,2,4},
+    ytick={-8,-6,-4,-2,2,4},
+    tick label style={font=\footnotesize,text=unipd-muted},
+    tick style={draw=unipd-muted},
+    grid=major,grid style={draw=unipd-rule!65,line width=.25pt},
+    clip=true,clip mode=individual,samples=300,
+  ]
+    \addplot[densely dashed,thick,draw=unipd-accent,domain=-7.6:5.7,samples=2] {x-pi/4};
+    \addplot[very thick,draw=unipd-primary,domain=-7.6:-2.004]
+      {x-atan(x/(x+2))*pi/180};
+    \addplot[very thick,draw=unipd-primary,domain=-1.996:5.7]
+      {x-atan(x/(x+2))*pi/180};
+    \draw[densely dotted,draw=unipd-muted] (axis cs:-2,-3.570796327)--(axis cs:-2,-.429203673);
+    \addplot[only marks,mark=o,mark size=2pt,draw=unipd-accent,fill=white,thick]
+      coordinates {(-2,-3.570796327) (-2,-.429203673)};
+    \addplot[only marks,mark=*,mark size=1.8pt,draw=unipd-accent,fill=unipd-accent]
+      coordinates {(-1,-.214601837) (0,0)};
+    \draw[draw=unipd-accent,thin] (axis cs:-2,-.429203673)--(axis cs:-3.25,.95)
+      node[left,fill=white,inner sep=1pt] {$-2+\frac\pi2$};
+    \draw[draw=unipd-accent,thin] (axis cs:-2,-3.570796327)--(axis cs:-3.2,-4.25)
+      node[left,fill=white,inner sep=1pt] {$-2-\frac\pi2$};
+    \draw[draw=unipd-accent,thin] (axis cs:-1,-.214601837)--(axis cs:.35,-1.65)
+      node[right,fill=white,inner sep=1pt] {$P=(-1,-1+\frac\pi4)$};
+    \node[above left,text=unipd-accent] at (axis cs:0,0) {$O$};
+    \node[above,sloped,text=unipd-accent,fill=white,inner sep=1pt]
+      at (axis cs:3.45,2.6646) {$y=x-\frac\pi4$};
+    \node[above,text=unipd-primary] at (axis cs:4.7,4.35) {$f$};
+  \end{axis}
+\end{tikzpicture}
