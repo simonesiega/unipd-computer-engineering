@@ -132,7 +132,7 @@ Studiare la funzione
   \end{aligned}
   \]
 
-  Riassumendo,
+  La derivata prima è dunque
   \[
     f'(x)=\begin{cases}
       -\dfrac{2x+9}{(x+5)(x+4)^2},&-5<x<-4,\\[6pt]
@@ -189,7 +189,7 @@ Studiare la funzione
   \end{aligned}
   \]
   Il trinomio al numeratore ha discriminante
-  \(\Delta=37^2-16\cdot86=-7<0\) e coefficiente del termine di secondo grado
+  \(\Delta=37^2-16\cdot86=-7<0\) e coefficiente principale
   positivo. Pertanto
   \[
     f''(x)=\frac{\overbrace{4x^2+37x+86}^{>0}}
@@ -323,10 +323,9 @@ Studiare la funzione
   \end{array}
   \]
   La funzione è strettamente crescente in \((-\infty,-2)\)
-  e in \((-2,+\infty)\); nel secondo intervallo la monotonia
-  stretta si conserva anche attraverso \(-1\), per continuità.
-  Inoltre, poiché il limite sinistro in \(-2\) è minore di
-  quello destro, la monotonia stretta vale anche in tutto \(D(f)\).
+  e in \((-2,+\infty)\), anche attraverso \(-1\) per continuità.
+  Poiché il limite sinistro in \(-2\) è minore di quello destro,
+  \(f\) è strettamente crescente in tutto \(D(f)\).
   L'unico punto critico è \(x=-1\).
 
   \item \textbf{Estremi locali e globali.} Il punto critico
@@ -360,8 +359,8 @@ Studiare la funzione
   Il denominatore è positivo, dunque \(f''\) ha il segno di
   \(x+1\). Ne segue che \(f\) è concava in \((-\infty,-2)\)
   e in \((-2,-1)\), mentre è convessa in \((-1,+\infty)\).
-  In \(-1\) la concavità cambia, con \(f''(-1)=0\) e
-  \(f'(-1)=0\). Poiché
+  In \(-1\) si ha un cambio di concavità, con \(f''(-1)=0\)
+  e \(f'(-1)=0\). Poiché
   \[
     f(-1)=-1-\arctan(-1)=-1+\frac\pi4,
   \]
@@ -410,7 +409,7 @@ senza studiarne la convessità e la concavità.
   \]
   La seconda è soddisfatta per ogni \(u\in\R\), poiché
   il trinomio \(u^2-u+6\) ha discriminante \(1-24=-23<0\)
-  e coefficiente del termine di secondo grado positivo. Pertanto
+  e coefficiente principale positivo. Pertanto
   \[
     D(f)=(-\infty,-1]\cup[1,+\infty).
   \]
@@ -495,9 +494,9 @@ senza studiarne la convessità e la concavità.
     f'(r)=0,\qquad
     f'(x)<0\ \text{se }x>r.
   \]
-  La funzione è strettamente crescente in \([1,r]\) e
-  strettamente decrescente in \([r,+\infty)\), dove gli
-  estremi sono inclusi per continuità. Per parità, la derivata
+  Per continuità anche negli estremi inclusi, la funzione è
+  strettamente crescente in \([1,r]\) e strettamente decrescente
+  in \([r,+\infty)\). Per parità, la derivata
   è dispari nel suo dominio e il quadro dei segni completo è
   \[
   \begin{array}{c|ccccccccc}
@@ -531,11 +530,10 @@ senza studiarne la convessità e la concavità.
   \[
     \lim_{x\to-1^-}\frac{f(x)-f(-1)}{x+1}=-\infty.
   \]
-  Il grafico ha tangenti verticali unilaterali negli estremi
-  \(x=\pm1\).
-  Non si tratta di cuspidi nel senso della
-  \cref{def:lez22-punto-cuspidale}, poiché in ciascun punto
-  esiste un solo lato di accumulazione del dominio.
+  Il grafico presenta tangenti verticali unilaterali in
+  \(x=\pm1\). Non si tratta di cuspidi
+  (\cref{def:lez22-punto-cuspidale}), poiché ciascun estremo
+  è punto di accumulazione del dominio da un solo lato.
 
   \item \textbf{Estremi locali e globali.} Dal quadro dei segni
   della derivata prima, \(\pm r\) sono punti di massimo locale

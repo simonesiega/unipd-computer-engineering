@@ -258,6 +258,16 @@ ammessi per esponenti interi); per il reciproco, \(x\ne0\);
 per arcoseno e arcocoseno, \(|x|<1\); per l'esponenziale in
 base \(a\), \(a>0\), \(a\ne1\), \(\alpha\ne0\).
 
+\section*{Primitive di funzioni composte}
+Posti \(g=g(t)\) e \(g'=g'(t)\), su intervalli in cui le formule sono definite:
+\begin{gather*}
+  \formulariocolonne{\int g^\alpha g'\,dt=\frac{g^{\alpha+1}}{\alpha+1}+C,\quad\alpha\ne-1}{\int\frac{g'}{g}\,dt=\log|g|+C}\\
+  \formulariocolonne{\int\cos(g)g'\,dt=\sin(g)+C}{\int\sin(g)g'\,dt=-\cos(g)+C}\\
+  \formulariocolonne{\int e^g g'\,dt=e^g+C}{\int\frac{g'}{1+g^2}\,dt=\arctan(g)+C}\\
+  \formulariocolonne{\int\frac{g'}{\cos^2(g)}\,dt=\tan(g)+C}{\int\frac{g'}{\sin^2(g)}\,dt=-\cot(g)+C}\\
+  \formulariocolonne{\int\frac{g'}{\sqrt{1-g^2}}\,dt=\arcsin(g)+C}{\int\frac{g'}{\sqrt{1+g^2}}\,dt=\log|g+\sqrt{1+g^2}|+C}
+\end{gather*}
+
 \section*{Regole di integrazione}
 Su un intervallo, si opera sulle primitive sottintendendo la
 costante arbitraria nei passaggi intermedi.

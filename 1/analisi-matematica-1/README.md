@@ -192,15 +192,18 @@
   - 36.5 Integrazione per parti — p. 209
 - 37 Lezione 37 --- 13 dicembre 2026 — p. 211
   - 37.1 Esercizi sullo studio di funzione — p. 211
-- A Tutorato — p. 219
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 219
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 222
-- Formulario — p. 225
-- B Simulazioni d'esame — p. 230
-  - Scala di difficoltà degli esercizi — p. 230
-  - B.1 Studio di funzione — p. 231
-  - B.2 Limiti — p. 232
-  - B.3 Successioni e serie — p. 243
-  - B.4 Integrali — p. 244
-  - B.5 Equazioni differenziali — p. 245
+- 38 Lezione 38 --- 15 dicembre 2026 — p. 219
+  - 38.1 Integrazione per sostituzione — p. 219
+  - 38.2 Fattorizzazione dei polinomi — p. 222
+- A Tutorato — p. 224
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 224
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 227
+- Formulario — p. 230
+- B Simulazioni d'esame — p. 235
+  - Scala di difficoltà degli esercizi — p. 235
+  - B.1 Studio di funzione — p. 236
+  - B.2 Limiti — p. 237
+  - B.3 Successioni e serie — p. 248
+  - B.4 Integrali — p. 249
+  - B.5 Equazioni differenziali — p. 250
 <!-- GENERATED:END -->
