@@ -195,15 +195,18 @@
 - 38 Lezione 38 --- 15 dicembre 2026 — p. 219
   - 38.1 Integrazione per sostituzione — p. 219
   - 38.2 Fattorizzazione dei polinomi — p. 222
-- A Tutorato — p. 224
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 224
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 227
-- Formulario — p. 230
-- B Simulazioni d'esame — p. 235
-  - Scala di difficoltà degli esercizi — p. 235
-  - B.1 Studio di funzione — p. 236
-  - B.2 Limiti — p. 237
-  - B.3 Successioni e serie — p. 248
-  - B.4 Integrali — p. 249
-  - B.5 Equazioni differenziali — p. 250
+- 39 Lezione 39 --- 16 dicembre 2026 — p. 224
+  - 39.1 Integrazione delle funzioni razionali — p. 224
+  - 39.2 Esempi di integrazione mediante fratti semplici — p. 226
+- A Tutorato — p. 229
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 229
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 232
+- Formulario — p. 235
+- B Simulazioni d'esame — p. 241
+  - Scala di difficoltà degli esercizi — p. 241
+  - B.1 Studio di funzione — p. 242
+  - B.2 Limiti — p. 243
+  - B.3 Successioni e serie — p. 254
+  - B.4 Integrali — p. 255
+  - B.5 Equazioni differenziali — p. 256
 <!-- GENERATED:END -->

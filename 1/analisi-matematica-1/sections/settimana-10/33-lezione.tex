@@ -472,8 +472,7 @@ Calcolare
 \begin{proof}[Soluzione dell'esercizio]
 Si indichino con \(N(x)\) e \(D(x)\) il numeratore e il
 denominatore. Entrambi tendono a zero per \(x\to0^+\):
-in particolare, il prodotto esponenziale e logaritmico
-si può scrivere come
+in particolare, il prodotto \(e^{-1/x^2}\log x\) si scrive
 \[
   e^{-1/x^2}\log x=\bigl(x^{-1}e^{-1/x^2}\bigr)(x\log x)
   \longrightarrow0,
@@ -499,7 +498,7 @@ Pertanto, per \(x\to0^+\),
 Il denominatore è un infinitesimo di ordine \(4\).
 
 \emph{Numeratore.}
-Si consideri anzitutto il termine esponenziale e logaritmico.
+Si consideri anzitutto il termine \(e^{-1/x^2}\log x\).
 Per ogni \(\beta>0\), si ha
 \[
   \frac{e^{-1/x^2}\log x}{x^\beta}
@@ -524,8 +523,9 @@ il resto fino all'ordine \(4\):
   \cos(\arctan x)=1-\frac{(\arctan x)^2}{2}
                      +\frac{(\arctan x)^4}{24}+o(x^4),
 \]
-poiché \(\arctan x\sim x\). Dallo sviluppo di Taylor
-dell'arcotangente si ha
+poiché \(\arctan x\sim x\). Dalle
+\cref{prop:lez25-derivate-trigonometriche-inverse,prop:lez30-derivata-polinomio-taylor}
+e dall'\cref{eq:lez30-maclaurin-reciproco-quadrato} si ricava
 \[
   \arctan x=x-\frac{x^3}{3}+o(x^3).
 \]
