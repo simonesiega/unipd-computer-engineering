@@ -141,8 +141,8 @@ di ordine superiore sia identicamente nullo.
   \begin{aligned}
     \lim_{x\to0}\frac{1-\cos x+\sin x}{x^3+\log(1+x)}
     &=\lim_{x\to0}\frac{\sin x}{\log(1+x)}\\
-    &=\lim_{x\to0}\frac{\sin x}{x}
-      \frac{x}{\log(1+x)}=1.
+    &=\lim_{x\to0}\left\{\frac{\sin x}{x}
+      \frac{x}{\log(1+x)}\right\}=1.
   \end{aligned}
   \]
 \end{enumerate}
@@ -207,8 +207,8 @@ Pertanto, per il \cref{thm:lez14-limite-prodotto},
 \[
 \begin{aligned}
   \lim_{x\to x_0}\frac{|f(x)g(x)|}{P_{\alpha+\beta}(x;x_0)}
-  &=\lim_{x\to x_0}\frac{|f(x)|}{P_\alpha(x;x_0)}
-    \frac{|g(x)|}{P_\beta(x;x_0)}\\
+  &=\lim_{x\to x_0}\left\{\frac{|f(x)|}{P_\alpha(x;x_0)}
+    \frac{|g(x)|}{P_\beta(x;x_0)}\right\}\\
   &=\ell_1\ell_2\in(0,+\infty).
 \end{aligned}
 \]
@@ -219,8 +219,7 @@ opportuno intorno bucato di \(x_0\). Per la
 \(\alpha+\beta\).
 \end{proof}
 
-Le dimostrazioni dei restanti punti non vengono sviluppate
-in questa sede.
+Le dimostrazioni dei restanti punti sono omesse.
 
 Nel caso \(\alpha=\beta\), se esistono i limiti
 \[
@@ -400,17 +399,16 @@ Nel secondo e nel sesto punto non è in generale garantita
 la sostituzione inversa.
 
 \begin{proof}
-Si utilizza la caratterizzazione dell'o piccolo mediante
-rapporti dell'\cref{eq:lez26-caratterizzazione-o-piccolo}
-quando il denominatore non si annulla in un intorno bucato
-relativo ad \(A\).
+Quando il denominatore non si annulla in un intorno bucato
+relativo ad \(A\), si usa la caratterizzazione dell'o piccolo
+mediante rapporti (\cref{eq:lez26-caratterizzazione-o-piccolo}).
 
 \emph{Primo punto.}
 Siano \(c\ne0\) e \(u\colon A\longrightarrow\R\) arbitraria.
 
 \emph{Prima uguaglianza: \(c\,o(f(x))=o(cf(x))\).}
-Poiché \(cu(x)/(cf(x))=u(x)/f(x)\), per
-l'\cref{eq:lez26-caratterizzazione-o-piccolo} si ha
+Poiché \(cu(x)/(cf(x))=u(x)/f(x)\), la caratterizzazione
+mediante rapporti (\cref{eq:lez26-caratterizzazione-o-piccolo}) dà
 \[
   cu(x)=o(cf(x))
   \quad\Longleftrightarrow\quad u(x)=o(f(x)).

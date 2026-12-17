@@ -64,7 +64,7 @@
 - 11 Lezione 11 --- 21 ottobre 2026 — p. 61
   - 11.1 Intersezioni di intorni — p. 61
   - 11.2 Unicità del limite — p. 62
-  - 11.3 Permanenza del segno — p. 64
+  - 11.3 Permanenza del segno — p. 63
   - 11.4 Limitatezza locale — p. 64
 - 12 Lezione 12 --- 22 ottobre 2026 — p. 65
   - 12.1 Primo teorema del confronto — p. 65
@@ -205,11 +205,11 @@
   - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 235
   - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 238
 - Formulario — p. 241
-- B Simulazioni d'esame — p. 246
-  - Scala di difficoltà degli esercizi — p. 246
-  - B.1 Studio di funzione — p. 247
-  - B.2 Limiti — p. 248
-  - B.3 Successioni e serie — p. 259
-  - B.4 Integrali — p. 260
-  - B.5 Equazioni differenziali — p. 261
+- B Simulazioni d'esame — p. 247
+  - Scala di difficoltà degli esercizi — p. 247
+  - B.1 Studio di funzione — p. 248
+  - B.2 Limiti — p. 249
+  - B.3 Successioni e serie — p. 260
+  - B.4 Integrali — p. 261
+  - B.5 Equazioni differenziali — p. 262
 <!-- GENERATED:END -->

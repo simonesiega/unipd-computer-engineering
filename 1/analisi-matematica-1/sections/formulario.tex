@@ -2,10 +2,10 @@
 
 \begingroup
 \small
-\setlength{\jot}{2pt}
+\setlength{\jot}{3pt}
 \newcommand{\formulariocolonne}[2]{%
-  \makebox[0.53\linewidth][l]{\(\displaystyle #1\)}%
-  \makebox[0.47\linewidth][l]{\(\displaystyle #2\)}%
+  \makebox[0.50\linewidth][l]{\(\displaystyle #1\)}%
+  \makebox[0.50\linewidth][l]{\(\displaystyle #2\)}%
 }
 \newcommand{\formularioriga}[1]{%
   \makebox[\linewidth][l]{\(\displaystyle #1\)}%
@@ -15,84 +15,93 @@
 \setlength{\abovedisplayshortskip}{4pt}
 \setlength{\belowdisplayshortskip}{4pt}
 
-\section*{Sviluppi di Taylor e Maclaurin}
-\begingroup
-\setlength{\jot}{3pt}
+\newcommand{\voceformulario}[1]{%
+  \par\addvspace{.5\baselineskip}\noindent\textbf{#1}\par\nobreak}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\section*{Limiti ed equivalenze}
+\voceformulario{Rapporti ed equivalenze per \(x\to0\)}
 
-Per \(x_0\in\operatorname{int}(I)\), con \(I\subseteq\R\) intervallo:
-\begin{flalign*}
-  & f(x)=\sum\nolimits_{k=0}^{n}
-    \tfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k
-    +o((x-x_0)^n),\quad x\to x_0,
-    \quad f\in C^{n-1}(I),\quad f^{(n)}(x_0)\text{ esiste},\quad n\ge1 &&\\
-  & T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',
-    \qquad f\in C^{n+1}(I),\quad n\ge0 &&
-\end{flalign*}
-
-Per gli sviluppi seguenti, \(x\to0\).
-\begin{flalign*}
-  & e^x=\sum\nolimits_{k=0}^{n}\tfrac{x^k}{k!}+o(x^n)
-    \overset{n=5}{=}1+x+\frac{x^2}{2!}+\frac{x^3}{3!}
-    +\frac{x^4}{4!}+\frac{x^5}{5!}+o(x^5) &&\\
-  & \log(1+x)=\sum\nolimits_{k=1}^{n}
-    \tfrac{(-1)^{k-1}x^k}{k}+o(x^n)
-    \overset{n=5}{=}x-\frac{x^2}{2}+\frac{x^3}{3}
-    -\frac{x^4}{4}+\frac{x^5}{5}+o(x^5) &&\\
-  & \sin x=\sum\nolimits_{k=0}^{n}
-    \tfrac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2})
-    \overset{n=3}{=}x-\frac{x^3}{3!}+\frac{x^5}{5!}
-    -\frac{x^7}{7!}+o(x^8) &&\\
-  & \cos x=\sum\nolimits_{k=0}^{n}
-    \tfrac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1})
-    \overset{n=3}{=}1-\frac{x^2}{2!}+\frac{x^4}{4!}
-    -\frac{x^6}{6!}+o(x^7) &&\\
-  & \sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}
-    +\frac{x^7}{7!}+o(x^8) &&\\
-  & \cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}
-    +\frac{x^6}{6!}+o(x^7) &&\\
-  & \tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}
-    +\frac{17x^7}{315}+o(x^8) &&\\
-  & \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}
-    -\frac{17x^7}{315}+o(x^8) &&\\
-  & \arcsin x=x+\frac{x^3}{6}+\frac{3x^5}{40}
-    +\frac{5x^7}{112}+o(x^8) &&\\
-  & \arccos x=\frac{\pi}{2}-x-\frac{x^3}{6}
-    -\frac{3x^5}{40}-\frac{5x^7}{112}+o(x^8) &&\\
-  & \arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}
-    -\frac{x^7}{7}+o(x^8) &&\\
-  & (1+x)^\alpha=\sum\nolimits_{k=0}^{n}
-    \tbinom{\alpha}{k}x^k+o(x^n)
-    \overset{n=3}{=}1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2
-    +\frac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3) &&\\
-  & \tbinom{\alpha}{0}=1,\qquad
-    \tbinom{\alpha}{k}=
-    \tfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!},
-    \quad k\ge1,\quad \alpha\in\R\setminus\{0\} &&\\
-  & \tfrac1{1+x}=\sum\nolimits_{k=0}^{n}(-1)^k x^k+o(x^n)
-    \overset{n=4}{=}1-x+x^2-x^3+x^4+o(x^4) &&\\
-  & \tfrac1{1-x}=\sum\nolimits_{k=0}^{n}x^k+o(x^n)
-    \overset{n=4}{=}1+x+x^2+x^3+x^4+o(x^4) &&\\
-  & \tfrac1{1+x^2}=\sum\nolimits_{k=0}^{n}
-    (-1)^k x^{2k}+o(x^{2n+1})
-    \overset{n=3}{=}1-x^2+x^4-x^6+o(x^7) &&\\
-  & \sqrt{1+x}=1+\sum\nolimits_{k=1}^{n}
-    \tfrac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n)
-    \overset{n=3}{=}1+\frac{x}{2}-\frac{x^2}{8}
-    +\frac{x^3}{16}+o(x^3) &&\\
-  & \tfrac1{\sqrt{1+x}}=\sum\nolimits_{k=0}^{n}
-    \tfrac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n)
-    \overset{n=3}{=}1-\frac{x}{2}+\frac{3x^2}{8}
-    -\frac{5x^3}{16}+o(x^3) &&\\
-  & \tfrac1{\sqrt{1-x^2}}=\sum\nolimits_{k=0}^{n}
-    \tfrac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1})
-    \overset{n=3}{=}1+\frac{x^2}{2}+\frac{3x^4}{8}
-    +\frac{5x^6}{16}+o(x^7) &&\\
-  & (2k)!!=2^k k!,\qquad 0!!=(-1)!!=1 &&
-\end{flalign*}
-\endgroup
+\begin{gather*}
+  \formulariocolonne{\sin x\sim\tan x\sim x}{\arcsin x\sim\arctan x\sim x}\\
+  \formulariocolonne{\sinh x\sim\tanh x\sim x}{1-\cos x\sim\cosh x-1\sim\frac{x^2}{2}}\\
+  \formulariocolonne{e^x-1\sim x}{\log(1+x)\sim x}\\
+  \formulariocolonne{a^x-1\sim x\log a\quad(a>0,\ a\ne1)}{(1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0)}\\
+  \formulariocolonne{\frac{\sin x}{x}\to1,\qquad\frac{1-\cos x}{x^2}\to\frac12}{\frac{e^x-1}{x}\to1,\qquad\frac{\log(1+x)}x\to1}\\
+  \formulariocolonne{\frac{a^x-1}x\to\log a\quad(a>0)}{\frac{(1+x)^\alpha-1}x\to\alpha}\\
+  \formularioriga{\lim_{x\to0}(1+x)^{1/x}=e,\qquad \lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e}
+\end{gather*}
+\voceformulario{Potenze e forme indeterminate}
+\begin{gather*}
+  \formulariocolonne{f^g=e^{g\log f},\quad f>0}{g\log f\to L\quad\Rightarrow\quad f^g\to e^L\quad(L\in\R)}
+\end{gather*}
+\voceformulario{Gerarchie di crescita e successioni}
+\begin{gather*}
+  \formulariocolonne{\lim_{x\to0^+}x^\alpha|\log x|^\beta=0}{\lim_{x\to+\infty}\frac{(\log x)^\beta}{x^\alpha}=0,\quad \alpha,\beta>0}\\
+  \formularioriga{\lim_{x\to+\infty}\frac{x^\alpha}{a^x}=0,\qquad a>1,\ \alpha\in\R}\\
+  \formulariocolonne{\lim_{n\to+\infty}\frac{a^n}{n!}=0}{\lim_{n\to+\infty}\frac{n!}{n^n}=0,\qquad a>0}\\
+  \formulariocolonne{\lim_{n\to+\infty}\sqrt[n]{a}=1}{\lim_{n\to+\infty}\sqrt[n]{n}=1,\qquad a>0}\\
+  \formularioriga{n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n,\qquad n\to+\infty\quad\text{(formula di Stirling)} }
+\end{gather*}
+\voceformulario{Confronti asintotici \quad (\(g\ne0\) definitivamente nei rapporti)}
+\begin{gather*}
+  \formulariocolonne{f=o(1)\iff f\to0}{f=O(1)\iff f\text{ localmente limitata}}\\
+  \formulariocolonne{f=o(g)\iff\frac fg\to0}{f\sim g\iff\frac fg\to1\iff f=g+o(g)}
+\end{gather*}
+\voceformulario{Algebra degli \(o\) piccoli \quad (\(x\to0^+\))}
+\begin{gather*}
+  \formulariocolonne{o(x^p)+o(x^p)=o(x^p)}{x^q o(x^p)=o(x^{p+q})}\\
+  \formulariocolonne{o(x^p)o(x^q)=o(x^{p+q})}{f=o(x^q)\Rightarrow f=o(x^p)\quad(q>p)}
+\end{gather*}
 
 \clearpage
-\section*{Derivate delle funzioni elementari}
+\section*{Taylor e Maclaurin}
+\voceformulario{Centro \(x_0\in\operatorname{int}(I)\) \quad \(\bigl(n\ge1,\ f\in C^{n-1}(I),\ f^{(n)}(x_0)\text{ esiste}\bigr)\)}
+
+\begin{gather*}
+  \formularioriga{f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n),\qquad x\to x_0}\\
+  \formularioriga{T_{f',n,x_0}(x)=\bigl(T_{f,n+1,x_0}(x)\bigr)',\qquad f\in C^{n+1}(I),\quad n\ge0}
+\end{gather*}
+\voceformulario{Maclaurin per \(x\to0\) \quad Esponenziale e logaritmo}
+\begin{gather*}
+  \formularioriga{e^x=\sum\nolimits_{k=0}^{n}\tfrac{x^k}{k!}+o(x^n) \overset{n=5}{=}1+x+\tfrac{x^2}{2!}+\tfrac{x^3}{3!} +\tfrac{x^4}{4!}+\tfrac{x^5}{5!}+o(x^5)}\\
+  \formularioriga{\log(1+x)=\sum\nolimits_{k=1}^{n} \tfrac{(-1)^{k-1}x^k}{k}+o(x^n) \overset{n=5}{=}x-\tfrac{x^2}{2}+\tfrac{x^3}{3} -\tfrac{x^4}{4}+\tfrac{x^5}{5}+o(x^5)}
+\end{gather*}
+\voceformulario{Funzioni trigonometriche e iperboliche}
+\begin{gather*}
+  \formularioriga{\sin x=\sum\nolimits_{k=0}^{n} \tfrac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2}) \overset{n=3}{=}x-\tfrac{x^3}{3!}+\tfrac{x^5}{5!} -\tfrac{x^7}{7!}+o(x^8)}\\
+  \formularioriga{\cos x=\sum\nolimits_{k=0}^{n} \tfrac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1}) \overset{n=3}{=}1-\tfrac{x^2}{2!}+\tfrac{x^4}{4!} -\tfrac{x^6}{6!}+o(x^7)}\\
+  \formularioriga{\sinh x=x+\tfrac{x^3}{3!}+\tfrac{x^5}{5!} +\tfrac{x^7}{7!}+o(x^8)}\\
+  \formularioriga{\cosh x=1+\tfrac{x^2}{2!}+\tfrac{x^4}{4!} +\tfrac{x^6}{6!}+o(x^7)}\\
+  \formularioriga{\tan x=x+\tfrac{x^3}{3}+\tfrac{2x^5}{15} +\tfrac{17x^7}{315}+o(x^8)}\\
+  \formularioriga{\tanh x=x-\tfrac{x^3}{3}+\tfrac{2x^5}{15} -\tfrac{17x^7}{315}+o(x^8)}
+\end{gather*}
+\voceformulario{Funzioni trigonometriche inverse}
+\begin{gather*}
+  \formularioriga{\arcsin x=x+\tfrac{x^3}{6}+\tfrac{3x^5}{40} +\tfrac{5x^7}{112}+o(x^8)}\\
+  \formularioriga{\arccos x=\tfrac{\pi}{2}-x-\tfrac{x^3}{6} -\tfrac{3x^5}{40}-\tfrac{5x^7}{112}+o(x^8)}\\
+  \formularioriga{\arctan x=x-\tfrac{x^3}{3}+\tfrac{x^5}{5} -\tfrac{x^7}{7}+o(x^8)}
+\end{gather*}
+\voceformulario{Potenze e coefficienti binomiali}
+\begin{gather*}
+  \formularioriga{(1+x)^\alpha=\sum\nolimits_{k=0}^{n} \tbinom{\alpha}{k}x^k+o(x^n) \overset{n=3}{=}1+\alpha x+\tfrac{\alpha(\alpha-1)}{2}x^2 +\tfrac{\alpha(\alpha-1)(\alpha-2)}{6}x^3+o(x^3)}\\
+  \formularioriga{\tbinom{\alpha}{0}=1,\qquad \tbinom{\alpha}{k}= \tfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}, \quad k\ge1,\quad \alpha\in\R\setminus\{0\}}
+\end{gather*}
+\voceformulario{Reciproci e radicali}
+\begin{gather*}
+  \formularioriga{\tfrac1{1+x}=\sum\nolimits_{k=0}^{n}(-1)^k x^k+o(x^n) \overset{n=4}{=}1-x+x^2-x^3+x^4+o(x^4)}\\
+  \formularioriga{\tfrac1{1-x}=\sum\nolimits_{k=0}^{n}x^k+o(x^n) \overset{n=4}{=}1+x+x^2+x^3+x^4+o(x^4)}\\
+  \formularioriga{\tfrac1{1+x^2}=\sum\nolimits_{k=0}^{n} (-1)^k x^{2k}+o(x^{2n+1}) \overset{n=3}{=}1-x^2+x^4-x^6+o(x^7)}\\
+  \formularioriga{\sqrt{1+x}=1+\sum\nolimits_{k=1}^{n} \tfrac{(-1)^{k-1}k(2k-2)!}{2^{2k-1}(k!)^2}x^k+o(x^n) \overset{n=3}{=}1+\tfrac{x}{2}-\tfrac{x^2}{8} +\tfrac{x^3}{16}+o(x^3)}\\
+  \formularioriga{\tfrac1{\sqrt{1+x}}=\sum\nolimits_{k=0}^{n} \tfrac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n) \overset{n=3}{=}1-\tfrac{x}{2}+\tfrac{3x^2}{8} -\tfrac{5x^3}{16}+o(x^3)}\\
+  \formularioriga{\tfrac1{\sqrt{1-x^2}}=\sum\nolimits_{k=0}^{n} \tfrac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1}) \overset{n=3}{=}1+\tfrac{x^2}{2}+\tfrac{3x^4}{8} +\tfrac{5x^6}{16}+o(x^7)}\\
+  \formularioriga{(2k)!!=2^k k!,\qquad 0!!=(-1)!!=1}
+\end{gather*}
+
+\clearpage
+\setlength{\jot}{2.4pt}
+\section*{Derivate}
+\voceformulario{Funzioni elementari}
 \begin{gather*}
   \formulariocolonne{(c)'=0}{(x^n)'=nx^{n-1}}\\
   \formulariocolonne{(x^{-n})'=-nx^{-n-1}}{(x^\alpha)'=\alpha x^{\alpha-1}}\\
@@ -106,145 +115,92 @@ Per gli sviluppi seguenti, \(x\to0\).
   \formulariocolonne{(\arctan x)'=\frac1{1+x^2}}{(\tanh x)'=\frac1{\cosh^2 x}=1-\tanh^2 x}\\
   \formulariocolonne{(\sinh x)'=\cosh x}{(\cosh x)'=\sinh x}
 \end{gather*}
-\(c,\alpha\in\R\), \(n\ge1\), \(a>0\) (\(a\ne1\) per il logaritmo).
-Le formule valgono nei rispettivi domini di derivabilità;
-per \(x^\alpha\) si assume \(x>0\); per \(\sqrt[n]{x}\), \(n\ge2\),
-si assume \(x>0\), oppure \(x<0\) se \(n\) è dispari.
-
-\section*{Regole di derivazione}
-\begin{flalign*}
-  & (af+bg)'=af'+bg' &&\\
-  & (fg)'=f'g+fg' &&\\
-  & \left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\quad g\ne0 &&\\
-  & (f\circ g)'(x)=f'(g(x))g'(x) &&\\
-  & (f^{-1})'(y)=\frac1{f'(f^{-1}(y))},\qquad f'(f^{-1}(y))\ne0 &&\\
-  & (f^\alpha)'=\alpha f^{\alpha-1}f',\quad f>0 &&\\
-  & (e^f)'=e^f f' &&\\
-  & (\log|f|)'=\frac{f'}f,\quad f\ne0 &&\\
-  & (|f|)'=\frac{f}{|f|}f',\quad f\ne0 &&\\
-  & (f^g)'=f^g\left(g'\log f+g\frac{f'}f\right),\qquad f>0 &&
-\end{flalign*}
-Per la derivata dell'inversa, \(f\) è continua e strettamente monotona su un intervallo
-\(I\), derivabile in \(x=f^{-1}(y)\in\operatorname{int}(I)\).
-
-\clearpage
-\begingroup
-\setlength{\jot}{1pt}
-\setlength{\abovedisplayskip}{4pt}
-\setlength{\belowdisplayskip}{4pt}
-\setlength{\abovedisplayshortskip}{3pt}
-\setlength{\belowdisplayshortskip}{3pt}
-\section*{Identità trigonometriche e iperboliche}
+\(n\in\N,\ n\ge1,\ a>0\) (\(a\ne1\) per \(\log_a\)).
+Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con \(n\) dispari.
+\voceformulario{Operazioni e composizione}
+\begin{gather*}
+  \formulariocolonne{(af+bg)'=af'+bg'}{(fg)'=f'g+fg'}\\
+  \formulariocolonne{\left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\quad g\ne0}{(f\circ g)'(x)=f'(g(x))g'(x)}\\
+  \formulariocolonne{(f^\alpha)'=\alpha f^{\alpha-1}f',\quad f>0}{(e^f)'=e^f f'}\\
+  \formulariocolonne{(\log|f|)'=\frac{f'}f,\quad f\ne0}{(|f|)'=\frac f{|f|}f',\quad f\ne0}\\
+  \formularioriga{(f^g)'=f^g\left(g'\log f+g\frac{f'}f\right),\quad f>0}
+\end{gather*}
+\voceformulario{Funzione inversa}
+\begin{gather*}
+  \formularioriga{(f^{-1})'(y)=\frac1{f'(x)},\qquad x=f^{-1}(y)\in\operatorname{int}(I),\quad f'(x)\ne0}
+\end{gather*}
+\(f\) continua e strettamente monotona su \(I\), derivabile in \(x\).
+\voceformulario{Identità trigonometriche e iperboliche}
 \begin{gather*}
   \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
   \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
   \formulariocolonne{\cos(2x)=1-2\sin^2 x}{\cosh(2x)=1+2\sinh^2 x}\\
-  \formulariocolonne{1-\cos x=2\sin^2\frac{x}{2}}{\cosh x-1=2\sinh^2\frac{x}{2}}\\
-  \formulariocolonne{\tan x=\frac{\sin x}{\cos x}}{\tanh x=\frac{\sinh x}{\cosh x}}\\
-  \formulariocolonne{\arcsin x+\arccos x=\frac\pi2}{\sinh x=\frac{e^x-e^{-x}}2}\\
-  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\frac{e^x+e^{-x}}2}\\
+  \formulariocolonne{1-\cos x=2\sin^2\tfrac{x}{2}}{\cosh x-1=2\sinh^2\tfrac{x}{2}}\\
+  \formulariocolonne{\tan x=\tfrac{\sin x}{\cos x}}{\tanh x=\tfrac{\sinh x}{\cosh x}}\\
+  \formulariocolonne{\arcsin x+\arccos x=\tfrac\pi2}{\sinh x=\tfrac{e^x-e^{-x}}2}\\
+  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\tfrac{e^x+e^{-x}}2}\\
   \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}
 \end{gather*}
 
+\clearpage
+\setlength{\jot}{3pt}
 \section*{Studio di funzione}
-\begin{flalign*}
-  & \text{Periodicità:}\quad x\pm T\in D(f),\quad f(x+T)=f(x)\quad\forall x\in D(f),\quad T>0 &&\\
-  & p=\min\{T>0:T\text{ è un periodo}\}\text{ (se esiste)},\qquad \text{minimo periodo di }f(ux):\ p/|u|,\quad u\ne0 &&
-\end{flalign*}
-\begin{flalign*}
-  & \text{Asintoto verticale:}\quad x=x_0,\quad \lim_{x\to x_0^\pm}f(x)\in\{-\infty,+\infty\}
-  \quad\text{(destro o sinistro)} &&\\
-  & \text{Asintoto orizzontale:}\quad y=\ell_\pm,\quad \ell_\pm=\lim_{x\to\pm\infty}f(x)\in\R &&\\
-  & \text{Asintoto obliquo:}\quad y=m_\pm x+q_\pm,\quad m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x &&\\
-  & q_\pm=\lim_{x\to\pm\infty}(f(x)-m_\pm x),\quad m_\pm\ne0,\quad m_\pm,q_\pm\in\R &&
-\end{flalign*}
-Per \(f\) continua in \(I\) e derivabile in \(\operatorname{int}(I)\):
+\voceformulario{Dominio, intersezioni e segno}
+
 \begin{gather*}
-  \formulariocolonne{f'\ge0\ \Longleftrightarrow\ \text{debolmente crescente}}{f'\le0\ \Longleftrightarrow\ \text{debolmente decrescente}}\\
-  \formulariocolonne{f'>0\ \Longrightarrow\ \text{strettamente crescente}}{f'<0\ \Longrightarrow\ \text{strettamente decrescente}}\\
-  \formularioriga{f'=0\ \Longleftrightarrow\ f\text{ costante in }I}
+  \formularioriga{\frac{u}{v}:\ v\ne0\qquad \sqrt[2k]{u}:\ u\ge0\qquad \log u:\ u>0\qquad \arcsin u,\ \arccos u:\ |u|\le1}\\
+  \formulariocolonne{f(x)=0,\qquad f(0)\ \text{se }0\in D(f)}{f(x)>0,\qquad f(x)<0}
 \end{gather*}
-Sia \(x_0\) interno al dominio, con \(f\) continua in \(x_0\)
-e derivabile nei due intervalli adiacenti.
+\voceformulario{Simmetrie e periodicità}
 \begin{gather*}
-  \formulariocolonne{f':\ \le0\ \to\ \ge0\ \Longrightarrow\ \text{minimo locale}}{f':\ \ge0\ \to\ \le0\ \Longrightarrow\ \text{massimo locale}}\\
-  \formulariocolonne{f'(x_0)=0,\ f''(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{f'(x_0)=0,\ f''(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
-  \formulariocolonne{\text{Minimo locale}\ \Longrightarrow\ f''(x_0)\ge0}{\text{Massimo locale}\ \Longrightarrow\ f''(x_0)\le0}
+  \formularioriga{D(f)=-D(f):\qquad f(-x)=f(x)\ \text{(pari)},\qquad f(-x)=-f(x)\ \text{(dispari)}}\\
+  \formularioriga{T>0:\qquad x\pm T\in D(f),\quad f(x+T)=f(x)\qquad\forall x\in D(f)}\\
+  \formularioriga{p=\min\{T>0:T\text{ periodo di }f\}\ \text{(se esiste)},\qquad f(ux):\ \frac{p}{|u|}\quad(u\ne0)}
 \end{gather*}
-Per un estremo locale interno, \(f'(x_0)=0\) se esiste la derivata;
-le condizioni su \(f''(x_0)\) valgono se esiste anche la derivata seconda.
-Per \(n\ge1\), \(f\in C^{n-1}(I)\), \(x_0\in\operatorname{int}(I)\),
-\(f^{(k)}(x_0)=0\) per \(1\le k<n\) e \(f^{(n)}(x_0)\ne0\):
+\voceformulario{Limiti e asintoti}
 \begin{gather*}
-  \formulariocolonne{n\text{ pari},\ f^{(n)}(x_0)>0\ \Longrightarrow\ \text{minimo locale forte}}{n\text{ pari},\ f^{(n)}(x_0)<0\ \Longrightarrow\ \text{massimo locale forte}}\\
-  \formularioriga{n\text{ dispari}\ \Longrightarrow\ \text{nessun estremo locale}}
+  \formularioriga{\text{Verticale}\qquad x=x_0:\quad \lim_{x\to x_0^-}f(x)=\pm\infty\quad\text{o}\quad\lim_{x\to x_0^+}f(x)=\pm\infty}\\
+  \formularioriga{\text{Orizzontale}\qquad y=\ell_\pm,\qquad \ell_\pm=\lim_{x\to\pm\infty}f(x)\in\R}\\
+  \formularioriga{\text{Obliquo}\qquad y=m_\pm x+q_\pm,\qquad m_\pm\in\R\setminus\{0\},\quad q_\pm\in\R}\\
+  \formulariocolonne{m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}x}{q_\pm=\lim_{x\to\pm\infty}\{f(x)-m_\pm x\}}
 \end{gather*}
-Per \(x_1,x_2\in I\), \(t\in[0,1]\), \(x_0\in\operatorname{int}(I)\), \(x\in I\):
-\begin{flalign*}
-  & \text{Convessità:}\quad f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2)
-    \quad\text{(verso opposto per la concavità)} &&
-\end{flalign*}
-Per \(f\) continua in \(I\), con le derivate considerate esistenti in \(\operatorname{int}(I)\):
+\voceformulario{Continuità e derivabilità nei punti di raccordo interni}
 \begin{gather*}
-  \formularioriga{\text{Criterio della tangente:}\quad f(x)\ge f(x_0)+f'(x_0)(x-x_0)
-    \quad\text{(verso opposto per la concavità)}}\\
-  \formulariocolonne{f'\text{ debolmente crescente}\ \Longleftrightarrow\ \text{convessa}}{f'\text{ debolmente decrescente}\ \Longleftrightarrow\ \text{concava}}\\
-  \formulariocolonne{f''\ge0\ \Longleftrightarrow\ \text{convessa}}{f''\le0\ \Longleftrightarrow\ \text{concava}}\\
-  \formularioriga{\text{Flesso interno in }x_0\ \Longrightarrow\ f''(x_0)=0\quad\text{(se esiste la derivata seconda in un intorno)}}
+  \formulariocolonne{\lim_{x\to x_0^-}f(x)=f(x_0)=\lim_{x\to x_0^+}f(x)}{f'_-(x_0)=f'_+(x_0)\in\R}
 \end{gather*}
-La condizione non è sufficiente: occorrono continuità in \(x_0\) e un cambio di concavità in senso stretto.
-\endgroup
+\voceformulario{Monotonia ed estremi}
+\(f\) continua su \(I\), derivabile all'interno di ciascun intervallo esaminato.
+
+\begin{gather*}
+  \formulariocolonne{f'\ge0:\ \text{debolmente crescente}}{f'\le0:\ \text{debolmente decrescente}}\\
+  \formulariocolonne{f'>0:\ \text{strettamente crescente}}{f'<0:\ \text{strettamente decrescente}}\\
+  \formularioriga{f'\equiv0:\ f\text{ costante}\qquad\text{Candidati: }f'=0,\ \text{punti non derivabili, estremi inclusi}}
+\end{gather*}
+\par\noindent\renewcommand{\arraystretch}{1.2}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\textbf{Controllo in \(x_0\) interno} & \textbf{Minimo locale} & \textbf{Massimo locale}\\
+Segno di \(f'\) ai due lati & \(\le0\ \to\ \ge0\) & \(\ge0\ \to\ \le0\)\\
+Necessarie, se definite & \(f'=0,\ f''\ge0\) & \(f'=0,\ f''\le0\)\\
+Estremo forte con \(f'(x_0)=0\) & \(f''(x_0)>0\) & \(f''(x_0)<0\)\\
+Prima derivata non nulla, \(n\) pari & \(f^{(n)}(x_0)>0\) & \(f^{(n)}(x_0)<0\)
+\end{tabular*}\par
+
+Prima derivata non nulla di ordine dispari: nessun estremo. Per l'ordine \(n\), \(f\in C^{n-1}(I)\).
+\voceformulario{Convessità e flessi}
+\(f\) continua su \(I\), derivate indicate esistenti in \(\operatorname{int}(I)\). Per la concavità si invertono i versi.
+
+\begin{gather*}
+  \formularioriga{f((1-t)x_1+tx_2)\le(1-t)f(x_1)+tf(x_2),\qquad x_1,x_2\in I,\quad t\in[0,1]}\\
+  \formularioriga{f(x)\ge f(x_0)+f'(x_0)(x-x_0),\qquad x\in I,\quad x_0\in\operatorname{int}(I)}\\
+  \formularioriga{f\text{ convessa}\iff f'\text{ debolmente crescente}\iff f''\ge0}
+\end{gather*}
+Flesso: continuità in \(x_0\) e cambio di concavità in senso stretto.
+Se \(f''\) esiste in un intorno, \(f''(x_0)=0\) è necessario ma non sufficiente.
 
 \clearpage
-\section*{Limiti notevoli ed equivalenze asintotiche}
-Per \(x\to0\), salvo diversa indicazione.
-\begin{gather*}
-  \formulariocolonne{\frac{\sin x}{x}\to1}{\sin x\sim x}\\
-  \formulariocolonne{\frac{1-\cos x}{x^2}\to\frac12}{1-\cos x\sim\frac{x^2}{2}}\\
-  \formulariocolonne{\frac{\tan x}{x}\to1}{\tan x\sim x}\\
-  \formulariocolonne{\frac{\arcsin x}{x}\to1}{\arcsin x\sim x}\\
-  \formulariocolonne{\frac{\arctan x}{x}\to1}{\arctan x\sim x}\\
-  \formulariocolonne{\frac{\sinh x}{x}\to1}{\sinh x\sim x}\\
-  \formulariocolonne{\frac{\cosh x-1}{x^2}\to\frac12}{\cosh x-1\sim\frac{x^2}{2}}\\
-  \formulariocolonne{\frac{\tanh x}{x}\to1}{\tanh x\sim x}\\
-  \formulariocolonne{\frac{e^x-1}{x}\to1}{e^x-1\sim x}\\
-  \formulariocolonne{\frac{a^x-1}{x}\to\log a}{a^x-1\sim x\log a\quad(a>0,\ a\ne1)}\\
-  \formulariocolonne{\frac{\log(1+x)}{x}\to1}{\log(1+x)\sim x}\\
-  \formulariocolonne{\frac{(1+x)^\alpha-1}{x}\to\alpha}{(1+x)^\alpha-1\sim\alpha x\quad(\alpha\ne0)}
-\end{gather*}
-\begin{flalign*}
-  & \lim_{x\to0}(1+x)^{1/x}=e,\qquad \lim_{x\to\pm\infty}\left(1+\frac1x\right)^x=e &&
-\end{flalign*}
-
-\section*{Gerarchie di crescita e notazione asintotica}
-\begin{gather*}
-  \formulariocolonne{\lim_{x\to0^+}x^\alpha|\log x|^\beta=0}{\lim_{x\to+\infty}\frac{(\log x)^\beta}{x^\alpha}=0,\quad \alpha,\beta>0}\\
-  \formularioriga{\lim_{x\to+\infty}\frac{x^\alpha}{a^x}=0,\qquad a>1,\ \alpha\in\R}\\
-  \formulariocolonne{\lim_{n\to+\infty}\frac{a^n}{n!}=0}{\lim_{n\to+\infty}\frac{n!}{n^n}=0,\qquad a>0}\\
-  \formulariocolonne{\lim_{n\to+\infty}\sqrt[n]{a}=1}{\lim_{n\to+\infty}\sqrt[n]{n}=1,\qquad a>0}\\
-  \formularioriga{n!\sim\sqrt{2\pi n}\left(\frac ne\right)^n,\qquad n\to+\infty\quad\text{(formula di Stirling)} }
-\end{gather*}
-Al limite considerato:
-\begin{gather*}
-  \formulariocolonne{f=o(1)\ \Longleftrightarrow\ f\to0}{f=O(1)\ \Longleftrightarrow\ f\text{ localmente limitata}}\\
-  \formularioriga{f=o(g)\ \Longleftrightarrow\ \frac fg\to0,\qquad
-  f\sim g\ \Longleftrightarrow\ \frac fg\to1\ \Longleftrightarrow\ f=g+o(g)}
-\end{gather*}
-Nelle equivalenze con il rapporto \(f/g\), \(g\) è definitivamente non nulla.
-\begin{flalign*}
-  & f^g=e^{g\log f},\qquad f>0. &&
-\end{flalign*}
-Per \(x\to0^+\):
-\begin{gather*}
-  \formulariocolonne{o(x^p)+o(x^p)=o(x^p)}{x^q o(x^p)=o(x^{p+q})}\\
-  \formularioriga{f(x)=o(x^q)\ \Longrightarrow\ f(x)=o(x^p)\quad(q>p)}
-\end{gather*}
-
-
-\clearpage
-\section*{Primitive elementari}
-Le formule valgono su un intervallo del dominio considerato,
-con \(C\in\R\) arbitraria.
+\section*{Primitive e integrazione per parti}
+Su un intervallo del dominio, \(C\in\R\) arbitraria.
+\voceformulario{Primitive elementari}
 \begin{gather*}
   \formulariocolonne{\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}+C}{\int\frac1x\,dx=\log|x|+C}\\
   \formulariocolonne{\int e^x\,dx=e^x+C}{\int a^{\alpha x}\,dx=\frac{a^{\alpha x}}{\alpha\log a}+C}\\
@@ -253,13 +209,9 @@ con \(C\in\R\) arbitraria.
   \formulariocolonne{\int\frac{-1}{\sqrt{1-x^2}}\,dx=\arccos x+C}{\int\sin^2 x\,dx=\frac x2-\frac{\sin(2x)}4+C}\\
   \formularioriga{\int\cos^2 x\,dx=\frac x2+\frac{\sin(2x)}4+C}
 \end{gather*}
-Per la potenza, \(\alpha\ne-1\) e \(x>0\) (oppure altri punti
-ammessi per esponenti interi); per il reciproco, \(x\ne0\);
-per arcoseno e arcocoseno, \(|x|<1\); per l'esponenziale in
-base \(a\), \(a>0\), \(a\ne1\), \(\alpha\ne0\).
-
-\section*{Primitive di funzioni composte}
-Posti \(g=g(t)\) e \(g'=g'(t)\), su intervalli in cui le formule sono definite:
+\(x^\alpha\): \(\alpha\ne-1\), \(x>0\) o punti ammessi per esponenti interi.
+\(\quad a^{\alpha x}\): \(a>0,\ a\ne1,\ \alpha\ne0\).
+\voceformulario{Funzioni composte \quad \(g=g(t),\ g'=g'(t)\)}
 \begin{gather*}
   \formulariocolonne{\int g^\alpha g'\,dt=\frac{g^{\alpha+1}}{\alpha+1}+C,\quad\alpha\ne-1}{\int\frac{g'}{g}\,dt=\log|g|+C}\\
   \formulariocolonne{\int\cos(g)g'\,dt=\sin(g)+C}{\int\sin(g)g'\,dt=-\cos(g)+C}\\
@@ -268,22 +220,58 @@ Posti \(g=g(t)\) e \(g'=g'(t)\), su intervalli in cui le formule sono definite:
   \formulariocolonne{\int\frac{g'}{\sqrt{1-g^2}}\,dt=\arcsin(g)+C}{\int\frac{g'}{\sqrt{1+g^2}}\,dt=\log|g+\sqrt{1+g^2}|+C}
 \end{gather*}
 
-\section*{Regole di integrazione}
-Su un intervallo, si opera sulle primitive sottintendendo la
-costante arbitraria nei passaggi intermedi.
-\begin{flalign*}
-  & F'=f\quad\Longrightarrow\quad\int f(x)\,dx=F(x)+C &&\\
-  & F'=f,\ G'=g\quad\Longrightarrow\quad
-    \int(af+bg)(x)\,dx=aF(x)+bG(x)+C &&\\
-  & \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C,
-    \qquad p(x)=\sum_{k=0}^n a_kx^k &&\\
-  & \text{Integrazione per parti:}\quad\int f'(x)g(x)\,dx
-    =f(x)g(x)-\int f(x)g'(x)\,dx &&\\
-  & \int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\quad n\ge1 &&\\
-  & \int x^na^{\alpha x}\,dx=\frac1{\alpha\log a}
-    \left(x^na^{\alpha x}-n\int x^{n-1}a^{\alpha x}\,dx\right),\quad n\ge1,\quad a>0,\ a\ne1,\ \alpha\ne0 &&\\
-  & \int f(x)\,dx=L(x)+k\int f(x)\,dx
-    \quad\Longrightarrow\quad\int f(x)\,dx=\frac{L(x)}{1-k}+C,\quad k\ne1 &&
-\end{flalign*}
+\voceformulario{Linearità e polinomi}
+\begin{gather*}
+  \formularioriga{F'=f,\quad G'=g\qquad \int(af+bg)(x)\,dx=aF(x)+bG(x)+C}\\
+  \formularioriga{p(x)=\sum_{k=0}^n a_kx^k\qquad \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C}
+\end{gather*}
+\voceformulario{Integrazione per parti}
+\begin{gather*}
+  \formularioriga{\int u\,dv=uv-\int v\,du,\qquad du=u'(x)\,dx,\quad dv=v'(x)\,dx}\\
+  \formularioriga{\int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\qquad n\ge1}\\
+  \formularioriga{\int x^na^{\alpha x}\,dx=\frac{x^na^{\alpha x}-n\int x^{n-1}a^{\alpha x}\,dx}{\alpha\log a},\qquad n\ge1}\\
+  \formularioriga{I=L(x)+kI\quad\Rightarrow\quad I=\frac{L(x)}{1-k}+C,\qquad k\ne1}
+\end{gather*}
+
+\clearpage
+\section*{Sostituzioni e fratti semplici}
+\voceformulario{Cambio di variabile}
+\begin{gather*}
+  \formularioriga{t=g(x),\quad dt=g'(x)\,dx\qquad \int f(g(x))g'(x)\,dx=\left.\int f(t)\,dt\right|_{t=g(x)}}\\
+  \formularioriga{x=g(t),\quad dx=g'(t)\,dt\qquad \int f(x)\,dx=\left.\int f(g(t))g'(t)\,dt\right|_{t=g^{-1}(x)}}
+\end{gather*}
+Seconda forma su un intervallo in cui \(g\) è invertibile con inversa derivabile.
+\voceformulario{Esponenziali e radicali}
+\begin{gather*}
+  \formularioriga{R(e^x):\qquad t=e^x,\quad x=\log t,\quad dx=\frac{dt}{t},\qquad t>0}\\
+  \formularioriga{\sqrt{a^2-x^2}:\qquad x=a\cos t,\quad dx=-a\sin t\,dt,\quad a>0,\quad 0<t<\pi}
+\end{gather*}
+\voceformulario{Potenze razionali con la stessa base \quad (\(ad-bc\ne0\))}
+\begin{gather*}
+  \formularioriga{u=\frac{ax+b}{cx+d},\qquad u^{p/q},\ldots,u^{r/s},\qquad m=\operatorname{mcm}(q,\ldots,s)}\\
+  \formularioriga{t=\sqrt[m]{u},\qquad u^{p/q}=t^{mp/q},\qquad x=\frac{dt^m-b}{a-ct^m},\qquad dx=\frac{m(ad-bc)t^{m-1}}{(a-ct^m)^2}\,dt}
+\end{gather*}
+\voceformulario{Radice di un trinomio \quad (\(a>0,\ b^2-4ac\ne0\))}
+\begin{gather*}
+  \formularioriga{t=\sqrt{ax^2+bx+c}\mp\sqrt a\,x,\qquad x=\frac{t^2-c}{b\mp2\sqrt a\,t},\qquad \sqrt{ax^2+bx+c}=t\pm\sqrt a\,x}
+\end{gather*}
+\voceformulario{Divisione e scomposizione}
+\begin{gather*}
+  \formularioriga{\deg p\ge\deg q:\qquad p=sq+r,\qquad\frac pq=s+\frac rq,\qquad r=0\ \text{o}\ \deg r<\deg q}
+\end{gather*}
+Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta>0\):
+
+\begin{gather*}
+  \formulariocolonne{(x-\alpha)^m:\quad\sum_{k=1}^m\frac{A_k}{(x-\alpha)^k}}{Q(x)^m:\quad\sum_{k=1}^m\frac{B_kx+D_k}{Q(x)^k}}
+\end{gather*}
+\voceformulario{Fattori lineari}
+\begin{gather*}
+  \formulariocolonne{\int\frac{dx}{x-\alpha}=\log|x-\alpha|+C}{\int\frac{dx}{(x-\alpha)^k}=\frac{(x-\alpha)^{1-k}}{1-k}+C,\quad k\ge2}
+\end{gather*}
+\voceformulario{Fattore quadratico irriducibile semplice}
+\begin{gather*}
+  \formularioriga{Bx+D=\frac B2 Q'(x)+B\alpha+D,\qquad Q'(x)=2(x-\alpha)}\\
+  \formularioriga{\int\frac{Bx+D}{Q(x)}\,dx=\frac B2\log Q(x)+\frac{B\alpha+D}{\beta}\arctan\frac{x-\alpha}{\beta}+C}
+\end{gather*}
 
 \endgroup

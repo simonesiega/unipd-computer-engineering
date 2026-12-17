@@ -122,8 +122,7 @@ superiore rispetto a \(g\).
 Per il \cref{thm:lez24-differenziale}, se \(f\) è derivabile
 in un punto interno \(x_0\) dell'intervallo \(I\), esiste
 una funzione \(\omega\colon I\longrightarrow\R\), continua
-in \(x_0\) e tale che \(\omega(x_0)=0\), per cui, come
-espresso dall'\cref{eq:lez24-differenziale},
+in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
 \[
   f(x)=f(x_0)+f'(x_0)(x-x_0)+\omega(x)(x-x_0)
   \qquad\forall x\in I.
@@ -288,7 +287,7 @@ si ricavano le seguenti scritture.
   \[
   \begin{aligned}
     \lim_{x\to0^+}\frac{1-\cos x}{x^\alpha}
-    &=\lim_{x\to0^+}\frac{1-\cos x}{x^2}\,x^{2-\alpha}
+    &=\lim_{x\to0^+}\left\{\frac{1-\cos x}{x^2}\,x^{2-\alpha}\right\}
     =0.
   \end{aligned}
   \]
@@ -312,8 +311,8 @@ si ricavano le seguenti scritture.
   \[
   \begin{aligned}
     \lim_{x\to0}\frac{1-\cos x}{\log(1+x)}
-    &=\lim_{x\to0}\frac{1-\cos x}{x^2}
-      \frac{x}{\log(1+x)}\,x=0.
+    &=\lim_{x\to0}\left\{\frac{1-\cos x}{x^2}
+      \frac{x}{\log(1+x)}\,x\right\}=0.
   \end{aligned}
   \]
   Pertanto
@@ -326,7 +325,7 @@ si ricavano le seguenti scritture.
   \[
   \begin{aligned}
     \lim_{x\to0^+}\frac{\log(1+x)}{x^{1/2}}
-    &=\lim_{x\to0^+}\frac{\log(1+x)}{x}\,x^{1/2}=0.
+    &=\lim_{x\to0^+}\left\{\frac{\log(1+x)}{x}\,x^{1/2}\right\}=0.
   \end{aligned}
   \]
   Pertanto
@@ -395,16 +394,14 @@ introdotto nella \cref{def:lez29-infinito-fondamentale}.
 \begin{example}[Determinazione dell'ordine di infinitesimo]
 \label{ex:lez26-ordine-infinitesimo}
 \begin{enumerate}
-  \item La funzione \(|\log x|\) ha ordine di infinitesimo
-  \(1\) per \(x\to1\). Infatti, per \(\alpha>0\), posto
-  \(u:=x-1\), dal \cref{thm:lez16-limite-sostituzione}
-  segue
+  \item Per \(x\to1\), \(|\log x|\) è un infinitesimo di ordine \(1\). Per \(\alpha>0\) si pone \(u:=x-1\).
+  Dal \cref{thm:lez16-limite-sostituzione} segue
   \[
   \begin{aligned}
     \lim_{x\to1}\frac{|\log x|}{|x-1|^\alpha}
-    &=\lim_{u\to0}\frac{|\log(1+u)|}{|u|^\alpha}
-    &=\lim_{u\to0}\underbrace{\left|\frac{\log(1+u)}{u}\right|}_{\to1}
-      |u|^{1-\alpha}.
+    &=\lim_{u\to0}\frac{|\log(1+u)|}{|u|^\alpha}\\
+    &=\lim_{u\to0}\left\{\underbrace{\left|\frac{\log(1+u)}{u}\right|}_{\to1}
+      |u|^{1-\alpha}\right\}.
   \end{aligned}
   \]
   Per il quarto punto del \cref{thm:lez17-limiti-notevoli}

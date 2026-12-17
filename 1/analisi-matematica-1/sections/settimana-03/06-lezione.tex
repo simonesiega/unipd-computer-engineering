@@ -150,8 +150,8 @@ Siano \(A\) e \(B\) due insiemi. Il loro
 
 Un sottoinsieme \(\Phi\subseteq A\times B\)
 descrive una corrispondenza tra gli elementi
-di \(A\) e quelli di \(B\). Tuttavia, non ogni insieme
-di coppie ordinate definisce un'applicazione.
+di \(A\) e quelli di \(B\). Un tale insieme di coppie ordinate non definisce necessariamente
+un'applicazione.
 
 \begin{definition}[Applicazione]
 \label{def:lez06-applicazione}
@@ -238,10 +238,9 @@ Si considerino, per esempio, le applicazioni
       &x&\longmapsto x^2.
   \end{aligned}
 \]
-Le tre applicazioni hanno la stessa espressione
-algebrica, ma \(f\) e \(g\) differiscono per il codominio,
-pur avendo lo stesso grafico, mentre \(g\) e \(h\)
-differiscono per il dominio.
+Le tre applicazioni hanno la stessa espressione algebrica.
+Le applicazioni \(f\) e \(g\) hanno lo stesso grafico ma codomini
+diversi, mentre \(g\) e \(h\) differiscono per il dominio.
 
 \begin{definition}[Immagine di un'applicazione]
 \label{def:lez06-immagine}
@@ -372,9 +371,8 @@ si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
 \]
 \end{definition}
 
-La suriettività dipende dal codominio, come mostra
-l'\cref{ex:lez06-quadrato-proprieta}. Essa equivale a richiedere
-che \(f^{-1}(\{b\})\) sia non vuoto per ogni \(b\in B\).
+La suriettività dipende dal codominio
+(\cref{ex:lez06-quadrato-proprieta}) ed equivale a richiedere che \(f^{-1}(\{b\})\) sia non vuoto per ogni \(b\in B\).
 
 \begin{definition}[Iniettività]
 \label{def:lez06-iniettiva}

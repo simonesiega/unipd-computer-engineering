@@ -63,11 +63,9 @@ ogni successione di \(C\) e ogni successione di \(C\) è
 un infinito di ordine inferiore a \((n!)_{n\ge1}\).
 In particolare, per ogni \(a,b>1\) e \(\beta,\gamma>0\),
 \[
-\begin{aligned}
-  \lim_{n\to+\infty}\frac{(\log_a n)^\beta}{n^\gamma}&=0,
-  \lim_{n\to+\infty}\frac{n^\gamma}{b^n}&=0,
-  \lim_{n\to+\infty}\frac{b^n}{n!}&=0.
-\end{aligned}
+\lim_{n\to+\infty}\frac{(\log_a n)^\beta}{n^\gamma}=0,\qquad
+  \lim_{n\to+\infty}\frac{n^\gamma}{b^n}=0,\qquad
+  \lim_{n\to+\infty}\frac{b^n}{n!}=0.
 \]
 \end{proposition}
 
@@ -97,7 +95,7 @@ Si ha
 \]
 \end{theorem}
 
-La dimostrazione del teorema non viene sviluppata in questa sede.
+Si omette la dimostrazione.
 
 Il limite presenta la forma indeterminata \(\infty/\infty\).
 Infatti, oltre a \(n!\to+\infty\), si ha
@@ -134,8 +132,8 @@ applica in questo caso al solo numeratore: infatti
   \qquad \lim_{n\to+\infty}\left(1+\frac{\sqrt n}{n!}\right)=1.
 \]
 Per il \cref{thm:lez30-stirling} e il
-\cref{thm:lez14-limite-prodotto}, i seguenti limiti,
-se esiste quello dell'ultimo membro, sono uguali:
+\cref{thm:lez14-limite-prodotto}, si hanno le seguenti uguaglianze,
+purché esista l'ultimo limite:
 \[
 \begin{aligned}
   \lim_{n\to+\infty}\frac{n!+\sqrt n}{e^n}
@@ -143,7 +141,7 @@ se esiste quello dell'ultimo membro, sono uguali:
   &=\lim_{n\to+\infty}\left(
     \underbrace{\frac{n!}{\sqrt{2\pi n}\,n^n e^{-n}}}_{\to1}
     \cdot\frac{\sqrt{2\pi n}\,n^n e^{-n}}{e^n}\right)\\
-  &=\lim_{n\to+\infty}\sqrt{2\pi n}\,\frac{n^n}{e^{2n}}.
+  &=\lim_{n\to+\infty}\left\{\sqrt{2\pi n}\,\frac{n^n}{e^{2n}}\right\}.
 \end{aligned}
 \]
 Inoltre
@@ -175,8 +173,7 @@ Allora
 \]
 \end{proposition}
 
-La dimostrazione della proposizione non viene sviluppata
-in questa sede.
+Si omette la dimostrazione.
 
 \begin{exercise}[Verifica per le funzioni seno e coseno]
 \label{ex:lez30-verifica-derivata-taylor}
@@ -373,7 +370,7 @@ per ogni \(n\ge1\), si ottiene
   \frac{(-1)^k(2k)!}{4^k(k!)^2}x^k+o(x^n)
   \qquad\text{per }x\to0.
 \end{equation}
-Il calcolo dei coefficienti non viene sviluppato in questa sede.
+Il calcolo dei coefficienti è omesso.
 
 \subsection{Funzione \texorpdfstring{\(1/\sqrt{1-x^2}\)}{1/sqrt(1-x^2)}}
 \label{sec:lez30-maclaurin-reciproco-radice-quadrato}
@@ -386,4 +383,4 @@ per ogni \(n\ge1\), la formula
   \frac{(2k-1)!!}{2^k k!}x^{2k}+o(x^{2n+1})
   \qquad\text{per }x\to0.
 \end{equation}
-I passaggi intermedi non vengono sviluppati in questa sede.
+I passaggi intermedi sono omessi.

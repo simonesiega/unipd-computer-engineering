@@ -92,7 +92,7 @@ si ha \(\lim_{x\to x_0}f(x)=f(x_0)\). Pertanto, per la
 \cref{def:lez21-continuita}, \(f\) è continua in \(x_0\).
 \end{proof}
 
-Il viceversa è falso, come mostra il seguente esempio.
+L'implicazione inversa è falsa.
 
 \begin{example}[Continuità senza derivabilità]
 \label{ex:lez22-valore-assoluto}
@@ -389,8 +389,8 @@ Ponendo \(u:=h/2\) e applicando il
 \cref{thm:lez20-limite-seno} e la
 \cref{prop:lez21-continuita-elementari} si ottiene
 \[
-  f'(x)=\lim_{u\to0}\frac{\sin u}{u}
-    \cos(x+u)=\cos x.
+  f'(x)=\lim_{u\to0}\left\{\frac{\sin u}{u}
+    \cos(x+u)\right\}=\cos x.
 \]
 \end{proof}
 
@@ -408,8 +408,8 @@ Ponendo \(u:=h/2\) e applicando il
 \cref{thm:lez20-limite-seno} e la
 \cref{prop:lez21-continuita-elementari} si ottiene
 \[
-  f'(x)=-\lim_{u\to0}\frac{\sin u}{u}
-    \sin(x+u)=-\sin x.
+  f'(x)=-\lim_{u\to0}\left\{\frac{\sin u}{u}
+    \sin(x+u)\right\}=-\sin x.
 \]
 \end{proof}
 

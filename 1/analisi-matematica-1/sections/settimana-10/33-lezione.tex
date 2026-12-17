@@ -26,8 +26,9 @@ Per i limiti notevoli del seno e del logaritmo, si ha
     \cdot\frac{\log(1+\sin u)}{\sin u}
   \sim\frac1u\qquad\text{per }u\to0^+.
 \]
-Si presenta quindi la forma indeterminata \(+\infty-\infty\),
-per la quale occorre sviluppare i termini di ordine successivo.
+Si ottiene la forma indeterminata \(+\infty-\infty\).
+Poiché i termini principali si cancellano, occorre proseguire
+lo sviluppo.
 
 Dall'\cref{eq:lez28-maclaurin-logaritmo}, per \(z\to0\),
 \[
@@ -151,10 +152,10 @@ Il denominatore è un infinitesimo di ordine \(3\).
 Dividendo numeratore e denominatore per \(x^3\), si ottiene
 \[
 \begin{aligned}
-  I&=\lim_{x\to0^+}e^{x\log x}
-    \frac{\frac{x^3}{6}\log x+o(x^3\log x)}{-\frac{x^3}{2}+o(x^3)}\\
-   &=\lim_{x\to0^+}e^{x\log x}
-    \frac{\frac16\log x+o(\log x)}{-\frac12+o(1)}\\
+  I&=\lim_{x\to0^+}\left\{e^{x\log x}
+    \frac{\frac{x^3}{6}\log x+o(x^3\log x)}{-\frac{x^3}{2}+o(x^3)}\right\}\\
+   &=\lim_{x\to0^+}\left\{e^{x\log x}
+    \frac{\frac16\log x+o(\log x)}{-\frac12+o(1)}\right\}\\
    &=\lim_{x\to0^+}\underbrace{\log x}_{\to-\infty}\cdot
     \underbrace{\frac{\frac16+o(1)}{-\frac12+o(1)}}_{\to-1/3}
     \cdot\underbrace{e^{x\log x}}_{\to1}.
@@ -182,8 +183,8 @@ Si ottiene quindi
 \[
 \begin{aligned}
   I_\alpha
-  &=\lim_{x\to0^+}x^{1-\alpha}\log x\cdot
-    \frac{\frac16+o(1)}{-\frac12+o(1)}\cdot e^{x\log x}.
+  &=\lim_{x\to0^+}\left\{x^{1-\alpha}\log x\cdot
+    \frac{\frac16+o(1)}{-\frac12+o(1)}\cdot e^{x\log x}\right\}.
 \end{aligned}
 \]
 Il prodotto degli ultimi due fattori tende a \(-1/3\).
