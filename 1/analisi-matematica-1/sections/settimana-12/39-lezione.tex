@@ -4,10 +4,6 @@
 \section{Integrazione delle funzioni razionali}
 \label{sec:lez39-integrazione-razionali}
 
-Si applica la fattorizzazione dei polinomi della
-\cref{sec:lez38-fattorizzazione-polinomi} al calcolo delle
-primitive delle funzioni razionali.
-
 Siano \(p,q\) due polinomi a coefficienti reali, con
 \(q\not\equiv0\). Si consideri l'integrale
 \[
@@ -101,7 +97,8 @@ sviluppata in questa sede.
 \subsection{Integrazione dei fratti semplici}
 \label{subsec:lez39-integrazione-fratti-semplici}
 
-Per la linearità dell'integrazione, è sufficiente calcolare
+Per la linearità dell'integrazione
+(\cref{prop:lez36-linearita-primitive}), è sufficiente calcolare
 le primitive dei singoli fratti semplici. Sia \(I\) un intervallo
 aperto contenuto nel dominio della funzione integranda.
 Come nella \cref{sec:lez36-integrale-indefinito}, nei passaggi
@@ -128,9 +125,8 @@ intermedi si sottintende la costante di integrazione.
     \int\frac{Cx+D}{(x-\alpha)^2+\beta^2}\,dx.
   \]
   Il denominatore è positivo in \(\R\) e ha derivata \(2(x-\alpha)\).
-  Separando al numeratore il termine proporzionale alla derivata
-  del denominatore e applicando le formule della
-  \cref{subsec:lez38-primitive-composte}, si ottiene
+  Dalle formule della \cref{subsec:lez38-primitive-composte}
+  si ottiene
   \[
   \begin{aligned}
     \int\frac{Cx+D}{(x-\alpha)^2+\beta^2}\,dx
@@ -170,13 +166,13 @@ intermedi si sottintende la costante di integrazione.
   \]
   con \(K\in\R\) costante arbitraria di integrazione.
 
-  \Needspace{7cm}
-  \item[(b4)] \emph{Integrazione dei termini associati a radici
-  complesse multiple.}
-  % DA AGGIUNGERE: inserire qui il procedimento svolto nella
-  % lezione successiva, rimuovendo il segnaposto e lo spazio bianco.
-  \par\noindent\textit{DA AGGIUNGERE: calcolo delle primitive del caso (b4).}
-  \par\vspace*{5cm}
+  \item[(b4)] Per \(k\in\N\), con \(k\ge2\), si considerano
+  gli integrali della forma
+  \[
+    \int\frac{Cx+D}{\bigl((x-\alpha)^2+\beta^2\bigr)^k}\,dx,
+    \qquad C,D,\alpha,\beta\in\R,\quad\beta>0.
+  \]
+  La trattazione del caso generale non viene sviluppata in questa sede.
 \end{enumerate}
 
 \Needspace{16\baselineskip}
@@ -394,4 +390,40 @@ Sostituendo, si ottiene
 \]
 con \(x\in\R\setminus\{1\}\) e \(C\) arbitraria su ciascuno degli
 intervalli \((-\infty,1)\) e \((1,+\infty)\).
+\end{example}
+
+\Needspace{14\baselineskip}
+\begin{example}[Due radici complesse coniugate doppie]
+\label{ex:lez39-fratti-radici-complesse-doppie}
+Si consideri l'integrale
+\[
+  \int\frac{dx}{(x^2+1)^2}.
+\]
+Le radici del denominatore sono \(i\) e \(-i\), entrambe di
+molteplicità \(2\). Si rientra quindi nel caso (b4).
+
+Si integri per parti \(\displaystyle\int\frac{dx}{x^2+1}\),
+scegliendo \(f'(x)=1\) come fattore differenziale e
+\(g(x)=1/(x^2+1)\) come fattore finito.
+Per il \cref{thm:lez36-integrazione-parti}, si ha
+\[
+\begin{aligned}
+  \int\frac{dx}{x^2+1}
+    &=\frac{x}{x^2+1}+2\int\frac{x^2}{(x^2+1)^2}\,dx\\
+    &=\frac{x}{x^2+1}+2\int\frac{(x^2+1)-1}{(x^2+1)^2}\,dx\\
+    &=\frac{x}{x^2+1}+2\int\frac{dx}{x^2+1}
+      -2\int\frac{dx}{(x^2+1)^2}.
+\end{aligned}
+\]
+Da cui
+\[
+  2\int\frac{dx}{(x^2+1)^2}
+  =\frac{x}{x^2+1}+\int\frac{dx}{x^2+1}
+\]
+e quindi
+\[
+  \int\frac{dx}{(x^2+1)^2}
+  =\frac12\arctan x+\frac{x}{2(x^2+1)}+C,
+  \qquad x\in\R,\quad C\in\R.
+\]
 \end{example}

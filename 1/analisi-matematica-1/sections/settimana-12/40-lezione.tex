@@ -1,0 +1,329 @@
+\chapter[Lezione 40 --- 17 dicembre 2026]{Lezione 40: integrazione per sostituzione}
+\label{chap:lezione-40}
+
+\section{Esempi di integrazione per sostituzione}
+\label{sec:lez40-esempi-sostituzione}
+
+\begin{example}[Applicazioni del teorema di sostituzione]
+\label{ex:lez40-applicazioni-sostituzione}
+\begin{enumerate}
+  \item Per \(x>0\), posto \(u=g(x)=\log x\), si ha
+  \(g'(x)=1/x\) e quindi,
+  per il \cref{thm:lez38-sostituzione-prima},
+  \[
+  \begin{aligned}
+    \int\frac{\sin(\log x)}{x}\,dx
+      &=\left.\int\sin u\,du\right|_{u=\log x}\\
+      &=\left.-\cos u\right|_{u=\log x}+C
+      =-\cos(\log x)+C,\qquad C\in\R.
+  \end{aligned}
+  \]
+
+  \item Posto \(g(x)=e^x+e^{-x}\), si ha \(g(x)>0\) per ogni
+  \(x\in\R\) e \(g'(x)=e^x-e^{-x}\). Pertanto
+  \[
+    \int\frac{e^x-e^{-x}}{e^x+e^{-x}}\,dx
+    =\int\frac{g'(x)}{g(x)}\,dx
+    =\log(e^x+e^{-x})+C,\qquad C\in\R.
+  \]
+
+  \item Si consideri l'integrale
+  \(\displaystyle\int\frac{e^x}{\sqrt{e^{2x}+1}}\,dx\).
+  Si ponga
+  \[
+    t=e^x,\qquad x=\log t,\qquad dx=\frac1t\,dt,\qquad t>0.
+  \]
+  Per il \cref{thm:lez38-sostituzione-seconda}, si ha
+  \[
+  \begin{aligned}
+    \int\frac{e^x}{\sqrt{e^{2x}+1}}\,dx
+      &=\left.\int\frac{t}{\sqrt{t^2+1}}\frac1t\,dt\right|_{t=e^x}
+      =\left.\int\frac{dt}{\sqrt{t^2+1}}\right|_{t=e^x}.
+  \end{aligned}
+  \]
+  Si ponga ora
+  \[
+    u=t+\sqrt{t^2+1},\qquad
+    du=\left(1+\frac{t}{\sqrt{t^2+1}}\right)dt
+      =\frac{u}{\sqrt{t^2+1}}\,dt,\qquad u>0.
+  \]
+  Si ottiene quindi
+  \[
+  \begin{aligned}
+    \int\frac{e^x}{\sqrt{e^{2x}+1}}\,dx
+      &=\left.\int\frac{du}{u}\right|_{u=e^x+\sqrt{e^{2x}+1}}\\
+      &=\left.\log u\right|_{u=e^x+\sqrt{e^{2x}+1}}+C\\
+      &=\log\bigl(e^x+\sqrt{e^{2x}+1}\bigr)+C,
+      \qquad x\in\R,\quad C\in\R.
+  \end{aligned}
+  \]
+
+  \item Posto \(g(x)=\sinh x\), si ha \(g'(x)=\cosh x\) e quindi
+  \[
+    \int\frac{\cosh x}{1+\sinh^2 x}\,dx
+    =\int\frac{g'(x)}{1+g^2(x)}\,dx
+    =\arctan(\sinh x)+C,\qquad x\in\R,\quad C\in\R.
+  \]
+\end{enumerate}
+\end{example}
+
+\section{Sostituzioni suggerite}
+\label{sec:lez40-sostituzioni-suggerite}
+
+Sia \(R\) una funzione razionale di \(n\) variabili, ossia della forma
+\[
+  R(x_1,\ldots,x_n)=\frac{P(x_1,\ldots,x_n)}{Q(x_1,\ldots,x_n)},
+  \qquad Q(x_1,\ldots,x_n)\ne0,
+\]
+dove \(P\) e \(Q\) sono polinomi in \(n\) variabili a coefficienti
+reali. Le sostituzioni seguenti consentono di ricondursi
+all'integrazione di funzioni razionali di una sola variabile
+(\cref{sec:lez39-integrazione-razionali}).
+
+\subsection{Potenze razionali con la stessa base}
+\label{subsec:lez40-potenze-razionali}
+
+Si consideri l'integrale
+\[
+  \int R\left(x,\left(\frac{ax+b}{cx+d}\right)^{p/q},\ldots,
+  \left(\frac{ax+b}{cx+d}\right)^{r/s}\right)\,dx,
+\]
+con \(a,b,c,d\in\R\), \(ad-bc\ne0\) e
+\(p,q,\ldots,r,s\in\N\setminus\{0\}\).
+Posto \(m=\operatorname{mcm}(q,\ldots,s)\), si scelga
+\[
+  t=\sqrt[m]{\frac{ax+b}{cx+d}}.
+\]
+Dalla relazione \(t^m(cx+d)=ax+b\) si ricava
+\[
+  x=g(t)=\frac{dt^m-b}{a-ct^m}.
+\]
+Le potenze di esponente \(p/q,\ldots,r/s\) diventano
+\(t^{mp/q},\ldots,t^{mr/s}\), con \(mp/q,\ldots,mr/s\) interi.
+
+\begin{example}[Radice quadrata e radice cubica]
+\label{ex:lez40-radice-quadrata-cubica}
+Si consideri l'integrale
+\[
+  I(x)=\int\frac{\sqrt[3]{x+1}-1}{\sqrt{x+1}+\sqrt[3]{x+1}}\,dx,
+  \qquad x>-1.
+\]
+In questo caso \(a=b=d=1\), \(c=0\) e
+\(m=\operatorname{mcm}(2,3)=6\). Si ponga
+\[
+  t=\sqrt[6]{x+1},\qquad x=g(t)=t^6-1,\qquad g'(t)=6t^5,
+  \qquad t>0.
+\]
+Poiché \(\sqrt{x+1}=t^3\) e \(\sqrt[3]{x+1}=t^2\), si ha
+\[
+\begin{aligned}
+  I(x)&=\left.\int\frac{t^2-1}{t^3+t^2}\,6t^5\,dt\right|_{t=\sqrt[6]{x+1}}\\
+      &=\left.6\int\frac{t^2-1}{t+1}\,t^3\,dt\right|_{t=\sqrt[6]{x+1}}
+       =\left.6\int(t-1)t^3\,dt\right|_{t=\sqrt[6]{x+1}}\\
+      &=\left.6\int(t^4-t^3)\,dt\right|_{t=\sqrt[6]{x+1}}
+       =\left.6\left(\frac{t^5}{5}-\frac{t^4}{4}\right)\right|_{t=\sqrt[6]{x+1}}+C\\
+      &=\frac65(x+1)^{5/6}-\frac32(x+1)^{2/3}+C,\qquad C\in\R.
+\end{aligned}
+\]
+\end{example}
+
+\subsection{Radice quadrata di un polinomio di secondo grado}
+\label{subsec:lez40-radice-polinomio}
+
+Si consideri l'integrale
+\[
+  \int R\bigl(x,\sqrt{ax^2+bx+c}\bigr)\,dx,
+  \qquad a,b,c\in\R,\quad a>0,\quad\Delta=b^2-4ac\ne0.
+\]
+Se \(\Delta<0\), il trinomio è positivo per ogni \(x\in\R\).
+Se \(\Delta>0\), dette \(\alpha<\beta\) le sue radici, il trinomio
+è positivo per \(x\in(-\infty,\alpha)\cup(\beta,+\infty)\).
+
+Si può porre indifferentemente
+\[
+  t=\sqrt{ax^2+bx+c}-\sqrt{a}\,x
+  \qquad\text{oppure}\qquad
+  t=\sqrt{ax^2+bx+c}+\sqrt{a}\,x.
+\]
+Nel primo caso, elevando al quadrato i due membri dell'uguaglianza
+\(\sqrt{ax^2+bx+c}=t+\sqrt{a}\,x\), si ha
+\[
+  ax^2+bx+c=t^2+2\sqrt{a}\,tx+ax^2,
+\]
+da cui
+\[
+  x=g(t)=\frac{t^2-c}{b-2\sqrt{a}\,t}.
+\]
+Analogamente, nel secondo caso, si ha
+\[
+  x=g(t)=\frac{t^2-c}{b+2\sqrt{a}\,t}.
+\]
+
+\begin{example}[Radice quadrata di un trinomio con discriminante negativo]
+\label{ex:lez40-radice-trinomio}
+Si consideri l'integrale
+\[
+  I(x)=\int\frac{dx}{x+\sqrt{x^2+x+1}}.
+\]
+Poiché \(x^2+x+1=(x+1/2)^2+3/4>0\) e
+\[
+  x+\sqrt{x^2+x+1}=0
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    x\le0,\\
+    x^2+x+1=x^2
+  \end{cases}
+  \quad\Longleftrightarrow\quad x=-1,
+\]
+il dominio della funzione integranda è \(\R\setminus\{-1\}\).
+Si ponga
+\[
+  t=\sqrt{x^2+x+1}-x,\qquad x=g(t)=\frac{t^2-1}{1-2t}.
+\]
+Si ha \(t>1/2\), poiché \(\sqrt{x^2+x+1}>|x+1/2|\).
+Inoltre
+\[
+\begin{aligned}
+  x+\sqrt{x^2+x+1}
+    &=t+2x=t+2\frac{t^2-1}{1-2t}\\
+    &=\frac{t(1-2t)+2t^2-2}{1-2t}=\frac{t-2}{1-2t},
+\end{aligned}
+\]
+da cui \(t\ne2\). Essendo
+\[
+  g'(t)=\frac{2t(1-2t)+2(t^2-1)}{(1-2t)^2}
+       =\frac{-2t^2+2t-2}{(1-2t)^2},
+\]
+si ha
+\[
+\begin{aligned}
+  I(x)
+    &=\left.\int\frac{1-2t}{t-2}\,
+      \frac{-2t^2+2t-2}{(1-2t)^2}\,dt\right|_{t=\sqrt{x^2+x+1}-x}\\
+    &=\left.\int\frac{t^2-t+1}{(t-2)(t-\frac12)}\,dt
+      \right|_{t=\sqrt{x^2+x+1}-x}.
+\end{aligned}
+\]
+Poiché \(t^2-t+1=t^2-\frac52t+1+\frac32t\), si ottiene
+\[
+\begin{aligned}
+  \int\frac{t^2-t+1}{t^2-\frac52t+1}\,dt
+    &=\int dt+\frac32\int\frac{t}{t^2-\frac52t+1}\,dt\\
+    &=t+\frac34\int\frac{2t-\frac52}{t^2-\frac52t+1}\,dt
+      +\frac{15}{8}\int\frac{dt}{t^2-\frac52t+1}\\
+    &=t+\frac34\log\left|t^2-\frac52t+1\right|
+      +\frac{15}{8}\int\frac{dt}{(t-2)(t-\frac12)}.
+\end{aligned}
+\]
+Per il caso (b1) della \cref{subsec:lez39-fratti-semplici},
+si determinano \(A,B\in\R\) tali che
+\[
+  \frac1{(t-2)(t-\frac12)}
+  =\frac A{t-2}+\frac B{t-\frac12}
+  =\frac{A(t-\frac12)+B(t-2)}{(t-2)(t-\frac12)}.
+\]
+Uguagliando i coefficienti dei numeratori, si ha
+\[
+  \begin{cases}
+    A+B=0,\\
+    -\frac12 A-2B=1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    A=\frac23,\\
+    B=-\frac23.
+  \end{cases}
+\]
+Pertanto, per \(t>1/2\) e \(t\ne2\),
+\[
+\begin{aligned}
+  \int\frac{t^2-t+1}{t^2-\frac52t+1}\,dt
+    &=t+\frac34\log\left|(t-2)\left(t-\frac12\right)\right|\\
+    &\quad+\frac54\left(\log|t-2|-\log\left(t-\frac12\right)\right)\\
+    &=t+2\log|t-2|-\frac12\log\left(t-\frac12\right).
+\end{aligned}
+\]
+Sostituendo, si ottiene
+\[
+\begin{aligned}
+  I(x)&=\sqrt{x^2+x+1}-x+2\log\left|\sqrt{x^2+x+1}-x-2\right|\\
+      &\quad-\frac12\log\left(\sqrt{x^2+x+1}-x-\frac12\right)+C,
+\end{aligned}
+\]
+con \(C\in\R\) arbitraria su ciascuno degli intervalli
+\((-\infty,-1)\) e \((-1,+\infty)\).
+\end{example}
+
+\subsection{Funzioni razionali dell'esponenziale}
+\label{subsec:lez40-razionali-esponenziale}
+
+Per il calcolo di \(\displaystyle\int R(e^x)\,dx\), si ponga
+\[
+  t=e^x,\qquad x=g(t)=\log t,\qquad g'(t)=\frac1t,\qquad t>0.
+\]
+Si ha quindi
+\[
+  \int R(e^x)\,dx=\left.\int\frac{R(t)}{t}\,dt\right|_{t=e^x}.
+\]
+
+\begin{example}[Integrazione di una funzione razionale dell'esponenziale]
+\label{ex:lez40-razionale-esponenziale}
+Si consideri l'integrale
+\[
+  I(x)=\int\frac{e^{2x}-1}{e^{2x}-e^x+3}\,dx.
+\]
+Posto \(t=e^x\), si ha
+\[
+  t^2-t+3=\left(t-\frac12\right)^2+\frac{11}{4}>0
+\]
+e quindi la funzione integranda è definita in \(\R\). Si ottiene
+\[
+  I(x)=\left.\int\frac{t^2-1}{t^2-t+3}\frac1t\,dt\right|_{t=e^x}.
+\]
+Per i casi (b1) e (b3) della \cref{subsec:lez39-fratti-semplici},
+si determinano \(A,B,C\in\R\) tali che
+\[
+\begin{aligned}
+  \frac{t^2-1}{t(t^2-t+3)}
+    &=\frac At+\frac{Bt+C}{t^2-t+3}\\
+    &=\frac{A(t^2-t+3)+Bt^2+Ct}{t(t^2-t+3)}\\
+    &=\frac{t^2(A+B)+t(C-A)+3A}{t(t^2-t+3)}.
+\end{aligned}
+\]
+Uguagliando i coefficienti dei numeratori, si ha
+\[
+  \begin{cases}
+    A+B=1,\\
+    C-A=0,\\
+    3A=-1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    A=-\frac13,\\
+    B=\frac43,\\
+    C=-\frac13.
+  \end{cases}
+\]
+Poiché \(4t-1=2(2t-1)+1\), per \(t>0\) si ha
+\[
+\begin{aligned}
+  \int\frac{t^2-1}{t(t^2-t+3)}\,dt
+    &=-\frac13\int\frac{dt}{t}+\frac13\int\frac{4t-1}{t^2-t+3}\,dt\\
+    &=-\frac13\log t+\frac23\int\frac{2t-1}{t^2-t+3}\,dt
+      +\frac13\int\frac{dt}{(t-\frac12)^2+\frac{11}4}.
+\end{aligned}
+\]
+Per il caso (b3) della \cref{subsec:lez39-integrazione-fratti-semplici},
+si ottiene
+\[
+  \int\frac{dt}{(t-\frac12)^2+\frac{11}4}
+  =\frac4{11}\int\frac{dt}{1+\left(\frac{2t-1}{\sqrt{11}}\right)^2}
+  =\frac2{\sqrt{11}}\arctan\frac{2t-1}{\sqrt{11}}.
+\]
+Sostituendo \(t=e^x\), si ha quindi
+\[
+  I(x)=-\frac x3+\frac23\log(e^{2x}-e^x+3)
+       +\frac2{3\sqrt{11}}\arctan\frac{2e^x-1}{\sqrt{11}}+C,
+  \qquad C\in\R.
+\]
+\end{example}

@@ -198,15 +198,18 @@
 - 39 Lezione 39 --- 16 dicembre 2026 — p. 224
   - 39.1 Integrazione delle funzioni razionali — p. 224
   - 39.2 Esempi di integrazione mediante fratti semplici — p. 226
-- A Tutorato — p. 229
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 229
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 232
-- Formulario — p. 235
-- B Simulazioni d'esame — p. 241
-  - Scala di difficoltà degli esercizi — p. 241
-  - B.1 Studio di funzione — p. 242
-  - B.2 Limiti — p. 243
-  - B.3 Successioni e serie — p. 254
-  - B.4 Integrali — p. 255
-  - B.5 Equazioni differenziali — p. 256
+- 40 Lezione 40 --- 17 dicembre 2026 — p. 230
+  - 40.1 Esempi di integrazione per sostituzione — p. 230
+  - 40.2 Sostituzioni suggerite — p. 231
+- A Tutorato — p. 235
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 235
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 238
+- Formulario — p. 241
+- B Simulazioni d'esame — p. 246
+  - Scala di difficoltà degli esercizi — p. 246
+  - B.1 Studio di funzione — p. 247
+  - B.2 Limiti — p. 248
+  - B.3 Successioni e serie — p. 259
+  - B.4 Integrali — p. 260
+  - B.5 Equazioni differenziali — p. 261
 <!-- GENERATED:END -->
