@@ -139,7 +139,7 @@ Se \(\Delta<0\), il trinomio è positivo per ogni \(x\in\R\).
 Se \(\Delta>0\), dette \(\alpha<\beta\) le sue radici, il trinomio
 è positivo per \(x\in(-\infty,\alpha)\cup(\beta,+\infty)\).
 
-Si può porre indifferentemente
+Si può porre
 \[
   t=\sqrt{ax^2+bx+c}-\sqrt{a}\,x
   \qquad\text{oppure}\qquad
@@ -316,9 +316,12 @@ Poiché \(4t-1=2(2t-1)+1\), per \(t>0\) si ha
 Per il caso (b3) della \cref{subsec:lez39-integrazione-fratti-semplici},
 si ottiene
 \[
+\begin{aligned}
   \int\frac{dt}{(t-\frac12)^2+\frac{11}4}
-  =\frac4{11}\int\frac{dt}{1+\left(\frac{2t-1}{\sqrt{11}}\right)^2}
+  &=\frac4{11}\int\frac{dt}{1+\left(\frac{2t-1}{\sqrt{11}}\right)^2}\\
+  &=\left.\frac2{\sqrt{11}}\int\frac{du}{1+u^2}\right|_{u=(2t-1)/\sqrt{11}}
   =\frac2{\sqrt{11}}\arctan\frac{2t-1}{\sqrt{11}}.
+\end{aligned}
 \]
 Sostituendo \(t=e^x\), si ha quindi
 \[

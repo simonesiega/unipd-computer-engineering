@@ -132,6 +132,11 @@
 \newcourseterm{sostituzione-integrale}{\ensuremath{\left.\int f(x)\,dx\right|_{x=g(t)}}}{Valutazione in $g(t)$ di una primitiva di $f$ calcolata rispetto a $x$}
 \newcourseterm{costante-integrazione}{\ensuremath{C\in\R}}{Costante arbitraria nella famiglia delle primitive $F+C$ su un intervallo aperto}
 
+% Integrazione definita
+\newcourseterm{somme-riemann}{\ensuremath{s(P,f),\,S(P,f)}}{Somme inferiore e superiore di Riemann di $f$ associate alla partizione $P$}
+\newcourseterm{integrale-definito}{\ensuremath{\int_a^b f(x)\,dx}}{Integrale di Riemann di $f$ su $[a,b]$}
+\newcourseterm{funzione-integrale}{\ensuremath{F(x)=\int_{x_0}^x f(t)\,dt}}{Funzione integrale di $f$ con punto iniziale $x_0$}
+
 % Stampa delle convenzioni e della notazione (nel corpo del documento).
 \newcommand{\coursenotationheading}[1]{%
   \multicolumn{2}{@{}l@{}}{\textbf{#1}}\\*[0.25em]%
@@ -286,6 +291,11 @@
     \coursenotationentrykept{integrale-indefinito}
     \coursenotationentrykept{sostituzione-integrale}
     \coursenotationentry{costante-integrazione}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Integrazione definita}
+    \coursenotationentrykept{somme-riemann}
+    \coursenotationentrykept{integrale-definito}
+    \coursenotationentry{funzione-integrale}
   \end{longtable}%
   \endgroup
 }

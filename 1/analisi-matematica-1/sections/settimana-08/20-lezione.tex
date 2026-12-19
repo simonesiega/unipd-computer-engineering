@@ -40,17 +40,17 @@ mostra la \cref{fig:lez20-confronto-aree}.
     \coordinate (C) at ({cos(\ang)},{sin(\ang)});
     \coordinate (A) at ({cos(\ang)},0);
     \coordinate (D) at (1,{tan(\ang)});
-    \draw[->,unipd-muted] (-0.10,0)--(1.32,0) node[right] {$x$};
-    \draw[->,unipd-muted] (0,-0.10)--(0,1.10) node[above] {$y$};
-    \fill[unipd-primary,opacity=.10]
+    \draw[->,black] (-0.10,0)--(1.32,0) node[right] {$x$};
+    \draw[->,black] (0,-0.10)--(0,1.10) node[above] {$y$};
+    \fill[blue!12]
       (O)--(B) arc[start angle=0,end angle=\ang,radius=1]--cycle;
-    \draw[unipd-primary,very thick]
+    \draw[blue!65!black,thick]
       (B) arc[start angle=0,end angle=\ang,radius=1];
-    \draw[unipd-primary,line width=.8pt] (O)--(C)--(B);
-    \draw[unipd-muted,densely dashed] (C)--(A);
-    \draw[unipd-muted,line width=.8pt] (B)--(D);
-    \draw[unipd-primary,line width=.8pt] (O)--(D);
-    \draw[unipd-muted] (0.20,0) arc[start angle=0,end angle=\ang,radius=.20];
+    \draw[black,line width=.8pt] (O)--(C)--(B);
+    \draw[gray,dashed] (C)--(A);
+    \draw[blue!65!black,line width=.8pt] (B)--(D);
+    \draw[black,line width=.8pt] (O)--(D);
+    \draw[black!75] (0.20,0) arc[start angle=0,end angle=\ang,radius=.20];
     \node[below left] at (O) {$O$};
     \node[below] at (A) {$A$};
     \node[below] at (B) {$B$};

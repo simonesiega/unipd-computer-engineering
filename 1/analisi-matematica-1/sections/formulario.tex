@@ -130,7 +130,7 @@ Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con
   \formularioriga{(f^{-1})'(y)=\frac1{f'(x)},\qquad x=f^{-1}(y)\in\operatorname{int}(I),\quad f'(x)\ne0}
 \end{gather*}
 \(f\) continua e strettamente monotona su \(I\), derivabile in \(x\).
-\voceformulario{Identità trigonometriche e iperboliche}
+\section*{Identità trigonometriche e iperboliche}
 \begin{gather*}
   \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
   \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
@@ -198,7 +198,7 @@ Flesso: continuità in \(x_0\) e cambio di concavità in senso stretto.
 Se \(f''\) esiste in un intorno, \(f''(x_0)=0\) è necessario ma non sufficiente.
 
 \clearpage
-\section*{Primitive e integrazione per parti}
+\section*{Primitive}
 Su un intervallo del dominio, \(C\in\R\) arbitraria.
 \voceformulario{Primitive elementari}
 \begin{gather*}
@@ -225,7 +225,7 @@ Su un intervallo del dominio, \(C\in\R\) arbitraria.
   \formularioriga{F'=f,\quad G'=g\qquad \int(af+bg)(x)\,dx=aF(x)+bG(x)+C}\\
   \formularioriga{p(x)=\sum_{k=0}^n a_kx^k\qquad \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C}
 \end{gather*}
-\voceformulario{Integrazione per parti}
+\section*{Integrazione per parti}
 \begin{gather*}
   \formularioriga{\int u\,dv=uv-\int v\,du,\qquad du=u'(x)\,dx,\quad dv=v'(x)\,dx}\\
   \formularioriga{\int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\qquad n\ge1}\\
@@ -234,17 +234,20 @@ Su un intervallo del dominio, \(C\in\R\) arbitraria.
 \end{gather*}
 
 \clearpage
-\section*{Sostituzioni e fratti semplici}
+\section*{Integrazione per sostituzione}
 \voceformulario{Cambio di variabile}
 \begin{gather*}
   \formularioriga{t=g(x),\quad dt=g'(x)\,dx\qquad \int f(g(x))g'(x)\,dx=\left.\int f(t)\,dt\right|_{t=g(x)}}\\
   \formularioriga{x=g(t),\quad dx=g'(t)\,dt\qquad \int f(x)\,dx=\left.\int f(g(t))g'(t)\,dt\right|_{t=g^{-1}(x)}}
 \end{gather*}
 Seconda forma su un intervallo in cui \(g\) è invertibile con inversa derivabile.
-\voceformulario{Esponenziali e radicali}
+\voceformulario{Esponenziale}
 \begin{gather*}
-  \formularioriga{R(e^x):\qquad t=e^x,\quad x=\log t,\quad dx=\frac{dt}{t},\qquad t>0}\\
-  \formularioriga{\sqrt{a^2-x^2}:\qquad x=a\cos t,\quad dx=-a\sin t\,dt,\quad a>0,\quad 0<t<\pi}
+  \formularioriga{t=e^x,\quad x=\log t,\quad dx=\frac{dt}{t},\quad t>0,\qquad \int R(e^x)\,dx=\left.\int\frac{R(t)}t\,dt\right|_{t=e^x}}
+\end{gather*}
+\voceformulario{Logaritmo \quad (\(x>0\))}
+\begin{gather*}
+ \formularioriga{t=\log x,\qquad dt=\frac{dx}{x},\qquad \int\frac{R(\log x)}x\,dx=\left.\int R(t)\,dt\right|_{t=\log x}}
 \end{gather*}
 \voceformulario{Potenze razionali con la stessa base \quad (\(ad-bc\ne0\))}
 \begin{gather*}
@@ -255,10 +258,28 @@ Seconda forma su un intervallo in cui \(g\) è invertibile con inversa derivabil
 \begin{gather*}
   \formularioriga{t=\sqrt{ax^2+bx+c}\mp\sqrt a\,x,\qquad x=\frac{t^2-c}{b\mp2\sqrt a\,t},\qquad \sqrt{ax^2+bx+c}=t\pm\sqrt a\,x}
 \end{gather*}
-\voceformulario{Divisione e scomposizione}
+\voceformulario{Radice di una differenza di quadrati}
+\begin{gather*}
+  \formularioriga{\sqrt{a^2-x^2}:\qquad x=a\cos t,\quad dx=-a\sin t\,dt,\quad a>0,\quad 0<t<\pi}
+\end{gather*}
+\voceformulario{Formule parametriche \quad (\(-\pi<x<\pi\))}
+\begin{gather*}
+ \formularioriga{t=\tan\frac x2,\qquad x=2\arctan t,\qquad dx=\frac{2\,dt}{1+t^2}}\\
+  \formularioriga{\sin x=\frac{2t}{1+t^2},\qquad \cos x=\frac{1-t^2}{1+t^2}}
+\end{gather*}
+\voceformulario{Tangente \quad (\(-\pi/2<x<\pi/2\))}
+\begin{gather*}
+ \formularioriga{t=\tan x,\qquad x=\arctan t,\qquad dx=\frac{dt}{1+t^2}}\\
+  \formularioriga{\sin^2 x=\frac{t^2}{1+t^2},\qquad \cos^2 x=\frac1{1+t^2},\qquad \sin x\cos x=\frac{t}{1+t^2}}
+\end{gather*}
+
+\clearpage
+\section*{Funzioni razionali e fratti semplici}
+\voceformulario{Divisione tra polinomi}
 \begin{gather*}
   \formularioriga{\deg p\ge\deg q:\qquad p=sq+r,\qquad\frac pq=s+\frac rq,\qquad r=0\ \text{o}\ \deg r<\deg q}
 \end{gather*}
+\voceformulario{Decomposizione in fratti semplici}
 Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta>0\):
 
 \begin{gather*}
@@ -274,4 +295,27 @@ Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta
   \formularioriga{\int\frac{Bx+D}{Q(x)}\,dx=\frac B2\log Q(x)+\frac{B\alpha+D}{\beta}\arctan\frac{x-\alpha}{\beta}+C}
 \end{gather*}
 
+\clearpage
+\section*{Integrale di Riemann}
+\voceformulario{Somme di Riemann \quad (\(f\) limitata su \([a,b]\), \(a<b\))}
+\begin{gather*}
+ \formularioriga{P=\{x_0,\ldots,x_{n+1}\},\quad a=x_0<\cdots<x_{n+1}=b,\quad I_i=[x_i,x_{i+1}]}\\
+ \formulariocolonne{\lambda_i=\inf_{x\in I_i}f(x)}{\Lambda_i=\sup_{x\in I_i}f(x)}\\
+ \formulariocolonne{s(P,f)=\sum_{i=0}^n\lambda_i(x_{i+1}-x_i)}{S(P,f)=\sum_{i=0}^n\Lambda_i(x_{i+1}-x_i)}
+\end{gather*}
+\voceformulario{Integrabilità secondo Riemann}
+\begin{gather*}
+ \formularioriga{f\text{ integrabile su }[a,b]\iff\sup_P s(P,f)=\inf_P S(P,f)}\\
+ \formularioriga{\int_a^b f(x)\,dx=\sup_P s(P,f)=\inf_P S(P,f)\qquad\text{se }f\text{ è integrabile}}
+\end{gather*}
+È sufficiente che \(f\) sia debolmente monotona, continua o continua salvo in un numero finito di punti.
+\voceformulario{Valor medio integrale}
+\begin{gather*}
+ \formularioriga{\inf_{[a,b]}f\le\mu=\frac1{b-a}\int_a^b f(x)\,dx\le\sup_{[a,b]}f}\\
+ \formularioriga{f\text{ continua in }[a,b]\implies\exists\,x_0\in[a,b]:\quad\int_a^b f(x)\,dx=f(x_0)(b-a)}
+\end{gather*}
+\voceformulario{Funzione integrale}
+\begin{gather*}
+ \formularioriga{F(x)=\int_{x_0}^x f(t)\,dt,\quad F(x_0)=0,\quad F(x)=-\int_x^{x_0} f(t)\,dt\quad(x<x_0)}
+\end{gather*}
 \endgroup
