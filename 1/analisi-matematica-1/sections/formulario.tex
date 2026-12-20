@@ -16,7 +16,10 @@
 \setlength{\belowdisplayshortskip}{4pt}
 
 \newcommand{\voceformulario}[1]{%
-  \par\addvspace{.5\baselineskip}\noindent\textbf{#1}\par\nobreak}
+  \par\addvspace{1.1\baselineskip}%
+  \noindent\textbf{#1}\par\nobreak
+  \vspace{-0.3\baselineskip}%
+}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \section*{Limiti ed equivalenze}
@@ -111,12 +114,14 @@
   \formulariocolonne{(\log x)'=\frac1x}{(\log|x|)'=\frac1x}\\
   \formulariocolonne{(\sin x)'=\cos x}{(\cos x)'=-\sin x}\\
   \formulariocolonne{(\tan x)'=\frac1{\cos^2 x}=1+\tan^2 x}{(\cot x)'=-\frac1{\sin^2 x}}\\
+  \formulariocolonne{(\sec x)'=\sec x\tan x}{(\csc x)'=-\csc x\cot x}\\
   \formulariocolonne{(\arcsin x)'=\frac1{\sqrt{1-x^2}}}{(\arccos x)'=-\frac1{\sqrt{1-x^2}}}\\
   \formulariocolonne{(\arctan x)'=\frac1{1+x^2}}{(\tanh x)'=\frac1{\cosh^2 x}=1-\tanh^2 x}\\
   \formulariocolonne{(\sinh x)'=\cosh x}{(\cosh x)'=\sinh x}
 \end{gather*}
 \(n\in\N,\ n\ge1,\ a>0\) (\(a\ne1\) per \(\log_a\)).
 Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con \(n\) dispari.
+Per \(|x|\) e \(\log|x|\) si richiede \(x\ne0\), per le derivate di \(\arcsin x\) e \(\arccos x\) si richiede \(|x|<1\).
 \voceformulario{Operazioni e composizione}
 \begin{gather*}
   \formulariocolonne{(af+bg)'=af'+bg'}{(fg)'=f'g+fg'}\\
@@ -130,16 +135,48 @@ Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con
   \formularioriga{(f^{-1})'(y)=\frac1{f'(x)},\qquad x=f^{-1}(y)\in\operatorname{int}(I),\quad f'(x)\ne0}
 \end{gather*}
 \(f\) continua e strettamente monotona su \(I\), derivabile in \(x\).
+
+\clearpage
+\setlength{\jot}{3pt}
 \section*{Identità trigonometriche e iperboliche}
+\voceformulario{Rapporti e reciproci \quad (denominatori non nulli)}
 \begin{gather*}
-  \formulariocolonne{\sin^2 x+\cos^2 x=1}{\cosh^2 x-\sinh^2 x=1}\\
-  \formulariocolonne{\sin(2x)=2\sin x\cos x}{\sinh(2x)=2\sinh x\cosh x}\\
-  \formulariocolonne{\cos(2x)=1-2\sin^2 x}{\cosh(2x)=1+2\sinh^2 x}\\
-  \formulariocolonne{1-\cos x=2\sin^2\tfrac{x}{2}}{\cosh x-1=2\sinh^2\tfrac{x}{2}}\\
-  \formulariocolonne{\tan x=\tfrac{\sin x}{\cos x}}{\tanh x=\tfrac{\sinh x}{\cosh x}}\\
-  \formulariocolonne{\arcsin x+\arccos x=\tfrac\pi2}{\sinh x=\tfrac{e^x-e^{-x}}2}\\
-  \formulariocolonne{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}{\cosh x=\tfrac{e^x+e^{-x}}2}\\
-  \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}
+  \formulariocolonne{\tan x=\frac{\sin x}{\cos x}}{\cot x=\frac{\cos x}{\sin x}}\\
+  \formulariocolonne{\sec x=\frac1{\cos x}\quad\text{(secante)}}{\csc x=\frac1{\sin x}\quad\text{(cosecante)}}\\
+  \formulariocolonne{1+\tan^2 x=\sec^2 x}{1+\cot^2 x=\csc^2 x}\\
+  \formulariocolonne{\sin^2 x+\cos^2 x=1}{\arcsin x+\arccos x=\frac\pi2,\quad |x|\le1}
+\end{gather*}
+\voceformulario{Archi associati}
+\begin{gather*}
+  \formulariocolonne{\sin(-x)=-\sin x}{\cos(-x)=\cos x}\\
+  \formulariocolonne{\sin(\pi\pm x)=\mp\sin x}{\cos(\pi\pm x)=-\cos x}\\
+  \formulariocolonne{\sin\left(\frac\pi2\pm x\right)=\cos x}{\cos\left(\frac\pi2\pm x\right)=\mp\sin x}
+\end{gather*}
+\voceformulario{Addizione e sottrazione}
+\begin{gather*}
+  \formularioriga{\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b}\\
+  \formularioriga{\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b}\\
+  \formularioriga{\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}}
+\end{gather*}
+\voceformulario{Duplicazione e riduzione delle potenze}
+\begin{gather*}
+  \formulariocolonne{\sin(2x)=2\sin x\cos x}{\tan(2x)=\frac{2\tan x}{1-\tan^2 x}}\\
+  \formularioriga{\cos(2x)=\cos^2 x-\sin^2 x=1-2\sin^2 x=2\cos^2 x-1}\\
+  \formulariocolonne{\sin^2 x=\frac{1-\cos(2x)}2}{\cos^2 x=\frac{1+\cos(2x)}2}\\
+  \formulariocolonne{1-\cos x=2\sin^2\frac x2}{1+\cos x=2\cos^2\frac x2}
+\end{gather*}
+\voceformulario{Prodotti}
+\begin{gather*}
+  \formularioriga{2\sin a\cos b=\sin(a+b)+\sin(a-b)}\\
+  \formularioriga{2\cos a\cos b=\cos(a-b)+\cos(a+b)}\\
+  \formularioriga{2\sin a\sin b=\cos(a-b)-\cos(a+b)}
+\end{gather*}
+\voceformulario{Funzioni iperboliche}
+\begin{gather*}
+  \formulariocolonne{\sinh x=\frac{e^x-e^{-x}}2}{\cosh x=\frac{e^x+e^{-x}}2}\\
+  \formulariocolonne{\tanh x=\frac{\sinh x}{\cosh x}}{\cosh^2 x-\sinh^2 x=1}\\
+  \formulariocolonne{\sinh(2x)=2\sinh x\cosh x}{\cosh(2x)=1+2\sinh^2 x}\\
+  \formulariocolonne{\cosh x-1=2\sinh^2\frac x2}{\cosh x+1=2\cosh^2\frac x2}
 \end{gather*}
 
 \clearpage
@@ -149,6 +186,7 @@ Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con
 
 \begin{gather*}
   \formularioriga{\frac{u}{v}:\ v\ne0\qquad \sqrt[2k]{u}:\ u\ge0\qquad \log u:\ u>0\qquad \arcsin u,\ \arccos u:\ |u|\le1}\\
+  \formulariocolonne{\tan u,\ \sec u:\ \cos u\ne0}{\cot u,\ \csc u:\ \sin u\ne0}\\
   \formulariocolonne{f(x)=0,\qquad f(0)\ \text{se }0\in D(f)}{f(x)>0,\qquad f(x)<0}
 \end{gather*}
 \voceformulario{Simmetrie e periodicità}
@@ -180,12 +218,12 @@ Per \(x^\alpha\), \(x>0\). Per \(\sqrt[n]{x}\), \(n\ge2\), \(x>0\) o \(x<0\) con
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \textbf{Controllo in \(x_0\) interno} & \textbf{Minimo locale} & \textbf{Massimo locale}\\
 Segno di \(f'\) ai due lati & \(\le0\ \to\ \ge0\) & \(\ge0\ \to\ \le0\)\\
-Necessarie, se definite & \(f'=0,\ f''\ge0\) & \(f'=0,\ f''\le0\)\\
+Necessarie, se definite & \(f'(x_0)=0,\ f''(x_0)\ge0\) & \(f'(x_0)=0,\ f''(x_0)\le0\)\\
 Estremo forte con \(f'(x_0)=0\) & \(f''(x_0)>0\) & \(f''(x_0)<0\)\\
 Prima derivata non nulla, \(n\) pari & \(f^{(n)}(x_0)>0\) & \(f^{(n)}(x_0)<0\)
 \end{tabular*}\par
 
-Prima derivata non nulla di ordine dispari: nessun estremo. Per l'ordine \(n\), \(f\in C^{n-1}(I)\).
+Per il criterio di ordine \(n\) si suppone \(f\in C^{n-1}(I)\). Se \(n\) è dispari non si ha un estremo locale.
 \voceformulario{Convessità e flessi}
 \(f\) continua su \(I\), derivate indicate esistenti in \(\operatorname{int}(I)\). Per la concavità si invertono i versi.
 
@@ -194,23 +232,32 @@ Prima derivata non nulla di ordine dispari: nessun estremo. Per l'ordine \(n\), 
   \formularioriga{f(x)\ge f(x_0)+f'(x_0)(x-x_0),\qquad x\in I,\quad x_0\in\operatorname{int}(I)}\\
   \formularioriga{f\text{ convessa}\iff f'\text{ debolmente crescente}\iff f''\ge0}
 \end{gather*}
-Flesso: continuità in \(x_0\) e cambio di concavità in senso stretto.
+In un flesso interno \(f\) è continua e passa da strettamente convessa a strettamente concava o viceversa.
 Se \(f''\) esiste in un intorno, \(f''(x_0)=0\) è necessario ma non sufficiente.
 
 \clearpage
+\begingroup
+\setlength{\jot}{1.5pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
 \section*{Primitive}
-Su un intervallo del dominio, \(C\in\R\) arbitraria.
-\voceformulario{Primitive elementari}
+\voceformulario{Primitive elementari \quad (\(C\in\R\) arbitraria su ciascun intervallo)}
 \begin{gather*}
   \formulariocolonne{\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}+C}{\int\frac1x\,dx=\log|x|+C}\\
   \formulariocolonne{\int e^x\,dx=e^x+C}{\int a^{\alpha x}\,dx=\frac{a^{\alpha x}}{\alpha\log a}+C}\\
   \formulariocolonne{\int\cos x\,dx=\sin x+C}{\int\sin x\,dx=-\cos x+C}\\
   \formulariocolonne{\int\frac1{1+x^2}\,dx=\arctan x+C}{\int\frac1{\sqrt{1-x^2}}\,dx=\arcsin x+C}\\
   \formulariocolonne{\int\frac{-1}{\sqrt{1-x^2}}\,dx=\arccos x+C}{\int\sin^2 x\,dx=\frac x2-\frac{\sin(2x)}4+C}\\
-  \formularioriga{\int\cos^2 x\,dx=\frac x2+\frac{\sin(2x)}4+C}
+  \formulariocolonne{\int\cos^2 x\,dx=\frac x2+\frac{\sin(2x)}4+C}{\int\log|x|\,dx=x\log|x|-x+C}\\
+  \formulariocolonne{\int\tan x\,dx=-\log|\cos x|+C}{\int\cot x\,dx=\log|\sin x|+C}\\
+  \formulariocolonne{\int\sec^2 x\,dx=\tan x+C}{\int\csc^2 x\,dx=-\cot x+C}\\
+  \formulariocolonne{\int\sinh x\,dx=\cosh x+C}{\int\cosh x\,dx=\sinh x+C}
 \end{gather*}
 \(x^\alpha\): \(\alpha\ne-1\), \(x>0\) o punti ammessi per esponenti interi.
 \(\quad a^{\alpha x}\): \(a>0,\ a\ne1,\ \alpha\ne0\).
+Per le primitive con \(\sqrt{1-x^2}\) al denominatore si richiede \(|x|<1\).
 \voceformulario{Funzioni composte \quad \(g=g(t),\ g'=g'(t)\)}
 \begin{gather*}
   \formulariocolonne{\int g^\alpha g'\,dt=\frac{g^{\alpha+1}}{\alpha+1}+C,\quad\alpha\ne-1}{\int\frac{g'}{g}\,dt=\log|g|+C}\\
@@ -225,7 +272,7 @@ Su un intervallo del dominio, \(C\in\R\) arbitraria.
   \formularioriga{F'=f,\quad G'=g\qquad \int(af+bg)(x)\,dx=aF(x)+bG(x)+C}\\
   \formularioriga{p(x)=\sum_{k=0}^n a_kx^k\qquad \int p(x)\,dx=\sum_{k=0}^n\frac{a_k}{k+1}x^{k+1}+C}
 \end{gather*}
-\section*{Integrazione per parti}
+\voceformulario{Integrazione per parti \quad (\(a>0,\ a\ne1,\ \alpha\ne0\) per \(a^{\alpha x}\))}
 \begin{gather*}
   \formularioriga{\int u\,dv=uv-\int v\,du,\qquad du=u'(x)\,dx,\quad dv=v'(x)\,dx}\\
   \formularioriga{\int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx,\qquad n\ge1}\\
@@ -234,13 +281,14 @@ Su un intervallo del dominio, \(C\in\R\) arbitraria.
 \end{gather*}
 
 \clearpage
+\endgroup
 \section*{Integrazione per sostituzione}
 \voceformulario{Cambio di variabile}
 \begin{gather*}
   \formularioriga{t=g(x),\quad dt=g'(x)\,dx\qquad \int f(g(x))g'(x)\,dx=\left.\int f(t)\,dt\right|_{t=g(x)}}\\
   \formularioriga{x=g(t),\quad dx=g'(t)\,dt\qquad \int f(x)\,dx=\left.\int f(g(t))g'(t)\,dt\right|_{t=g^{-1}(x)}}
 \end{gather*}
-Seconda forma su un intervallo in cui \(g\) è invertibile con inversa derivabile.
+Nella seconda forma \(g\) è derivabile e biiettiva tra gli intervalli considerati e \(f\) ammette una primitiva.
 \voceformulario{Esponenziale}
 \begin{gather*}
   \formularioriga{t=e^x,\quad x=\log t,\quad dx=\frac{dt}{t},\quad t>0,\qquad \int R(e^x)\,dx=\left.\int\frac{R(t)}t\,dt\right|_{t=e^x}}
@@ -280,6 +328,7 @@ Seconda forma su un intervallo in cui \(g\) è invertibile con inversa derivabil
   \formularioriga{\deg p\ge\deg q:\qquad p=sq+r,\qquad\frac pq=s+\frac rq,\qquad r=0\ \text{o}\ \deg r<\deg q}
 \end{gather*}
 \voceformulario{Decomposizione in fratti semplici}
+\vspace{0.4\baselineskip}
 Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta>0\):
 
 \begin{gather*}
@@ -297,25 +346,91 @@ Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta
 
 \clearpage
 \section*{Integrale di Riemann}
-\voceformulario{Somme di Riemann \quad (\(f\) limitata su \([a,b]\), \(a<b\))}
+\voceformulario{Somme inferiori e superiori \quad (\(f\) limitata su \([a,b]\), \(a<b\))}
 \begin{gather*}
- \formularioriga{P=\{x_0,\ldots,x_{n+1}\},\quad a=x_0<\cdots<x_{n+1}=b,\quad I_i=[x_i,x_{i+1}]}\\
- \formulariocolonne{\lambda_i=\inf_{x\in I_i}f(x)}{\Lambda_i=\sup_{x\in I_i}f(x)}\\
- \formulariocolonne{s(P,f)=\sum_{i=0}^n\lambda_i(x_{i+1}-x_i)}{S(P,f)=\sum_{i=0}^n\Lambda_i(x_{i+1}-x_i)}
+  \formularioriga{P=\{x_0,\ldots,x_{n+1}\},\quad a=x_0<\cdots<x_{n+1}=b,\quad I_i=[x_i,x_{i+1}],\quad\Delta x_i=x_{i+1}-x_i}\\
+  \formulariocolonne{\lambda_i=\inf_{x\in I_i}f(x)}{\Lambda_i=\sup_{x\in I_i}f(x)}\\
+  \formulariocolonne{s(P,f)=\sum_{i=0}^n\lambda_i\Delta x_i}{S(P,f)=\sum_{i=0}^n\Lambda_i\Delta x_i}\\
+  \formularioriga{P\subseteq P'\quad\Longrightarrow\quad s(P,f)\le s(P',f)\le S(P',f)\le S(P,f)}
 \end{gather*}
-\voceformulario{Integrabilità secondo Riemann}
+\voceformulario{Integrabilità}
 \begin{gather*}
- \formularioriga{f\text{ integrabile su }[a,b]\iff\sup_P s(P,f)=\inf_P S(P,f)}\\
- \formularioriga{\int_a^b f(x)\,dx=\sup_P s(P,f)=\inf_P S(P,f)\qquad\text{se }f\text{ è integrabile}}
+  \formularioriga{f\text{ integrabile su }[a,b]\quad\Longleftrightarrow\quad\sup_P s(P,f)=\inf_P S(P,f)}\\
+  \formularioriga{s(P,f)\le\sup_P s(P,f)=\int_a^b f(x)\,dx=\inf_P S(P,f)\le S(P,f)\quad\text{se }f\text{ è integrabile}}
 \end{gather*}
 È sufficiente che \(f\) sia debolmente monotona, continua o continua salvo in un numero finito di punti.
-\voceformulario{Valor medio integrale}
+\voceformulario{Stima dell'integrale e valor medio}
 \begin{gather*}
- \formularioriga{\inf_{[a,b]}f\le\mu=\frac1{b-a}\int_a^b f(x)\,dx\le\sup_{[a,b]}f}\\
- \formularioriga{f\text{ continua in }[a,b]\implies\exists\,x_0\in[a,b]:\quad\int_a^b f(x)\,dx=f(x_0)(b-a)}
+  \formulariocolonne{m=\inf_{x\in[a,b]}f(x)}{M=\sup_{x\in[a,b]}f(x)}\\
+  \formularioriga{m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)}\\
+  \formularioriga{\mu=\frac1{b-a}\int_a^b f(x)\,dx,\qquad m\le\mu\le M}\\
+  \formularioriga{f\text{ continua su }[a,b]\implies\exists\,\xi\in[a,b]:\quad f(\xi)=\mu,\qquad\int_a^b f(x)\,dx=f(\xi)(b-a)}
 \end{gather*}
-\voceformulario{Funzione integrale}
+\voceformulario{Casi particolari \quad (\(f\) integrabile su \([a,b]\))}
 \begin{gather*}
- \formularioriga{F(x)=\int_{x_0}^x f(t)\,dt,\quad F(x_0)=0,\quad F(x)=-\int_x^{x_0} f(t)\,dt\quad(x<x_0)}
+  \formulariocolonne{\int_a^b c\,dx=c(b-a)}{f\ge0\implies\int_a^b f(x)\,dx\ge0}\\
+  \formularioriga{|f(x)|\le K\quad\forall x\in[a,b]\quad\Longrightarrow\quad\left|\int_a^b f(x)\,dx\right|\le K(b-a)}
+\end{gather*}
+\voceformulario{Funzione integrale ed estremi di integrazione}
+\begin{gather*}
+  \formularioriga{F(x)=\int_{x_0}^x f(t)\,dt,\qquad x_0,x\in[a,b],\qquad F(x_0)=0}\\
+  \formularioriga{\int_b^a f(t)\,dt=-\int_a^b f(t)\,dt,\qquad \int_a^a f(t)\,dt=0}\\
+  \formularioriga{f\ge0,\quad x_0\le x\le x_1\quad\Longrightarrow\quad
+  \text{area su }[x,x_1]=F(x_1)-F(x)}
+\end{gather*}
+
+\clearpage
+\section*{Serie notevoli}
+\voceformulario{Serie geometrica \quad (\(q\in\R\), \(m,n\in\N\), \(m\le n\))}
+\begin{gather*}
+  \formularioriga{\sum_{k=m}^n q^k=
+    \begin{cases}
+    \dfrac{q^m-q^{n+1}}{1-q} & q\ne1,\\
+    n-m+1 & q=1
+    \end{cases}
+    \qquad\qquad \sum_{k=m}^{+\infty}q^k=\frac{q^m}{1-q}\quad(|q|<1)}\\
+  \formularioriga{|q|<1:\qquad\sum_{k=0}^{+\infty}q^k=\frac1{1-q},\qquad\sum_{k=1}^{+\infty}q^k=\frac q{1-q}}
+\end{gather*}
+Si pone \(q^0=1\) anche per \(q=0\).
+Per \(q\ge1\) la serie diverge a \(+\infty\), per \(q\le-1\) è indeterminata.
+\voceformulario{Casi particolari e resto della serie geometrica \quad (\(|q|<1\))}
+\begin{gather*}
+  \formulariocolonne{\sum_{k=0}^{+\infty}(-q)^k=\frac1{1+q}}{\sum_{k=1}^{+\infty}(-1)^{k-1}q^k=\frac q{1+q}}\\
+  \formulariocolonne{\sum_{k=1}^{+\infty}\frac1{a^k}=\frac1{a-1},\quad a>1}{\sum_{k=n+1}^{+\infty}q^k=\frac{q^{n+1}}{1-q}}
+\end{gather*}
+\voceformulario{Somme telescopiche e serie di Mengoli}
+\begin{gather*}
+  \formularioriga{\sum_{k=m}^{n}(b_k-b_{k+1})=b_m-b_{n+1},\qquad
+  \sum_{k=m}^{+\infty}(b_k-b_{k+1})=b_m-\ell\quad(b_k\to\ell\in\R)}\\
+  \formularioriga{\frac1{k(k+1)}=\frac1k-\frac1{k+1},\qquad
+  \sum_{k=1}^{n}\frac1{k(k+1)}=1-\frac1{n+1},\qquad
+  \sum_{k=1}^{+\infty}\frac1{k(k+1)}=1}
+\end{gather*}
+\voceformulario{Serie armonica e serie armonica generalizzata}
+\begin{gather*}
+  \formularioriga{\sum_{k=1}^{+\infty}\frac1{k^\alpha}
+    \quad\begin{cases}
+    \text{converge} & \alpha>1,\\
+    \text{diverge a }+\infty & \alpha\le1
+    \end{cases}
+    \qquad\qquad\sum_{k=1}^{+\infty}\frac1k=+\infty}
+\end{gather*}
+\voceformulario{Serie armonica con fattore logaritmico}
+\begin{gather*}
+  \formularioriga{\sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}
+    \quad\begin{cases}
+    \text{converge} & \gamma>1,\\
+    \text{diverge a }+\infty & \gamma\le1
+    \end{cases}
+    \qquad\sum_{k=2}^{+\infty}\frac1{k\log k}=+\infty}
+\end{gather*}
+\voceformulario{Serie a termini di segno alterno}
+\begin{gather*}
+  \formulariocolonne{\sum_{k=0}^{+\infty}(-1)^k\quad\text{indeterminata}}{\sum_{k=1}^{+\infty}\frac{(-1)^k}{k}\quad\text{convergente}}
+\end{gather*}
+\voceformulario{Serie esponenziale \quad (\(x\in\R\))}
+\begin{gather*}
+  \formulariocolonne{\sum_{k=0}^{+\infty}\frac{x^k}{k!}=e^x}{\sum_{k=1}^{+\infty}\frac{x^k}{k!}=e^x-1}\\
+  \formulariocolonne{\sum_{k=0}^{+\infty}\frac1{k!}=e}{\sum_{k=0}^{+\infty}\frac{2^k}{k!}=e^2}
 \end{gather*}
 \endgroup

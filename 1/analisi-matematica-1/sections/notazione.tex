@@ -137,6 +137,11 @@
 \newcourseterm{integrale-definito}{\ensuremath{\int_a^b f(x)\,dx}}{Integrale di Riemann di $f$ su $[a,b]$}
 \newcourseterm{funzione-integrale}{\ensuremath{F(x)=\int_{x_0}^x f(t)\,dt}}{Funzione integrale di $f$ con punto iniziale $x_0$}
 
+% Serie numeriche
+\newcourseterm{serie-numerica}{\ensuremath{\sum_{k=0}^{+\infty}a_k}}{Serie di termine generale $a_k$ e, se converge, sua somma}
+\newcourseterm{somma-parziale}{\ensuremath{S_n=\sum_{k=0}^n a_k}}{Somma parziale di indice $n$ della serie}
+\newcourseterm{serie-valori-assoluti}{\ensuremath{\sum_{k=0}^{+\infty}|a_k|}}{Serie dei valori assoluti dei termini della serie data}
+
 % Stampa delle convenzioni e della notazione (nel corpo del documento).
 \newcommand{\coursenotationheading}[1]{%
   \multicolumn{2}{@{}l@{}}{\textbf{#1}}\\*[0.25em]%
@@ -257,6 +262,11 @@
     \coursenotationentry{successione}
     \coursenotationentrykept{sottosuccessione}
     \coursenotationentry{limite-successione}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Serie numeriche}
+    \coursenotationentrykept{serie-numerica}
+    \coursenotationentrykept{somma-parziale}
+    \coursenotationentry{serie-valori-assoluti}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Continuità e derivabilità}
     \coursenotationentrykept{insieme-continuita}

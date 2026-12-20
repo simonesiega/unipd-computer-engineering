@@ -159,7 +159,7 @@
 - 31 Lezione 31 --- 3 dicembre 2026 — p. 174
   - 31.1 Punti estremali di funzioni di una variabile — p. 174
   - 31.2 Successioni massimizzanti e minimizzanti — p. 175
-  - 31.3 Sottosuccessioni — p. 175
+  - 31.3 Sottosuccessioni — p. 176
   - 31.4 Teorema di Bolzano--Weierstrass — p. 177
   - 31.5 Carattere di una successione — p. 178
   - 31.6 Teorema di Weierstrass — p. 178
@@ -205,15 +205,23 @@
   - 41.1 Sostituzioni trigonometriche e logaritmiche — p. 236
   - 41.2 Integrale di Riemann — p. 238
   - 41.3 Funzione integrale — p. 240
-- A Tutorato — p. 241
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 241
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 244
-- Formulario — p. 247
-- B Simulazioni d'esame — p. 256
-  - Scala di difficoltà degli esercizi — p. 256
-  - B.1 Studio di funzione — p. 257
-  - B.2 Limiti — p. 258
-  - B.3 Successioni e serie — p. 269
-  - B.4 Integrali — p. 270
-  - B.5 Equazioni differenziali — p. 271
+- 42 Lezione 42 --- 19 dicembre 2026 — p. 241
+  - 42.1 Serie numeriche e somme parziali — p. 241
+  - 42.2 Serie notevoli — p. 243
+  - 42.3 Criterio del confronto — p. 247
+  - 42.4 Criterio di condensazione di Cauchy — p. 247
+  - 42.5 Criterio integrale — p. 248
+  - 42.6 Criterio della radice di Cauchy — p. 249
+  - 42.7 Criterio del rapporto — p. 250
+- A Tutorato — p. 252
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 252
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 255
+- Formulario — p. 258
+- B Simulazioni d'esame — p. 268
+  - Scala di difficoltà degli esercizi — p. 268
+  - B.1 Studio di funzione — p. 269
+  - B.2 Limiti — p. 270
+  - B.3 Successioni e serie — p. 281
+  - B.4 Integrali — p. 282
+  - B.5 Equazioni differenziali — p. 283
 <!-- GENERATED:END -->

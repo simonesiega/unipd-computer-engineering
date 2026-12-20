@@ -258,14 +258,22 @@ Nel seguente esempio si utilizza l'insieme dei numeri reali
 
 \begin{example}[Somma geometrica finita]
 \label{ex:somma-geometrica-finita}
-Sia \(q\in\R\setminus\{1\}\). Per ogni \(n\in\N\) vale
+Sia \(q\in\R\). Si consideri la \emph{somma geometrica finita}
+di ragione \(q\),
 \[
-  \sum_{k=0}^{n}q^k
-  =1+q+\cdots+q^n
-  =\frac{1-q^{n+1}}{1-q}.
+  \sum_{k=0}^{n}q^k=1+q+\cdots+q^n,
+  \qquad n\in\N.
 \]
-Si adotta la convenzione \(q^0=1\) anche per \(q=0\);
-in particolare, \(\sum_{k=0}^n0^k=1\) e la formula resta valida.
+Al variare di \(n\), tali somme costituiscono le somme parziali
+della \emph{serie geometrica}, il cui carattere sarà studiato
+nella \cref{sec:lez42-geometrica}.
+
+Per ogni \(q\ne1\) e per ogni \(n\in\N\) si ha
+\[
+  \sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}.
+\]
+Si adotta la convenzione \(q^0=1\) anche per \(q=0\),
+per cui \(\sum_{k=0}^n0^k=1\) e la formula resta valida.
 Per \(q=1\), escluso perché annulla il denominatore, si ha
 \[
   \sum_{k=0}^{n}1^k=n+1.
