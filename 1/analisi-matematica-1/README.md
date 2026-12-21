@@ -219,9 +219,5 @@
 - Formulario — p. 258
 - B Simulazioni d'esame — p. 268
   - Scala di difficoltà degli esercizi — p. 268
-  - B.1 Studio di funzione — p. 269
-  - B.2 Limiti — p. 270
-  - B.3 Successioni e serie — p. 291
-  - B.4 Integrali — p. 292
-  - B.5 Equazioni differenziali — p. 293
+  - B.1 Limiti — p. 269
 <!-- GENERATED:END -->
