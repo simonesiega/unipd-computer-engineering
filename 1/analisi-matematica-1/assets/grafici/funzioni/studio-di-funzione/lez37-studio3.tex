@@ -1,0 +1,55 @@
+\begin{tikzpicture}[unipd/diagram]
+  \begin{axis}[
+    name=intero,
+    width=.96\linewidth,height=7.6cm,
+    axis lines=middle,axis line style={draw=unipd-muted,->},
+    xmin=-15,xmax=15,ymin=-1.95,ymax=.55,
+    xlabel={$x$},ylabel={$y$},
+    xtick={-8.242640687,-4,-1,1,4,8.242640687},
+    xticklabels={$-r$,$-4$,$-1$,$1$,$4$,$r$},
+    ytick={-1.570796327,-1,0},yticklabels={,$-1$,$0$},
+    tick label style={font=\footnotesize,text=unipd-muted},
+    tick style={draw=unipd-muted},
+    grid=major,grid style={draw=unipd-rule!65,line width=.25pt},
+    clip=true,clip mode=individual,samples=300,
+  ]
+    \addplot[densely dashed,thick,draw=unipd-accent] coordinates {(-15,0) (-1,0)};
+    \addplot[densely dashed,thick,draw=unipd-accent] coordinates {(1,0) (15,0)};
+    \addplot[very thick,draw=unipd-primary,domain=-15:-1]
+      {asin(max(-1,min(1,(abs(x)-4)/(x^2+2))))*pi/180};
+    \addplot[very thick,draw=unipd-primary,domain=1:15]
+      {asin(max(-1,min(1,(x-4)/(x^2+2))))*pi/180};
+    \addplot[only marks,mark=*,mark size=1.8pt,draw=unipd-accent,fill=unipd-accent]
+      coordinates {(-1,-1.570796327) (1,-1.570796327) (-4,0) (4,0)
+        (-8.242640687,.0606974) (8.242640687,.0606974)};
+    \node[above,text=unipd-accent] at (axis cs:-8.242640687,.09) {$M$};
+    \node[above,text=unipd-accent] at (axis cs:8.242640687,.09) {$M$};
+    \draw[draw=unipd-accent,thin] (axis cs:-1,-1.570796327)--(axis cs:-3.4,-1.7)
+      node[left,fill=white,inner sep=1pt] {$(-1,-\frac\pi2)$};
+    \draw[draw=unipd-accent,thin] (axis cs:1,-1.570796327)--(axis cs:3.05,-1.7)
+      node[right,fill=white,inner sep=1pt] {$(1,-\frac\pi2)$};
+    \node[above,text=unipd-primary] at (axis cs:12.5,.1) {$f$};
+    \node[above,text=unipd-accent] at (axis cs:-13.2,.0) {$y=0$};
+  \end{axis}
+  \begin{axis}[
+    at={(intero.south east)},anchor=south east,
+    xshift=-.35cm,yshift=.45cm,
+    width=5.5cm,height=3.0cm,
+    xmin=3.5,xmax=25,ymin=-.009,ymax=.079,
+    axis lines=box,axis line style={draw=unipd-rule},
+    axis background/.style={fill=white},
+    title={Dettaglio per $x\ge4$},title style={font=\footnotesize,text=unipd-primary},
+    xtick={4,8.242640687,20},xticklabels={$4$,$r$,$20$},
+    scaled y ticks=false,ytick={0,.0606974},yticklabels={$0$,$M$},
+    tick label style={font=\scriptsize,text=unipd-muted},
+    tick style={draw=unipd-muted},
+    grid=major,grid style={draw=unipd-rule!65,line width=.25pt},
+    clip=true,clip mode=individual,samples=180,
+  ]
+    \addplot[densely dashed,draw=unipd-accent] coordinates {(3.5,0) (25,0)};
+    \addplot[very thick,draw=unipd-primary,domain=4:25]
+      {asin((x-4)/(x^2+2))*pi/180};
+    \addplot[only marks,mark=*,mark size=1.6pt,draw=unipd-accent,fill=unipd-accent]
+      coordinates {(4,0) (8.242640687,.0606974)};
+  \end{axis}
+\end{tikzpicture}

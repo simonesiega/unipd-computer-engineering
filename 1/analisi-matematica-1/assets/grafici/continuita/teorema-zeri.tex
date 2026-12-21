@@ -1,0 +1,31 @@
+\begin{tikzpicture}[unipd/diagram,x=1.35cm,y=1.05cm]
+  \draw[->,draw=unipd-muted] (-.2,0)--(7.7,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-1.05)--(0,2.1) node[above] {$y$};
+  \coordinate (pa) at (1,-.8);
+  \coordinate (pb) at (7.2,1.65);
+  \coordinate (pa2) at (5.6,-.35);
+  \draw[densely dashed,draw=unipd-rule] (pa)--(1,0) (pb)--(7.2,0);
+  \draw[densely dashed,draw=unipd-rule] (pa2)--(5.6,0);
+  \draw[very thick,draw=unipd-primary]
+    (pa) .. controls (1.2,-.55) and (1.45,-.22) .. (1.7,0)
+    .. controls (1.95,.22) and (2.27,.65) .. (2.5,.65)
+    .. controls (2.8,.65) and (2.95,.25) .. (3,0)
+    .. controls (3.1,-.45) and (3.28,-.5) .. (3.45,-.5)
+    .. controls (3.68,-.5) and (3.78,-.24) .. (4,0)
+    .. controls (4.28,.3) and (4.5,.7) .. (4.8,.7)
+    .. controls (5.07,.7) and (5.08,.35) .. (5.2,0)
+    .. controls (5.31,-.27) and (5.48,-.35) .. (pa2);
+  \draw[very thick,draw=unipd-accent]
+    (pa2) .. controls (5.76,-.35) and (5.88,-.15) .. (6,0)
+    .. controls (6.38,.47) and (6.86,1.46) .. (pb);
+  \foreach \x in {1.7,3,4,5.2,6}{\fill[unipd-accent] (\x,0) circle[radius=2pt];}
+  \fill[unipd-primary] (pa) circle[radius=1.7pt];
+  \fill[unipd-primary] (pb) circle[radius=1.7pt];
+  \fill[unipd-accent] (pa2) circle[radius=1.7pt];
+  \node[above left] at (1,0) {$a$};
+  \node[above] at (7.2,0) {$b$};
+  \node[below,text=unipd-accent] at (pa2) {$a_2$};
+  \node[above right,text=unipd-primary] at (pb) {$f$};
+  \draw[draw=unipd-accent] (5.6,-.86)--(5.6,-1.0)--(7.2,-1.0)--(7.2,-.86);
+  \node[below,text=unipd-accent] at (6.4,-1.0) {$[a_2,b]$};
+\end{tikzpicture}

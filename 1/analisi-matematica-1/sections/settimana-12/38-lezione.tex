@@ -1,0 +1,314 @@
+\chapter[Lezione 38 --- 15 dicembre 2026]{Lezione 38: integrazione per sostituzione e fattorizzazione dei polinomi}
+\label{chap:lezione-38}
+
+\section{Integrazione per sostituzione}
+\label{sec:lez38-integrazione-sostituzione}
+
+\subsection{Prima forma del teorema di sostituzione}
+\label{subsec:lez38-sostituzione-prima}
+
+\begin{theorem}[Integrazione per sostituzione (I)]
+\label{thm:lez38-sostituzione-prima}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+aperto e non vuoto, e sia \(F\) una primitiva di \(f\) in \(A\).
+Sia inoltre \(g\colon B\longrightarrow A\), con \(B\subseteq\R\)
+aperto e non vuoto, derivabile in \(B\).
+Allora \((f\circ g)g'\) ammette una primitiva in \(B\)
+e una di esse è \(F\circ g\).
+\end{theorem}
+
+\begin{proof}
+Applicando il \cref{thm:lez24-derivata-composta}, per ogni
+\(t\in B\) si ha
+\[
+\begin{aligned}
+  (F\circ g)'(t)&=F'(g(t))g'(t)\\
+    &=f(g(t))g'(t).
+\end{aligned}
+\]
+Pertanto \(F\circ g\) è una primitiva di \((f\circ g)g'\) in \(B\).
+\end{proof}
+
+Con la notazione di calcolo delle primitive della
+\cref{sec:lez36-integrale-indefinito}, si scrive
+\[
+  \int f(g(t))g'(t)\,dt
+  =\left.\int f(x)\,dx\right|_{x=g(t)}.
+\]
+Scelta una primitiva \(F\) di \(f\), la sostituzione
+\(x=g(t)\) fornisce \(F(g(t))\). Su ciascun intervallo di definizione si aggiunge una costante
+arbitraria di integrazione.
+
+\begin{example}[Applicazioni della sostituzione diretta]
+\label{ex:lez38-sostituzione-diretta}
+\begin{enumerate}
+  \item Per \(t>0\) si consideri
+  \(\displaystyle\int\frac{\log t}{t}\,dt\).
+  Posto \(x=g(t)=\log t\), si ha \(g'(t)=1/t\) e quindi
+  \[
+  \begin{aligned}
+    \int\frac{\log t}{t}\,dt
+    &=\left.\int x\,dx\right|_{x=\log t}\\
+    &=\left.\frac{x^2}{2}\right|_{x=\log t}+C
+    =\frac{(\log t)^2}{2}+C,\qquad C\in\R.
+  \end{aligned}
+  \]
+
+  \item Si consideri l'integrale
+  \(\displaystyle\int\cos^3 t\sin t\,dt\).
+  Posto \(x=g(t)=\cos t\), si ha \(g'(t)=-\sin t\), da cui
+  \[
+  \begin{aligned}
+    \int\cos^3 t\sin t\,dt
+    &=-\int\cos^3 t(-\sin t)\,dt\\
+    &=-\left.\int x^3\,dx\right|_{x=\cos t}\\
+    &=-\frac{\cos^4 t}{4}+C,
+    \qquad t\in\R,\quad C\in\R.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{example}
+
+\subsection{Applicazioni immediate del teorema di sostituzione}
+\label{subsec:lez38-primitive-composte}
+
+Sia \(g\) derivabile in un intervallo aperto \(I\) in cui le
+espressioni considerate sono definite. Dal
+\cref{thm:lez38-sostituzione-prima} seguono le formule,
+con \(t\in I\) e \(C\in\R\).
+
+\begin{gather*}
+  \int (g(t))^\alpha g'(t)\,dt
+    =\left.\int x^\alpha\,dx\right|_{x=g(t)}
+    =\frac{(g(t))^{\alpha+1}}{\alpha+1}+C,\quad\alpha\ne-1,\\
+  \begin{aligned}
+    \int\frac{g'(t)}{g(t)}\,dt&=\log|g(t)|+C,
+      &\qquad\int e^{g(t)}g'(t)\,dt&=e^{g(t)}+C,\\
+    \int\cos(g(t))g'(t)\,dt&=\sin(g(t))+C,
+      &\int\sin(g(t))g'(t)\,dt&=-\cos(g(t))+C,\\
+    \int\frac{g'(t)}{\cos^2(g(t))}\,dt&=\tan(g(t))+C,
+      &\int\frac{g'(t)}{\sin^2(g(t))}\,dt&=-\cot(g(t))+C,\\
+    \int\frac{g'(t)}{\sqrt{1-g^2(t)}}\,dt&=\arcsin(g(t))+C,
+      &\int\frac{g'(t)}{1+g^2(t)}\,dt&=\arctan(g(t))+C,
+  \end{aligned}\\
+  \int\frac{g'(t)}{\sqrt{1+g^2(t)}}\,dt
+    =\log\left|g(t)+\sqrt{1+g^2(t)}\right|+C.
+\end{gather*}
+
+Per la formula della potenza si richiede \(g(t)>0\), salvo gli
+ulteriori valori ammessi per gli esponenti interi. Per il reciproco,
+la tangente e la cotangente i rispettivi denominatori devono
+essere non nulli; per l'arcoseno si richiede \(|g(t)|<1\).
+
+\subsection{Seconda forma del teorema di sostituzione}
+\label{subsec:lez38-sostituzione-seconda}
+
+\begin{theorem}[Integrazione per sostituzione (II)]
+\label{thm:lez38-sostituzione-seconda}
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+aperto e non vuoto, e sia \(F\) una primitiva di \(f\) in \(A\).
+Sia \(J\subseteq\R\) un intervallo aperto non vuoto e sia
+\(g\colon J\longrightarrow A\) biiettiva e derivabile in \(J\).
+Se \(H\) è una primitiva di \((f\circ g)g'\) in \(J\),
+allora \(H\circ g^{-1}\) è una primitiva di \(f\) in \(A\).
+\end{theorem}
+
+\begin{proof}
+Per il \cref{thm:lez38-sostituzione-prima}, \(F\circ g\) è
+una primitiva di \((f\circ g)g'\) in \(J\).
+Poiché \(H\) e \(F\circ g\) sono primitive della stessa funzione
+sull'intervallo \(J\), per il
+\cref{thm:lez36-caratterizzazione-primitive} esiste \(C\in\R\)
+tale che
+\[
+  H(t)=F(g(t))+C\qquad\forall t\in J.
+\]
+Sia ora \(x\in A\). Per la biiettività di \(g\), si ha
+\(g^{-1}(x)\in J\) e quindi
+\[
+\begin{aligned}
+  (H\circ g^{-1})(x)
+    &=H(g^{-1}(x))\\
+    &=F(\underbrace{g(g^{-1}(x))}_{=x})+C\\
+    &=F(x)+C.
+\end{aligned}
+\]
+Essendo \(F\) una primitiva di \(f\) in \(A\), anche \(F+C\)
+lo è: per questa implicazione non occorre che \(A\) sia un
+intervallo. Pertanto \(H\circ g^{-1}\) è una primitiva di
+\(f\) in \(A\).
+\end{proof}
+
+In questo caso, la formula di integrazione per sostituzione è
+\[
+  \int f(x)\,dx
+  =\left.\int f(g(t))g'(t)\,dt\right|_{t=g^{-1}(x)}.
+\]
+Si calcola una primitiva nella variabile \(t\in J\), quindi
+si torna a \(x\in A\) mediante la sostituzione \(t=g^{-1}(x)\).
+
+\begin{example}[Sostituzione trigonometrica]
+\label{ex:lez38-integrale-radice-quadratica}
+Sia \(a>0\). Si consideri l'integrale
+\[
+  \int\sqrt{a^2-x^2}\,dx,\qquad x\in(-a,a).
+\]
+Si scelga \(J=(0,\pi)\) e si consideri l'applicazione
+\[
+  g\colon J\longrightarrow(-a,a),\qquad t\longmapsto a\cos t,
+\]
+che è biiettiva e derivabile in \(J\). Dalla relazione
+\(x=a\cos t\) si ricava
+\[
+  g^{-1}\colon(-a,a)\longrightarrow J,
+  \qquad x\longmapsto\arccos\frac xa.
+\]
+Poiché \(g'(t)=-a\sin t\), applicando il \cref{thm:lez38-sostituzione-seconda}
+si ottiene
+\[
+\begin{aligned}
+  \int\sqrt{a^2-x^2}\,dx
+    &=\left.\int\sqrt{a^2-a^2\cos^2 t}(-a\sin t)\,dt
+      \right|_{t=\arccos(x/a)}\\
+    &=-a^2\left.\int\sqrt{1-\cos^2 t}\sin t\,dt
+      \right|_{t=\arccos(x/a)}\\
+    &=-a^2\left.\int\underbrace{|\sin t|}_{=\sin t}\sin t\,dt
+      \right|_{t=\arccos(x/a)}\\
+    &=-a^2\left.\int\sin^2 t\,dt\right|_{t=\arccos(x/a)},
+\end{aligned}
+\]
+poiché \(\sin t>0\) per ogni \(t\in(0,\pi)\).
+
+Dall'\cref{ex:lez36-integrali-seno-coseno-quadrato} e dalla
+formula di duplicazione del seno segue
+\[
+  \int\sin^2 t\,dt=\frac t2-\frac{\sin(2t)}4+C
+  =\frac t2-\frac{\sin t\cos t}{2}+C.
+\]
+Pertanto, tornando alla variabile \(x\), si ottiene
+\[
+\begin{aligned}
+  \int\sqrt{a^2-x^2}\,dx
+    &=-a^2\left.\left(\frac t2-\frac{\sin t\cos t}{2}\right)
+      \right|_{t=\arccos(x/a)}+C\\
+    &=-\frac{a^2}{2}\arccos\frac xa
+      +\frac{a^2}{2}\sin\left(\arccos\frac xa\right)
+       \underbrace{\cos\left(\arccos\frac xa\right)}_{=x/a}+C\\
+    &=-\frac{a^2}{2}\arccos\frac xa
+      +\frac{ax}{2}\sin\left(\arccos\frac xa\right)+C.
+\end{aligned}
+\]
+D'altra parte, poiché \(\arccos(x/a)\in(0,\pi)\),
+si ha \(\sin(\arccos(x/a))>0\). Ne segue
+\[
+\begin{aligned}
+  \sin\left(\arccos\frac xa\right)
+    &=\sqrt{1-\cos^2\left(\arccos\frac xa\right)}\\
+    &=\sqrt{1-\left(\frac xa\right)^2}
+      =\frac1a\sqrt{a^2-x^2}.
+\end{aligned}
+\]
+In conclusione,
+\[
+  \int\sqrt{a^2-x^2}\,dx
+  =-\frac{a^2}{2}\arccos\frac xa
+    +\frac x2\sqrt{a^2-x^2}+C,
+  \qquad x\in(-a,a),\quad C\in\R.
+\]
+\end{example}
+
+\section{Fattorizzazione dei polinomi}
+\label{sec:lez38-fattorizzazione-polinomi}
+
+La fattorizzazione dei polinomi mediante le radici complesse
+non è parte integrante del corso di Analisi Matematica 1.
+È utile in altri insegnamenti e, in questo corso, per integrare
+le funzioni razionali (\cref{sec:lez39-integrazione-razionali}).
+
+\subsection{Polinomi di secondo grado}
+\label{subsec:lez38-polinomi-secondo-grado}
+
+Sia \(p(x):=ax^2+bx+c\), con \(a,b,c\in\R\) e \(a\ne0\).
+In base al discriminante \(\Delta:=b^2-4ac\), si distinguono tre casi.
+\begin{enumerate}
+  \item Se \(\Delta=0\), il polinomio ammette una radice reale
+  doppia \(x_0\) e si scrive
+  \[
+    p(x)=a(x-x_0)^2.
+  \]
+
+  \item Se \(\Delta>0\), il polinomio ammette due radici reali
+  distinte \(x_1,x_2\) e si scrive
+  \[
+    p(x)=a(x-x_1)(x-x_2).
+  \]
+
+  \item Se \(\Delta<0\), il polinomio non ammette radici reali.
+  Posti
+  \[
+    \alpha:=-\frac b{2a},\qquad
+    \beta:=\frac{\sqrt{-\Delta}}{2|a|}
+      =\frac{\sqrt{4ac-b^2}}{2|a|}>0,
+  \]
+  si ottiene
+  \[
+    p(x)=a\bigl((x-\alpha)^2+\beta^2\bigr)
+      =a q_{\alpha,\beta}(x),
+  \]
+  dove si è posto \(q_{\alpha,\beta}(x):=(x-\alpha)^2+\beta^2\).
+\end{enumerate}
+
+\subsection{Radici complesse}
+\label{subsec:lez38-radici-complesse}
+
+Si indichi con \(i\) l'\emph{unità immaginaria}, tale che \(i^2=-1\).
+I numeri della forma \(u+iv\), con \(u,v\in\R\), sono detti
+\emph{numeri complessi}.
+
+Nel caso \(\Delta<0\), le due radici del polinomio di secondo grado
+sono complesse coniugate. Infatti, scrivendo
+\(\sqrt{\Delta}=i\sqrt{-\Delta}\) nella formula risolutiva,
+si ottiene
+\[
+  -\frac b{2a}\pm i\frac{\sqrt{-\Delta}}{2a}.
+\]
+A meno dell'ordine, le due radici si scrivono \(\alpha\pm i\beta\),
+con \(\alpha\) e \(\beta\) definiti nel caso \(\Delta<0\)
+della \cref{subsec:lez38-polinomi-secondo-grado}.
+
+Il prodotto dei fattori lineari associati alle due radici coniugate
+restituisce il fattore quadratico a coefficienti reali:
+\[
+\begin{aligned}
+  p(x)&=a\bigl(x-(\alpha+i\beta)\bigr)
+           \bigl(x-(\alpha-i\beta)\bigr)\\
+      &=a\underbrace{\bigl((x-\alpha)-i\beta\bigr)}_{A-B}
+           \underbrace{\bigl((x-\alpha)+i\beta\bigr)}_{A+B}\\
+      &=a\bigl((x-\alpha)^2-(i\beta)^2\bigr)\\
+      &=a\bigl((x-\alpha)^2+\beta^2\bigr)
+      =a q_{\alpha,\beta}(x).
+\end{aligned}
+\]
+
+\Needspace{10\baselineskip}
+\subsection{Teorema fondamentale dell'algebra}
+\label{subsec:lez38-teorema-fondamentale-algebra}
+
+\begin{theorem}[Teorema fondamentale dell'algebra]
+\label{thm:lez38-fondamentale-algebra}
+Ogni polinomio a coefficienti complessi di grado \(n\ge1\)
+ammette esattamente \(n\) radici in \(\C\), contate con la
+rispettiva molteplicità.
+\end{theorem}
+
+\begin{corollary}[Radici dei polinomi a coefficienti reali]
+\label{cor:lez38-radici-polinomi-reali}
+Ogni polinomio a coefficienti reali di grado \(n\ge1\) ammette,
+contando le molteplicità, \(r\) radici reali e \(2c\) radici
+complesse non reali, a coppie coniugate, con
+\[
+  r,c\in\N,\qquad n=r+2c.
+\]
+\end{corollary}
+
+Si omettono le dimostrazioni.

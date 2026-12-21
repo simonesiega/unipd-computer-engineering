@@ -1,0 +1,13 @@
+\begin{tikzpicture}[unipd/diagram,x=1.5cm,y=.49cm]
+  \draw[->,draw=unipd-muted] (-1.9,0)--(1.9,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-3.15)--(0,3.15) node[above] {$y$};
+  \draw[very thick,draw=unipd-primary,domain=-1.42:0,samples=80]
+    plot (\x,{\x^3});
+  \draw[very thick,draw=unipd-accent,domain=0:1.42,samples=80]
+    plot (\x,{\x^3});
+  \fill[unipd-primary] (0,0) circle[radius=2pt];
+  \node[below right] at (0,0) {$x_0=0$};
+  \node[above left,text=unipd-primary] at (-.95,-.9) {concava};
+  \node[below,text=unipd-accent] at (1.18,-.22) {convessa};
+  \node[above right,text=unipd-primary] at (1.18,2.05) {$y=x^3$};
+\end{tikzpicture}

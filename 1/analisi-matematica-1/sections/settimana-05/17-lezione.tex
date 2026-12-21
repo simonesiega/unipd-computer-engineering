@@ -4,13 +4,10 @@
 \section{Successioni}
 \label{sec:lez17-successioni}
 
-Le successioni descrivono valori reali indicizzati dai numeri
-naturali e consentono di studiarne il comportamento all'infinito.
-
 \begin{definition}[Successione reale]
 \label{def:lez17-successione}
-Sia \(A\subseteq\N\) non vuoto. Una \emph{successione reale}
-è un'applicazione
+Sia \(A\subseteq\N\) non vuoto. Si chiama \emph{successione reale}
+un'applicazione
 \[
   a\colon A\longrightarrow\R,
   \qquad n\longmapsto a(n).
@@ -117,12 +114,13 @@ per ogni \(n\ge1\). Pertanto
 \end{proof}
 
 La dimostrazione dell'implicazione \((\Leftarrow)\)
-non viene sviluppata in questa sede.
+è omessa.
 
 Il \cref{thm:lez17-teorema-ponte} permette inoltre di
 escludere l'esistenza di un limite individuando due successioni
 che tendono allo stesso punto, ma lungo le quali la funzione
-ammette limiti distinti.
+ammette limiti distinti. Un procedimento analogo per le
+successioni sarà illustrato nel \cref{cor:lez31-limiti-pari-dispari}.
 
 \begin{example}[Non esistenza del limite del seno all'infinito]
 \label{ex:lez17-seno-infinito}
@@ -168,8 +166,7 @@ Esiste il limite
 La costante \(e\) è detta \emph{numero di Nepero}.
 \end{theorem}
 
-La dimostrazione del \cref{thm:lez17-numero-nepero}
-non viene sviluppata in questa sede.
+Si omette la dimostrazione.
 
 \begin{theorem}[Limiti notevoli]
 \label{thm:lez17-limiti-notevoli}
@@ -236,8 +233,7 @@ Per il terzo punto del \cref{thm:lez17-limiti-notevoli},
   \lim_{x\to0}(1+x)^{1/x}=e.
 \]
 Per applicare il \cref{thm:lez16-limite-sostituzione}
-al logaritmo nel punto \(e\), si verifica il limite
-del logaritmo in tale punto. Fissato
+si calcola anzitutto il limite del logaritmo in \(e\). Fissato
 \(\varepsilon>0\), si considerino i due numeri
 \(a^{\log_a e-\varepsilon}\) e
 \(a^{\log_a e+\varepsilon}\), situati ai lati di

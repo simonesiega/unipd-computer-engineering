@@ -4,10 +4,9 @@
 \section{Limiti delle funzioni monotone}
 \label{sec:lez15-limiti-monotone}
 
-La monotonia, introdotta nella \cref{def:lez10-monotonia},
-permette di determinare i limiti di una funzione monotona
-agli estremi di un intervallo mediante gli estremi della sua immagine,
-introdotti nelle \cref{def:estremo-superiore,def:estremo-inferiore}.
+I limiti di una funzione monotona agli estremi di un intervallo
+si esprimono mediante l'estremo superiore e l'estremo inferiore
+della sua immagine.
 
 \begin{theorem}[Limiti delle funzioni monotone]
 \label{thm:lez15-limiti-monotone}
@@ -49,18 +48,18 @@ come mostra la \cref{fig:lez15-estremo-incluso}.
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[unipd/diagram,x=1cm,y=.9cm]
-    \draw[->,unipd-muted] (.3,-.05) -- (.3,4.05) node[above] {\(y\)};
-    \draw[->,unipd-muted] (.1,0) -- (6.1,0) node[right] {\(x\)};
-    \draw[densely dashed,unipd-muted] (.3,.7) -- (1.35,.7);
-    \draw[densely dashed,unipd-muted] (.3,1.55) -- (1.35,1.55);
-    \draw[very thick,unipd-primary]
+    \draw[->,black] (.3,-.05) -- (.3,4.05) node[above] {\(y\)};
+    \draw[->,black] (.1,0) -- (6.1,0) node[right] {\(x\)};
+    \draw[dashed,gray] (.3,.7) -- (1.35,.7);
+    \draw[dashed,gray] (.3,1.55) -- (1.35,1.55);
+    \draw[thick,black]
       plot[smooth] coordinates {
         (1.35,1.55) (1.75,1.77) (2.35,1.91)
         (3.15,2.12) (3.9,2.35) (4.45,2.75) (5.45,3.35)
       };
-    \draw[unipd-primary,fill=white,thick] (1.35,1.55) circle (2.5pt);
-    \draw[unipd-primary,fill=white,thick] (5.45,3.35) circle (2.5pt);
-    \fill[unipd-primary] (1.35,.7) circle (2.2pt);
+    \draw[black,fill=white,thick] (1.35,1.55) circle (2.5pt);
+    \draw[black,fill=white,thick] (5.45,3.35) circle (2.5pt);
+    \fill[black] (1.35,.7) circle (2.2pt);
     \node[below=6pt] at (1.35,0) {\(a\)};
     \node[below=6pt] at (5.45,0) {\(b\)};
     \node[left=5pt] at (.3,.7) {\(f(a)\)};
@@ -105,24 +104,24 @@ Pertanto
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
-    \draw[->,unipd-muted] (.1,2.15) -- (6.9,2.15)
+    \draw[->,black] (.1,2.15) -- (6.9,2.15)
       node[right] {\(f(x)\)};
-    \draw[very thick,unipd-primary] (1.0,2.15) -- (5.9,2.15);
-    \draw[unipd-muted] (1.0,2.03) -- (1.0,2.27);
-    \draw[unipd-muted] (5.9,2.03) -- (5.9,2.27);
-    \fill[unipd-primary] (2.7,2.15) circle (2pt);
-    \fill[unipd-primary] (4.3,2.15) circle (2pt);
+    \draw[thick,black] (1.0,2.15) -- (5.9,2.15);
+    \draw[black!75] (1.0,2.03) -- (1.0,2.27);
+    \draw[black!75] (5.9,2.03) -- (5.9,2.27);
+    \fill[black] (2.7,2.15) circle (2pt);
+    \fill[black] (4.3,2.15) circle (2pt);
     \node[below=7pt] at (1.0,2.15) {\(\lambda-\varepsilon\)};
     \node[above=7pt] at (2.7,2.15) {\(f(x_\varepsilon)\)};
     \node[above=7pt] at (4.3,2.15) {\(f(x)\)};
     \node[below=7pt] at (5.9,2.15) {\(\lambda\)};
 
-    \draw[->,unipd-muted] (.1,.4) -- (6.9,.4)
+    \draw[->,black] (.1,.4) -- (6.9,.4)
       node[right] {\(x\)};
-    \draw[very thick,unipd-accent] (1.1,.4) -- (6.15,.4);
-    \draw[unipd-accent,fill=white,thick] (1.1,.4) circle (2.4pt);
-    \draw[unipd-accent,fill=white,thick] (6.15,.4) circle (2.4pt);
-    \fill[unipd-accent] (3.7,.4) circle (2pt);
+    \draw[thick,blue!65!black] (1.1,.4) -- (6.15,.4);
+    \draw[blue!65!black,fill=white,thick] (1.1,.4) circle (2.4pt);
+    \draw[blue!65!black,fill=white,thick] (6.15,.4) circle (2.4pt);
+    \fill[blue!65!black] (3.7,.4) circle (2pt);
     \node[below=7pt] at (1.1,.4) {\(x_\varepsilon\)};
     \node[below=7pt] at (3.7,.4) {\(x\)};
     \node[below=7pt] at (6.15,.4) {\(b\)};
@@ -163,22 +162,22 @@ segue
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
-    \draw[->,unipd-muted] (.1,2.15) -- (6.9,2.15)
+    \draw[->,black] (.1,2.15) -- (6.9,2.15)
       node[right] {\(f(x)\)};
-    \draw[very thick,unipd-primary] (1.0,2.15) -- (6.15,2.15);
-    \draw[unipd-muted] (1.0,2.03) -- (1.0,2.27);
-    \fill[unipd-primary] (2.7,2.15) circle (2pt);
-    \fill[unipd-primary] (4.3,2.15) circle (2pt);
+    \draw[thick,black] (1.0,2.15) -- (6.15,2.15);
+    \draw[black!75] (1.0,2.03) -- (1.0,2.27);
+    \fill[black] (2.7,2.15) circle (2pt);
+    \fill[black] (4.3,2.15) circle (2pt);
     \node[below=7pt] at (1.0,2.15) {\(K\)};
     \node[above=7pt] at (2.7,2.15) {\(f(x_K)\)};
     \node[above=7pt] at (4.3,2.15) {\(f(x)\)};
 
-    \draw[->,unipd-muted] (.1,.4) -- (6.9,.4)
+    \draw[->,black] (.1,.4) -- (6.9,.4)
       node[right] {\(x\)};
-    \draw[very thick,unipd-accent] (1.1,.4) -- (6.15,.4);
-    \draw[unipd-accent,fill=white,thick] (1.1,.4) circle (2.4pt);
-    \draw[unipd-accent,fill=white,thick] (6.15,.4) circle (2.4pt);
-    \fill[unipd-accent] (3.7,.4) circle (2pt);
+    \draw[thick,blue!65!black] (1.1,.4) -- (6.15,.4);
+    \draw[blue!65!black,fill=white,thick] (1.1,.4) circle (2.4pt);
+    \draw[blue!65!black,fill=white,thick] (6.15,.4) circle (2.4pt);
+    \fill[blue!65!black] (3.7,.4) circle (2pt);
     \node[below=7pt] at (1.1,.4) {\(x_K\)};
     \node[below=7pt] at (3.7,.4) {\(x\)};
     \node[below=7pt] at (6.15,.4) {\(b\)};

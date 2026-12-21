@@ -4,10 +4,6 @@
 \section{Teoremi sulle operazioni dei limiti}
 \label{sec:lez14-operazioni-limiti}
 
-Si studia il comportamento al limite di somme, prodotti
-e rapporti di funzioni, riprendendo le operazioni definite nelle
-\cref{def:lez07-somma,def:lez07-prodotto,def:lez07-quoziente}.
-
 \subsection{Limite della somma}
 \label{sec:lez14-limite-somma}
 
@@ -63,8 +59,8 @@ disuguaglianza triangolare segue
 \[
 \begin{aligned}
   |(f+g)(x)-(\ell_1+\ell_2)|
-    &=|(f(x)-\ell_1)+(g(x)-\ell_2)|\\
-    &\le |f(x)-\ell_1|+|g(x)-\ell_2|\\
+    &=|(f(x)-\ell_1)+(g(x)-\ell_2)|
+    \le |f(x)-\ell_1|+|g(x)-\ell_2|\\
     &<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}
      =\varepsilon.
 \end{aligned}
@@ -73,7 +69,7 @@ Per la \cref{def:lez08-limite}, segue la tesi.
 \end{proof}
 
 Le dimostrazioni del secondo e del terzo punto del
-\cref{thm:lez14-limite-somma} non vengono sviluppate in questa sede.
+\cref{thm:lez14-limite-somma} sono omesse.
 
 \begin{example}[Forma indeterminata \(+\infty-\infty\)]
 \label{ex:lez14-somma-indeterminata}
@@ -124,15 +120,10 @@ Allora:
 \end{enumerate}
 \end{corollary}
 
-Le condizioni sugli estremi esprimono rispettivamente
-la limitatezza inferiore e superiore, secondo le
-\cref{def:estremo-inferiore,def:estremo-superiore}.
-In particolare, entrambe sono soddisfatte se \(g\) ammette
-un limite reale per \(x\to x_0\), per il
+Le condizioni sugli estremi esprimono rispettivamente la
+limitatezza inferiore e superiore. Entrambe sono soddisfatte
+se \(g\) ammette un limite reale per \(x\to x_0\), per il
 \cref{thm:lez11-limitatezza-locale}.
-
-La dimostrazione del \cref{cor:lez14-somma-localmente-limitata}
-non viene sviluppata in questa sede.
 
 \begin{example}[Somma con una funzione limitata]
 \label{ex:lez14-somma-seno}
@@ -149,8 +140,6 @@ Per il \cref{cor:lez14-somma-localmente-limitata}, si ottiene
 Gli stessi limiti sono stati ottenuti per confronto
 nell'\cref{ex:lez12-limite-x-seno}.
 \end{example}
-
-\clearpage
 
 \subsection{Limite del prodotto}
 \label{sec:lez14-limite-prodotto}
@@ -190,8 +179,7 @@ Allora:
 Le affermazioni valgono anche scambiando \(f\) e \(g\).
 \end{theorem}
 
-La dimostrazione del \cref{thm:lez14-limite-prodotto}
-non viene sviluppata in questa sede.
+Si omette la dimostrazione.
 
 \begin{example}[Forma indeterminata \(0\cdot\infty\)]
 \label{ex:lez14-prodotto-indeterminato}
@@ -210,8 +198,6 @@ In tutti e tre i casi \(f(x)\to0\) e \(g(x)\to+\infty\);
 il prodotto tende invece rispettivamente a \(1\), \(0\)
 e \(+\infty\).
 \end{example}
-
-\clearpage
 
 \subsection{Limite del rapporto}
 \label{sec:lez14-limite-rapporto}
@@ -269,7 +255,7 @@ Negli ultimi due punti, il segno di \(f\) in un opportuno
 intorno bucato di \(x_0\) è determinato dal segno di
 \(\ell_1\), per il \cref{thm:lez11-permanenza-segno}.
 La dimostrazione del \cref{thm:lez14-limite-rapporto}
-non viene sviluppata in questa sede.
+è omessa.
 
 \begin{example}[Forme indeterminate del rapporto]
 \label{ex:lez14-rapporto-indeterminato}
@@ -383,10 +369,8 @@ rispettivamente mediante
 \begin{definition}[Punti di accumulazione destri e sinistri]
 \label{def:lez14-accumulazione-unilaterale}
 Sia \(A\subseteq\R\) non vuoto e sia \(x_0\in\R\).
-Gli intorni della \cref{def:lez14-intorni-unilateri}
-consentono di distinguere i due lati da cui i punti di
-\(A\) si avvicinano a \(x_0\), precisando la nozione
-introdotta nella \cref{def:lez07-accumulazione}.
+Con gli intorni unilateri si distingue il lato da cui i punti
+di \(A\) si avvicinano a \(x_0\) (\cref{def:lez07-accumulazione}).
 Il punto \(x_0\) si dice \emph{di accumulazione destro}
 per \(A\) se
 \[
@@ -407,15 +391,6 @@ destro, ma non sinistro, e \(4\) è di accumulazione
 sinistro, ma non destro. Ogni \(x_0\in(3,4)\) è di
 accumulazione sia destro sia sinistro.
 \end{example}
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/retta-reale/accumulazione/accumulazione-unilaterale}
-  \caption{Per \(A=(3,4)\), il punto \(3\) è di
-  accumulazione destro, \(4\) è di accumulazione
-  sinistro e ogni \(x_0\in A\) è di entrambi i tipi.}
-  \label{fig:lez14-accumulazione-unilaterale}
-\end{figure}
 
 \begin{definition}[Limite destro e limite sinistro]
 \label{def:lez14-limiti-unilateri}
@@ -462,7 +437,6 @@ Per ogni \(\ell\in\overline{\R}\), vale
 \end{theorem}
 
 \begin{proof}
-Si dimostrano entrambe le implicazioni.
 
 \emph{Prima implicazione \((\Rightarrow)\).}
 Si supponga che

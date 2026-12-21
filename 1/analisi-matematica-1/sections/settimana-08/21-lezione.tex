@@ -4,11 +4,9 @@
 \section{Continuità in un punto}
 \label{sec:lez21-continuita}
 
-La nozione di continuità collega il valore assunto da una
-funzione in un punto al suo comportamento in prossimità
-del punto stesso. Si distinguono i punti isolati e i punti
-di accumulazione del dominio, introdotti nelle
-\cref{def:lez08-isolato,def:lez07-accumulazione}.
+Per confrontare il valore di una funzione in un punto con il suo
+comportamento in prossimità di quel punto, si distinguono i punti
+isolati dai punti di accumulazione del dominio.
 
 \begin{definition}[Continuità in un punto]
 \label{def:lez21-continuita}
@@ -37,9 +35,6 @@ Nel secondo caso, per il primo punto della
 
 \section{Continuità delle funzioni elementari}
 \label{sec:lez21-funzioni-elementari}
-
-I limiti introdotti nelle lezioni precedenti permettono di
-verificare la continuità delle principali funzioni.
 
 \begin{proposition}[Continuità delle funzioni elementari]
 \label{prop:lez21-continuita-elementari}
@@ -222,10 +217,6 @@ discontinuità di seconda specie, secondo la
 \section{Continuità unilaterale}
 \label{sec:lez21-continuita-unilaterale}
 
-La \cref{def:lez21-continuita} si può formulare anche
-mediante i limiti unilateri della
-\cref{def:lez14-limiti-unilateri}.
-
 \begin{definition}[Continuità da destra e da sinistra]
 \label{def:lez21-continuita-unilaterale}
 Sia \(f\colon A\longrightarrow\R\) e sia \(x_0\in A\).
@@ -250,7 +241,7 @@ sinistra nello stesso punto.
 
 \begin{example}[Continuità della funzione parte intera]
 \label{ex:lez21-continuita-floor}
-Si consideri la funzione
+Si consideri la funzione rappresentata nella \cref{fig:floor},
 \[
   f\colon\R\longrightarrow\R,
   \qquad f(x):=\lfloor x\rfloor.
@@ -274,8 +265,7 @@ la funzione vale costantemente \(m\), quindi
   \lim_{x\to x_0}f(x)=m=f(x_0).
 \]
 La funzione parte intera è dunque continua in
-\(\R\setminus\Z\) e discontinua in ogni intero,
-come illustrato nella \cref{fig:floor}.
+\(\R\setminus\Z\) e discontinua in ogni intero.
 \end{example}
 
 \section{Classificazione delle discontinuità}
@@ -357,10 +347,6 @@ di seconda specie.
 
 \section{Operazioni con funzioni continue}
 \label{sec:lez21-operazioni-continuita}
-
-Le operazioni tra funzioni continue si studiano
-mediante i teoremi sulle operazioni dei limiti
-introdotti nella \cref{sec:lez14-operazioni-limiti}.
 
 \begin{proposition}[Continuità di somma, prodotto e rapporto]
 \label{prop:lez21-operazioni-continuita}
@@ -486,8 +472,6 @@ presenta una discontinuità di prima specie per la
 \cref{def:lez21-tipi-discontinuita}.
 \end{proof}
 
-\clearpage
-
 \section{Continuità dell'applicazione inversa}
 \label{sec:lez21-continuita-inversa}
 
@@ -502,8 +486,7 @@ Allora l'applicazione inversa
 è continua su \(\operatorname{Im}(f)\).
 \end{theorem}
 
-La stretta monotonia garantisce l'iniettività
-(\cref{prop:lez10-monotonia-inversa}) e quindi
-l'esistenza dell'inversa, per la \cref{def:lez09-inversa}.
-Il teorema non richiede che \(f\) sia continua.
-La dimostrazione non viene sviluppata in questa sede.
+Per la \cref{prop:lez10-monotonia-inversa}, la stretta monotonia
+di \(f\) ne implica l'iniettività. Esiste quindi \(f^{-1}\).
+Non si richiede che \(f\) sia continua.
+Si omette la dimostrazione.

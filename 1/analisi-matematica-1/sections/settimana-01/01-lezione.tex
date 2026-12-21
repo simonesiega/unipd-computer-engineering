@@ -23,8 +23,8 @@ naturali un numero naturale:
 La notazione \(\N\times\N\) indica l'insieme delle coppie ordinate
 di numeri naturali (\cref{def:lez06-prodotto-cartesiano}).
 
-Le proprietà fondamentali delle due operazioni sono assunte come
-\emph{assiomi}, senza dimostrazione.
+Si assumono come \emph{assiomi} le proprietà fondamentali
+delle due operazioni.
 
 La somma è \emph{commutativa} e \emph{associativa}: per ogni
 \(a,b,c\in\N\) si ha
@@ -78,8 +78,7 @@ Per \(a,b\in\N\), si pone
 \]
 \end{definition}
 
-La relazione della \cref{def:ordine-naturali} soddisfa le seguenti
-proprietà.
+L'ordine naturale soddisfa le seguenti proprietà.
 
 \emph{Riflessività.}
 Per ogni \(a\in\N\),
@@ -131,8 +130,7 @@ Per ogni \(a,b,c\in\N\), se \(a\le b\), allora
 \]
 \end{proposition}
 
-La dimostrazione della \cref{prop:compatibilita-ordine}
-non viene sviluppata in questa sede.
+Si omette la dimostrazione.
 
 \section{Richiami su insiemi e dimostrazioni}
 \label{sec:lez01-insiemi-dimostrazioni}
@@ -174,7 +172,6 @@ segue quella di \(Q\). Essa è equivalente alla propria
 Nella \emph{dimostrazione per assurdo} si assumono le ipotesi e
 la negazione della tesi, fino a ricavare una contraddizione: una
 proposizione \(C\) e la sua negazione \(\neg C\).
-
 
 \section{Principio di induzione}
 \label{sec:lez01-induzione}
@@ -261,14 +258,22 @@ Nel seguente esempio si utilizza l'insieme dei numeri reali
 
 \begin{example}[Somma geometrica finita]
 \label{ex:somma-geometrica-finita}
-Sia \(q\in\R\setminus\{1\}\). Per ogni \(n\in\N\) vale
+Sia \(q\in\R\). Si consideri la \emph{somma geometrica finita}
+di ragione \(q\),
 \[
-  \sum_{k=0}^{n}q^k
-  =1+q+\cdots+q^n
-  =\frac{1-q^{n+1}}{1-q}.
+  \sum_{k=0}^{n}q^k=1+q+\cdots+q^n,
+  \qquad n\in\N.
 \]
-Si adotta la convenzione \(q^0=1\) anche per \(q=0\);
-in particolare, \(\sum_{k=0}^n0^k=1\) e la formula resta valida.
+Al variare di \(n\), tali somme costituiscono le somme parziali
+della \emph{serie geometrica}, il cui carattere sarà studiato
+nella \cref{sec:lez42-geometrica}.
+
+Per ogni \(q\ne1\) e per ogni \(n\in\N\) si ha
+\[
+  \sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}.
+\]
+Si adotta la convenzione \(q^0=1\) anche per \(q=0\),
+per cui \(\sum_{k=0}^n0^k=1\) e la formula resta valida.
 Per \(q=1\), escluso perché annulla il denominatore, si ha
 \[
   \sum_{k=0}^{n}1^k=n+1.
@@ -292,6 +297,7 @@ Per \(n=0\), poiché \(q\ne1\), si ha
 \]
 quindi \(0\in A\).
 
+\Needspace{17\baselineskip}
 \emph{Passo induttivo.}
 Sia \(n\in\N\) e si supponga che valga l'ipotesi induttiva
 \[

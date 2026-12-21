@@ -1,0 +1,19 @@
+\begin{tikzpicture}[unipd/diagram,x=1.25cm,y=.9cm]
+  \node[anchor=east,text=unipd-muted] at (-.35,0) {\scriptsize Successione};
+  \node[anchor=east,text=unipd-accent] at (-.35,-1.05) {\scriptsize Indici pari};
+  \node[anchor=east,text=unipd-primary] at (-.35,-2.1) {\scriptsize Indici dispari};
+  \foreach \i in {0,...,7}{
+    \node (a\i) at (\i,0) {$a_{\i}$};
+  }
+  \foreach \i [count=\k from 0] in {0,2,4,6}{
+    \node[text=unipd-accent] (b\k) at (\i,-1.05) {$a_{\i}$};
+    \draw[->,draw=unipd-accent] (a\i.south)--(b\k.north);
+  }
+  \foreach \i [count=\k from 0] in {1,3,5,7}{
+    \node[text=unipd-primary] (c\k) at (\i,-2.1) {$a_{\i}$};
+    \draw[->,draw=unipd-primary] (a\i.south)--(c\k.north);
+  }
+  \node at (8,0) {$\cdots$};
+  \node[text=unipd-accent] at (8,-1.05) {$\cdots$};
+  \node[text=unipd-primary] at (8,-2.1) {$\cdots$};
+\end{tikzpicture}

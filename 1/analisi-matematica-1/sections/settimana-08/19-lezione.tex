@@ -4,9 +4,8 @@
 \section{Parità e limiti unilateri}
 \label{sec:lez19-parita-limiti}
 
-Le nozioni di funzione pari e dispari, introdotte nelle
-\cref{def:lez18-funzione-pari,def:lez18-funzione-dispari},
-permettono di collegare i limiti unilateri nell'origine.
+La parità di una funzione consente di ricondurre il limite
+sinistro nell'origine al limite destro.
 
 \begin{proposition}[Limiti unilateri di una funzione pari]
 \label{prop:lez19-limiti-funzione-pari}
@@ -161,10 +160,11 @@ mentre, per una funzione dispari,
 \]
 \end{proof}
 
-Quando i limiti indicati esistono, le rette
-\(y=m_+x+q_+\) e \(y=m_-x+q_-\) descrivono
-il comportamento asintotico della funzione,
+Quando i limiti indicati esistono e sono finiti, le rette
+\(y=m_+x+q_+\) e \(y=m_-x+q_-\) sono asintoti della funzione,
 rispettivamente per \(x\to+\infty\) e \(x\to-\infty\).
+Ciascun asintoto è orizzontale se il suo coefficiente angolare
+è nullo, obliquo altrimenti (\cref{sec:lez35-asintoti}).
 
 \clearpage
 
@@ -218,9 +218,9 @@ da cui
 \[
   1+\frac1{k+1}<1+\frac1x\le1+\frac1k.
 \]
-Poiché le basi sono maggiori di \(1\), per l'ordinamento
-delle potenze e la monotonia dell'esponenziale
-(\cref{ex:lez10-logaritmo-monotono}), si ottiene
+Le basi sono maggiori di \(1\). Dall'ordinamento delle potenze
+e dalla monotonia dell'esponenziale (\cref{ex:lez10-logaritmo-monotono})
+si ottiene
 \[
   \left(1+\frac1{k+1}\right)^k
   \le\left(1+\frac1{k+1}\right)^x
@@ -255,13 +255,11 @@ Posto \(t:=-x\), si ha \(t\to+\infty\) e, per \(t>1\),
   \left(1+\frac1x\right)^x
   &=\left(1-\frac1t\right)^{-t}
    =\left(\frac{t}{t-1}\right)^t\\
-  &=\left(1+\frac1{t-1}\right)^{t-1}
-    \left(1+\frac1{t-1}\right).
+  &=\underbrace{\left(1+\frac1{t-1}\right)^{t-1}}_{\to e}
+    \underbrace{\left(1+\frac1{t-1}\right)}_{\to1}.
 \end{aligned}
 \]
-Il primo fattore tende a \(e\) per il limite
-appena dimostrato, mentre il secondo tende a \(1\).
-Per il \cref{thm:lez14-limite-prodotto},
+Per il caso precedente e il \cref{thm:lez14-limite-prodotto},
 si conclude
 \[
   \lim_{x\to-\infty}\left(1+\frac1x\right)^x=e.
@@ -318,7 +316,6 @@ Dimostrare mediante sostituzione che, per ogni
 Le espressioni sono considerate nei rispettivi domini,
 nei quali la base è positiva.
 \end{exercise}
-
 
 \begin{proof}[Soluzione dell'esercizio]
 Se \(\alpha=0\), tutte le espressioni sono
@@ -384,9 +381,8 @@ applicabile per la seconda condizione, si ottiene
 \section{Limite notevole delle potenze in zero}
 \label{sec:lez19-limite-potenze}
 
-Si dimostra ora il sesto punto del
-\cref{thm:lez17-limiti-notevoli}, utilizzando
-il limite del logaritmo già stabilito nello stesso teorema.
+Si dimostra il sesto punto del \cref{thm:lez17-limiti-notevoli}
+a partire dal limite notevole del logaritmo.
 
 \begin{proposition}[Limite notevole delle potenze]
 \label{prop:lez19-limite-potenze}

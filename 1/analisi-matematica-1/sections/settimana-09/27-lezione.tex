@@ -4,10 +4,8 @@
 \section{Sostituzione degli infinitesimi di ordine superiore}
 \label{sec:lez27-sostituzione-infinitesimi}
 
-Il confronto tra infinitesimi introdotto nella
-\cref{def:lez26-confronto-infinitesimi} permette di
-semplificare il calcolo dei limiti di rapporti tra somme
-di infinitesimi.
+Nei rapporti tra somme di infinitesimi è possibile, sotto
+opportune ipotesi, trascurare i termini di ordine superiore.
 
 \begin{theorem}[Sostituzione degli infinitesimi di ordine superiore]
 \label{thm:lez27-sostituzione-infinitesimi}
@@ -94,9 +92,8 @@ Dall'\cref{eq:lez27-sostituzione-infinitesimi} e dal
 \]
 \end{proof}
 
-Le ipotesi ammettono anche il caso in cui uno dei due
-termini di ordine superiore sia identicamente nullo, per
-la \cref{def:lez26-o-piccolo}.
+Le ipotesi comprendono anche il caso in cui uno dei termini
+di ordine superiore sia identicamente nullo.
 
 \begin{example}[Applicazioni della sostituzione degli infinitesimi]
 \label{ex:lez27-sostituzione-infinitesimi}
@@ -144,8 +141,8 @@ la \cref{def:lez26-o-piccolo}.
   \begin{aligned}
     \lim_{x\to0}\frac{1-\cos x+\sin x}{x^3+\log(1+x)}
     &=\lim_{x\to0}\frac{\sin x}{\log(1+x)}\\
-    &=\lim_{x\to0}\frac{\sin x}{x}
-      \frac{x}{\log(1+x)}=1.
+    &=\lim_{x\to0}\left\{\frac{\sin x}{x}
+      \frac{x}{\log(1+x)}\right\}=1.
   \end{aligned}
   \]
 \end{enumerate}
@@ -156,9 +153,9 @@ la \cref{def:lez26-o-piccolo}.
 \section{Operazioni con infinitesimi di ordine assegnato}
 \label{sec:lez27-operazioni-ordine-infinitesimi}
 
-I risultati sul prodotto e sulla somma di infinitesimi
-(\cref{thm:lez26-prodotto-infinitesimi,thm:lez26-somma-infinitesimi})
-si precisano quando è noto l'ordine dei singoli infinitesimi.
+Quando è noto l'ordine dei singoli infinitesimi, si può
+determinare quello del prodotto e, in alcuni casi, quello
+della somma.
 
 \begin{proposition}[Ordine del prodotto e della somma di infinitesimi]
 \label{prop:lez27-ordine-prodotto-somma}
@@ -210,8 +207,8 @@ Pertanto, per il \cref{thm:lez14-limite-prodotto},
 \[
 \begin{aligned}
   \lim_{x\to x_0}\frac{|f(x)g(x)|}{P_{\alpha+\beta}(x;x_0)}
-  &=\lim_{x\to x_0}\frac{|f(x)|}{P_\alpha(x;x_0)}
-    \frac{|g(x)|}{P_\beta(x;x_0)}\\
+  &=\lim_{x\to x_0}\left\{\frac{|f(x)|}{P_\alpha(x;x_0)}
+    \frac{|g(x)|}{P_\beta(x;x_0)}\right\}\\
   &=\ell_1\ell_2\in(0,+\infty).
 \end{aligned}
 \]
@@ -222,8 +219,7 @@ opportuno intorno bucato di \(x_0\). Per la
 \(\alpha+\beta\).
 \end{proof}
 
-Le dimostrazioni dei restanti punti non vengono sviluppate
-in questa sede.
+Le dimostrazioni dei restanti punti sono omesse.
 
 Nel caso \(\alpha=\beta\), se esistono i limiti
 \[
@@ -334,13 +330,11 @@ con \(g_1(x)=0\), si ottiene
 \section{Algebra degli o piccoli}
 \label{sec:lez27-algebra-o-piccoli}
 
-Dalla \cref{def:lez26-o-piccolo} si ricavano le seguenti
-regole di calcolo. Le uguaglianze tra o piccoli si
-intendono come regole di sostituzione da sinistra verso
-destra. Quando vale anche la sostituzione inversa, esse
-esprimono un'uguaglianza tra le corrispondenti classi di
-funzioni, intesa in senso locale, ossia a meno dei valori
-assunti al di fuori di un intorno bucato di \(x_0\).
+Le uguaglianze tra o piccoli si intendono come regole di
+sostituzione da sinistra verso destra. Quando vale anche la
+sostituzione inversa, esse esprimono l'uguaglianza tra le
+corrispondenti classi di funzioni, a meno dei valori assunti
+al di fuori di un intorno bucato di \(x_0\).
 
 \begin{proposition}[Algebra degli o piccoli]
 \label{prop:lez27-algebra-o-piccoli}
@@ -405,17 +399,16 @@ Nel secondo e nel sesto punto non è in generale garantita
 la sostituzione inversa.
 
 \begin{proof}
-Si utilizza la caratterizzazione dell'o piccolo mediante
-rapporti dell'\cref{eq:lez26-caratterizzazione-o-piccolo}
-quando il denominatore non si annulla in un intorno bucato
-relativo ad \(A\).
+Quando il denominatore non si annulla in un intorno bucato
+relativo ad \(A\), si usa la caratterizzazione dell'o piccolo
+mediante rapporti (\cref{eq:lez26-caratterizzazione-o-piccolo}).
 
 \emph{Primo punto.}
 Siano \(c\ne0\) e \(u\colon A\longrightarrow\R\) arbitraria.
 
 \emph{Prima uguaglianza: \(c\,o(f(x))=o(cf(x))\).}
-Poiché \(cu(x)/(cf(x))=u(x)/f(x)\), per
-l'\cref{eq:lez26-caratterizzazione-o-piccolo} si ha
+Poiché \(cu(x)/(cf(x))=u(x)/f(x)\), la caratterizzazione
+mediante rapporti (\cref{eq:lez26-caratterizzazione-o-piccolo}) dà
 \[
   cu(x)=o(cf(x))
   \quad\Longleftrightarrow\quad u(x)=o(f(x)).

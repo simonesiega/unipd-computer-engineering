@@ -4,11 +4,9 @@
 \section{Teorema di Bernoulli--de l'Hôpital}
 \label{sec:lez23-hopital}
 
-Le forme indeterminate del rapporto, illustrate
-nell'\cref{ex:lez14-rapporto-indeterminato}, possono essere
-studiate mediante il teorema di Bernoulli--de l'Hôpital,
-che riconduce il limite del rapporto a quello del rapporto
-tra le derivate, purché siano verificate le sue ipotesi.
+Il teorema di Bernoulli--de l'Hôpital permette, sotto opportune
+ipotesi, di ricondurre il limite di un rapporto in forma
+indeterminata al limite del rapporto delle derivate.
 
 \begin{theorem}[Teorema di Bernoulli--de l'Hôpital: forma \(0/0\)]
 \label{thm:lez23-hopital-zero}
@@ -35,7 +33,7 @@ le stesse ipotesi nell'intervallo da cui si tende al punto.
 Se le ipotesi valgono da entrambi i lati e il rapporto
 tra le derivate ammette lo stesso limite, il risultato
 vale anche per il limite bilatero.
-La dimostrazione del teorema non viene sviluppata in questa sede.
+Si omette la dimostrazione.
 
 \begin{remark}[Condizioni di applicabilità]
 \label{rem:lez23-hopital-condizioni}
@@ -45,8 +43,8 @@ nell'intervallo considerato, che il rapporto sia della forma
 indeterminata \(0/0\), che la derivata del denominatore non
 si annulli e che il limite del rapporto tra le derivate
 esista finito.
-Se quest'ultimo limite non esiste, il teorema non permette
-di concludere che non esista neppure il limite iniziale.
+Se il limite del rapporto tra le derivate non esiste,
+il teorema non dà informazioni sull'esistenza del limite iniziale.
 Inoltre non si può usare il teorema per dimostrare un limite
 da cui dipende la formula di derivazione impiegata:
 per esempio, non è lecito dedurre
@@ -56,7 +54,7 @@ ricavata nella \cref{prop:lez22-derivate-fondamentali}
 utilizzando il \cref{thm:lez20-limite-seno}.
 \end{remark}
 
-\section{Esempi nella forma \(0/0\)}
+\section{Esempi nella forma \texorpdfstring{\(0/0\)}{0/0}}
 \label{sec:lez23-esempi-zero}
 
 \begin{example}[Limite di \((x-\sin x)/x^3\)]
@@ -213,16 +211,12 @@ limiti unilateri si ha
 I due limiti coincidono; per il
 \cref{thm:lez14-limite-unilateri} e la
 \cref{def:lez22-derivabilita} segue la tesi.
-Nel caso unilaterale è sufficiente la medesima applicazione
-del teorema sul lato considerato.
+Per un limite unilaterale si applica il teorema sul solo
+lato considerato.
 \end{proof}
 
 \section{Forme del teorema agli estremi e all'infinito}
 \label{sec:lez23-hopital-infinito}
-
-Il teorema ammette versioni analoghe per i limiti
-all'infinito e per la forma indeterminata
-\(\infty/\infty\).
 
 \begin{theorem}[Forma \(0/0\) per \(x\to+\infty\)]
 \label{thm:lez23-hopital-zero-infinito}
@@ -241,10 +235,10 @@ allora
 \]
 \end{theorem}
 
-\begin{theorem}[Forma \(\infty/\infty\) a un estremo finito]
+\begin{theorem}[\(\infty/\infty\) a un estremo finito]
 \label{thm:lez23-hopital-infinito-estremo}
-Siano \(a,b\in\R\), con \(a<b\), e siano
-\(f,g\colon(a,b)\longrightarrow\R\) derivabili,
+Siano \(a,b\in\R\), con \(a<b\).
+Siano \(f,g\colon(a,b)\longrightarrow\R\) derivabili,
 con \(g'(x)\ne0\) per ogni \(x\in(a,b)\).
 Se
 \[
@@ -279,8 +273,7 @@ allora
 Per le forme precedenti valgono versioni analoghe
 per \(x\to-\infty\), per \(x\to b^-\) e, nel caso
 di un estremo finito, per limiti unilateri in un
-punto interno. Le dimostrazioni non vengono
-sviluppate in questa sede.
+punto interno. Si omettono le dimostrazioni.
 
 \section{Confronti di crescita}
 \label{sec:lez23-confronti-crescita}
@@ -426,12 +419,10 @@ Per la \cref{def:lez21-continuita} e il
 \]
 
 \emph{Secondo punto: derivabilità.}
-Per il \cref{thm:lez22-derivabilita-continuita},
-la continuità è necessaria alla derivabilità.
-Si assumano dunque \(a=-\pi/2\), \(b=-2/\pi\)
-e \(c>0\), e si calcolino i limiti unilateri del
-rapporto incrementale della \cref{def:lez22-rapporto-incrementale}
-in \(2\).
+Per il \cref{thm:lez22-derivabilita-continuita}, la continuità
+è necessaria alla derivabilità. Si assumano quindi \(a=-\pi/2\),
+\(b=-2/\pi\) e \(c>0\) e si calcolino i limiti unilateri
+del rapporto incrementale in \(2\).
 
 Da destra, usando ancora \(t:=x-2\),
 \[

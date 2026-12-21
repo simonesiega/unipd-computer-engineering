@@ -111,8 +111,7 @@ Per ogni \(x\in A\),
 \[
   \bigl||f(x)|-0\bigr|=|f(x)-0|.
 \]
-Anche in questo caso le condizioni della
-\cref{def:lez08-limite} coincidono, da cui segue l'equivalenza.
+Anche in questo caso le due condizioni di limite coincidono.
 
 \emph{Terzo punto.}
 Si supponga \(f(x)\to\ell\in\R\setminus\{0\}\)
@@ -133,37 +132,16 @@ Per gli stessi \(x\) si ha
 e quindi \(\lim_{x\to x_0}|f(x)|=|\ell|\).
 
 \emph{Quarto punto.}
-Si verificano separatamente le due implicazioni.
-
-\emph{Prima implicazione \((\Rightarrow)\).}
-Si supponga \(f(x)\to0\) per \(x\to x_0\).
-Per ogni \(\varepsilon>0\), applicando la
-\cref{def:lez08-limite} con \(\sqrt{\varepsilon}>0\),
-esiste un intorno \(U_{x_0}\) tale che
+Per ogni \(x\in A\) ed \(\varepsilon>0\), si ha
 \[
   |f(x)|<\sqrt{\varepsilon}
-  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+  \quad\Longleftrightarrow\quad
+  |f(x)^2|=|f(x)|^2<\varepsilon.
 \]
-Ne segue
-\[
-  |f(x)^2|=|f(x)|^2<\varepsilon
-  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
-\]
-Pertanto \(\lim_{x\to x_0}f(x)^2=0\).
-
-\emph{Seconda implicazione \((\Leftarrow)\).}
-Si supponga \(f(x)^2\to0\) per \(x\to x_0\).
-Per ogni \(\varepsilon>0\), applicando la
-\cref{def:lez08-limite} con \(\varepsilon^2>0\),
-esiste un intorno \(U_{x_0}\) tale che
-\[
-  |f(x)^2|<\varepsilon^2
-  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
-\]
-Poiché \(|f(x)^2|=|f(x)|^2\), si ottiene
-\[
-  |f(x)|<\varepsilon
-  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
-\]
-Pertanto \(\lim_{x\to x_0}f(x)=0\).
+Se \(f(x)\to0\), si applica la \cref{def:lez08-limite}
+con soglia \(\sqrt{\varepsilon}\), ottenendo \(|f(x)^2|<\varepsilon\)
+in un opportuno intorno bucato di \(x_0\), relativamente ad \(A\).
+Viceversa, se \(f(x)^2\to0\), si applica la stessa definizione
+con soglia \(\varepsilon^2\), ottenendo \(|f(x)|<\varepsilon\).
+Segue l'equivalenza.
 \end{proof}

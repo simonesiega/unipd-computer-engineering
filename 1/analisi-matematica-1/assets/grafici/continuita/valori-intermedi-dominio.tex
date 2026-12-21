@@ -1,0 +1,11 @@
+\begin{tikzpicture}[unipd/diagram,x=2.1cm,y=1.05cm]
+  \draw[->,draw=unipd-muted] (-.15,0)--(3.4,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.15)--(0,2.45) node[above] {$y$};
+  \draw[densely dashed,draw=unipd-rule] (1,0)--(1,1)--(0,1);
+  \draw[densely dashed,draw=unipd-rule] (0,2)--(1.5,2)--(1.5,0) (3,0)--(3,2);
+  \draw[very thick,draw=unipd-primary] (0,0)--(1,1);
+  \draw[very thick,draw=unipd-primary] (1.5,2)--(3,2);
+  \foreach \x/\y in {0/0,1/1,1.5/2,3/2}{\fill[unipd-primary] (\x,\y) circle[radius=2pt];}
+  \foreach \x/\lab in {0/0,1/1,1.5/{\frac32},3/3}{\node[below=3pt] at (\x,0) {$\lab$};}
+  \foreach \y in {1,2}{\node[left=3pt] at (0,\y) {$\y$};}
+\end{tikzpicture}

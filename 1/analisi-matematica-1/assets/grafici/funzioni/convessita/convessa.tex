@@ -1,0 +1,25 @@
+\begin{tikzpicture}[unipd/diagram,x=1.18cm,y=.96cm]
+  \path[use as bounding box] (-.65,-.58) rectangle (5.0,3.65);
+  \draw[->,draw=unipd-muted] (-.22,0)--(4.72,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.15)--(0,3.4) node[above] {$y$};
+  \coordinate (p1) at (.75,1.28125);
+  \coordinate (p2) at (4.25,2.47125);
+  \coordinate (pt) at (2.5,0.83500);
+  \coordinate (st) at (2.5,1.87625);
+  \foreach \point/\lab in {p1/$x_1$,pt/$x(t)$,p2/$x_2$}{
+    \draw[densely dashed,draw=unipd-rule] (\point)--(\point|-0,0);
+    \node[below] at (\point|-0,0) {\lab};
+  }
+  \foreach \point/\lab in {p1/$f(x_1)$,p2/$f(x_2)$}{
+    \draw[densely dashed,draw=unipd-rule] (\point)--(\point-|0,0);
+    \node[left,font=\footnotesize] at (\point-|0,0) {\lab};
+  }
+  \draw[very thick,draw=unipd-primary,domain=.30:4.5,samples=100]
+    plot (\x,{.34*(\x-2)^2+.75});
+  \draw[thick,draw=unipd-accent] (p1)--(p2);
+  \draw[densely dashed,draw=unipd-accent] (pt)--(st);
+  \foreach \point in {p1,p2,pt}{\fill[unipd-primary] (\point) circle[radius=1.7pt];}
+  \fill[unipd-accent] (st) circle[radius=1.7pt];
+  \node[below right,text=unipd-primary] at (pt) {$f$};
+  \node[above,text=unipd-accent,font=\footnotesize] at (st) {secante};
+\end{tikzpicture}

@@ -1,0 +1,430 @@
+\chapter[Lezione 39 --- 16 dicembre 2026]{Lezione 39: integrazione delle funzioni razionali}
+\label{chap:lezione-39}
+
+\section{Integrazione delle funzioni razionali}
+\label{sec:lez39-integrazione-razionali}
+
+Siano \(p,q\) due polinomi a coefficienti reali, con
+\(q\not\equiv0\). Si consideri l'integrale
+\[
+  \int\frac{p(x)}{q(x)}\,dx,
+  \qquad q(x)\ne0.
+\]
+Se \(p\equiv0\), le primitive sono costanti su ciascun intervallo
+del dominio. Indicando con \(\deg p\) e \(\deg q\) i gradi dei due
+polinomi, per \(p\not\equiv0\) si distinguono due casi.
+
+\begin{enumerate}
+  \item[(a)] Se \(\deg p\ge\deg q\), per la divisione tra
+  polinomi esistono due polinomi \(m,r\) tali che
+  \[
+    p(x)=m(x)q(x)+r(x),\qquad r\equiv0\quad\text{oppure}\quad
+    \deg r<\deg q.
+  \]
+  Per ogni \(x\) tale che \(q(x)\ne0\), si ha
+  \[
+    \frac{p(x)}{q(x)}
+    =\frac{m(x)q(x)+r(x)}{q(x)}
+    =m(x)+\frac{r(x)}{q(x)}.
+  \]
+  Per la linearità dell'integrazione
+  (\cref{prop:lez36-linearita-primitive}),
+  \[
+    \int\frac{p(x)}{q(x)}\,dx
+    =\int m(x)\,dx+\int\frac{r(x)}{q(x)}\,dx.
+  \]
+  Il primo integrale si calcola mediante la formula
+  dell'\cref{ex:lez36-integrazione-polinomi}; il secondo, se
+  \(r\not\equiv0\), rientra nel caso seguente.
+
+  \item[(b)] Se \(\deg p<\deg q\), si applica il
+  \emph{metodo dei fratti semplici}, determinando le radici
+  del denominatore e le rispettive molteplicità.
+\end{enumerate}
+
+\subsection{Decomposizione in fratti semplici}
+\label{subsec:lez39-fratti-semplici}
+
+Per il \cref{cor:lez38-radici-polinomi-reali}, il polinomio \(q\)
+di grado \(n\ge1\) ammette, contando le molteplicità, \(r\) radici
+reali e \(2c\) radici complesse non reali, con \(n=r+2c\).
+A ogni radice reale \(\alpha\) e a ogni coppia di radici complesse
+coniugate \(\alpha\pm i\beta\), con \(\beta>0\), si associano i
+seguenti fratti semplici.
+
+\begin{enumerate}
+  \item[(b1)] \emph{Radice reale semplice.} A ogni radice reale
+  semplice \(\alpha\) si associa il termine
+  \[
+    \frac{A}{x-\alpha},\qquad A\in\R.
+  \]
+
+  \item[(b2)] \emph{Radice reale multipla.} A ogni radice reale
+  \(\alpha\) di molteplicità \(m\ge2\) si associa la somma
+  \[
+    \frac{B_1}{x-\alpha}+\frac{B_2}{(x-\alpha)^2}+\cdots
+    +\frac{B_m}{(x-\alpha)^m},
+    \qquad B_1,\ldots,B_m\in\R.
+  \]
+
+  \item[(b3)] \emph{Radici complesse semplici.} A ogni coppia
+  di radici complesse coniugate semplici \(\alpha\pm i\beta\)
+  si associa il termine
+  \[
+    \frac{Cx+D}{(x-\alpha)^2+\beta^2},\qquad C,D\in\R.
+  \]
+
+  \item[(b4)] \emph{Radici complesse multiple.} A ogni coppia
+  di radici complesse coniugate \(\alpha\pm i\beta\) di molteplicità
+  \(m\ge2\) si associa la somma
+  \[
+  \begin{gathered}
+    \frac{C_1x+D_1}{(x-\alpha)^2+\beta^2}
+    +\frac{C_2x+D_2}{\bigl((x-\alpha)^2+\beta^2\bigr)^2}
+    +\cdots
+    +\frac{C_mx+D_m}{\bigl((x-\alpha)^2+\beta^2\bigr)^m},\\
+    C_1,\ldots,C_m,D_1,\ldots,D_m\in\R.
+  \end{gathered}
+  \]
+\end{enumerate}
+
+Se \(\deg p<\deg q\), la funzione razionale \(p/q\) si esprime
+come somma dei fratti semplici associati alle radici di \(q\).
+Per determinare i coefficienti reali della decomposizione,
+si riducono le frazioni allo stesso denominatore e si uguagliano
+i coefficienti delle stesse potenze di \(x\) nei due numeratori.
+La dimostrazione dell'esistenza della decomposizione non viene
+sviluppata in questa sede.
+
+\subsection{Integrazione dei fratti semplici}
+\label{subsec:lez39-integrazione-fratti-semplici}
+
+Per linearità, è sufficiente calcolare
+le primitive dei singoli fratti semplici. Sia \(I\) un intervallo
+aperto contenuto nel dominio della funzione integranda.
+Come nella \cref{sec:lez36-integrale-indefinito}, nei passaggi
+intermedi si sottintende la costante di integrazione.
+
+\begin{enumerate}
+  \item[(b1)] Per \(I\subseteq\R\setminus\{\alpha\}\), si ha
+  \[
+    \int\frac{1}{x-\alpha}\,dx=\log|x-\alpha|+C,
+    \qquad C\in\R.
+  \]
+
+  \item[(b2)] Per \(I\subseteq\R\setminus\{\alpha\}\) e
+  \(k\in\N\) con \(k\ge2\), si ha
+  \[
+    \int\frac{1}{(x-\alpha)^k}\,dx
+    =\frac{(x-\alpha)^{1-k}}{1-k}+C,
+    \qquad C\in\R.
+  \]
+
+  \item[(b3)] Siano \(C,D,\alpha,\beta\in\R\), con \(\beta>0\).
+  Si consideri l'integrale
+  \[
+    \int\frac{Cx+D}{(x-\alpha)^2+\beta^2}\,dx.
+  \]
+  Il denominatore è positivo in \(\R\) e ha derivata \(2(x-\alpha)\).
+  Dalle formule della \cref{subsec:lez38-primitive-composte}
+  si ottiene
+  \[
+  \begin{aligned}
+    \int\frac{Cx+D}{(x-\alpha)^2+\beta^2}\,dx
+      &=\int\frac{\overbrace{Cx-C\alpha}^{C(x-\alpha)}+C\alpha+D}
+        {(x-\alpha)^2+\beta^2}\,dx\\
+      &=\frac C2\int\frac{2(x-\alpha)}{(x-\alpha)^2+\beta^2}\,dx
+        +(C\alpha+D)\int\frac{dx}{(x-\alpha)^2+\beta^2}\\
+      &=\frac C2\log\bigl((x-\alpha)^2+\beta^2\bigr)
+        +(C\alpha+D)\mathcal{I},
+  \end{aligned}
+  \]
+  dove si è posto
+  \[
+    \mathcal{I}:=\int\frac{dx}{(x-\alpha)^2+\beta^2}.
+  \]
+  Si ponga
+  \[
+    u=\frac{x-\alpha}{\beta},\qquad
+    x=\beta u+\alpha,\qquad dx=\beta\,du.
+  \]
+  Raccogliendo \(\beta^2\) al denominatore e applicando il
+  \cref{thm:lez38-sostituzione-seconda}, si ottiene
+  \[
+  \begin{aligned}
+    \mathcal{I}
+      &=\int\frac{dx}{\beta^2\left(\left(\frac{x-\alpha}{\beta}\right)^2+1\right)}
+      =\frac{1}{\beta^2}\int\frac{dx}{\left(\frac{x-\alpha}{\beta}\right)^2+1}\\
+      &=\frac{1}{\beta^2}\left.\int\frac{\beta\,du}{1+u^2}\right|_{u=(x-\alpha)/\beta}\\
+      &=\frac1\beta\arctan\frac{x-\alpha}{\beta}.
+  \end{aligned}
+  \]
+  Sostituendo, si ottiene, per \(x\in\R\),
+  \[
+    \int\frac{Cx+D}{(x-\alpha)^2+\beta^2}\,dx
+    =\frac C2\log\bigl((x-\alpha)^2+\beta^2\bigr)
+     +\frac{C\alpha+D}{\beta}\arctan\frac{x-\alpha}{\beta}+K,
+  \]
+  con \(K\in\R\) costante arbitraria di integrazione.
+
+  \item[(b4)] Per \(k\in\N\), con \(k\ge2\), si considerano
+  gli integrali della forma
+  \[
+    \int\frac{Cx+D}{\bigl((x-\alpha)^2+\beta^2\bigr)^k}\,dx,
+    \qquad C,D,\alpha,\beta\in\R,\quad\beta>0.
+  \]
+  La trattazione del caso generale è omessa.
+\end{enumerate}
+
+\Needspace{16\baselineskip}
+\section{Esempi di integrazione mediante fratti semplici}
+\label{sec:lez39-esempi-fratti-semplici}
+
+\begin{example}[Due radici reali semplici]
+\label{ex:lez39-fratti-radici-semplici}
+Si consideri l'integrale
+\[
+  \int\frac{x+1}{x^2-3x+2}\,dx.
+\]
+Poiché
+\[
+  x^2-3x+2=(x-1)(x-2),
+\]
+le radici del denominatore sono \(1\) e \(2\), entrambe
+semplici. Per il caso (b1), si determinano \(A,B\in\R\) tali che
+\[
+\begin{aligned}
+  \frac{x+1}{(x-1)(x-2)}
+    &=\frac{A}{x-1}+\frac{B}{x-2}\\
+    &=\frac{A(x-2)+B(x-1)}{(x-1)(x-2)}\\
+    &=\frac{x(A+B)+(-2A-B)}{(x-1)(x-2)}.
+\end{aligned}
+\]
+Uguagliando i coefficienti dei numeratori, si ha
+\[
+  \begin{cases}
+    A+B=1,\\
+    -2A-B=1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    A=-2,\\
+    B=3.
+  \end{cases}
+\]
+Pertanto
+\[
+\begin{aligned}
+  \int\frac{x+1}{(x-1)(x-2)}\,dx
+    &=-2\int\frac{dx}{x-1}+3\int\frac{dx}{x-2}\\
+    &=-2\log|x-1|+3\log|x-2|+C,
+\end{aligned}
+\]
+con \(x\in\R\setminus\{1,2\}\) e \(C\) arbitraria su ciascuno degli
+intervalli \((-\infty,1)\), \((1,2)\) e \((2,+\infty)\).
+\end{example}
+
+\Needspace{12\baselineskip}
+\begin{example}[Due radici reali doppie]
+\label{ex:lez39-fratti-radici-doppie}
+Si consideri l'integrale
+\[
+  \int\frac{x^3-1}{x^2(x+1)^2}\,dx.
+\]
+Le radici del denominatore sono \(-1\) e \(0\), entrambe
+di molteplicità \(2\). Per il caso (b2), si determinano
+\(A,B,C,D\in\R\) tali che
+\[
+\begin{aligned}
+  \frac{x^3-1}{x^2(x+1)^2}
+    &=\frac Ax+\frac B{x^2}+\frac C{x+1}+\frac D{(x+1)^2}\\
+    &=\frac{Ax(x+1)^2+B(x+1)^2+Cx^2(x+1)+Dx^2}{x^2(x+1)^2}.
+\end{aligned}
+\]
+Indicando con \(N(x)\) il numeratore, si ha
+\[
+\begin{aligned}
+  N(x)&=A(x^3+2x^2+x)+B(x^2+2x+1)+C(x^3+x^2)+Dx^2\\
+      &=x^3(A+C)+x^2(2A+B+C+D)+x(A+2B)+B.
+\end{aligned}
+\]
+Uguagliando i coefficienti di \(N(x)\) e \(x^3-1\), si ha
+\[
+  \begin{cases}
+    A+C=1,\\
+    2A+B+C+D=0,\\
+    A+2B=0,\\
+    B=-1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    B=-1,\\
+    A=-2B=2,\\
+    C=1-A=-1,\\
+    D=-2A-B-C=-2.
+  \end{cases}
+\]
+Pertanto
+\[
+\begin{aligned}
+  \int\frac{x^3-1}{x^2(x+1)^2}\,dx
+    &=2\int\frac{dx}{x}-\int\frac{dx}{x^2}
+      -\int\frac{dx}{x+1}-2\int\frac{dx}{(x+1)^2}\\
+    &=2\log|x|+\frac1x-\log|x+1|+\frac2{x+1}+C,
+\end{aligned}
+\]
+con \(x\in\R\setminus\{-1,0\}\) e \(C\) arbitraria su ciascuno degli
+intervalli \((-\infty,-1)\), \((-1,0)\) e \((0,+\infty)\).
+\end{example}
+
+\Needspace{13\baselineskip}
+\begin{example}[Radice reale doppia e radici complesse semplici]
+\label{ex:lez39-fratti-radici-miste}
+Si consideri l'integrale
+\[
+  \int\frac{x+1}{(x-1)^2(x^2+x+1)}\,dx.
+\]
+Il denominatore ammette la radice reale doppia \(1\). Il
+fattore \(x^2+x+1\) ha discriminante \(\Delta=1-4=-3<0\).
+Come nella \cref{subsec:lez38-polinomi-secondo-grado}, si ponga
+\[
+  x^2+x+1=(x-\alpha)^2+\beta^2
+    =x^2-2\alpha x+\alpha^2+\beta^2,
+\]
+con \(\beta>0\). Uguagliando i coefficienti, si ottiene
+\[
+  \begin{cases}
+    -2\alpha=1,\\
+    \alpha^2+\beta^2=1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    \alpha=-\frac12,\\[2pt]
+    \beta=\frac{\sqrt3}{2}.
+  \end{cases}
+\]
+Le altre due radici del denominatore, semplici e complesse
+coniugate, sono
+\[
+  -\frac12+i\frac{\sqrt3}{2},\qquad
+  -\frac12-i\frac{\sqrt3}{2}.
+\]
+Per i casi (b2) e (b3), si determinano \(A,B,C,D\in\R\)
+tali che
+\[
+\begin{aligned}
+  \frac{x+1}{(x-1)^2(x^2+x+1)}
+    &=\frac A{x-1}+\frac B{(x-1)^2}
+      +\frac{Cx+D}{\left(x+\frac12\right)^2+\frac34}\\
+    &=\frac{A(x-1)(x^2+x+1)+B(x^2+x+1)+(Cx+D)(x-1)^2}
+      {(x-1)^2(x^2+x+1)}.
+\end{aligned}
+\]
+Indicando con \(N(x)\) il numeratore, si ha
+\[
+\begin{aligned}
+  N(x)&=A(x^3-1)+B(x^2+x+1)+(Cx+D)(x^2-2x+1)\\
+      &=A(x^3-1)+B(x^2+x+1)
+        +Cx^3-2Cx^2+Cx+Dx^2-2Dx+D\\
+      &=x^3(A+C)+x^2(B-2C+D)+x(B+C-2D)-A+B+D.
+\end{aligned}
+\]
+Uguagliando i coefficienti di \(N(x)\) e \(x+1\), si ha
+\[
+  \begin{cases}
+    A+C=0,\\
+    B-2C+D=0,\\
+    B+C-2D=1,\\
+    -A+B+D=1.
+  \end{cases}
+\]
+Dalla prima equazione segue \(A=-C\), mentre dalla seconda
+si ricava \(B=2C-D\). Sostituendo nelle ultime due equazioni,
+\[
+  \begin{cases}
+    3C-3D=1,\\
+    3C=1
+  \end{cases}
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    C=\frac13,\\
+    D=0.
+  \end{cases}
+\]
+Pertanto
+\[
+  A=-\frac13,\qquad B=\frac23,\qquad
+  C=\frac13,\qquad D=0.
+\]
+Integrando,
+\[
+\begin{aligned}
+  \int\frac{x+1}{(x-1)^2(x^2+x+1)}\,dx
+    &=-\frac13\int\frac{dx}{x-1}
+      +\frac23\int\frac{dx}{(x-1)^2}
+      +\frac13\int\frac{x}{x^2+x+1}\,dx\\
+    &=-\frac13\log|x-1|-\frac{2}{3(x-1)}
+      +\frac13\int\frac{x}{x^2+x+1}\,dx.
+\end{aligned}
+\]
+Per il caso (b3) della \cref{subsec:lez39-integrazione-fratti-semplici},
+poiché \(x^2+x+1>0\) per ogni \(x\in\R\), si ha
+\[
+\begin{aligned}
+  \int\frac{x}{x^2+x+1}\,dx
+    &=\frac12\int\frac{2x+1}{x^2+x+1}\,dx
+      -\frac12\int\frac{dx}{\left(x+\frac12\right)^2+\frac34}\\
+    &=\frac12\log(x^2+x+1)
+      -\frac23\int\frac{dx}{1+\left(\frac{2x+1}{\sqrt3}\right)^2}\\
+    &=\frac12\log(x^2+x+1)
+      -\frac1{\sqrt3}\arctan\frac{2x+1}{\sqrt3}.
+\end{aligned}
+\]
+Sostituendo, si ottiene
+\[
+\begin{aligned}
+  \int\frac{x+1}{(x-1)^2(x^2+x+1)}\,dx
+    &=-\frac13\log|x-1|-\frac{2}{3(x-1)}\\
+    &\quad+\frac16\log(x^2+x+1)
+      -\frac1{3\sqrt3}\arctan\frac{2x+1}{\sqrt3}+C,
+\end{aligned}
+\]
+con \(x\in\R\setminus\{1\}\) e \(C\) arbitraria su ciascuno degli
+intervalli \((-\infty,1)\) e \((1,+\infty)\).
+\end{example}
+
+\Needspace{14\baselineskip}
+\begin{example}[Due radici complesse coniugate doppie]
+\label{ex:lez39-fratti-radici-complesse-doppie}
+Si consideri l'integrale
+\[
+  \int\frac{dx}{(x^2+1)^2}.
+\]
+Le radici del denominatore sono \(i\) e \(-i\), entrambe di
+molteplicità \(2\). Si rientra quindi nel caso (b4).
+
+Si integri per parti \(\displaystyle\int\frac{dx}{x^2+1}\),
+scegliendo \(f'(x)=1\) come fattore differenziale e
+\(g(x)=1/(x^2+1)\) come fattore finito.
+Per il \cref{thm:lez36-integrazione-parti}, si ha
+\[
+\begin{aligned}
+  \int\frac{dx}{x^2+1}
+    &=\frac{x}{x^2+1}+2\int\frac{x^2}{(x^2+1)^2}\,dx\\
+    &=\frac{x}{x^2+1}+2\int\frac{(x^2+1)-1}{(x^2+1)^2}\,dx\\
+    &=\frac{x}{x^2+1}+2\int\frac{dx}{x^2+1}
+      -2\int\frac{dx}{(x^2+1)^2}.
+\end{aligned}
+\]
+Ne segue che
+\[
+  2\int\frac{dx}{(x^2+1)^2}
+  =\frac{x}{x^2+1}+\int\frac{dx}{x^2+1}
+\]
+e quindi
+\[
+  \int\frac{dx}{(x^2+1)^2}
+  =\frac12\arctan x+\frac{x}{2(x^2+1)}+C,
+  \qquad x\in\R,\quad C\in\R.
+\]
+\end{example}

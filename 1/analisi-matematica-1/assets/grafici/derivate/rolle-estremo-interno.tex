@@ -1,0 +1,20 @@
+\begin{tikzpicture}[unipd/diagram,x=.86cm,y=.86cm]
+  \path[use as bounding box] (-.25,-.6) rectangle (5.45,3.55);
+  \coordinate (pa) at (.95,1.1);
+  \coordinate (pb) at (4.65,1.1);
+  \coordinate (pc) at (2.8,{1.1+.45*1.85*1.85});
+  \draw[->,draw=unipd-muted] (-.15,0)--(5.1,0) node[right] {$x$};
+  \draw[->,draw=unipd-muted] (0,-.15)--(0,3.1) node[above] {$y$};
+  \draw[densely dashed,draw=unipd-rule] (pa)--(.95,0) (pb)--(4.65,0) (pc)--(2.8,0);
+  \draw[densely dashed,draw=unipd-rule] (pa)--(pb);
+  \draw[very thick,draw=unipd-primary,domain=.95:4.65,samples=61,variable=\t]
+    plot (\t,{1.1+.45*(\t-.95)*(4.65-\t)});
+  \draw[thick,draw=unipd-accent] (1.55,{1.1+.45*1.85*1.85})--(4.05,{1.1+.45*1.85*1.85});
+  \foreach \p in {pa,pb}{\fill[unipd-primary] (\p) circle[radius=1.6pt];}
+  \fill[unipd-accent] (pc) circle[radius=1.9pt];
+  \node[below=2pt] at (.95,0) {$a$};
+  \node[below=2pt] at (4.65,0) {$b$};
+  \node[below=2pt,text=unipd-accent] at (2.8,0) {$x_2$};
+  \node[above,text=unipd-accent] at (pc) {$f'(x_2)=0$};
+  \node[below,text=unipd-muted] at (2.8,1.1) {$f(a)=f(b)$};
+\end{tikzpicture}

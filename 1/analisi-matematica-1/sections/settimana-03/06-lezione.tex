@@ -105,10 +105,6 @@ si conclude
 \section{Esercizio sugli insiemi separati}
 \label{sec:lez06-insiemi-separati}
 
-La condizione di separazione introdotta nella \cref{sec:lez03-numeri-reali}
-si può esprimere mediante gli estremi della
-\cref{sec:lez04-estremi}.
-
 \begin{exercise}[Estremi di insiemi separati]
 \label{ex:lez06-estremi-separati}
 Siano \(A,B\subseteq\R\) non vuoti e si supponga che
@@ -143,9 +139,6 @@ Per la \cref{def:estremo-inferiore}, si conclude
 \section{Prodotto cartesiano e applicazioni}
 \label{sec:lez06-applicazioni}
 
-Per descrivere una corrispondenza tra due insiemi
-si utilizzano coppie ordinate dei rispettivi elementi.
-
 \begin{definition}[Prodotto cartesiano]
 \label{def:lez06-prodotto-cartesiano}
 Siano \(A\) e \(B\) due insiemi. Il loro
@@ -157,8 +150,8 @@ Siano \(A\) e \(B\) due insiemi. Il loro
 
 Un sottoinsieme \(\Phi\subseteq A\times B\)
 descrive una corrispondenza tra gli elementi
-di \(A\) e quelli di \(B\). Tuttavia, non ogni insieme
-di coppie ordinate definisce un'applicazione.
+di \(A\) e quelli di \(B\). Un tale insieme di coppie ordinate non definisce necessariamente
+un'applicazione.
 
 \begin{definition}[Applicazione]
 \label{def:lez06-applicazione}
@@ -199,17 +192,14 @@ L'insieme \(\Phi\) costituisce quindi il
   \label{fig:lez06-relazioni}
 \end{figure}
 
-Per una corrispondenza rappresentata nel piano,
-il \emph{test della retta verticale} verifica
-l'unicità del valore associato: ogni retta verticale
-interseca il grafico in al più un punto. Nella
-\cref{fig:lez06-test-verticale}, la parabola
-\(y=x^2\), sul dominio rappresentato \([-1,1]\),
-soddisfa tale condizione, mentre la curva
-\(x=y^2\) e la circonferenza la violano.
-Per la \cref{def:lez06-applicazione}, occorre inoltre
-che ogni retta con ascissa nel dominio
-intersechi il grafico almeno una volta.
+Nel piano, il \emph{test della retta verticale} verifica
+l'unicità del valore associato: ogni retta verticale interseca
+il grafico in al più un punto. Nella
+\cref{fig:lez06-test-verticale}, la parabola \(y=x^2\),
+sul dominio rappresentato \([-1,1]\), soddisfa la condizione,
+mentre la curva \(x=y^2\) e la circonferenza non la soddisfano.
+Per un'applicazione, ogni retta verticale con ascissa nel
+dominio deve inoltre intersecare il grafico almeno una volta.
 
 \begin{figure}[htbp]
   \centering
@@ -248,10 +238,9 @@ Si considerino, per esempio, le applicazioni
       &x&\longmapsto x^2.
   \end{aligned}
 \]
-Le tre applicazioni hanno la stessa espressione
-algebrica, ma \(f\) e \(g\) differiscono per il codominio,
-pur avendo lo stesso grafico, mentre \(g\) e \(h\)
-differiscono per il dominio.
+Le tre applicazioni hanno la stessa espressione algebrica.
+Le applicazioni \(f\) e \(g\) hanno lo stesso grafico ma codomini
+diversi, mentre \(g\) e \(h\) differiscono per il dominio.
 
 \begin{definition}[Immagine di un'applicazione]
 \label{def:lez06-immagine}
@@ -382,11 +371,8 @@ si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
 \]
 \end{definition}
 
-La suriettività dipende dal codominio, come mostra
-l'\cref{ex:lez06-quadrato-proprieta}. Per la
-\cref{def:lez06-controimmagine}, la controimmagine di
-\(\{b\}\) è non vuota per ogni \(b\in B\) se e solo se
-\(f\) è suriettiva.
+La suriettività dipende dal codominio
+(\cref{ex:lez06-quadrato-proprieta}) ed equivale a richiedere che \(f^{-1}(\{b\})\) sia non vuoto per ogni \(b\in B\).
 
 \begin{definition}[Iniettività]
 \label{def:lez06-iniettiva}
@@ -413,9 +399,8 @@ se e solo se, per ogni \(a_1,a_2\in A\),
 
 \begin{proof}[Soluzione dell'esercizio]
 L'implicazione dell'enunciato è la contronominale di quella
-della \cref{def:lez06-iniettiva}, secondo lo schema della
-\cref{sec:lez01-insiemi-dimostrazioni}.
-Si dimostrano separatamente le due implicazioni dell'equivalenza.
+della \cref{def:lez06-iniettiva}.
+Si dimostrano separatamente le due implicazioni.
 Siano \(a_1,a_2\in A\) arbitrari.
 
 \emph{Prima implicazione \((\Rightarrow)\).}
@@ -467,9 +452,9 @@ mentre l'unicità segue dall'\cref{ex:lez06-equivalenza-iniettiva}.
 \section{Tre applicazioni definite dal quadrato}
 \label{sec:lez06-esempi-quadrato}
 
-Si riprendono le tre applicazioni definite nella
-\cref{sec:lez06-dominio-immagine}, distinguendone
-iniettività e suriettività.
+Si riprendono le applicazioni della
+\cref{sec:lez06-dominio-immagine} per studiarne iniettività e
+suriettività.
 
 \begin{example}[Iniettività e suriettività del quadrato]
 \label{ex:lez06-quadrato-proprieta}
