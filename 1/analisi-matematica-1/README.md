@@ -221,7 +221,7 @@
   - Scala di difficoltà degli esercizi — p. 268
   - B.1 Studio di funzione — p. 269
   - B.2 Limiti — p. 270
-  - B.3 Successioni e serie — p. 281
-  - B.4 Integrali — p. 282
-  - B.5 Equazioni differenziali — p. 283
+  - B.3 Successioni e serie — p. 291
+  - B.4 Integrali — p. 292
+  - B.5 Equazioni differenziali — p. 293
 <!-- GENERATED:END -->
