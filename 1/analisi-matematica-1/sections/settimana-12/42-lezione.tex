@@ -594,7 +594,17 @@ Sia \(\alpha>0\). Allora
 
 \begin{proof}
 La funzione \(f(x)=1/x^\alpha\) è positiva e decrescente
-in \([1,+\infty)\). Per il \cref{thm:lez42-integrale} si ha
+in \([1,+\infty)\). Per \(b>1\), dal \cref{thm:lez43-formula}
+si ottiene
+\[
+  \int_1^b\frac{dx}{x^\alpha}
+  =\begin{cases}
+    \dfrac{b^{1-\alpha}-1}{1-\alpha}, & \alpha\ne1,\\[4pt]
+    \log b, & \alpha=1.
+  \end{cases}
+\]
+Per \(b\to+\infty\) il limite è finito se e solo se \(\alpha>1\).
+Per il \cref{thm:lez42-integrale} si ha quindi
 \[
   \sum_{k=1}^{+\infty}\frac1{k^\alpha}\ \text{converge}
   \quad\Longleftrightarrow\quad
@@ -615,7 +625,16 @@ Sia \(\gamma>0\). Allora
 
 \begin{proof}
 La funzione \(f(x)=1/(x(\log x)^\gamma)\) è positiva e decrescente
-in \([2,+\infty)\). Per il \cref{thm:lez42-integrale}
+in \([2,+\infty)\). Per \(b>2\), posto \(t=\log x\), per il
+\cref{thm:lez43-sostituzione} si ha
+\[
+  \int_2^b\frac{dx}{x(\log x)^\gamma}
+  =\int_{\log 2}^{\log b}\frac{dt}{t^\gamma}.
+\]
+Poiché \(\log 2>0\) e \(\log b\to+\infty\) per \(b\to+\infty\),
+come nella dimostrazione del \cref{cor:lez42-int-generalizzata}
+il limite è finito se e solo se \(\gamma>1\).
+Per il \cref{thm:lez42-integrale}
 a partire da \(2\), si ha
 \[
   \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}\ \text{converge}

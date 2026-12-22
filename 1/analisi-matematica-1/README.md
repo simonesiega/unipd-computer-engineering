@@ -213,11 +213,16 @@
   - 42.5 Criterio integrale — p. 248
   - 42.6 Criterio della radice di Cauchy — p. 249
   - 42.7 Criterio del rapporto — p. 250
-- A Tutorato — p. 252
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 252
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 255
-- Formulario — p. 258
-- B Simulazioni d'esame — p. 268
-  - Scala di difficoltà degli esercizi — p. 268
-  - B.1 Limiti — p. 269
+- 43 Lezione 43 --- 22 dicembre 2026 — p. 252
+  - 43.1 Estensione dell'integrale di Riemann — p. 252
+  - 43.2 Teorema fondamentale del calcolo integrale — p. 252
+  - 43.3 Integrali con estremi di integrazione variabili — p. 253
+  - 43.4 Integrazione per sostituzione e per parti — p. 255
+- A Tutorato — p. 257
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 257
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 260
+- Formulario — p. 263
+- B Simulazioni d'esame — p. 274
+  - Scala di difficoltà degli esercizi — p. 274
+  - B.1 Limiti — p. 275
 <!-- GENERATED:END -->

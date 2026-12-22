@@ -358,7 +358,7 @@ Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta
   \formularioriga{f\text{ integrabile su }[a,b]\quad\Longleftrightarrow\quad\sup_P s(P,f)=\inf_P S(P,f)}\\
   \formularioriga{s(P,f)\le\sup_P s(P,f)=\int_a^b f(x)\,dx=\inf_P S(P,f)\le S(P,f)\quad\text{se }f\text{ è integrabile}}
 \end{gather*}
-È sufficiente che \(f\) sia debolmente monotona, continua o continua salvo in un numero finito di punti.
+Per \(f\) limitata è sufficiente che sia debolmente monotona, continua o continua salvo in un numero finito di punti.
 \voceformulario{Stima dell'integrale e valor medio}
 \begin{gather*}
   \formulariocolonne{m=\inf_{x\in[a,b]}f(x)}{M=\sup_{x\in[a,b]}f(x)}\\
@@ -377,6 +377,41 @@ Per ogni fattore di molteplicità \(m\), con \(Q(x)=(x-\alpha)^2+\beta^2,\ \beta
   \formularioriga{\int_b^a f(t)\,dt=-\int_a^b f(t)\,dt,\qquad \int_a^a f(t)\,dt=0}\\
   \formularioriga{f\ge0,\quad x_0\le x\le x_1\quad\Longrightarrow\quad
   \text{area su }[x,x_1]=F(x_1)-F(x)}
+\end{gather*}
+
+\voceformulario{Additività e disuguaglianza integrale generalizzata}
+\begin{gather*}
+  \formularioriga{\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx}\\
+  \formularioriga{\left|\int_a^b f(x)\,dx\right|\le\left|\int_a^b |f(x)|\,dx\right|}
+\end{gather*}
+\clearpage
+\section*{Calcolo degli integrali definiti}
+\voceformulario{Teorema fondamentale del calcolo integrale}
+\begin{gather*}
+  \formularioriga{F(x)=\int_{x_0}^x f(t)\,dt,\quad f\text{ integrabile su }[a,b],\quad x_0\in[a,b]}\\
+  \formularioriga{F\in C^0([a,b]),\qquad f\text{ continua in }x\in(a,b)\implies F'(x)=f(x)}
+\end{gather*}
+\voceformulario{Formula fondamentale \quad (\(f\in C^0([a,b])\), \(G\in C^1([a,b])\), \(G'=f\))}
+\begin{gather*}
+  \formularioriga{\int_a^b f(x)\,dx=\left.G(x)\right|_a^b=G(b)-G(a)}
+\end{gather*}
+\voceformulario{Estremi variabili \quad (\(f\) continua, \(\alpha,\beta\) derivabili a valori nel dominio di \(f\))}
+\begin{gather*}
+  \formularioriga{\frac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(t)\,dt=f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x)}\\
+  \formularioriga{\frac{d}{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))g'(x),\qquad
+  \frac{d}{dx}\int_{g(x)}^a f(t)\,dt=-f(g(x))g'(x)}
+\end{gather*}
+\voceformulario{Sostituzione \quad (\(f\in C^0([a,b])\), \(g\in C^1([c,d])\), \(g([c,d])\subseteq[a,b]\))}
+\begin{gather*}
+  \formularioriga{x=g(t),\qquad\int_c^d f(g(t))g'(t)\,dt=\int_{g(c)}^{g(d)} f(x)\,dx}
+\end{gather*}
+Se \(g\) è strettamente crescente e suriettiva su \([a,b]\), si ha
+\begin{gather*}
+  \formularioriga{\int_a^b f(x)\,dx=\int_{g^{-1}(a)}^{g^{-1}(b)}f(g(t))g'(t)\,dt}
+\end{gather*}
+\voceformulario{Integrazione per parti \quad (\(f,g\in C^1([a,b])\))}
+\begin{gather*}
+  \formularioriga{\int_a^b f(x)g'(x)\,dx=\left.f(x)g(x)\right|_a^b-\int_a^b f'(x)g(x)\,dx}
 \end{gather*}
 
 \clearpage

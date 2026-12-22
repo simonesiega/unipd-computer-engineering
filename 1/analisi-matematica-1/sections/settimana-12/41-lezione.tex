@@ -350,11 +350,20 @@ in \([a,b]\), con \(a<b\). Fissato \(x_0\in[a,b]\), si dice
 \]
 \end{definition}
 
-La variabile di integrazione \(t\) si distingue dall'estremo
-superiore \(x\), variabile indipendente di \(F\).
-Si pone \(F(x_0)=0\) e, per \(x<x_0\),
+Nella scrittura
 \[
- F(x)=-\int_x^{x_0}f(t)\,dt.
+  F(x)=\int_{x_0}^x f(t)\,dt=\int_{x_0}^x f(u)\,du
+\]
+\(x\) è la variabile indipendente di \(F\), mentre \(t\) e \(u\)
+sono variabili di integrazione. Per evitare ambiguità si usa per
+la variabile di integrazione un simbolo diverso da quello che
+indica l'estremo superiore.
+
+Per la \cref{def:lez43-estremi}, si ha \(F(x_0)=0\) e, per
+\(\bar x\in[a,x_0)\),
+\[
+  F(\bar x)=\int_{x_0}^{\bar x}f(t)\,dt
+  =-\int_{\bar x}^{x_0}f(t)\,dt.
 \]
 
 Se \(f\ge0\) e \(x_0<x<x_1\le b\), l'area della regione
