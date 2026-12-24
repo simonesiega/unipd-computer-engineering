@@ -1,0 +1,283 @@
+\chapter[Lezione 45 --- 23 dicembre 2026]{Lezione 45: integrali impropri su intervalli illimitati}
+\label{chap:lezione-45}
+
+\section{Integrali impropri su una semiretta}
+\label{sec:lez45-semiretta}
+
+Nella \cref{fig:lez44-improprio} la base della regione considerata
+rimane limitata, mentre la funzione è illimitata in prossimità di \(a\).
+Si considerino ora gli intervalli illimitati
+\([a,+\infty)\), \((-\infty,b]\) e \((-\infty,+\infty)\).
+Nel primo caso la base \(x-a\) tende a \(+\infty\) per \(x\to+\infty\).
+
+\subsection{Carattere di un integrale improprio}
+\label{subsec:lez45-carattere}
+
+\begin{definition}[Integrale improprio in \([a,+\infty)\)]
+\label{def:lez45-improprio}
+Sia \(f\colon[a,+\infty)\longrightarrow\R\) integrabile secondo
+Riemann in \([a,x]\) per ogni \(x>a\). Si dice che l'integrale
+improprio di \(f\) in \([a,+\infty)\) è
+\begin{enumerate}[nosep]
+  \item \emph{convergente} se esiste finito il limite
+  \[
+    \lim_{x\to+\infty}\int_a^x f(t)\,dt=\ell\in\R.
+  \]
+  In tal caso si pone
+  \[
+    \int_a^{+\infty}f(t)\,dt:=\ell.
+  \]
+  \item \emph{divergente} a \(+\infty\) o a \(-\infty\) se il limite
+  è rispettivamente \(+\infty\) o \(-\infty\).
+  \item \emph{indeterminato} se il limite non esiste.
+\end{enumerate}
+\end{definition}
+
+\subsection{Limite della funzione integranda}
+\label{subsec:lez45-limite}
+
+\begin{theorem}[Divergenza dell'integrale improprio]
+\label{thm:lez45-divergenza}
+Nelle ipotesi della \cref{def:lez45-improprio}, se
+\[
+  \lim_{t\to+\infty}f(t)=\ell,\qquad
+  \ell\in\overline{\R}\setminus\{0\},
+\]
+allora l'integrale improprio \(\int_a^{+\infty}f(t)\,dt\) diverge.
+\end{theorem}
+
+Si omette la dimostrazione.
+
+Nella \cref{fig:lez45-divergenza} si considera il caso
+\(f(t)\to\ell\), con \(0<\ell<+\infty\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=.78cm]
+  \fill[blue!12] (.8,0)--(.8,.55)
+    .. controls (1,1.65) and (1.3,.3) .. (1.6,.95)
+    .. controls (1.9,1.7) and (2.1,.55) .. (2.5,1.2)
+    .. controls (3.3,2.5) and (4.4,2.9) .. (6.6,2.97)
+    --(6.6,0)--cycle;
+  \draw[dashed,gray] (3,0)--(3,1.874);
+  \draw[->] (-.25,0)--(7.7,0) node[right] {\(t\)};
+  \draw[->] (0,-.2)--(0,3.55) node[above] {\(y\)};
+  \draw[dashed,gray] (0,3) node[left,black] {\(\ell\)}--(7.4,3);
+  \draw[gray] (.8,0)--(.8,.55) (6.6,0)--(6.6,2.97);
+  \draw[thick] (.8,.55)
+    .. controls (1,1.65) and (1.3,.3) .. (1.6,.95)
+    .. controls (1.9,1.7) and (2.1,.55) .. (2.5,1.2)
+    .. controls (3.3,2.5) and (4.4,2.9) .. (6.6,2.97)
+    --(7.35,2.99) node[below] {\(f(t)\)};
+  \foreach \u/\lab in {.8/a,3/h,6.6/x}
+    \node[below] at (\u,0) {\(\lab\)};
+\end{tikzpicture}
+\caption{Per \(h\) fissato, la base \(x-h\) della regione compresa
+tra \(h\) e \(x\) tende a \(+\infty\) per \(x\to+\infty\).}
+\label{fig:lez45-divergenza}
+\end{figure}
+
+Pertanto, se il limite di \(f\) per \(t\to+\infty\) esiste,
+condizione necessaria affinché l'integrale converga è che \(f\)
+sia infinitesima per \(t\to+\infty\).
+
+\section{Integrali degli infinitesimi fondamentali}
+\label{sec:lez45-potenze}
+
+Per la \cref{def:lez26-infinitesimo-fondamentale}, per \(t>0\)
+si ha \(P_\alpha(t;+\infty)=1/t^\alpha\), con \(\alpha>0\).
+Fissati \(a>0\) e \(x>a\), per il \cref{thm:lez43-formula} si ottiene
+\[
+\begin{aligned}
+  \int_a^x\frac{dt}{t^\alpha}
+  &=\begin{cases}
+    \left.\log t\right|_a^x, & \alpha=1,\\[4pt]
+    \left.\dfrac{t^{1-\alpha}}{1-\alpha}\right|_a^x, & \alpha\ne1
+  \end{cases}\\[6pt]
+  &=\begin{cases}
+    \log x-\log a, & \alpha=1,\\[4pt]
+    \dfrac{x^{1-\alpha}-a^{1-\alpha}}{1-\alpha}, & \alpha\ne1.
+  \end{cases}
+\end{aligned}
+\]
+Per \(x\to+\infty\), si ha \(\log x\to+\infty\), mentre
+\(x^{1-\alpha}\) tende a \(+\infty\) per \(0<\alpha<1\) e a \(0\)
+per \(\alpha>1\). Pertanto
+\[
+  \int_a^{+\infty}\frac{dt}{t^\alpha}
+  =\lim_{x\to+\infty}\int_a^x\frac{dt}{t^\alpha}
+  =\begin{cases}
+    +\infty, & 0<\alpha\le1,\\[4pt]
+    \dfrac{a^{1-\alpha}}{\alpha-1}, & \alpha>1.
+  \end{cases}
+\]
+\section{Criteri di confronto}
+\label{sec:lez45-confronto}
+
+\subsection{Criterio del confronto}
+\label{subsec:lez45-confronto}
+
+\begin{theorem}
+\label{thm:lez45-confronto}
+Siano \(f,g\colon[a,+\infty)\longrightarrow\R\) integrabili secondo
+Riemann in \([a,x]\) per ogni \(x>a\). Se
+\[
+  0\le f(t)\le g(t)\qquad\forall t\in[a,+\infty),
+\]
+allora
+\begin{enumerate}[nosep]
+  \item se \(\int_a^{+\infty} g(t)\,dt\) converge, anche \(\int_a^{+\infty} f(t)\,dt\) converge;
+  \item se \(\int_a^{+\infty} f(t)\,dt\) diverge a \(+\infty\), anche
+  \(\int_a^{+\infty} g(t)\,dt\) diverge a \(+\infty\).
+\end{enumerate}
+\end{theorem}
+
+Si omette la dimostrazione.
+
+\Needspace{22\baselineskip}
+\subsection{Criterio del confronto asintotico}
+\label{subsec:lez45-asintotico}
+
+\begin{theorem}
+\label{thm:lez45-asintotico}
+Siano \(f,g\colon[a,+\infty)\longrightarrow(0,+\infty)\) integrabili
+secondo Riemann in \([a,x]\) per ogni \(x>a\) e infinitesime per
+\(t\to+\infty\). Si supponga che esista il limite
+\[
+  \lim_{t\to+\infty}\frac{f(t)}{g(t)}=\ell.
+\]
+\begin{enumerate}
+  \item Se \(0<\ell<+\infty\), \(f\) e \(g\) sono infinitesime dello
+  stesso ordine e
+  \[
+    \int_a^{+\infty} f(t)\,dt\ \text{converge}
+    \quad\Longleftrightarrow\quad
+    \int_a^{+\infty} g(t)\,dt\ \text{converge}.
+  \]
+  \item Se \(\ell=0\), \(f\) è un infinitesimo di ordine superiore a \(g\) e
+  \[
+  \begin{aligned}
+    \int_a^{+\infty} g(t)\,dt\ \text{converge}
+    &\quad\Longrightarrow\quad\int_a^{+\infty} f(t)\,dt\ \text{converge},\\
+    \int_a^{+\infty} f(t)\,dt\ \text{diverge}
+    &\quad\Longrightarrow\quad\int_a^{+\infty} g(t)\,dt\ \text{diverge}.
+  \end{aligned}
+  \]
+  \item Se \(\ell=+\infty\), \(f\) è un infinitesimo di ordine inferiore a \(g\) e
+  \[
+  \begin{aligned}
+    \int_a^{+\infty} f(t)\,dt\ \text{converge}
+    &\quad\Longrightarrow\quad\int_a^{+\infty} g(t)\,dt\ \text{converge},\\
+    \int_a^{+\infty} g(t)\,dt\ \text{diverge}
+    &\quad\Longrightarrow\quad\int_a^{+\infty} f(t)\,dt\ \text{diverge}.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{theorem}
+
+Si omette la dimostrazione.
+
+\subsection{Integrale con fattore logaritmico}
+\label{subsec:lez45-logaritmo}
+
+Si consideri la funzione \(f(t)=1/(t(\log t)^\gamma)\), con
+\(t\ge2\) e \(\gamma>0\). Per \(t\to+\infty\), \(f\) è infinitesima
+ma non ha ordine di infinitesimo nel senso della
+\cref{def:lez26-ordine-infinitesimo}.
+
+Si studi il carattere dell'integrale improprio
+\[
+  I_\gamma:=\int_2^{+\infty}\frac{dt}{t(\log t)^\gamma}.
+\]
+Fissato \(x>2\), per il \cref{thm:lez43-formula} si ha
+\[
+\begin{aligned}
+  \int_2^x\frac{dt}{t(\log t)^\gamma}
+  &=\begin{cases}
+    \left.\log(\log t)\right|_2^x, & \gamma=1,\\[4pt]
+    \left.\dfrac{(\log t)^{1-\gamma}}{1-\gamma}\right|_2^x,
+      & \gamma\ne1
+  \end{cases}\\[6pt]
+  &=\begin{cases}
+    \log(\log x)-\log(\log 2), & \gamma=1,\\[4pt]
+    \dfrac{(\log x)^{1-\gamma}-(\log 2)^{1-\gamma}}{1-\gamma},
+      & \gamma\ne1.
+  \end{cases}
+\end{aligned}
+\]
+Per \(x\to+\infty\), se \(\gamma=1\) si ha
+\(\log(\log x)\to+\infty\). Se \(0<\gamma<1\), la potenza
+\((\log x)^{1-\gamma}\) tende a \(+\infty\), mentre se
+\(\gamma>1\) tende a \(0\). Pertanto
+\[
+  I_\gamma=\begin{cases}
+    +\infty, & 0<\gamma\le1,\\[4pt]
+    \dfrac{(\log 2)^{1-\gamma}}{\gamma-1}, & \gamma>1.
+  \end{cases}
+\]
+L'integrale converge dunque se e solo se \(\gamma>1\), come nel
+\cref{cor:lez42-int-logaritmo}.
+
+\section{Integrali impropri su tutta la retta reale}
+\label{sec:lez45-retta}
+
+\begin{example}[Integrale di una funzione dispari]
+\label{ex:lez45-dispari}
+Si consideri la funzione \(f(t)=te^{-t^2}\), continua in \(\R\).
+Poiché
+\[
+  f(-t)=(-t)e^{-(-t)^2}=-te^{-t^2}=-f(t)
+  \qquad\forall t\in\R,
+\]
+\(f\) è dispari. Inoltre, essendo \(e^{-t^2}>0\) per ogni \(t\in\R\),
+si ha \(f(t)>0\) se e solo se \(t>0\) e \(f(t)<0\) se e solo se \(t<0\).
+\[
+\begin{tikzpicture}[x=1.6cm,y=2.9cm]
+  \foreach \s in {-1,1}{
+    \fill[blue!12] (0,0)--plot[domain=0:2.55,samples=75]
+      ({\s*\x},{\s*\x*exp(-\x*\x)})--({\s*2.55},0)--cycle;
+  }
+  \draw[->] (-2.7,0)--(2.8,0) node[right] {\(t\)};
+  \draw[->] (0,-.52)--(0,.55) node[above] {\(y\)};
+  \draw[thick,domain=-2.6:2.6,samples=151] plot (\x,{\x*exp(-\x*\x)});
+  \node[below right] at (0,0) {\(0\)};
+  \node at (1.85,.34) {\(y=te^{-t^2}\)};
+\end{tikzpicture}
+\]
+Per stabilire se \(\int_{-\infty}^{+\infty}te^{-t^2}\,dt\) converge,
+si studiano separatamente i due integrali
+\[
+  \int_{-\infty}^0 te^{-t^2}\,dt,\qquad
+  \int_0^{+\infty}te^{-t^2}\,dt.
+\]
+Per ogni \(\alpha>0\), per la \cref{prop:lez23-esponenziale-potenza},
+\[
+  \lim_{t\to+\infty}\frac{te^{-t^2}}{1/t^\alpha}
+  =\lim_{t\to+\infty}t^{\alpha+1}e^{-t^2}=0.
+\]
+La funzione \(f\) è dunque un infinitesimo di ordine superiore
+a \(1/t^\alpha\) per ogni \(\alpha>0\). Analogamente, per
+\(t\to-\infty\), \(f\) è un infinitesimo di ordine superiore
+a \(1/|t|^\alpha\).
+
+In particolare, per
+\(\alpha=3/2\), poiché \(\int_1^{+\infty}dt/t^{3/2}\) converge,
+per il \cref{thm:lez45-asintotico} converge anche
+\(\int_1^{+\infty}te^{-t^2}\,dt\).
+Poiché \(f\) è continua in \([0,1]\), l'integrale converge anche
+in \([0,+\infty)\). Si ha
+\[
+  \int_0^{+\infty}te^{-t^2}\,dt
+  =\lim_{x\to+\infty}\left[-\frac12e^{-t^2}\right]_0^x
+  =\lim_{x\to+\infty}\left(-\frac12e^{-x^2}+\frac12\right)
+  =\frac12.
+\]
+Per la disparità di \(f\) si ha
+\(\int_{-\infty}^0te^{-t^2}\,dt=-1/2\). Pertanto
+\[
+  \int_{-\infty}^{+\infty}te^{-t^2}\,dt
+  =\int_{-\infty}^0te^{-t^2}\,dt+\int_0^{+\infty}te^{-t^2}\,dt
+  =-\frac12+\frac12=0.
+\]
+\end{example}
+

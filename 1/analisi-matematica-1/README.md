@@ -223,11 +223,16 @@
   - 44.2 Criteri di confronto — p. 258
   - 44.3 Esercizi sugli integrali impropri — p. 259
   - 44.4 Integrali impropri con una singolarità interna — p. 261
-- A Tutorato — p. 262
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 262
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 265
-- Formulario — p. 268
-- B Simulazioni d'esame — p. 280
-  - Scala di difficoltà degli esercizi — p. 280
-  - B.1 Limiti — p. 281
+- 45 Lezione 45 --- 23 dicembre 2026 — p. 262
+  - 45.1 Integrali impropri su una semiretta — p. 262
+  - 45.2 Integrali degli infinitesimi fondamentali — p. 263
+  - 45.3 Criteri di confronto — p. 263
+  - 45.4 Integrali impropri su tutta la retta reale — p. 265
+- A Tutorato — p. 266
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 266
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 269
+- Formulario — p. 272
+- B Simulazioni d'esame — p. 285
+  - Scala di difficoltà degli esercizi — p. 285
+  - B.1 Limiti — p. 286
 <!-- GENERATED:END -->

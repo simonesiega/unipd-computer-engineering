@@ -416,12 +416,11 @@ Se \(g\) è strettamente crescente e suriettiva su \([a,b]\), si ha
 
 \clearpage
 \section*{Integrali impropri su intervalli limitati}
-\voceformulario{Estremo escluso \quad (\(a<b\))}
+\voceformulario{Integrale in \((a,b]\) \quad (\(a<b\))}
 \begin{gather*}
-  \formularioriga{(a,b]\colon\quad\int_a^b f(t)\,dt=\lim_{x\to a^+}\int_x^b f(t)\,dt}\\
-  \formularioriga{[a,b)\colon\quad\int_a^b f(t)\,dt=\lim_{x\to b^-}\int_a^x f(t)\,dt}
+  \formularioriga{\int_a^b f(t)\,dt=\lim_{x\to a^+}\int_x^b f(t)\,dt}
 \end{gather*}
-Si suppone \(f\) integrabile su ogni intervallo chiuso che esclude l'estremo singolare.
+Si suppone \(f\) integrabile secondo Riemann in \([x,b]\) per ogni \(x\in(a,b)\).
 L'integrale converge se e solo se il limite esiste finito.
 \voceformulario{Confronto \quad (\(f,g\) integrabili su ogni \([x,b]\), \(a<x<b\))}
 \begin{gather*}
@@ -435,13 +434,44 @@ L'integrale converge se e solo se il limite esiste finito.
   \formularioriga{\ell=0\colon\quad I_g\text{ converge}\implies I_f\text{ converge},\qquad I_f=+\infty\implies I_g=+\infty}\\
   \formularioriga{\ell=+\infty\colon\quad I_f\text{ converge}\implies I_g\text{ converge},\qquad I_g=+\infty\implies I_f=+\infty}
 \end{gather*}
-Per l'estremo superiore escluso si considera il limite per \(t\to b^-\).
 \voceformulario{Singolarità interna \quad (\(a<x_0<b\))}
 \begin{gather*}
   \formularioriga{\int_a^b f(t)\,dt=\lim_{u\to x_0^-}\int_a^u f(t)\,dt+
   \lim_{v\to x_0^+}\int_v^b f(t)\,dt}
 \end{gather*}
 I due limiti devono esistere finiti separatamente.
+
+\clearpage
+\section*{Integrali impropri su intervalli illimitati}
+\voceformulario{Integrale su \([a,+\infty)\)}
+\begin{gather*}
+  \formularioriga{\int_a^{+\infty}f(t)\,dt=\lim_{x\to+\infty}\int_a^x f(t)\,dt}
+\end{gather*}
+Si suppone \(f\) integrabile secondo Riemann in \([a,x]\) per ogni \(x>a\).
+L'integrale converge se e solo se il limite esiste finito.
+\voceformulario{Limite della funzione integranda}
+\begin{gather*}
+  \formularioriga{\lim_{t\to+\infty}f(t)=\ell\in\overline{\R}\setminus\{0\}
+  \quad\Longrightarrow\quad\int_a^{+\infty}f(t)\,dt\text{ diverge}}
+\end{gather*}
+\voceformulario{Confronto \quad (\(f,g\) integrabili su ogni \([a,x]\), \(x>a\))}
+\begin{gather*}
+  \formularioriga{0\le f\le g,\quad\int_a^{+\infty} g(t)\,dt\text{ converge}\implies\int_a^{+\infty} f(t)\,dt\text{ converge}}\\
+  \formularioriga{0\le f\le g,\quad\int_a^{+\infty} f(t)\,dt=+\infty\implies\int_a^{+\infty} g(t)\,dt=+\infty}
+\end{gather*}
+\voceformulario{Confronto asintotico \quad (\(f,g>0\), \(f(t),g(t)\to0\) per \(t\to+\infty\))}
+\begin{gather*}
+  \formularioriga{\ell=\lim_{t\to+\infty}\frac{f(t)}{g(t)},\qquad I_f=\int_a^{+\infty} f(t)\,dt,\qquad I_g=\int_a^{+\infty} g(t)\,dt}\\
+  \formularioriga{0<\ell<+\infty\implies I_f\text{ e }I_g\text{ hanno lo stesso carattere}}\\
+  \formularioriga{\ell=0\colon\quad I_g\text{ converge}\implies I_f\text{ converge},\qquad I_f=+\infty\implies I_g=+\infty}\\
+  \formularioriga{\ell=+\infty\colon\quad I_f\text{ converge}\implies I_g\text{ converge},\qquad I_g=+\infty\implies I_f=+\infty}
+\end{gather*}
+\voceformulario{Integrale su tutta la retta reale}
+\begin{gather*}
+  \formularioriga{\int_{-\infty}^{+\infty} f(t)\,dt
+    =\int_{-\infty}^0 f(t)\,dt+\int_0^{+\infty} f(t)\,dt}
+\end{gather*}
+I due integrali devono convergere separatamente.
 
 \clearpage
 \section*{Serie notevoli}
