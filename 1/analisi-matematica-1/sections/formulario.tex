@@ -74,8 +74,8 @@
 \begin{gather*}
   \formularioriga{\sin x=\sum\nolimits_{k=0}^{n} \tfrac{(-1)^k x^{2k+1}}{(2k+1)!}+o(x^{2n+2}) \overset{n=3}{=}x-\tfrac{x^3}{3!}+\tfrac{x^5}{5!} -\tfrac{x^7}{7!}+o(x^8)}\\
   \formularioriga{\cos x=\sum\nolimits_{k=0}^{n} \tfrac{(-1)^k x^{2k}}{(2k)!}+o(x^{2n+1}) \overset{n=3}{=}1-\tfrac{x^2}{2!}+\tfrac{x^4}{4!} -\tfrac{x^6}{6!}+o(x^7)}\\
-  \formularioriga{\sinh x=x+\tfrac{x^3}{3!}+\tfrac{x^5}{5!} +\tfrac{x^7}{7!}+o(x^8)}\\
-  \formularioriga{\cosh x=1+\tfrac{x^2}{2!}+\tfrac{x^4}{4!} +\tfrac{x^6}{6!}+o(x^7)}\\
+  \formularioriga{\sinh x=\sum\nolimits_{k=0}^{n} \tfrac{x^{2k+1}}{(2k+1)!}+o(x^{2n+2}) \overset{n=3}{=}x+\tfrac{x^3}{3!}+\tfrac{x^5}{5!} +\tfrac{x^7}{7!}+o(x^8)}\\
+  \formularioriga{\cosh x=\sum\nolimits_{k=0}^{n} \tfrac{x^{2k}}{(2k)!}+o(x^{2n+1}) \overset{n=3}{=}1+\tfrac{x^2}{2!}+\tfrac{x^4}{4!} +\tfrac{x^6}{6!}+o(x^7)}\\
   \formularioriga{\tan x=x+\tfrac{x^3}{3}+\tfrac{2x^5}{15} +\tfrac{17x^7}{315}+o(x^8)}\\
   \formularioriga{\tanh x=x-\tfrac{x^3}{3}+\tfrac{2x^5}{15} -\tfrac{17x^7}{315}+o(x^8)}
 \end{gather*}
@@ -138,6 +138,10 @@ Per \(|x|\) e \(\log|x|\) si richiede \(x\ne0\), per le derivate di \(\arcsin x\
 
 \clearpage
 \setlength{\jot}{3pt}
+\begingroup
+\setlength{\jot}{1pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
 \section*{Identità trigonometriche e iperboliche}
 \voceformulario{Rapporti e reciproci \quad (denominatori non nulli)}
 \begin{gather*}
@@ -173,12 +177,18 @@ Per \(|x|\) e \(\log|x|\) si richiede \(x\ne0\), per le derivate di \(\arcsin x\
 \end{gather*}
 \voceformulario{Funzioni iperboliche}
 \begin{gather*}
-  \formulariocolonne{\sinh x=\frac{e^x-e^{-x}}2}{\cosh x=\frac{e^x+e^{-x}}2}\\
+  \formulariocolonne{\sinh x=\tfrac{e^x-e^{-x}}2}{\cosh x=\tfrac{e^x+e^{-x}}2}\\
   \formulariocolonne{\tanh x=\frac{\sinh x}{\cosh x}}{\cosh^2 x-\sinh^2 x=1}\\
+  \formulariocolonne{\cosh x+\sinh x=e^x}{\cosh x-\sinh x=e^{-x}}\\
+  \formularioriga{\sinh(x+y)=\sinh x\cosh y+\cosh x\sinh y}\\
+  \formularioriga{\cosh(x+y)=\cosh x\cosh y+\sinh x\sinh y}\\
   \formulariocolonne{\sinh(2x)=2\sinh x\cosh x}{\cosh(2x)=1+2\sinh^2 x}\\
-  \formulariocolonne{\cosh x-1=2\sinh^2\frac x2}{\cosh x+1=2\cosh^2\frac x2}
+  \formulariocolonne{\cosh x-1=2\sinh^2\frac x2}{\cosh x+1=2\cosh^2\frac x2}\\
+  \formularioriga{\operatorname{arsinh} x=\log\bigl(x+\sqrt{x^2+1}\bigr),\qquad x\in\R}\\
+  \formularioriga{\operatorname{arcosh} x=\log\bigl(x+\sqrt{x^2-1}\bigr),\qquad x\ge1}
 \end{gather*}
 
+\endgroup
 \clearpage
 \setlength{\jot}{3pt}
 \section*{Studio di funzione}

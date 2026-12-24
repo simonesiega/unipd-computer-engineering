@@ -1,0 +1,626 @@
+\chapter[Lezione 46 --- 26 dicembre 2026]{Lezione 46: criteri di convergenza delle serie e funzioni iperboliche}
+\label{chap:lezione-46}
+
+\section{Criterio del confronto asintotico}
+\label{sec:lez46-asintotico}
+
+Per applicare il \cref{thm:lez42-confronto} è sufficiente che le
+disuguaglianze valgano definitivamente. Infatti, per il primo punto
+della \cref{prop:lez42-proprieta}, il carattere di una serie non cambia
+se si modifica un numero finito di termini.
+
+\begin{theorem}[Criterio del confronto asintotico]
+\label{thm:lez46-asintotico}
+Siano \(a_k\ge0\) e \(b_k>0\) per ogni \(k\ge1\). Si supponga
+che esista il limite
+\[
+  \lim_{k\to+\infty}\frac{a_k}{b_k}=\ell.
+\]
+\begin{enumerate}
+  \item Se \(0<\ell<+\infty\), ossia \(a_k\sim\ell b_k\), allora
+  \[
+    \sum a_k\ \text{converge}
+    \quad\Longleftrightarrow\quad\sum b_k\ \text{converge}.
+  \]
+  \item Se \(\ell=0\), ossia \(a_k=o(b_k)\), allora
+  \[
+  \begin{aligned}
+    \sum b_k\ \text{converge}&\quad\Longrightarrow\quad\sum a_k\ \text{converge},\\
+    \sum a_k\ \text{diverge}&\quad\Longrightarrow\quad\sum b_k\ \text{diverge}.
+  \end{aligned}
+  \]
+  \item Se \(\ell=+\infty\), ossia \(b_k=o(a_k)\) con \(a_k>0\)
+  definitivamente, allora
+  \[
+  \begin{aligned}
+    \sum a_k\ \text{converge}&\quad\Longrightarrow\quad\sum b_k\ \text{converge},\\
+    \sum b_k\ \text{diverge}&\quad\Longrightarrow\quad\sum a_k\ \text{diverge}.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Primo punto.}
+Posto \(\varepsilon=\ell/2>0\), esiste \(N\in\N\) tale che,
+per ogni \(k>N\),
+\[
+  \frac{\ell}{2}<\frac{a_k}{b_k}<\frac{3\ell}{2}
+  \quad\Longrightarrow\quad
+  \frac{\ell}{2}b_k<a_k<\frac{3\ell}{2}b_k.
+\]
+Se \(\sum b_k\) converge, converge anche \(\sum(3\ell/2)b_k\)
+e quindi, per il \cref{thm:lez42-confronto}, converge \(\sum a_k\).
+Viceversa, se \(\sum a_k\) converge, per lo stesso criterio converge
+\(\sum(\ell/2)b_k\) e, poiché \(\ell/2>0\), converge anche \(\sum b_k\).
+
+\emph{Secondo punto.}
+Poiché \(a_k/b_k\to0\), esiste \(N\in\N\) tale che, per ogni \(k>N\),
+\[
+  0\le\frac{a_k}{b_k}<1\quad\Longrightarrow\quad 0\le a_k<b_k.
+\]
+Le due implicazioni seguono dal \cref{thm:lez42-confronto}.
+
+\emph{Terzo punto.}
+Poiché \(a_k/b_k\to+\infty\), esiste \(N\in\N\) tale che, per ogni \(k>N\),
+\[
+  \frac{a_k}{b_k}>1\quad\Longrightarrow\quad 0<b_k<a_k.
+\]
+Le due implicazioni seguono dal \cref{thm:lez42-confronto}.
+\end{proof}
+
+Come termini di confronto si considerano spesso
+\[
+  b_k=\frac1{k^\alpha}\quad(k\ge1),\qquad
+  b_k=\frac1{k(\log k)^\alpha}\quad(k\ge2),\qquad \alpha>0,
+\]
+poiché è noto il carattere delle serie corrispondenti
+(\cref{subsec:lez42-armonica-generalizzata,subsec:lez42-armonica-logaritmo}).
+
+\subsection{Confronto con la serie armonica generalizzata}
+\label{subsec:lez46-armonica}
+
+\begin{example}[Esponenziale]
+\label{ex:lez46-esponenziale}
+Sia \(\alpha>0\). Si consideri la serie
+\[
+  \sum_{n=1}^{+\infty}\bigl(e^{1/n}-1\bigr)^\alpha.
+\]
+Poiché \(e^{1/n}-1\sim1/n\) per \(n\to+\infty\), si ha
+\[
+  \lim_{n\to+\infty}\frac{(e^{1/n}-1)^\alpha}{1/n^\alpha}
+  =\lim_{n\to+\infty}\left(\frac{e^{1/n}-1}{1/n}\right)^\alpha=1.
+\]
+Per il \cref{thm:lez46-asintotico} la serie ha lo stesso carattere
+di \(\sum 1/n^\alpha\), quindi converge se e solo se \(\alpha>1\).
+\end{example}
+
+\begin{example}[Differenza tra un arco e il suo seno]
+\label{ex:lez46-seno}
+Sia \(\beta>0\). Si consideri la serie
+\[
+  \sum_{n=1}^{+\infty}\left(\frac1n-\sin\frac1n\right)^\beta.
+\]
+Dallo sviluppo di Maclaurin del seno (\cref{eq:lez28-maclaurin-seno})
+si ottiene, per \(n\to+\infty\),
+\[
+  \sin x=x-\frac{x^3}{6}+o(x^3)\quad(x\to0)
+  \quad\Longrightarrow\quad
+  \frac1n-\sin\frac1n=\frac1{6n^3}+o\left(\frac1{n^3}\right).
+\]
+Il termine generale è dunque un infinitesimo di ordine \(3\beta\).
+Infatti
+\[
+  \left(\frac1n-\sin\frac1n\right)^\beta
+  \sim\frac1{6^\beta n^{3\beta}}.
+\]
+Per il \cref{thm:lez46-asintotico} la serie converge se e solo se
+\(3\beta>1\), ossia se e solo se \(\beta>1/3\).
+\end{example}
+
+\subsection{Serie con il coseno di un infinitesimo}
+\label{subsec:lez46-coseno}
+
+\begin{exercise}[Confronto asintotico al variare di un parametro]
+\label{ex:lez46-coseno}
+Studiare, al variare di \(a\in\R\), il carattere della serie
+\[
+  \sum_{n=1}^{+\infty}\frac{n^a}{1-\cos(e^{1/n}-1)}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Posto \(u_n=e^{1/n}-1\), si ha \(0<u_n\le e-1<2\pi\), quindi
+\(a_n:=n^a/(1-\cos u_n)>0\). Poiché \(u_n\to0\), per il
+\cref{thm:lez17-limiti-notevoli} si ottiene
+\[
+\begin{aligned}
+  \lim_{n\to+\infty}a_n
+  &=\lim_{n\to+\infty}\frac{n^a}{u_n^2}
+    \underbrace{\frac{u_n^2}{1-\cos u_n}}_{\to2}\\
+  &=2\lim_{n\to+\infty}\frac{n^a}{(1/n)^2}
+    \underbrace{\frac{(1/n)^2}{(e^{1/n}-1)^2}}_{\to1}\\
+  &=2\lim_{n\to+\infty}n^{a+2}
+  =\begin{cases}
+    +\infty,&a>-2,\\
+    2,&a=-2,\\
+    0,&a<-2.
+  \end{cases}
+\end{aligned}
+\]
+Per \(a\ge-2\) non è soddisfatta la condizione necessaria del
+\cref{thm:lez42-necessaria} e la serie, a termini positivi, diverge.
+
+Sia \(a<-2\). Per determinare l'ordine di infinitesimo di \(a_n\),
+si consideri, per \(\alpha>0\), il limite
+\[
+  \lim_{n\to+\infty}\frac{a_n}{1/n^\alpha}
+  =2\lim_{n\to+\infty}n^{a+2+\alpha}
+  =\begin{cases}
+    +\infty,&\alpha>-(a+2),\\
+    2,&\alpha=-(a+2),\\
+    0,&0<\alpha<-(a+2).
+  \end{cases}
+\]
+Posto \(\beta=-(a+2)>0\), per il \cref{thm:lez46-asintotico}
+la serie ha lo stesso carattere di \(\sum 1/n^\beta\).
+Pertanto converge se e solo se
+\[
+  -(a+2)>1\quad\Longleftrightarrow\quad -a-2>1
+  \quad\Longleftrightarrow\quad a<-3.
+  \qedhere
+\]
+\end{proof}
+
+\section{Serie a segni alterni}
+\label{sec:lez46-alterne}
+
+Si considerino le serie della forma
+\[
+  \sum_{k=1}^{+\infty}(-1)^{k-1}a_k,\qquad a_k\ge0.
+\]
+Se la serie è della forma \(\sum_{k=0}^{+\infty}(-1)^k b_k\),
+con \(b_k\ge0\), per ogni \(n\ge1\) si ha
+\[
+  \sum_{k=0}^n(-1)^k b_k
+  =b_0+\sum_{k=1}^n(-1)^k b_k
+  =b_0-\sum_{k=1}^n(-1)^{k-1}b_k.
+\]
+
+\subsection{Criterio di Leibniz}
+\label{subsec:lez46-leibniz}
+
+\begin{theorem}[Criterio di Leibniz]
+\label{thm:lez46-leibniz}
+Sia \((a_k)_{k\ge1}\) una successione di numeri reali tale che
+\[
+  0\le a_{k+1}\le a_k\quad\forall k\ge1,\qquad
+  \lim_{k\to+\infty}a_k=0.
+\]
+Allora la serie \(\sum_{k=1}^{+\infty}(-1)^{k-1}a_k\) converge.
+\end{theorem}
+
+Si omette la dimostrazione.
+
+\begin{example}[Serie armonica alternata]
+\label{ex:lez46-armonica-alternata}
+Posto \(a_k=1/k\), si ha
+\[
+  0<\frac1{k+1}\le\frac1k\quad\forall k\ge1,\qquad
+  \lim_{k\to+\infty}\frac1k=0.
+\]
+Per il \cref{thm:lez46-leibniz} converge quindi la serie
+\[
+  \sum_{k=1}^{+\infty}\frac{(-1)^{k-1}}k.
+\]
+Cambiando segno si ottiene la convergenza della serie
+\(\sum_{k=1}^{+\infty}(-1)^k/k\) della
+\cref{subsec:lez42-armonica-alternata}.
+\end{example}
+
+\subsection{Monotonia del valore assoluto del termine generale}
+\label{subsec:lez46-monotonia}
+
+Per verificare che \((a_k)_{k\ge1}\) sia debolmente decrescente
+non si può derivare direttamente la successione. Infatti l'unico
+punto di accumulazione di \(\N\) in \(\overline{\R}\) è \(+\infty\).
+
+Se \(f\colon[1,+\infty)\longrightarrow\R\) è derivabile e
+\(f(k)=a_k\) per ogni intero \(k\ge1\), si può studiare il segno
+di \(f'\) per il \cref{thm:lez32-derivata-monotonia}.
+Se \(f\) è debolmente decrescente, per ogni \(1\le x_1<x_2\)
+si ha \(f(x_1)\ge f(x_2)\). In particolare, per \(x_1=k\)
+e \(x_2=k+1\),
+\[
+  a_k=f(k)\ge f(k+1)=a_{k+1}.
+\]
+Il viceversa è falso. Nella \cref{fig:lez46-monotonia} le due
+funzioni assumono gli stessi valori in corrispondenza degli interi,
+ma solo una è debolmente decrescente.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.28cm,y=.73cm]
+  \draw[->] (-.25,0)--(6.6,0) node[right] {\(x\)};
+  \draw[->] (0,-.15)--(0,3.8) node[above] {\(y\)};
+  \draw[thick,domain=1:6,samples=100] plot (\x,{3/\x});
+  \draw[blue!65!black,thick,domain=1:6,samples=201]
+    plot (\x,{3/\x+.65*sin(180*\x)^2});
+  \foreach \k in {1,...,6}{
+    \draw[dashed,gray] (\k,0) node[below,black] {\(\k\)}--(\k,{3/\k});
+    \fill (\k,{3/\k}) circle (1.5pt);
+  }
+\end{tikzpicture}
+\caption{Una stessa successione debolmente decrescente ottenuta
+per restrizione di due funzioni.}
+\label{fig:lez46-monotonia}
+\end{figure}
+
+Neppure da \(a_k\sim b_k\) e dalla decrescenza di \((b_k)\)
+si può dedurre la decrescenza di \((a_k)\).
+
+\begin{example}[Equivalenza asintotica e monotonia]
+\label{ex:lez46-equivalenti}
+Per ogni \(k\ge1\) si ponga
+\[
+  b_k=\frac1k,\qquad
+  a_k=\frac1k+\frac{\sin(k^2)}{k^2}.
+\]
+Poiché \(|\sin(k^2)|\le1\), si ha
+\[
+  \lim_{k\to+\infty}\frac{a_k}{b_k}
+  =\lim_{k\to+\infty}
+    \frac{\dfrac1k+\dfrac{\sin(k^2)}{k^2}}{\dfrac1k}
+  =\lim_{k\to+\infty}
+    \left(1+\underbrace{\frac{\sin(k^2)}k}_{\to0}\right)=1.
+\]
+Pertanto \(a_k\sim b_k\) per \(k\to+\infty\).
+
+Si considerino le funzioni
+\[
+  f(x)=\frac1x,\qquad
+  g(x)=\frac1x+\frac{\sin(x^2)}{x^2},
+  \qquad x\ge1.
+\]
+La funzione \(f\) è strettamente decrescente in \([1,+\infty)\),
+mentre \(g\) cambia monotonia infinite volte in ogni intorno
+di \(+\infty\).
+\end{example}
+
+\section{Funzioni iperboliche}
+\label{sec:lez46-iperboliche}
+
+\subsection{Seno e coseno iperbolici}
+\label{subsec:lez46-seno-coseno}
+
+\begin{definition}[Seno e coseno iperbolici]
+\label{def:lez46-iperboliche}
+Per ogni \(x\in\R\) si definiscono rispettivamente il
+\emph{seno iperbolico} e il \emph{coseno iperbolico} di \(x\) ponendo
+\[
+  \sinh x:=\frac{e^x-e^{-x}}2,\qquad
+  \cosh x:=\frac{e^x+e^{-x}}2.
+\]
+\end{definition}
+
+Per ogni \(x\in\R\) si ha
+\[
+\begin{aligned}
+  \sinh(-x)&=\frac{e^{-x}-e^x}2=-\frac{e^x-e^{-x}}2=-\sinh x,\\
+  \cosh(-x)&=\frac{e^{-x}+e^x}2=\frac{e^x+e^{-x}}2=\cosh x.
+\end{aligned}
+\]
+Il seno iperbolico è dunque dispari e il coseno iperbolico è pari
+(\cref{fig:lez46-iperboliche}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.53cm]
+  \begin{scope}
+    \draw[->] (-2.35,0)--(2.4,0) node[right] {\(x\)};
+    \draw[->] (0,-3.35)--(0,3.55) node[above] {\(y\)};
+    \draw[thick,domain=-1.85:1.85,samples=101]
+      plot (\x,{(exp(\x)-exp(-\x))/2});
+    \node[below right] at (0,0) {\(0\)};
+    \node at (-1.25,2.4) {\(y=\sinh x\)};
+  \end{scope}
+  \begin{scope}[xshift=7cm,yshift=-1.25cm]
+    \draw[->] (-2.65,0)--(2.7,0) node[right] {\(x\)};
+    \draw[->] (0,-.4)--(0,5.9) node[above] {\(y\)};
+    \draw[thick,domain=-2.35:2.35,samples=101]
+      plot (\x,{(exp(\x)+exp(-\x))/2});
+    \node[below left] at (0,0) {\(0\)};
+    \fill (0,1) circle (1.45pt);
+    \node[above left=1pt] at (0,1) {\(1\)};
+    \node[font=\small] at (.96,4.45) {\(y=\cosh x\)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Grafici del seno e del coseno iperbolici.}
+\label{fig:lez46-iperboliche}
+\end{figure}
+
+\subsection{Identità fondamentali e formule di addizione}
+\label{subsec:lez46-identita}
+
+Sommando e sottraendo membro a membro si ottiene
+\[
+\begin{aligned}
+  \cosh x+\sinh x&=\frac{e^x+e^{-x}}2+\frac{e^x-e^{-x}}2=e^x,\\
+  \cosh x-\sinh x&=\frac{e^x+e^{-x}}2-\frac{e^x-e^{-x}}2=e^{-x}.
+\end{aligned}
+\]
+Moltiplicando le due uguaglianze si ricava
+\[
+  \cosh^2 x-\sinh^2 x=e^xe^{-x}=1\qquad\forall x\in\R.
+\]
+Pertanto, per ogni \(t\in\R\), il punto \((\cosh t,\sinh t)\)
+appartiene al ramo destro dell'iperbole \(x^2-y^2=1\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.95cm]
+  \draw[->] (-2.65,0)--(3.2,0) node[right] {\(x\)};
+  \draw[->] (0,-2.05)--(0,2.15) node[above] {\(y\)};
+  \foreach \s in {-1,1}{
+    \draw[thick,domain=-1.9:1.9,samples=101,variable=\u]
+      plot ({\s*sqrt(1+\u*\u)},\u);
+    \node[below left,inner sep=2pt] at (\s,0) {\(\s\)};
+  }
+  \draw[dashed,gray] (0,1.35) node[left,black] {\(\sinh t\)}
+    -|({sqrt(1+1.35^2)},0) node[below,black] {\(\cosh t\)};
+  \fill[blue!65!black] ({sqrt(1+1.35^2)},1.35) circle (1.8pt)
+    node[right=3pt,black] {\((\cosh t,\sinh t)\)};
+\end{tikzpicture}
+\caption{Il punto \((\cosh t,\sinh t)\) per \(t>0\).}
+\label{fig:lez46-iperbole}
+\end{figure}
+
+Per ogni \(x,y\in\R\) valgono le \emph{formule di addizione}
+\[
+\begin{aligned}
+  \sinh(x+y)&=\sinh x\cosh y+\cosh x\sinh y,\\
+  \cosh(x+y)&=\cosh x\cosh y+\sinh x\sinh y.
+\end{aligned}
+\]
+
+\subsection{Inversa del seno iperbolico}
+\label{subsec:lez46-arsinh}
+
+Si ha
+\[
+  \sinh x=\underbrace{\frac{e^x}2}_{f_1(x)}
+          +\underbrace{\left(-\frac{e^{-x}}2\right)}_{f_2(x)}.
+\]
+Poiché \(f_1\) e \(f_2\) sono strettamente crescenti in \(\R\),
+anche la loro somma è strettamente crescente e quindi invertibile
+sulla propria immagine.
+
+Fissato \(y\in\R\), si ha
+\[
+  \sinh x=y
+  \quad\Longleftrightarrow\quad
+  \frac{e^{2x}-1}{2e^x}=y
+  \quad\Longleftrightarrow\quad
+  e^{2x}-2ye^x-1=0.
+\]
+Posto \(u=e^x>0\), l'equazione \(u^2-2yu-1=0\) ha soluzioni
+\[
+  u_{1,2}=\frac{2y\pm\sqrt{4y^2+4}}2=y\pm\sqrt{y^2+1}.
+\]
+Poiché \(\sqrt{y^2+1}>|y|\), si ha \(u_1>0\) e \(u_2<0\).
+Pertanto l'unica soluzione è \(x=\log(y+\sqrt{y^2+1})\).
+Si conclude che \(\operatorname{Im}(\sinh)=\R\) e che
+\[
+  \operatorname{arsinh} y=\log\bigl(y+\sqrt{y^2+1}\bigr),
+  \qquad y\in\R.
+\]
+
+\subsection{Inversa del coseno iperbolico}
+\label{subsec:lez46-arcosh}
+
+Il coseno iperbolico è pari, quindi non è iniettivo in \(\R\).
+Se ne consideri la restrizione a \([0,+\infty)\).
+Poiché \(\cosh x>0\) per ogni \(x\in\R\), si può supporre \(y>0\).
+Si ha
+\[
+  \cosh x=y
+  \quad\Longleftrightarrow\quad
+  e^x+e^{-x}=2y
+  \quad\Longleftrightarrow\quad e^{2x}-2ye^x+1=0.
+\]
+Posto \(u=e^x\), la condizione \(x\ge0\) equivale a \(u\ge1\).
+L'equazione \(u^2-2yu+1=0\) non ha soluzioni reali per \(0<y<1\),
+poiché \(y^2-1<0\).
+
+Per \(y\ge1\) si ottiene
+\[
+  u_{1,2}=\frac{2y\pm\sqrt{4y^2-4}}2=y\pm\sqrt{y^2-1}.
+\]
+Si ha \(u_1\ge1\) e \(u_2>0\). Inoltre, essendo \(y-1\ge0\),
+\[
+\begin{aligned}
+  u_2\le1
+  &\quad\Longleftrightarrow\quad y-1\le\sqrt{y^2-1}\\
+  &\quad\Longleftrightarrow\quad (y-1)^2\le y^2-1\\
+  &\quad\Longleftrightarrow\quad (y-1)^2\le(y-1)(y+1).
+\end{aligned}
+\]
+Per \(y>1\) si ha \(y-1<y+1\), quindi \(u_2<1\). Per \(y=1\)
+si ha \(u_1=u_2=1\). Pertanto \(x_1=\log u_1\ge0\) e
+\(x_2=\log u_2\le0\), con \(x_1=x_2=0\) per \(y=1\).
+
+La restrizione del coseno iperbolico a \([0,+\infty)\) ha dunque
+immagine \([1,+\infty)\) e ammette inversa
+\[
+  \operatorname{arcosh} y=\log\bigl(y+\sqrt{y^2-1}\bigr),
+  \qquad y\ge1.
+\]
+
+\subsection{Formule di Maclaurin}
+\label{subsec:lez46-maclaurin}
+
+Per \(x\to0\) e \(n\in\N\) si ha
+\[
+\begin{aligned}
+  \sinh x&=\sum_{k=0}^n\frac{x^{2k+1}}{(2k+1)!}+O(x^{2n+2}),\\
+  \cosh x&=\sum_{k=0}^n\frac{x^{2k}}{(2k)!}+O(x^{2n+1}).
+\end{aligned}
+\]
+Per la tangente iperbolica, come nella
+\cref{sec:lez28-maclaurin-tangente}, si ha
+\[
+  \tanh x=x-\frac{x^3}{3}+\frac{2x^5}{15}
+  -\frac{17x^7}{315}+O(x^9).
+\]
+
+\section{Esercizi sulle serie numeriche}
+\label{sec:lez46-esercizi}
+
+\subsection{Serie con il seno e il coseno iperbolici}
+\label{subsec:lez46-serie-iperboliche}
+
+\begin{exercise}[Ordine di infinitesimo del termine generale]
+\label{ex:lez46-iperboliche}
+Studiare, al variare di \(a\in\R\), il carattere della serie
+\[
+  \sum_{n=1}^{+\infty}\frac1{n^a}
+  \frac{\sinh(1/n)-1/n}{\cosh(1/n)}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Si indichi con \(a_n\) il termine generale. Poiché
+\(\cosh(1/n)\to1\), per studiare il limite di \(a_n\) si sviluppa
+il numeratore. Dalla \cref{subsec:lez46-maclaurin} si ha
+\[
+  \sinh u=u+\frac{u^3}{6}+O(u^4)\qquad\text{per }u\to0,
+\]
+da cui, per \(n\to+\infty\),
+\[
+  \sinh\frac1n=\frac1n+\frac1{6n^3}+O\left(\frac1{n^4}\right).
+\]
+Pertanto
+\[
+\begin{aligned}
+  a_n&=\frac1{n^a}\,
+    \frac{\frac1{6n^3}+O\left(\frac1{n^4}\right)}{\cosh(1/n)}
+  =\frac1{n^{a+3}}\,
+    \underbrace{\frac{\frac16+O\left(\frac1n\right)}{\cosh(1/n)}}_{\to1/6},\\
+  \lim_{n\to+\infty}a_n
+  &=\begin{cases}
+    0,&a>-3,\\
+    1/6,&a=-3,\\
+    +\infty,&a<-3.
+  \end{cases}
+\end{aligned}
+\]
+Per \(a\le-3\) non è soddisfatta la condizione necessaria del
+\cref{thm:lez42-necessaria}. Poiché \(a_n>0\) definitivamente,
+la serie diverge a \(+\infty\).
+
+Per \(a>-3\), \(a_n\) è un infinitesimo di ordine \(a+3\), essendo
+\[
+  \lim_{n\to+\infty}\frac{a_n}{1/n^{a+3}}=\frac16.
+\]
+Per il \cref{thm:lez46-asintotico} la serie ha lo stesso carattere
+di \(\sum 1/n^{a+3}\). Pertanto converge se e solo se
+\[
+  a+3>1\quad\Longleftrightarrow\quad a>-2.
+  \qedhere
+\]
+\end{proof}
+
+\subsection{Serie con fattoriali}
+\label{subsec:lez46-fattoriali}
+
+\begin{exercise}[Convergenza assoluta e criterio di Leibniz]
+\label{ex:lez46-fattoriali}
+Studiare, al variare di \(a\in\R\), la convergenza della serie
+\[
+  \sum_{n=4}^{+\infty}(-a)^n\frac{n!}{(n+1)!-n!+3}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Il denominatore è positivo, essendo \((n+1)!-n!+3=n\,n!+3\).
+Pertanto i termini \(a_n\) sono tutti non negativi per \(a\le0\),
+mentre per \(a>0\) hanno segno alterno.
+
+\emph{Convergenza assoluta.}
+Raccogliendo \((n+1)!\) al denominatore si ottiene
+\[
+  |a_n|
+  =\frac{|a|^n n!}{(n+1)!\left(1-\frac1{n+1}+\frac3{(n+1)!}\right)}
+  =\frac{|a|^n}{n+1}\,
+    \frac1{1-\frac1{n+1}+\frac3{(n+1)!}}.
+\]
+Se \(a\ne0\), si ha
+\[
+\begin{aligned}
+  \left|\frac{a_{n+1}}{a_n}\right|
+  &=\frac{|a|^{n+1}}{n+2}\frac{n+1}{|a|^n}
+    \frac{1-\frac1{n+1}+\frac3{(n+1)!}}
+         {1-\frac1{n+2}+\frac3{(n+2)!}}\\
+  &=|a|\underbrace{\frac{n+1}{n+2}}_{\to1}
+    \underbrace{\frac{1-\frac1{n+1}+\frac3{(n+1)!}}
+         {1-\frac1{n+2}+\frac3{(n+2)!}}}_{\to1}
+    \xrightarrow[n\to+\infty]{}|a|.
+\end{aligned}
+\]
+Per il \cref{thm:lez42-rapporto} la serie converge assolutamente
+per \(0<|a|<1\). Per \(a=0\) tutti i termini sono nulli, quindi
+la serie converge assolutamente per ogni \(|a|<1\).
+Per \(|a|>1\) la serie dei valori assoluti diverge. Inoltre il
+rapporto è definitivamente maggiore di \(1\), quindi \(|a_n|\)
+è definitivamente crescente e non tende a \(0\). Per il
+\cref{thm:lez42-necessaria} la serie non converge.
+
+\emph{Caso \(a=-1\).}
+Si ha
+\[
+  a_n=\frac1{n+1}\,\frac1{1-\frac1{n+1}+\frac3{(n+1)!}}
+  \sim\frac1n.
+\]
+Per il \cref{thm:lez46-asintotico} la serie ha lo stesso carattere
+della serie armonica e diverge a \(+\infty\).
+
+\Needspace{12\baselineskip}
+\emph{Caso \(a=1\).}
+Si ha \(a_n=(-1)^n b_n\), dove
+\[
+  b_n=\frac{n!}{(n+1)!-n!+3}>0.
+\]
+Per il caso precedente \(b_n\sim1/n\), quindi \(b_n\to0\)
+e la serie non converge assolutamente.
+Per applicare il \cref{thm:lez46-leibniz} resta da verificare che
+\(b_{n+1}\le b_n\). Poiché i denominatori sono positivi, si ha
+\[
+\begin{aligned}
+  b_{n+1}\le b_n
+  &\quad\Longleftrightarrow\quad
+  \frac{(n+1)!}{(n+2)!-(n+1)!+3}
+  \le\frac{n!}{(n+1)!-n!+3}\\
+  &\quad\Longleftrightarrow\quad
+  \frac{n+1}{(n+2)!-(n+1)!+3}
+  \le\frac1{(n+1)!-n!+3}\\
+  &\quad\Longleftrightarrow\quad
+  (n+1)\bigl((n+1)!-n!+3\bigr)\le(n+2)!-(n+1)!+3\\
+  &\quad\Longleftrightarrow\quad (n+1)(n+1)!+3n\le(n+2)!\\
+  &\quad\Longleftrightarrow\quad 3n\le(n+1)!\bigl((n+2)-(n+1)\bigr)\\
+  &\quad\Longleftrightarrow\quad 3n\le(n+1)!.
+\end{aligned}
+\]
+Poiché \(n!\ge n\) e \(n+1\ge3\) per ogni \(n\ge2\), si ha
+\[
+  (n+1)!=(n+1)n!\ge n(n+1)\ge3n.
+\]
+Dunque \(b_{n+1}\le b_n\) per ogni \(n\ge4\) e la serie converge
+per il \cref{thm:lez46-leibniz}.
+
+In conclusione,
+\[
+  \sum_{n=4}^{+\infty}(-a)^n\frac{n!}{(n+1)!-n!+3}
+  \ \text{converge}\quad\Longleftrightarrow\quad -1<a\le1.
+  \qedhere
+\]
+\end{proof}

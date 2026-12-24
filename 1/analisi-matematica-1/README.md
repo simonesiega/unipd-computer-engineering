@@ -228,11 +228,16 @@
   - 45.2 Integrali degli infinitesimi fondamentali — p. 263
   - 45.3 Criteri di confronto — p. 263
   - 45.4 Integrali impropri su tutta la retta reale — p. 265
-- A Tutorato — p. 266
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 266
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 269
-- Formulario — p. 272
-- B Simulazioni d'esame — p. 285
-  - Scala di difficoltà degli esercizi — p. 285
-  - B.1 Limiti — p. 286
+- 46 Lezione 46 --- 26 dicembre 2026 — p. 266
+  - 46.1 Criterio del confronto asintotico — p. 266
+  - 46.2 Serie a segni alterni — p. 268
+  - 46.3 Funzioni iperboliche — p. 270
+  - 46.4 Esercizi sulle serie numeriche — p. 272
+- A Tutorato — p. 275
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 275
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 278
+- Formulario — p. 281
+- B Simulazioni d'esame — p. 294
+  - Scala di difficoltà degli esercizi — p. 294
+  - B.1 Limiti — p. 295
 <!-- GENERATED:END -->
