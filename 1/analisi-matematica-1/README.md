@@ -218,11 +218,16 @@
   - 43.2 Teorema fondamentale del calcolo integrale — p. 252
   - 43.3 Integrali con estremi di integrazione variabili — p. 253
   - 43.4 Integrazione per sostituzione e per parti — p. 255
-- A Tutorato — p. 257
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 257
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 260
-- Formulario — p. 263
-- B Simulazioni d'esame — p. 274
-  - Scala di difficoltà degli esercizi — p. 274
-  - B.1 Limiti — p. 275
+- 44 Lezione 44 --- 23 dicembre 2026 — p. 257
+  - 44.1 Integrali impropri o generalizzati — p. 257
+  - 44.2 Criteri di confronto — p. 258
+  - 44.3 Esercizi sugli integrali impropri — p. 259
+  - 44.4 Integrali impropri con una singolarità interna — p. 261
+- A Tutorato — p. 262
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 262
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 265
+- Formulario — p. 268
+- B Simulazioni d'esame — p. 280
+  - Scala di difficoltà degli esercizi — p. 280
+  - B.1 Limiti — p. 281
 <!-- GENERATED:END -->

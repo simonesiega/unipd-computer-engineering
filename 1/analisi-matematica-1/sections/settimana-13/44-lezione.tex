@@ -1,0 +1,329 @@
+\chapter[Lezione 44 --- 23 dicembre 2026]{Lezione 44: integrali impropri su intervalli limitati}
+\label{chap:lezione-44}
+
+\section{Integrali impropri o generalizzati}
+\label{sec:lez44-impropri}
+
+Nel \cref{thm:lez42-integrale} si è considerato il limite di un
+integrale definito al tendere dell'estremo superiore a \(+\infty\).
+Anche su un intervallo limitato si può ricorrere a un limite, ad
+esempio quando la funzione è illimitata in prossimità di un estremo.
+
+\subsection{Carattere di un integrale improprio}
+\label{subsec:lez44-carattere}
+
+\begin{definition}[Integrale improprio o generalizzato]
+\label{def:lez44-improprio}
+Siano \(a,b\in\R\), con \(a<b\), e sia
+\(f\colon(a,b]\longrightarrow\R\) integrabile secondo Riemann in
+\([x,b]\) per ogni \(x\in(a,b)\). Si dice che l'integrale improprio
+di \(f\) in \((a,b]\) è
+\begin{enumerate}[nosep]
+  \item \emph{convergente} se esiste finito il limite
+  \[
+    \lim_{x\to a^+}\int_x^b f(t)\,dt=\ell\in\R.
+  \]
+  In tal caso si pone
+  \[
+    \mathrm{(i)}\!\int_a^b f(t)\,dt:=\ell.
+  \]
+  \item \emph{divergente} a \(+\infty\) o a \(-\infty\) se il limite
+  è rispettivamente \(+\infty\) o \(-\infty\).
+  \item \emph{indeterminato} se il limite non esiste.
+\end{enumerate}
+\end{definition}
+
+Quando è chiaro dal contesto che l'integrale è improprio, si omette
+l'indicazione \(\mathrm{(i)}\).
+
+Per \(f\ge0\), l'integrale su \([x,b]\) rappresenta l'area della
+regione evidenziata nella \cref{fig:lez44-improprio}. Per \(x\to a^+\)
+la base \(b-x\) tende a \(b-a\). Anche se \(f(t)\to+\infty\) per
+\(t\to a^+\), il limite dell'area può essere finito.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=.73cm]
+  \fill[blue!12] (2.1,0)--plot[domain=2.1:5.8,samples=60]
+    (\x,{1.9/sqrt(\x-.85)})--(5.8,0)--cycle;
+  \draw[->] (-.35,0)--(6.6,0) node[right] {\(t\)};
+  \draw[->] (0,-.2)--(0,3.8) node[above] {\(y\)};
+  \draw[dashed,gray] (.85,0) node[below,black] {\(a\)}--(.85,3.7);
+  \draw[gray] (2.1,0) node[below,black] {\(x\)}--(2.1,{1.9/sqrt(1.25)})
+    (5.8,0) node[below,black] {\(b\)}--(5.8,{1.9/sqrt(4.95)});
+  \draw[thick,domain=1.12:5.8,samples=100] plot (\x,{1.9/sqrt(\x-.85)})
+    node[above] {\(f(t)\)};
+  \draw[->] (2.05,-.65)--(.92,-.65);
+\end{tikzpicture}
+\caption{L'area della regione evidenziata è \(\int_x^b f(t)\,dt\).}
+\label{fig:lez44-improprio}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\subsection{Integrali degli infiniti fondamentali}
+\label{subsec:lez44-potenze}
+
+Per la \cref{def:lez29-infinito-fondamentale}, l'infinito fondamentale
+di ordine \(\alpha>0\) per \(t\to a^+\) è
+\[
+  Q_\alpha(t;a)=\frac1{(t-a)^\alpha},\qquad t\in(a,b].
+\]
+Fissato \(x\in(a,b)\), per il \cref{thm:lez43-formula} si ha
+\[
+\begin{aligned}
+  \int_x^b\frac{dt}{(t-a)^\alpha}
+  &=
+  \begin{cases}
+    \left.\log(t-a)\right|_x^b, & \alpha=1,\\[4pt]
+    \left.\dfrac{(t-a)^{1-\alpha}}{1-\alpha}\right|_x^b,
+      & \alpha\ne1
+  \end{cases}\\[6pt]
+  &=
+  \begin{cases}
+    \log(b-a)-\log(x-a), & \alpha=1,\\[4pt]
+    \dfrac{(b-a)^{1-\alpha}-(x-a)^{1-\alpha}}{1-\alpha},
+      & \alpha\ne1.
+  \end{cases}
+\end{aligned}
+\]
+Per \(x\to a^+\), si ha \(\log(x-a)\to-\infty\), mentre
+\((x-a)^{1-\alpha}\) tende a \(0\) per \(0<\alpha<1\) e a
+\(+\infty\) per \(\alpha>1\). In quest'ultimo caso \(1-\alpha<0\).
+Pertanto
+\[
+  \int_a^b\frac{dt}{(t-a)^\alpha}
+  =\lim_{x\to a^+}\int_x^b\frac{dt}{(t-a)^\alpha}
+  =\begin{cases}
+    \dfrac{(b-a)^{1-\alpha}}{1-\alpha}, & 0<\alpha<1,\\[5pt]
+    +\infty, & \alpha\ge1.
+  \end{cases}
+\]
+
+\section{Criteri di confronto}
+\label{sec:lez44-confronto}
+
+\begin{theorem}[Criterio del confronto]
+\label{thm:lez44-confronto}
+Siano \(f,g\colon(a,b]\longrightarrow\R\) integrabili secondo
+Riemann in \([x,b]\) per ogni \(x\in(a,b)\). Se
+\[
+  0\le f(t)\le g(t)\qquad\forall t\in(a,b],
+\]
+allora
+\begin{enumerate}[nosep]
+  \item se \(\int_a^b g(t)\,dt\) converge, anche \(\int_a^b f(t)\,dt\) converge;
+  \item se \(\int_a^b f(t)\,dt\) diverge a \(+\infty\), anche
+  \(\int_a^b g(t)\,dt\) diverge a \(+\infty\).
+\end{enumerate}
+\end{theorem}
+
+Si omette la dimostrazione.
+
+\Needspace{18\baselineskip}
+\begin{theorem}[Criterio del confronto asintotico]
+\label{thm:lez44-asintotico}
+Siano \(f,g\colon(a,b]\longrightarrow(0,+\infty)\) integrabili
+secondo Riemann in \([x,b]\) per ogni \(x\in(a,b)\) e infinite per
+\(t\to a^+\). Si supponga che esista il limite
+\[
+  \lim_{t\to a^+}\frac{f(t)}{g(t)}=\ell.
+\]
+\begin{enumerate}
+  \item Se \(0<\ell<+\infty\), \(f\) e \(g\) sono infinite dello
+  stesso ordine e
+  \[
+    \int_a^b f(t)\,dt\ \text{converge}
+    \quad\Longleftrightarrow\quad
+    \int_a^b g(t)\,dt\ \text{converge}.
+  \]
+  \item Se \(\ell=0\), \(f\) è un infinito di ordine inferiore a \(g\) e
+  \[
+  \begin{aligned}
+    \int_a^b g(t)\,dt\ \text{converge}
+    &\quad\Longrightarrow\quad\int_a^b f(t)\,dt\ \text{converge},\\
+    \int_a^b f(t)\,dt\ \text{diverge}
+    &\quad\Longrightarrow\quad\int_a^b g(t)\,dt\ \text{diverge}.
+  \end{aligned}
+  \]
+  \item Se \(\ell=+\infty\), \(f\) è un infinito di ordine superiore a \(g\) e
+  \[
+  \begin{aligned}
+    \int_a^b f(t)\,dt\ \text{converge}
+    &\quad\Longrightarrow\quad\int_a^b g(t)\,dt\ \text{converge},\\
+    \int_a^b g(t)\,dt\ \text{diverge}
+    &\quad\Longrightarrow\quad\int_a^b f(t)\,dt\ \text{diverge}.
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{theorem}
+
+Si omette la dimostrazione.
+
+I due criteri valgono anche in \([a,b)\), considerando gli integrali
+su \([a,x]\) e il limite per \(x\to b^-\).
+
+\section{Esercizi sugli integrali impropri}
+\label{sec:lez44-esercizi}
+
+\subsection{Singolarità nell'estremo inferiore}
+\label{subsec:lez44-radicali-zero}
+
+\begin{exercise}[Integrale di una funzione di potenze razionali]
+\label{ex:lez44-radicali-zero}
+Calcolare
+\[
+  I:=\int_0^{1/2}\frac{x^{1/3}-x^{1/2}}{(x^{1/2}-x^{2/3})^2}\,dx.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Per \(0<x<1\), raccogliendo le potenze di \(x\), si ha
+\[
+  f(x):=\frac{x^{1/3}-x^{1/2}}{(x^{1/2}-x^{2/3})^2}
+  =\frac{x^{1/3}(1-x^{1/6})}{x(1-x^{1/6})^2}
+  =\frac1{x^{2/3}(1-x^{1/6})}.
+\]
+La funzione \(f\) è positiva e continua in \((0,1)\) e tende a
+\(+\infty\) per \(x\to0^+\). Per determinarne l'ordine di infinito,
+si consideri, per \(\alpha>0\), il rapporto
+\[
+  \frac{f(x)}{1/x^\alpha}
+  =\frac{x^{\alpha-2/3}}{\underbrace{1-x^{1/6}}_{\to1}}.
+\]
+Il limite per \(x\to0^+\) è finito e non nullo se e solo se
+\(\alpha=2/3\), nel qual caso vale \(1\).
+Poiché \(2/3<1\), l'integrale \(\int_0^{1/2}x^{-2/3}\,dx\) converge.
+Per il \cref{thm:lez44-asintotico} converge quindi anche \(I\).
+\end{proof}
+
+\subsection{Integrale con fattore logaritmico}
+\label{subsec:lez44-logaritmo}
+
+\begin{exercise}[Confronto tra potenze e logaritmi]
+\label{ex:lez44-logaritmo}
+Calcolare, al variare di \(\gamma>0\), l'integrale improprio
+\[
+  I_\gamma:=\int_0^{1/2}\frac{dt}{t(-\log t)^\gamma}.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Sia \(f(t):=1/(t(-\log t)^\gamma)\). Per \(t\in(0,1/2]\),
+si ha \(-\log t\ge\log 2>0\), quindi \(f\) è positiva e continua.
+Per la \cref{prop:lez23-logaritmo-potenza}, per ogni \(\varepsilon>0\),
+\[
+  t^\varepsilon(-\log t)^\gamma
+  =\left(-t^{\varepsilon/\gamma}\log t\right)^\gamma
+  \xrightarrow[t\to0^+]{}0^+.
+\]
+In particolare, per \(\varepsilon=1\) si ottiene \(f(t)\to+\infty\).
+Tuttavia, \(f\) non ha ordine di infinito nel senso della
+\cref{def:lez29-ordine-infinito}. Infatti, per \(t\to0^+\),
+\[
+  \frac{f(t)}{1/t}=\frac1{(-\log t)^\gamma}\to0,\qquad
+  \frac{f(t)}{1/t^{1-\varepsilon}}
+  =\frac1{t^\varepsilon(-\log t)^\gamma}\to+\infty
+  \quad\forall\varepsilon>0.
+\]
+Per \(\alpha\ge1\) il rapporto \(f(t)/(1/t^\alpha)\) tende quindi
+a \(0\), mentre per \(0<\alpha<1\) tende a \(+\infty\), come si vede
+ponendo \(\varepsilon=1-\alpha\).
+
+L'integrale di \(1/t\) diverge, mentre quello di \(1/t^{1-\varepsilon}\)
+converge per \(0<\varepsilon<1\). In entrambi i casi il
+\cref{thm:lez44-asintotico} non consente di concludere.
+
+Fissato \(x\in(0,1/2)\), si ponga \(u=-\log t\), da cui
+\(du=-dt/t\). Per il \cref{thm:lez43-sostituzione} si ha
+\[
+\begin{aligned}
+  \int_x^{1/2}\frac{dt}{t(-\log t)^\gamma}
+  &=\int_{\log 2}^{-\log x}\frac{du}{u^\gamma}\\
+  &=\begin{cases}
+    \log(-\log x)-\log(\log 2), & \gamma=1,\\[4pt]
+    \dfrac{(-\log x)^{1-\gamma}-(\log 2)^{1-\gamma}}{1-\gamma},
+      & \gamma\ne1.
+  \end{cases}
+\end{aligned}
+\]
+Per \(x\to0^+\), si ha \(-\log x\to+\infty\).
+Per \(\gamma=1\), anche \(\log(-\log x)\to+\infty\).
+Per \(0<\gamma<1\), la potenza \((-\log x)^{1-\gamma}\) tende
+a \(+\infty\), mentre per \(\gamma>1\) tende a \(0\).
+Pertanto
+\[
+  I_\gamma=\begin{cases}
+    +\infty, & 0<\gamma\le1,\\[4pt]
+    \dfrac{(\log 2)^{1-\gamma}}{\gamma-1}, & \gamma>1.
+  \end{cases}
+  \qedhere
+\]
+\end{proof}
+
+\Needspace{20\baselineskip}
+\subsection{Singolarità nell'estremo superiore}
+\label{subsec:lez44-radicali-uno}
+
+\begin{exercise}[Ordine di infinito per \(x\to1^-\)]
+\label{ex:lez44-radicali-uno}
+Calcolare
+\[
+  J:=\int_{1/2}^1\frac{x^{1/3}-x^{1/2}}{(x^{1/2}-x^{2/3})^2}\,dx.
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+La funzione integranda è la stessa dell'\cref{ex:lez44-radicali-zero},
+ossia
+\[
+  f(x)=\frac1{x^{2/3}(1-x^{1/6})},\qquad 0<x<1.
+\]
+Per \(x\to1^-\), si ha \(x^{2/3}\to1\) e \(1-x^{1/6}\to0^+\),
+quindi \(f(x)\to+\infty\).
+
+Posto \(g(x):=1-x^{1/6}\), si ha
+\[
+  g(1)=0,\qquad g'(x)=-\frac16x^{-5/6},\qquad g'(1)=-\frac16.
+\]
+Per il \cref{thm:lez28-taylor-peano}, sviluppando \(g\) all'ordine
+\(1\) con centro in \(1\), si ottiene
+\[
+  1-x^{1/6}=-\frac16(x-1)+o(x-1)
+  =\frac16(1-x)+o(1-x).
+\]
+Pertanto
+\[
+  \lim_{x\to1^-}\frac{f(x)}{1/(1-x)}
+  =\lim_{x\to1^-}\frac1{x^{2/3}}
+    \frac{1-x}{1-x^{1/6}}=6.
+\]
+La funzione \(f\) è dunque un infinito di ordine \(1\) per \(x\to1^-\).
+Per il \cref{thm:lez44-asintotico}, \(J\) ha lo stesso carattere di
+\[
+  \int_{1/2}^1\frac{dx}{1-x}
+  =\lim_{u\to1^-}\bigl(-\log(1-u)-\log 2\bigr)=+\infty.
+\]
+Si conclude che \(J\) diverge a \(+\infty\).
+\end{proof}
+
+\Needspace{16\baselineskip}
+\section{Integrali impropri con una singolarità interna}
+\label{sec:lez44-singolarita-interna}
+
+Sia \(x_0\in(a,b)\) e sia \(f\colon[a,b]\setminus\{x_0\}\longrightarrow\R\)
+integrabile secondo Riemann in \([a,u]\) e in \([v,b]\) per ogni
+\(a<u<x_0<v<b\).
+
+L'integrale improprio di \(f\) tra \(a\) e \(b\) converge se e solo se
+esistono finiti entrambi i limiti
+\[
+  \lim_{u\to x_0^-}\int_a^u f(t)\,dt,\qquad
+  \lim_{v\to x_0^+}\int_v^b f(t)\,dt.
+\]
+In tal caso si pone
+\[
+  \int_a^b f(t)\,dt
+  :=\int_a^{x_0}f(t)\,dt+\int_{x_0}^b f(t)\,dt.
+\]
+I due limiti si calcolano separatamente. In particolare, se uno vale
+\(+\infty\) e l'altro \(-\infty\), l'integrale non converge.
