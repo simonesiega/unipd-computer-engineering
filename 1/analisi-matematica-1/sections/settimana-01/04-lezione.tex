@@ -9,6 +9,7 @@ permettono di approssimare ogni reale mediante numeri razionali.
 
 \begin{theorem}[Densità di \(\Q\) in \(\R\)]
 \label{thm:densita-razionali}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(x\in\R\) e per ogni \(\varepsilon>0\) esiste \(z\in\Q\)
 tale che
 \[
@@ -17,45 +18,49 @@ tale che
 \end{theorem}
 
 \begin{proof}
-Siano \(x\in\R\) e \(\varepsilon>0\). Per il
-\cref{thm:proprieta-archimedea} esiste \(q\in\N\) tale che
+Siano \(x\in\R\) e \(\varepsilon>0\). Per la proprietà
+archimedea (\cref{thm:proprieta-archimedea}) esiste
+\(q\in\N\setminus\{0\}\) tale che
 \[
-  q>\frac{1}{\varepsilon}>0.
+  q>\frac{1}{\varepsilon}
+  \quad\Longleftrightarrow\quad
+  \varepsilon>\frac{1}{q}.
 \]
-
-Applicando la \cref{prop:parte-intera} al numero reale \(qx\),
+Applicando la proprietà della parte intera
+(\cref{prop:parte-intera}) al numero reale \(qx\),
 esiste \(p\in\Z\) tale che
 \[
-  p\le qx<p+1.
+  p\le qx<p+1,
 \]
-Dividendo per \(q>0\) e usando \(1/q<\varepsilon\), si ottiene
+da cui
 \[
   \frac{p}{q}\le x
   <\frac{p+1}{q}
   =\frac{p}{q}+\frac{1}{q}
   <\frac{p}{q}+\varepsilon.
 \]
-Posto \(z=p/q\in\Q\), segue la tesi.
+Posto \(z=p/q\in\Q\), si conclude che
+\(z\le x<z+\varepsilon\).
 \end{proof}
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/retta-reale/ordinamento/densita-razionali}
-  \caption{Interpretazione geometrica del \cref{thm:densita-razionali}:
+  \caption{Interpretazione geometrica della densità di \(\Q\)
+  in \(\R\) (\cref{thm:densita-razionali}):
   il numero razionale \(z\) dista da \(x\) meno di \(\varepsilon\).}
   \label{fig:densita-razionali}
 \end{figure}
 
 \begin{theorem}[Razionali e irrazionali tra due reali]
 \label{thm:razionali-irrazionali-tra-reali}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(a,b\in\R\) con \(a<b\). Allora:
 \begin{enumerate}
   \item esiste \(r\in\Q\) tale che \(a<r<b\);
   \item esiste \(\alpha\in\R\setminus\Q\) tale che \(a<\alpha<b\).
 \end{enumerate}
 \end{theorem}
-
-Si omette la dimostrazione.
 
 \section{Intervalli della retta reale}
 \label{sec:lez04-intervalli}
@@ -97,7 +102,6 @@ si ha
   \frac32\in\left(\frac12,2\right),
   \qquad \frac32\notin A.
 \]
-Questo mostra che la \cref{def:intervallo-retta-reale} non è soddisfatta.
 \end{example}
 
 \begin{figure}[htbp]
@@ -130,8 +134,8 @@ si dice \emph{minorante} di \(A\) se
 \end{definition}
 
 Maggioranti e minoranti possono anche non appartenere
-all'insieme considerato. Si riprenda l'insieme
-dell'\cref{ex:insieme-non-intervallo}:
+all'insieme considerato. Si riprenda l'esempio di un insieme
+che non è un intervallo (\cref{ex:insieme-non-intervallo}):
 \[
   A=(0,1)\cup\{2\}.
 \]
@@ -157,6 +161,7 @@ Sia \(A\subseteq\R\) non vuoto. L'insieme \(A\) si dice
 
 \begin{proposition}[Limitatezza dei sottoinsiemi]
 \label{prop:limitatezza-sottoinsiemi}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(A,B\subseteq\R\), con \(B\neq\varnothing\) e \(B\subseteq A\).
 \begin{enumerate}
   \item Se \(A\) è superiormente limitato, allora \(B\) è
@@ -168,8 +173,9 @@ Siano \(A,B\subseteq\R\), con \(B\neq\varnothing\) e \(B\subseteq A\).
 
 \begin{proof}
 \emph{Primo punto.}
-Se \(A\) è superiormente limitato, per il primo punto della
-\cref{def:limitatezza-superiore-inferiore} esiste \(u\in\R\) tale che
+Se \(A\) è superiormente limitato, per la definizione di
+limitatezza superiore (\cref{def:limitatezza-superiore-inferiore})
+esiste \(u\in\R\) tale che
 \[
   a\le u\qquad\forall a\in A.
 \]
@@ -180,8 +186,9 @@ Poiché \(B\subseteq A\), si ha
 Pertanto \(B\) è superiormente limitato.
 
 \emph{Secondo punto.}
-Se \(A\) è inferiormente limitato, per il secondo punto della
-\cref{def:limitatezza-superiore-inferiore} esiste \(\ell\in\R\) tale che
+Se \(A\) è inferiormente limitato, per la definizione di
+limitatezza inferiore (\cref{def:limitatezza-superiore-inferiore})
+esiste \(\ell\in\R\) tale che
 \[
   \ell\le a\qquad\forall a\in A.
 \]
@@ -192,9 +199,10 @@ Poiché \(B\subseteq A\), si ha
 Pertanto \(B\) è inferiormente limitato.
 \end{proof}
 
-\subsection{Esempi fondamentali}
+\subsection{Limitatezza degli insiemi numerici fondamentali}
 \label{subsec:lez04-esempi-limitatezza}
 
+\emph{L'insieme \(\N\).}
 Per ogni \(n\in\N\) si ha \(0\le n\). Pertanto \(0\) è un
 minorante di \(\N\), che risulta inferiormente limitato.
 
@@ -203,12 +211,14 @@ l'esistenza di un numero reale \(x\) tale che
 \[
   n\le x\qquad\forall n\in\N
 \]
-contraddirebbe il \cref{thm:proprieta-archimedea}.
+contraddirebbe la proprietà archimedea
+(\cref{thm:proprieta-archimedea}).
 
-Anche \(\Z\) non è superiormente limitato. In caso contrario,
-poiché \(\N\subseteq\Z\), dalla
-\cref{prop:limitatezza-sottoinsiemi} seguirebbe la limitatezza
-superiore di \(\N\), già esclusa.
+\emph{L'insieme \(\Z\).}
+L'insieme \(\Z\) non è superiormente limitato. In caso contrario,
+poiché \(\N\subseteq\Z\), dalla proprietà di limitatezza dei
+sottoinsiemi (\cref{prop:limitatezza-sottoinsiemi}) seguirebbe
+la limitatezza superiore di \(\N\), già esclusa.
 
 L'insieme \(\Z\) non è neppure inferiormente limitato. Supponendo
 per assurdo che esista \(b\in\R\) tale che
@@ -220,17 +230,20 @@ cambiando segno si ottiene
   -z\le-b\qquad\forall z\in\Z.
 \]
 Poiché \(-z\) descrive tutti gli interi al variare di \(z\in\Z\),
-\(-b\) sarebbe un maggiorante di \(\Z\), in contraddizione
-con quanto dimostrato.
+\(-b\) sarebbe un maggiorante di \(\Z\), contraddicendone
+la non limitatezza superiore.
 
-Infine, dalle inclusioni
+\emph{Gli insiemi \(\Q\) e \(\R\).}
+Dalle inclusioni
 \[
   \Z\subseteq\Q\subseteq\R
 \]
-e dalla \cref{prop:limitatezza-sottoinsiemi} segue che né \(\Q\)
-né \(\R\) sono superiormente o inferiormente limitati. Infatti,
-un maggiorante o un minorante di uno di questi insiemi sarebbe
-anche un maggiorante o un minorante di \(\Z\), il che è impossibile.
+e dalla proprietà di limitatezza dei sottoinsiemi
+(\cref{prop:limitatezza-sottoinsiemi}) segue che né \(\Q\)
+né \(\R\) sono superiormente o inferiormente limitati.
+Infatti, un maggiorante o un minorante di uno di questi insiemi
+sarebbe anche un maggiorante o un minorante di \(\Z\),
+in contrasto con quanto già dimostrato.
 
 \section{Massimo e minimo}
 \label{sec:lez04-massimo-minimo}
@@ -256,26 +269,37 @@ Sia \(A\subseteq\R\) non vuoto.
 \end{enumerate}
 \end{definition}
 
-Per esempio, se
+\begin{example}[Insieme con massimo e senza minimo]
+\label{ex:massimo-senza-minimo}
+Si consideri
 \[
-  A=(0,1],
+  A=(0,1].
 \]
-allora \(\max A=1\), mentre \(A\) non ammette minimo.
+Si ha \(\max A=1\), mentre \(A\) non ammette minimo.
 Infatti, per ogni \(a\in A\), si ha
 \[
   0<\frac a2<a\le1,
 \]
 quindi \(a/2\in A\) e \(a/2<a\). Nessun elemento di
 \(A\) può pertanto essere il minimo.
+\end{example}
 
-Si definiscono gli insiemi dei maggioranti e dei minoranti di \(A\):
+\begin{definition}[Insiemi dei maggioranti e dei minoranti]
+\label{def:insiemi-maggioranti-minoranti}
+Sia \(A\subseteq\R\) non vuoto. Si definiscono rispettivamente
+l'\emph{insieme dei maggioranti} e l'\emph{insieme dei minoranti}
+di \(A\):
 \[
 \begin{aligned}
   M_A&:=\{x\in\R:x\text{ è un maggiorante di }A\},\\
   m_A&:=\{x\in\R:x\text{ è un minorante di }A\}.
 \end{aligned}
 \]
-Per lo stesso insieme \(A=(0,1]\), si ha
+\end{definition}
+
+\begin{example}[Insiemi dei maggioranti e dei minoranti]
+\label{ex:insiemi-maggioranti-minoranti}
+Si consideri nuovamente \(A=(0,1]\). Si ha
 \[
   M_A=\{x\in\R:x\ge1\},
   \qquad
@@ -287,9 +311,11 @@ e pertanto
   \qquad
   \max m_A=0.
 \]
+\end{example}
 
 \begin{theorem}[Estremi degli insiemi di maggioranti e minoranti]
 \label{thm:estremi-maggioranti-minoranti}
+\indicatoririsultato{\dimostrazioneomessa}
 Sia \(A\subseteq\R\) non vuoto.
 \begin{enumerate}
   \item Se \(A\) è superiormente limitato, allora \(M_A\) ammette minimo.
@@ -297,50 +323,45 @@ Sia \(A\subseteq\R\) non vuoto.
 \end{enumerate}
 \end{theorem}
 
-Si omette la dimostrazione.
-
 \section{Estremo superiore ed estremo inferiore}
 \label{sec:lez04-estremi}
 
-Il \cref{thm:estremi-maggioranti-minoranti} garantisce
-l'esistenza dell'estremo superiore per gli insiemi superiormente
-limitati e dell'estremo inferiore per quelli inferiormente limitati.
-
 \begin{definition}[Estremo superiore]
 \label{def:estremo-superiore}
-Sia \(A\subseteq\R\) non vuoto e superiormente limitato.
-L'\emph{estremo superiore} di \(A\), indicato con \(\sup A\),
-è il minimo dell'insieme dei maggioranti:
+Sia \(A\subseteq\R\) non vuoto. Se \(A\) è superiormente
+limitato, l'\emph{estremo superiore} di \(A\), indicato con
+\(\sup A\), è il minimo dell'insieme dei maggioranti:
 \[
   \sup A:=\min M_A.
+\]
+Se \(A\) non è superiormente limitato, si pone per convenzione
+\[
+  \sup A=+\infty.
 \]
 \end{definition}
 
 \begin{definition}[Estremo inferiore]
 \label{def:estremo-inferiore}
-Sia \(A\subseteq\R\) non vuoto e inferiormente limitato.
-L'\emph{estremo inferiore} di \(A\), indicato con \(\inf A\),
-è il massimo dell'insieme dei minoranti:
+Sia \(A\subseteq\R\) non vuoto. Se \(A\) è inferiormente
+limitato, l'\emph{estremo inferiore} di \(A\), indicato con
+\(\inf A\), è il massimo dell'insieme dei minoranti:
 \[
   \inf A:=\max m_A.
 \]
-\end{definition}
-
-Per convenzione, se \(A\) non è superiormente limitato si scrive
-\[
-  \sup A=+\infty,
-\]
-mentre, se \(A\) non è inferiormente limitato, si scrive
+Se \(A\) non è inferiormente limitato, si pone per convenzione
 \[
   \inf A=-\infty.
 \]
+\end{definition}
+
 I simboli \(+\infty\) e \(-\infty\) non rappresentano numeri reali;
-sono utilizzati qui come convenzioni notazionali e saranno
-introdotti formalmente nella \emph{retta reale estesa}
+sono utilizzati come convenzioni notazionali e saranno introdotti
+formalmente nella definizione di retta reale estesa
 (\cref{def:lez07-retta-estesa}).
 
 \begin{proposition}[Relazione tra estremi, massimo e minimo]
 \label{prop:relazione-estremi-massimo-minimo}
+\indicatoririsultato{\dimostrazioneomessa}
 Sia \(A\subseteq\R\) non vuoto.
 \begin{enumerate}
   \item Se \(\sup A\in A\), allora
@@ -354,13 +375,12 @@ Sia \(A\subseteq\R\) non vuoto.
 \end{enumerate}
 \end{proposition}
 
-Si omette la dimostrazione.
-
 \section{Caratterizzazione di estremo superiore e inferiore}
 \label{sec:lez04-caratterizzazione-estremi}
 
 \begin{theorem}[Caratterizzazione dell'estremo superiore]
 \label{thm:caratterizzazione-sup}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(A\subseteq\R\) non vuoto e superiormente limitato.
 Per \(x\in\R\), l'uguaglianza
 \[
@@ -369,6 +389,7 @@ Per \(x\in\R\), l'uguaglianza
 vale se e solo se sono soddisfatte entrambe le condizioni
 \[
   x\ge a\qquad\forall a\in A
+  \qquad\text{(\(x\) è un maggiorante di \(A\))}
 \]
 e
 \[
@@ -377,62 +398,48 @@ e
 \]
 \end{theorem}
 
-La prima condizione afferma che \(x\) è un maggiorante di \(A\).
-Sotto tale ipotesi, la seconda equivale a richiedere che,
-per ogni \(\varepsilon>0\), esista \(\bar a\in A\) tale che
-\[
-  x-\varepsilon<\bar a\le x.
-\]
-
-\clearpage
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/retta-reale/ordinamento/caratterizzazione-sup}
-  \caption{Caratterizzazione di \(x=\sup A\): per ogni
-  \(\varepsilon>0\) esiste \(\bar a\in A\) tale che
-  \(x-\varepsilon<\bar a\le x\).}
-  \label{fig:caratterizzazione-sup}
-\end{figure}
-
 \begin{proof}
 \emph{Prima implicazione \((\Rightarrow)\).}
-Si supponga \(x=\sup A\). Per la
-\cref{def:estremo-superiore}, si ha
+Si supponga \(x=\sup A\). Per la definizione di estremo
+superiore (\cref{def:estremo-superiore}), si ha
 \[
-  x=\min M_A.
+  x=\min M_A
+  \quad\Longrightarrow\quad
+  x\in M_A,
 \]
-Quindi \(x\in M_A\), ossia
-\[
-  x\ge a\qquad\forall a\in A.
-\]
+quindi la prima condizione è soddisfatta.
 Per ogni \(\varepsilon>0\), inoltre,
 \[
-  x-\varepsilon<x=\min M_A,
+  x-\varepsilon<x=\min M_A
+  \quad\Longrightarrow\quad
+  x-\varepsilon\notin M_A.
 \]
-perciò \(x-\varepsilon\notin M_A\). Dalla \cref{def:maggiorante}
+Dalla definizione di maggiorante (\cref{def:maggiorante})
 segue che esiste \(\bar a\in A\) tale che
 \[
-  x-\varepsilon<\bar a.
+  \bar a>x-\varepsilon.
 \]
-Entrambe le condizioni sono quindi verificate.
+Entrambe le condizioni sono quindi soddisfatte.
 
 \emph{Seconda implicazione \((\Leftarrow)\).}
 Si supponga che valgano le due condizioni. La prima implica
 \(x\in M_A\). Poiché \(A\) è superiormente limitato,
-per il \cref{thm:estremi-maggioranti-minoranti} esiste
+per il teorema sugli estremi degli insiemi di maggioranti
+e minoranti (\cref{thm:estremi-maggioranti-minoranti})
+esiste
 \[
-  y:=\min M_A=\sup A,
+  y:=\min M_A=\sup A.
 \]
-e, per la \cref{def:massimo-minimo}, \(y\le x\).
+Per la definizione di minimo (\cref{def:massimo-minimo}),
+si ha \(y\le x\).
 
 Se fosse \(y<x\), scegliendo \(\varepsilon=x-y>0\),
 la seconda condizione fornirebbe \(\bar a\in A\) tale che
 \[
   \bar a>x-\varepsilon=y,
 \]
-in contraddizione con il fatto che \(y\) è un maggiorante di
-\(A\). Pertanto \(y\ge x\) e, insieme a \(y\le x\), si ottiene
+in contraddizione con il fatto che \(y\) è un maggiorante di \(A\).
+Pertanto \(y\ge x\) e, poiché \(y\le x\), si conclude che
 \[
   x=y=\sup A.
 \]
@@ -440,6 +447,7 @@ in contraddizione con il fatto che \(y\) è un maggiorante di
 
 \begin{theorem}[Caratterizzazione dell'estremo inferiore]
 \label{thm:caratterizzazione-inf}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(A\subseteq\R\) non vuoto e inferiormente limitato.
 Per \(x\in\R\), l'uguaglianza
 \[
@@ -448,6 +456,7 @@ Per \(x\in\R\), l'uguaglianza
 vale se e solo se sono soddisfatte entrambe le condizioni
 \[
   x\le a\qquad\forall a\in A
+  \qquad\text{(\(x\) è un minorante di \(A\))}
 \]
 e
 \[
@@ -456,60 +465,48 @@ e
 \]
 \end{theorem}
 
-La prima condizione afferma che \(x\) è un minorante di \(A\).
-Sotto tale ipotesi, la seconda equivale a richiedere che,
-per ogni \(\varepsilon>0\), esista \(\bar a\in A\) tale che
-\[
-  x\le\bar a<x+\varepsilon.
-\]
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/retta-reale/ordinamento/caratterizzazione-inf}
-  \caption{Caratterizzazione di \(x=\inf A\): per ogni
-  \(\varepsilon>0\) esiste \(\bar a\in A\) tale che
-  \(x\le\bar a<x+\varepsilon\).}
-  \label{fig:caratterizzazione-inf}
-\end{figure}
-
 \begin{proof}
 \emph{Prima implicazione \((\Rightarrow)\).}
-Si supponga \(x=\inf A\). Per la
-\cref{def:estremo-inferiore}, si ha
+Si supponga \(x=\inf A\). Per la definizione di estremo
+inferiore (\cref{def:estremo-inferiore}), si ha
 \[
-  x=\max m_A.
+  x=\max m_A
+  \quad\Longrightarrow\quad
+  x\in m_A,
 \]
-Quindi \(x\in m_A\), ossia
-\[
-  x\le a\qquad\forall a\in A.
-\]
+quindi la prima condizione è soddisfatta.
 Per ogni \(\varepsilon>0\), inoltre,
 \[
-  x+\varepsilon>x=\max m_A,
+  x+\varepsilon>x=\max m_A
+  \quad\Longrightarrow\quad
+  x+\varepsilon\notin m_A.
 \]
-perciò \(x+\varepsilon\notin m_A\). Dalla \cref{def:minorante}
+Dalla definizione di minorante (\cref{def:minorante})
 segue che esiste \(\bar a\in A\) tale che
 \[
   \bar a<x+\varepsilon.
 \]
-Entrambe le condizioni sono quindi verificate.
+Entrambe le condizioni sono quindi soddisfatte.
 
 \emph{Seconda implicazione \((\Leftarrow)\).}
 Si supponga che valgano le due condizioni. La prima implica
 \(x\in m_A\). Poiché \(A\) è inferiormente limitato,
-per il \cref{thm:estremi-maggioranti-minoranti} esiste
+per il teorema sugli estremi degli insiemi di maggioranti
+e minoranti (\cref{thm:estremi-maggioranti-minoranti})
+esiste
 \[
-  y:=\max m_A=\inf A,
+  y:=\max m_A=\inf A.
 \]
-e, per la \cref{def:massimo-minimo}, \(x\le y\).
+Per la definizione di massimo (\cref{def:massimo-minimo}),
+si ha \(x\le y\).
 
 Se fosse \(y>x\), scegliendo \(\varepsilon=y-x>0\),
 la seconda condizione fornirebbe \(\bar a\in A\) tale che
 \[
   \bar a<x+\varepsilon=y,
 \]
-in contraddizione con il fatto che \(y\) è un minorante di
-\(A\). Pertanto \(y\le x\) e, insieme a \(x\le y\), si ottiene
+in contraddizione con il fatto che \(y\) è un minorante di \(A\).
+Pertanto \(y\le x\) e, poiché \(x\le y\), si conclude che
 \[
   x=y=\inf A.
 \]

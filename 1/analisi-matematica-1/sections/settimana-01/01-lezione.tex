@@ -4,10 +4,13 @@
 \section{Numeri naturali e le loro operazioni}
 \label{sec:lez01-numeri-naturali}
 
-L'insieme dei numeri naturali è
+\begin{definition}[Numeri naturali]
+\label{def:numeri-naturali}
+L'insieme dei numeri naturali è definito da
 \[
   \N=\{0,1,2,3,\ldots\}.
 \]
+\end{definition}
 
 La somma e il prodotto sono \emph{operazioni binarie} su \(\N\),
 ossia applicazioni che associano a ogni coppia ordinata di numeri
@@ -20,20 +23,20 @@ naturali un numero naturale:
   \cdot\colon\N\times\N\longrightarrow\N,
   \qquad (a,b)\longmapsto ab.
 \]
-La notazione \(\N\times\N\) indica l'insieme delle coppie ordinate
-di numeri naturali (\cref{def:lez06-prodotto-cartesiano}).
+Il prodotto cartesiano \(\N\times\N\)
+(\cref{def:lez06-prodotto-cartesiano}) indica l'insieme
+delle coppie ordinate di numeri naturali.
 
 Si assumono come \emph{assiomi} le proprietà fondamentali
-delle due operazioni.
-
-La somma è \emph{commutativa} e \emph{associativa}: per ogni
+delle due operazioni. La somma è \emph{commutativa} e 
+\emph{associativa}: per ogni
 \(a,b,c\in\N\) si ha
 \[
   a+b=b+a,
   \qquad
   (a+b)+c=a+(b+c).
 \]
-La somma ammette inoltre un unico \emph{elemento neutro}
+Ammette inoltre un unico \emph{elemento neutro}
 \(e_0\in\N\), caratterizzato dalla proprietà
 \[
   \forall a\in\N,\qquad a+e_0=a.
@@ -63,14 +66,12 @@ per ogni \(a,b,c\in\N\),
   \end{aligned}
 \]
 
-\clearpage
-
 \section{Ordinamento totale dei numeri naturali}
 \label{sec:lez01-ordine-naturali}
 
 \begin{definition}[Ordine naturale]
 \label{def:ordine-naturali}
-Per \(a,b\in\N\), si pone
+Per ogni \(a,b\in\N\) vale
 \[
   a\le b
   \quad\Longleftrightarrow\quad
@@ -78,43 +79,47 @@ Per \(a,b\in\N\), si pone
 \]
 \end{definition}
 
-L'ordine naturale soddisfa le seguenti proprietà.
+\clearpage
 
-\emph{Riflessività.}
-Per ogni \(a\in\N\),
-\[
-  a\le a.
-\]
-Infatti, nella \cref{def:ordine-naturali} è sufficiente
-scegliere \(c=0\), poiché \(a+0=a\).
+L'ordine naturale soddisfa le seguenti proprietà:
 
-\emph{Antisimmetria.}
-Per ogni \(a,b\in\N\),
-\[
-  a\le b
-  \quad\text{e}\quad
-  b\le a
-  \quad\Longrightarrow\quad
-  a=b.
-\]
+\begin{enumerate}
+  \item \emph{Riflessività.}
+  Per ogni \(a\in\N\),
+  \[
+    a\le a,
+    \qquad
+    \text{poiché } a+0=a.
+  \]
 
-\emph{Transitività.}
-Per ogni \(a,b,c\in\N\),
-\[
-  a\le b
-  \quad\text{e}\quad
-  b\le c
-  \quad\Longrightarrow\quad
-  a\le c.
-\]
+  \item \emph{Antisimmetria.}
+  Per ogni \(a,b\in\N\),
+  \[
+    a\le b
+    \quad\text{e}\quad
+    b\le a
+    \quad\Longrightarrow\quad
+    a=b.
+  \]
 
-\emph{Dicotomia.}
-Per ogni \(a,b\in\N\),
-\[
-  a\le b
-  \quad\text{oppure}\quad
-  b\le a.
-\]
+  \item \emph{Transitività.}
+  Per ogni \(a,b,c\in\N\),
+  \[
+    a\le b
+    \quad\text{e}\quad
+    b\le c
+    \quad\Longrightarrow\quad
+    a\le c.
+  \]
+
+  \item \emph{Dicotomia.}
+  Per ogni \(a,b\in\N\),
+  \[
+    a\le b
+    \quad\text{oppure}\quad
+    b\le a.
+  \]
+\end{enumerate}
 
 Le proprietà elencate definiscono un \emph{ordinamento totale}
 su \(\N\). L'ordine è inoltre compatibile con le operazioni
@@ -122,6 +127,7 @@ di somma e prodotto.
 
 \begin{proposition}[Compatibilità dell'ordine]
 \label{prop:compatibilita-ordine}
+\indicatoririsultato{\dimostrazioneomessa}
 Per ogni \(a,b,c\in\N\), se \(a\le b\), allora
 \[
   a+c\le b+c,
@@ -129,8 +135,6 @@ Per ogni \(a,b,c\in\N\), se \(a\le b\), allora
   ac\le bc.
 \]
 \end{proposition}
-
-Si omette la dimostrazione.
 
 \section{Richiami su insiemi e dimostrazioni}
 \label{sec:lez01-insiemi-dimostrazioni}
@@ -151,11 +155,10 @@ e la loro \emph{unione} sono definite rispettivamente da
   \label{fig:venn-operazioni}
 \end{figure}
 
-\clearpage
-
 Negli enunciati matematici si distinguono le \emph{ipotesi},
 che si assumono valide, e la \emph{tesi}, che si intende dimostrare.
-La struttura di un teorema si può esprimere nella forma
+La struttura di un teorema può quindi essere espressa mediante
+l'implicazione
 \[
   \text{IPOTESI}\Longrightarrow\text{TESI}.
 \]
@@ -169,9 +172,12 @@ segue quella di \(Q\). Essa è equivalente alla propria
   (\neg Q\Longrightarrow\neg P).
 \]
 
-Nella \emph{dimostrazione per assurdo} si assumono le ipotesi e
-la negazione della tesi, fino a ricavare una contraddizione: una
-proposizione \(C\) e la sua negazione \(\neg C\).
+Nella \emph{dimostrazione per assurdo} si assumono valide le
+ipotesi e la negazione della tesi e si mostra che da tali
+assunzioni si possono dedurre una proposizione \(C\) e la sua
+negazione \(\neg C\).
+La contraddizione così ottenuta consente di concludere che,
+sotto le ipotesi assunte, la tesi è vera.
 
 \section{Principio di induzione}
 \label{sec:lez01-induzione}
@@ -181,6 +187,7 @@ per tutti i numeri naturali a partire da un valore iniziale \(p\).
 
 \begin{theorem}[Principio di induzione]
 \label{thm:principio-induzione}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(A\subseteq\N\) e \(p\in\N\). Se
 \[
   p\in A
@@ -201,8 +208,9 @@ Per dimostrare che una proprietà \(P(n)\) vale per ogni
 \[
   A:=\{n\in\N:n\ge p\text{ e }P(n)\text{ è vera}\}.
 \]
-Per applicare il \cref{thm:principio-induzione} occorre
-verificare \(P(p)\) e dimostrare, per un generico \(n\ge p\), che
+Per applicare il principio di induzione
+(\cref{thm:principio-induzione}) occorre verificare \(P(p)\)
+e dimostrare, per ogni \(n\in\N\) con \(n\ge p\), che
 \[
   P(n)\Longrightarrow P(n+1).
 \]
@@ -218,8 +226,9 @@ Per ogni \(n\in\N\) con \(n\ge1\), vale
 \end{example}
 
 \begin{proof}
-Si applica il \cref{thm:principio-induzione} con valore
-iniziale \(p=1\), considerando l'insieme
+Si applica il principio di induzione
+(\cref{thm:principio-induzione}) con valore iniziale \(p=1\),
+considerando l'insieme
 \[
   A:=\left\{n\in\N:n\ge1\text{ e }
     \sum_{i=1}^{n}i=\frac{n(n+1)}2\right\}.
@@ -233,7 +242,8 @@ Per \(n=1\) si ha
 quindi \(1\in A\).
 
 \emph{Passo induttivo.}
-Sia \(n\ge1\) e si supponga che valga l'ipotesi induttiva
+Sia \(n\in\N\) con \(n\ge1\) e si supponga che valga
+l'ipotesi induttiva
 \[
   \sum_{i=1}^{n}i=\frac{n(n+1)}2.
 \]
@@ -243,18 +253,17 @@ si ottiene
   \sum_{i=1}^{n+1}i
     &=\sum_{i=1}^{n}i+(n+1)\\
     &=\frac{n(n+1)}2+(n+1)\\
-    &=\frac{n(n+1)+2(n+1)}2\\
     &=\frac{(n+1)(n+2)}2.
 \end{align*}
 Pertanto \(n\in A\Longrightarrow n+1\in A\).
 
-Per il \cref{thm:principio-induzione}, si conclude che
-\(A=\{n\in\N:n\ge1\}\), ossia che la formula
+Si conclude che \(A=\{n\in\N:n\ge1\}\), ossia che la formula
 vale per ogni \(n\ge1\).
 \end{proof}
 
 Nel seguente esempio si utilizza l'insieme dei numeri reali
-\(\R\), introdotto nella \cref{sec:lez03-numeri-reali}.
+\(\R\) (\cref{sec:lez03-numeri-reali}), che sarà introdotto
+in seguito.
 
 \begin{example}[Somma geometrica finita]
 \label{ex:somma-geometrica-finita}
@@ -265,8 +274,8 @@ di ragione \(q\),
   \qquad n\in\N.
 \]
 Al variare di \(n\), tali somme costituiscono le somme parziali
-della \emph{serie geometrica}, il cui carattere sarà studiato
-nella \cref{sec:lez42-geometrica}.
+della \emph{serie geometrica} (\cref{sec:lez42-geometrica}),
+il cui carattere sarà studiato in seguito.
 
 Per ogni \(q\ne1\) e per ogni \(n\in\N\) si ha
 \[
@@ -281,9 +290,9 @@ Per \(q=1\), escluso perché annulla il denominatore, si ha
 \end{example}
 
 \begin{proof}
-Fissato \(q\in\R\setminus\{1\}\), si applica il
-\cref{thm:principio-induzione} con valore iniziale \(p=0\),
-considerando l'insieme
+Fissato \(q\in\R\setminus\{1\}\), si applica il principio
+di induzione (\cref{thm:principio-induzione}) con valore
+iniziale \(p=0\), considerando l'insieme
 \[
   A:=\left\{n\in\N:
     \sum_{k=0}^{n}q^k=\frac{1-q^{n+1}}{1-q}\right\}.
@@ -309,13 +318,11 @@ si ottiene
   \sum_{k=0}^{n+1}q^k
     &=\sum_{k=0}^{n}q^k+q^{n+1}\\
     &=\frac{1-q^{n+1}}{1-q}+q^{n+1}\\
-    &=\frac{1-q^{n+1}+q^{n+1}(1-q)}{1-q}\\
     &=\frac{1-q^{n+2}}{1-q}.
 \end{align*}
 Pertanto \(n\in A\Longrightarrow n+1\in A\).
 
-Per il \cref{thm:principio-induzione}, si conclude che
-\(A=\N\), ossia che la formula vale per ogni \(n\in\N\).
-Poiché \(q\in\R\setminus\{1\}\) era arbitrario,
+Si conclude che \(A=\N\), ossia che la formula vale per
+ogni \(n\in\N\). Poiché \(q\in\R\setminus\{1\}\) era arbitrario,
 essa vale per ogni \(q\in\R\setminus\{1\}\).
 \end{proof}

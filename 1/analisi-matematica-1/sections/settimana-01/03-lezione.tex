@@ -17,8 +17,8 @@ Siano \(n,k\in\N\). Il \emph{coefficiente binomiale} è definito da
 \]
 \end{definition}
 
-Dalla \cref{def:coefficiente-binomiale} seguono alcuni casi
-particolari. Per ogni \(n\in\N\), poiché \(0!=1\), si ha
+Seguono alcuni casi particolari. Per ogni \(n\in\N\),
+poiché \(0!=1\), si ha
 \[
   \binom{n}{0}=\frac{n!}{0!\,n!}=1,
   \qquad
@@ -34,6 +34,7 @@ Inoltre, per ogni \(n\in\N\) con \(n\ge1\),
 
 \begin{proposition}[Simmetria dei coefficienti binomiali]
 \label{prop:simmetria-coefficienti-binomiali}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(n,k\in\N\) con \(k\le n\) vale
 \[
   \binom{n}{k}=\binom{n}{n-k}.
@@ -41,8 +42,7 @@ Per ogni \(n,k\in\N\) con \(k\le n\) vale
 \end{proposition}
 
 \begin{proof}
-Per la \cref{def:coefficiente-binomiale} e la commutatività
-della moltiplicazione, si ha
+Per la commutatività della moltiplicazione, si ha
 \[
   \binom{n}{n-k}
   =\frac{n!}{(n-k)!\,k!}
@@ -53,6 +53,7 @@ della moltiplicazione, si ha
 
 \begin{proposition}[Identità di Pascal]
 \label{prop:identita-pascal}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(n,k\in\N\) con \(n\ge1\) e \(1\le k\le n\) vale
 \[
   \binom{n}{k}
@@ -62,7 +63,7 @@ Per ogni \(n,k\in\N\) con \(n\ge1\) e \(1\le k\le n\) vale
 
 \begin{proof}
 Si considera anzitutto il caso \(1\le k\le n-1\).
-Dalla \cref{def:fattoriale} si ha
+Dalla definizione di fattoriale (\cref{def:fattoriale}) si ha
 \[
   k!=k(k-1)!,
   \qquad
@@ -75,13 +76,11 @@ Pertanto, riducendo allo stesso denominatore,
       +\frac{(n-1)!}{k!(n-k-1)!}\\
     &=\frac{k(n-1)!}{k!(n-k)!}
       +\frac{(n-k)(n-1)!}{k!(n-k)!}\\
-    &=\frac{\bigl(k+(n-k)\bigr)(n-1)!}{k!(n-k)!}\\
     &=\frac{n!}{k!(n-k)!}
      =\binom{n}{k}.
 \end{align*}
 
-Resta il caso \(k=n\). Per la
-\cref{def:coefficiente-binomiale}, si ha
+Nel caso particolare \(k=n\), si ha
 \[
   \binom{n-1}{n-1}+\binom{n-1}{n}
   =1+0
@@ -90,30 +89,37 @@ Resta il caso \(k=n\). Per la
 \]
 \end{proof}
 
-Il coefficiente binomiale, definito come rapporto di fattoriali
-(\cref{def:coefficiente-binomiale}), è sempre un numero naturale:
+\begin{proposition}[Interezza dei coefficienti binomiali]
+\label{prop:coefficienti-binomiali-naturali}
+\indicatoririsultato{\dimostrazioneomessa}
+Il coefficiente binomiale è sempre un numero naturale:
 \[
   \binom{n}{k}\in\N
   \qquad\forall n,k\in\N.
 \]
-La proprietà è enunciata senza dimostrazione.
+\end{proposition}
 
 \section{Numeri reali}
 \label{sec:lez03-numeri-reali}
 
-L'equazione \(x^2=2\) non ammette soluzioni razionali
-(\cref{thm:irrazionalita-radice-due}). Si introduce l'insieme
-dei numeri reali \(\R\), che estende \(\Q\). Si ha quindi
+Il teorema di irrazionalità di \(\sqrt{2}\)
+(\cref{thm:irrazionalita-radice-due}) stabilisce che l'equazione
+\(x^2=2\) non ammette soluzioni razionali. Si rende quindi
+necessario estendere \(\Q\) a un insieme numerico in cui tale
+equazione ammetta soluzione. Si introduce così l'insieme dei
+numeri reali \(\R\). Si ha
 \[
   \N\subseteq\Z\subseteq\Q\subseteq\R.
 \]
 L'esistenza in \(\R\) di un numero non negativo il cui quadrato
-sia \(2\) sarà ripresa nella
-\cref{sec:lez03-completezza-radice-due}.
+sia \(2\) sarà esaminata nello studio della completezza dei
+numeri reali (\cref{sec:lez03-completezza-radice-due}).
 
-La completezza di \(\R\) si esprime qui mediante
-l'assioma di separazione.
+La completezza di \(\R\) si esprime mediante l'assioma di
+separazione, che si basa sulla seguente nozione.
 
+\begin{definition}[Insiemi separati]
+\label{def:insiemi-separati}
 Siano \(A,B\subseteq\R\) due insiemi non vuoti.
 Si dice che \(A\) e \(B\) sono \emph{separati},
 con \(A\) a sinistra di \(B\), se
@@ -121,6 +127,7 @@ con \(A\) a sinistra di \(B\), se
   a\le b
   \qquad\forall a\in A,\ \forall b\in B.
 \]
+\end{definition}
 
 \begin{axiom}[Separazione]
 \label{ass:assioma-separazione}
@@ -142,6 +149,7 @@ limitato in \(\R\).
 
 \begin{theorem}[Proprietà archimedea]
 \label{thm:proprieta-archimedea}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(x\in\R\) esiste \(n\in\N\) tale che
 \[
   n>x.
@@ -155,26 +163,22 @@ Sia \(x\in\R\). Se \(x\le0\), è sufficiente scegliere
   A:=\{n\in\N:n\le x\}.
 \]
 Poiché \(0\in A\), l'insieme \(A\) è non vuoto.
-Se \(A\ne\N\), esiste \(n\in\N\setminus A\) tale che
-\(n>x\). Resta dunque da escludere il caso \(A=\N\).
 
 Si supponga per assurdo che \(A=\N\) e si ponga
 \[
   B:=\{y\in\R:n\le y\ \text{per ogni }n\in\N\}.
 \]
-Poiché \(n\le x\) per ogni \(n\in\N\), si ha \(x\in B\),
-quindi anche \(B\) è non vuoto. Inoltre,
-\[
-  n\le y
-  \qquad\forall n\in A=\N,\ \forall y\in B.
-\]
-Gli insiemi \(A\) e \(B\) sono pertanto separati.
-Per l'\cref{ass:assioma-separazione}
+Poiché \(x\in B\), anche \(B\) è non vuoto. Per definizione
+di \(B\), gli insiemi \(A\) e \(B\) soddisfano la definizione
+di insiemi separati (\cref{def:insiemi-separati}).
+
+Per l'assioma di separazione (\cref{ass:assioma-separazione})
 esiste \(\lambda\in\R\) tale che
 \[
   n\le\lambda\le y
   \qquad\forall n\in\N,\ \forall y\in B.
 \]
+In particolare, \(\lambda\) è il più piccolo elemento di \(B\).
 
 Poiché \(n+1\in\N\) per ogni \(n\in\N\), si ha
 \[
@@ -183,15 +187,13 @@ Poiché \(n+1\in\N\) per ogni \(n\in\N\), si ha
   n\le\lambda-1
   \qquad\forall n\in\N.
 \]
-Per definizione di \(B\), ne segue che \(\lambda-1\in B\).
-Essendo \(\lambda\) un elemento separatore, si ottiene quindi
+Ne segue che \(\lambda-1\in B\). Essendo \(\lambda\) un elemento
+separatore, si ottiene
 \[
-  \lambda\le\lambda-1,
+  \lambda\le\lambda-1<\lambda,
 \]
-una contraddizione.
-
-Pertanto \(A\ne\N\) ed esiste \(n\in\N\setminus A\)
-tale che \(n>x\).
+una contraddizione. Si conclude che \(A\ne\N\) 
+ed esiste \(n\in\N\setminus A\) tale che \(n>x\).
 \end{proof}
 
 \section{Parte intera, floor e ceiling}
@@ -199,15 +201,13 @@ tale che \(n>x\).
 
 \begin{proposition}[Proprietà della parte intera]
 \label{prop:parte-intera}
+\indicatoririsultato{\dimostrazioneomessa}
 Per ogni \(x\in\R\) esiste un unico \(n\in\Z\) tale che
 \[
   n\le x<n+1.
 \]
-\end{proposition}
-
-Si omette la dimostrazione.
-
 L'intero così determinato è detto \emph{parte intera} di \(x\).
+\end{proposition}
 
 \begin{definition}[Funzione floor]
 \label{def:floor}
@@ -223,8 +223,9 @@ la disuguaglianza. In particolare,
 \]
 \end{definition}
 
-Con la notazione degli intervalli della \cref{sec:lez04-intervalli},
-per ogni \(n\in\Z\) si ha
+Usando la notazione degli intervalli
+(\cref{sec:lez04-intervalli}), per ogni \(x\in\R\) e \(n\in\Z\)
+si ha
 \[
   \lfloor x\rfloor=n
   \quad\Longleftrightarrow\quad
@@ -233,18 +234,16 @@ per ogni \(n\in\Z\) si ha
   x\in[n,n+1).
 \]
 
-Applicando la \cref{prop:parte-intera} a \(-x\),
-per ogni \(x\in\R\) esiste un unico \(n\in\Z\) tale che
+L'esistenza e l'unicità dell'intero che definisce la funzione
+floor seguono direttamente dalla proprietà della parte intera
+(\cref{prop:parte-intera}). Per introdurre la funzione ceiling,
+si applica la stessa proprietà a \(-x\). Per ogni \(x\in\R\)
+esiste quindi un unico \(n\in\Z\) tale che
 \[
-  n\le-x<n+1.
-\]
-Cambiando segno e invertendo i versi delle disuguaglianze,
-si ottiene
-\[
-  -n-1<x\le-n.
-\]
-Ponendo \(m=-n\), segue
-\[
+  n\le-x<n+1
+  \quad\Longleftrightarrow\quad
+  -n-1<x\le-n
+  \quad\overset{m=-n}{\Longleftrightarrow}\quad
   m-1<x\le m,
 \]
 con \(m\in\Z\) unico.
@@ -263,8 +262,9 @@ la disuguaglianza. In particolare,
 \]
 \end{definition}
 
-Con la notazione degli intervalli della \cref{sec:lez04-intervalli},
-per ogni \(m\in\Z\) si ha
+Usando la notazione degli intervalli
+(\cref{sec:lez04-intervalli}), per ogni \(x\in\R\) e \(m\in\Z\)
+si ha
 \[
   \lceil x\rceil=m
   \quad\Longleftrightarrow\quad
@@ -294,9 +294,9 @@ per ogni \(m\in\Z\) si ha
 {Cenno su \(\sqrt{2}\in\R\setminus\Q\)}
 \label{sec:lez03-completezza-radice-due}
 
-L'equazione \(x^2=2\) non ha soluzioni in \(\Q\). Per studiare
-l'esistenza di una soluzione reale non negativa si usa
-l'\cref{ass:assioma-separazione}.
+L'equazione \(x^2=2\) non ha soluzioni in \(\Q\).
+Si studia ora l'esistenza di una soluzione reale non negativa
+mediante la proprietà di completezza di \(\R\).
 
 Si considerino gli insiemi
 \[
@@ -314,22 +314,22 @@ Inoltre, per ogni \(a\in A\) e \(b\in B\), si ha
   a<b.
 \]
 Gli insiemi \(A\) e \(B\) sono quindi separati. Per
-l'\cref{ass:assioma-separazione}
+l'assioma di separazione (\cref{ass:assioma-separazione})
 esiste \(\lambda\in\R\) tale che
 \[
   a\le\lambda\le b
   \qquad\forall a\in A,\ \forall b\in B.
 \]
 Poiché \(0\in A\), si ha anche \(\lambda\ge0\).
-
 Per concludere occorrerebbe dimostrare che
 \[
   \lambda^2=2.
 \]
 Si omette la verifica.
 Una volta stabilita l'identità, si avrebbe
-\(\lambda=\sqrt{2}\), e dal
-\cref{thm:irrazionalita-radice-due} seguirebbe
+\(\lambda=\sqrt{2}\), e dal teorema di irrazionalità
+di \(\sqrt{2}\) (\cref{thm:irrazionalita-radice-due})
+seguirebbe
 \[
   \sqrt{2}\in\R\setminus\Q.
 \]
