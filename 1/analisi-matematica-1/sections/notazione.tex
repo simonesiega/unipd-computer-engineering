@@ -1,22 +1,29 @@
-% Insiemi numerici e logica
+% Logica e relazioni
+\newcourseterm{per-ogni}{\ensuremath{\forall}}{Per ogni}
+\newcourseterm{esiste}{\ensuremath{\exists}}{Esiste}
+\newcourseterm{non-esiste}{\ensuremath{\protect\not\exists}}{Non esiste}
+\newcourseterm{esiste-unico}{\ensuremath{\exists!}}{Esiste un unico elemento che soddisfa la condizione}
+\newcourseterm{negazione}{\ensuremath{\neg P}}{Negazione della proposizione $P$}
+\newcourseterm{implicazione}{\ensuremath{P\Longrightarrow Q}}{$P$ implica $Q$}
+\newcourseterm{equivalenza-logica}{\ensuremath{P\Longleftrightarrow Q}}{$P$ se e solo se $Q$}
+\newcourseterm{uguale-definizione}{\ensuremath{:=}}{Uguaglianza per definizione}
+\newcourseterm{diverso}{\ensuremath{\ne}}{Diverso da}
+\newcourseterm{disuguaglianze}{\ensuremath{<,\ >,\ \le,\ \ge}}{Relazioni di ordine stretto e debole}
+\newcourseterm{identita}{\ensuremath{f\equiv g}}{Le funzioni $f$ e $g$ coincidono in tutto il dominio considerato}
+
+% Insiemi numerici
 \newcourseterm{naturali}{\ensuremath{\N}}{Insieme dei numeri naturali, incluso lo zero}
 \newcourseterm{interi}{\ensuremath{\Z}}{Insieme dei numeri interi}
 \newcourseterm{razionali}{\ensuremath{\Q}}{Insieme dei numeri razionali}
 \newcourseterm{reali}{\ensuremath{\R}}{Insieme dei numeri reali}
 \newcourseterm{reali-estesi}{\ensuremath{\overline{\R}}}{Retta reale estesa $\R\cup\{-\infty,+\infty\}$}
 \newcourseterm{complessi}{\ensuremath{\C}}{Insieme dei numeri complessi}
-\newcourseterm{unita-immaginaria}{\ensuremath{\imaginaryunit}}{Unità immaginaria, con $\imaginaryunit^2=-1$}
-\newcourseterm{per-ogni}{\ensuremath{\forall}}{Per ogni}
-\newcourseterm{esiste}{\ensuremath{\exists}}{Esiste}
-\newcourseterm{non-esiste}{\ensuremath{\protect\not\exists}}{Non esiste}
-\newcourseterm{esiste-unico}{\ensuremath{\exists!}}{Esiste uno e un solo elemento}
-\newcourseterm{uguale-definizione}{\ensuremath{:=}}{Uguaglianza per definizione}
-\newcourseterm{negazione}{\ensuremath{\neg P}}{Negazione della proposizione $P$}
-\newcourseterm{implicazione}{\ensuremath{P\Rightarrow Q}}{$P$ implica $Q$}
-\newcourseterm{equivalenza-logica}{\ensuremath{P\Leftrightarrow Q}}{$P$ se e solo se $Q$}
+\newcourseterm{unita-immaginaria}{\ensuremath{\imaginaryunit,\ i}}{Unità immaginaria, con $i^2=-1$}
+\newcourseterm{numero-complesso}{\ensuremath{u+iv}}{Numero complesso con $u,v\in\R$}
 
-% Operazioni tra insiemi e intervalli
-\newcourseterm{appartenenza}{\ensuremath{\in,\notin}}{Appartenenza e non appartenenza a un insieme}
+% Insiemi e intervalli
+\newcourseterm{appartenenza}{\ensuremath{\in,\ \notin}}{Appartenenza e non appartenenza a un insieme}
+\newcourseterm{insieme-per-proprieta}{\ensuremath{\{x\in A:P(x)\}}}{Insieme degli elementi di $A$ che soddisfano la proprietà $P$}
 \newcourseterm{inclusione}{\ensuremath{A\subseteq B}}{$A$ è un sottoinsieme di $B$, eventualmente uguale a $B$}
 \newcourseterm{inclusione-propria}{\ensuremath{A\protect\subsetneq B}}{$A$ è un sottoinsieme proprio di $B$}
 \newcourseterm{insieme-vuoto}{\ensuremath{\emptyset}}{Insieme vuoto}
@@ -25,128 +32,157 @@
 \newcourseterm{differenza-insiemi}{\ensuremath{A\setminus B}}{Elementi di $A$ che non appartengono a $B$}
 \newcourseterm{insieme-parti}{\ensuremath{\mathcal P(A)}}{Insieme di tutti i sottoinsiemi di $A$}
 \newcourseterm{prodotto-cartesiano}{\ensuremath{A\times B}}{Prodotto cartesiano degli insiemi $A$ e $B$}
+\newcourseterm{piano-cartesiano}{\ensuremath{\R^2}}{Prodotto cartesiano $\R\times\R$}
 \newcourseterm{insieme-opposti}{\ensuremath{-A}}{Insieme degli opposti $\{-a:a\in A\}$}
 \newcourseterm{somma-insiemi}{\ensuremath{A+B}}{Insieme delle somme $a+b$, con $a\in A$ e $b\in B$}
 \newcourseterm{intervalli-aperti-chiusi}{\ensuremath{(a,b),\ [a,b]}}{Intervallo aperto e intervallo chiuso di estremi $a$ e $b$}
 \newcourseterm{intervalli-semiaperti}{\ensuremath{[a,b),\ (a,b]}}{Intervalli semiaperti di estremi $a$ e $b$}
+\newcourseterm{intervalli-illimitati}{\ensuremath{(a,+\infty),\ [a,+\infty)}}{Intervalli illimitati superiormente, rispettivamente senza e con l'estremo $a$}
+\newcourseterm{intervalli-illimitati-sinistra}{\ensuremath{(-\infty,b),\ (-\infty,b]}}{Intervalli illimitati inferiormente, rispettivamente senza e con l'estremo $b$}
 
-% Numeri, ordinamento ed estremi
-\newcourseterm{grado-polinomio}{\ensuremath{\deg p}}{Grado del polinomio non nullo $p$}
-\newcourseterm{discriminante}{\ensuremath{\Delta=b^2-4ac}}{Discriminante di $ax^2+bx+c$, con $a\ne0$}
-\newcourseterm{valore-assoluto}{\ensuremath{|x|}}{Valore assoluto di $x$}
-\newcourseterm{parte-intera-inferiore}{\ensuremath{\lfloor x\rfloor}}{Parte intera inferiore di $x$, ossia il massimo intero $\le x$}
-\newcourseterm{parte-intera-superiore}{\ensuremath{\lceil x\rceil}}{Parte intera superiore di $x$, ossia il minimo intero $\ge x$}
-\newcourseterm{fattoriale}{\ensuremath{n!}}{Fattoriale di $n\in\N$, con $0!=1$}
-\newcourseterm{doppio-fattoriale}{\ensuremath{n!!}}{Doppio fattoriale di $n\ge1$, prodotto degli interi positivi non superiori a $n$ e della stessa parità di $n$. Per convenzione, $0!!=(-1)!!=1$}
-\newcourseterm{coefficiente-binomiale}{\ensuremath{\binom{n}{k}}}{Coefficiente binomiale, con $n,k\in\N$. Vale $0$ se $k>n$}
-\newcourseterm{binomiale-generalizzato}{\ensuremath{\binom{\alpha}{k}}}{Coefficiente binomiale generalizzato, con $\alpha\in\R\setminus\{0\}$ e $k\in\N$}
-\newcourseterm{sommatoria}{\ensuremath{\sum_{k=0}^{n} a_k}}{Somma finita $a_0+\cdots+a_n$}
-\newcourseterm{produttoria}{\ensuremath{\prod_{k=1}^{n} a_k}}{Prodotto finito $a_1\cdots a_n$}
-\newcourseterm{mcd}{\ensuremath{\operatorname{mcd}(m,n)}}{Massimo comune divisore di $m$ e $n$}
-\newcourseterm{mcm}{\ensuremath{\operatorname{mcm}(m,n)}}{Minimo comune multiplo di $m$ e $n$}
-\newcourseterm{maggioranti}{\ensuremath{M_A}}{Insieme dei maggioranti di $A$}
-\newcourseterm{minoranti}{\ensuremath{m_A}}{Insieme dei minoranti di $A$}
+% Ordinamento ed estremi
+\newcourseterm{maggioranti}{\ensuremath{M_A}}{Insieme dei maggioranti reali di $A\subseteq\R$}
+\newcourseterm{minoranti}{\ensuremath{m_A}}{Insieme dei minoranti reali di $A\subseteq\R$}
 \newcourseterm{massimo}{\ensuremath{\max A}}{Massimo di $A$, quando esiste}
 \newcourseterm{minimo}{\ensuremath{\min A}}{Minimo di $A$, quando esiste}
-\newcourseterm{estremo-superiore}{\ensuremath{\sup A}}{Estremo superiore dell'insieme $A$}
-\newcourseterm{estremo-inferiore}{\ensuremath{\inf A}}{Estremo inferiore dell'insieme $A$}
+\newcourseterm{estremo-superiore}{\ensuremath{\sup A}}{Estremo superiore dell'insieme non vuoto $A\subseteq\R$: il minimo dei maggioranti oppure $+\infty$ se $A$ è illimitato superiormente}
+\newcourseterm{estremo-inferiore}{\ensuremath{\inf A}}{Estremo inferiore dell'insieme non vuoto $A\subseteq\R$: il massimo dei minoranti oppure $-\infty$ se $A$ è illimitato inferiormente}
+\newcourseterm{valore-assoluto}{\ensuremath{|x|}}{Valore assoluto di $x$}
+
+% Calcolo algebrico e combinatorio
+\newcourseterm{grado-polinomio}{\ensuremath{\deg p}}{Grado del polinomio non nullo $p$}
+\newcourseterm{discriminante}{\ensuremath{\Delta=b^2-4ac}}{Discriminante di $ax^2+bx+c$, con $a\ne0$}
+\newcourseterm{mcd}{\ensuremath{\operatorname{mcd}(m,n)}}{Massimo comune divisore di $m$ e $n$}
+\newcourseterm{mcm}{\ensuremath{\operatorname{mcm}(m,n)}}{Minimo comune multiplo di $m$ e $n$}
+\newcourseterm{fattoriale}{\ensuremath{n!}}{Fattoriale di $n\in\N$, con $0!=1$}
+\newcourseterm{doppio-fattoriale}{\ensuremath{n!!}}{Prodotto degli interi positivi non superiori a $n\in\N\setminus\{0\}$ e della stessa parità di $n$, con $0!!=(-1)!!=1$}
+\newcourseterm{coefficiente-binomiale}{\ensuremath{\binom{n}{k}}}{Coefficiente binomiale, con $n,k\in\N$. Vale $0$ se $k>n$}
+\newcourseterm{binomiale-generalizzato}{\ensuremath{\binom{\alpha}{k}}}{Coefficiente binomiale generalizzato, con $\alpha\in\R\setminus\{0\}$ e $k\in\N$. Per $k=0$ vale $1$}
+\newcourseterm{sommatoria}{\ensuremath{\sum_{k=0}^{n} a_k}}{Somma finita $a_0+\cdots+a_n$}
+\newcourseterm{produttoria}{\ensuremath{\prod_{k=1}^{n} a_k}}{Prodotto finito $a_1\cdots a_n$}
 
 % Applicazioni e funzioni
 \newcourseterm{applicazione}{\ensuremath{f\colon A\longrightarrow B}}{Applicazione da $A$ in $B$}
-\newcourseterm{corrispondenza}{\ensuremath{x\longmapsto f(x)}}{Legge che associa a $x$ il valore $f(x)$}
+\newcourseterm{corrispondenza}{\ensuremath{x\longmapsto f(x)}}{Legge di assegnazione che associa a $x$ il valore $f(x)$}
 \newcourseterm{dominio-funzione}{\ensuremath{D(f)}}{Dominio di $f$}
 \newcourseterm{codominio-funzione}{\ensuremath{C(f)}}{Codominio di $f$}
-\newcourseterm{immagine-funzione}{\ensuremath{\operatorname{Im}(f)}}{Immagine di $f$, ossia $\{f(x):x\in D(f)\}$}
+\newcourseterm{immagine-funzione}{\ensuremath{\operatorname{Im}(f),\ f(A)}}{Immagine di $f$ con dominio $A$, ossia $\{f(x):x\in A\}$}
 \newcourseterm{grafico-funzione}{\ensuremath{G(f)}}{Grafico di $f$, ossia $\{(x,f(x)):x\in D(f)\}$}
-\newcourseterm{controimmagine}{\ensuremath{f^{-1}(S)}}{Controimmagine $\{x\in D(f):f(x)\in S\}$ di $S\subseteq C(f)$, anche per $f$ non iniettiva}
+\newcourseterm{controimmagine}{\ensuremath{f^{-1}(S)}}{Controimmagine $\{x\in D(f):f(x)\in S\}$ di $S\subseteq C(f)$, definita anche se $f$ non è iniettiva}
 \newcourseterm{funzione-inversa}{\ensuremath{f^{-1}}}{Inversa di $f$ da $\operatorname{Im}(f)$ in $D(f)$, per $f$ iniettiva}
-\newcourseterm{composizione-funzioni}{\ensuremath{g\circ f}}{Composizione di $g$ con $f$, definita da $(g\circ f)(x)=g(f(x))$}
-\newcourseterm{funzione-codominio-immagine}{\ensuremath{\widetilde{\varphi}}}{Applicazione $\varphi$ con codominio ristretto a $\operatorname{Im}(\varphi)$}
+\newcourseterm{composizione-funzioni}{\ensuremath{g\circ f}}{Composizione di $g$ con $f$, definita da $(g\circ f)(x)=g(f(x))$ se $\operatorname{Im}(f)\subseteq D(g)$}
+\newcourseterm{funzione-codominio-immagine}{\ensuremath{\widetilde{\varphi}}}{Applicazione con la stessa legge e lo stesso dominio di $\varphi$, ma con codominio $\operatorname{Im}(\varphi)$}
 \newcourseterm{funzione-identita}{\ensuremath{\operatorname{id}_A}}{Identità su $A$, con $\operatorname{id}_A(x)=x$ per ogni $x\in A$}
 \newcourseterm{zeri-funzione}{\ensuremath{Z_f}}{Insieme degli zeri di $f$, ossia $\{x\in D(f):f(x)=0\}$}
-\newcourseterm{periodo}{\ensuremath{T,\ p}}{Periodo positivo $T$ e minimo periodo $p$, quando esiste}
-\newcourseterm{combinazione-convessa}{\ensuremath{x(t)}}{Combinazione convessa $(1-t)x_1+tx_2$, con $t\in[0,1]$}
+\newcourseterm{estremi-funzione}{\ensuremath{\sup\operatorname{Im}(f),\ \inf\operatorname{Im}(f)}}{Estremo superiore e inferiore dei valori assunti da $f$}
 
 % Funzioni elementari
-\newcourseterm{nepero}{\ensuremath{e}}{Numero di Nepero}
+\newcourseterm{parte-intera-inferiore}{\ensuremath{\lfloor x\rfloor}}{Parte intera inferiore di $x$, ossia il massimo intero $\le x$}
+\newcourseterm{parte-intera-superiore}{\ensuremath{\lceil x\rceil}}{Parte intera superiore di $x$, ossia il minimo intero $\ge x$}
+\newcourseterm{funzione-segno}{\ensuremath{\operatorname{sgn}(x)}}{Funzione segno: vale $-1$ per $x<0$, $0$ per $x=0$ e $1$ per $x>0$}
+\newcourseterm{nepero}{\ensuremath{e}}{Numero di Nepero, base del logaritmo naturale}
 \newcourseterm{logaritmo}{\ensuremath{\log_a x}}{Logaritmo di $x>0$ in base $a$, con $a>0$ e $a\ne1$}
-\newcourseterm{logaritmo-naturale}{\ensuremath{\log x}}{Logaritmo naturale di $x>0$}
+\newcourseterm{logaritmo-naturale}{\ensuremath{\log x}}{Logaritmo naturale di $x>0$, ossia logaritmo in base $e$}
+\newcourseterm{funzioni-trigonometriche}{\ensuremath{\sin x,\ \cos x}}{Seno e coseno di $x$, con $x$ espresso in radianti}
+\newcourseterm{tangente-cotangente}{\ensuremath{\tan x,\ \cot x}}{Tangente $\sin x/\cos x$ e cotangente $\cos x/\sin x$, nei rispettivi domini}
 \newcourseterm{arcoseno}{\ensuremath{\arcsin x}}{Arcoseno di $x\in[-1,1]$, a valori in $[-\pi/2,\pi/2]$}
 \newcourseterm{arcocoseno}{\ensuremath{\arccos x}}{Arcocoseno di $x\in[-1,1]$, a valori in $[0,\pi]$}
 \newcourseterm{arcotangente}{\ensuremath{\arctan x}}{Arcotangente di $x\in\R$, a valori in $(-\pi/2,\pi/2)$}
-\newcourseterm{seno-iperbolico}{\ensuremath{\sinh x}}{Seno iperbolico di $x$: $(e^x-e^{-x})/2$}
-\newcourseterm{coseno-iperbolico}{\ensuremath{\cosh x}}{Coseno iperbolico di $x$: $(e^x+e^{-x})/2$}
-\newcourseterm{arsinh}{\ensuremath{\operatorname{arsinh} x}}{Inversa del seno iperbolico, definita in $\R$}
-\newcourseterm{arcosh}{\ensuremath{\operatorname{arcosh} x}}{Inversa della restrizione di $\cosh$ a $[0,+\infty)$, definita in $[1,+\infty)$}
-\newcourseterm{tangente-iperbolica}{\ensuremath{\tanh x}}{Tangente iperbolica di $x$: $\sinh x/\cosh x$}
-\newcourseterm{funzione-segno}{\ensuremath{\operatorname{sgn}(x)}}{Segno di $x$, pari a $-1$ per $x<0$, a $0$ per $x=0$ e a $1$ per $x>0$}
+
+% Funzioni iperboliche
+\newcourseterm{seno-iperbolico}{\ensuremath{\sinh x}}{Seno iperbolico di $x\in\R$, pari a $(e^x-e^{-x})/2$}
+\newcourseterm{coseno-iperbolico}{\ensuremath{\cosh x}}{Coseno iperbolico di $x\in\R$, pari a $(e^x+e^{-x})/2$}
+\newcourseterm{tangente-iperbolica}{\ensuremath{\tanh x}}{Tangente iperbolica di $x\in\R$, pari a $\sinh x/\cosh x$}
+\newcourseterm{arsinh}{\ensuremath{\operatorname{arsinh} x}}{Inversa del seno iperbolico, definita in $\R$ e a valori in $\R$}
+\newcourseterm{arcosh}{\ensuremath{\operatorname{arcosh} x}}{Inversa della restrizione di $\cosh$ a $[0,+\infty)$, definita in $[1,+\infty)$ e a valori in $[0,+\infty)$}
 
 % Intorni, accumulazione e limiti
-\newcourseterm{intorno-generale}{\ensuremath{U_{x_0}}}{Intorno di $x_0\in\overline{\R}$}
+\newcourseterm{intorno-generale}{\ensuremath{U_{x_0},\ V_\ell}}{Intorni dei punti $x_0$ e $\ell$ della retta reale estesa}
 \newcourseterm{intorno-circolare}{\ensuremath{D(x_0,\delta)}}{Intorno circolare $(x_0-\delta,x_0+\delta)$, con $\delta>0$}
 \newcourseterm{intorno-destro}{\ensuremath{D^+(x_0,\delta)}}{Intorno destro $(x_0,x_0+\delta)$, con $\delta>0$}
 \newcourseterm{intorno-sinistro}{\ensuremath{D^-(x_0,\delta)}}{Intorno sinistro $(x_0-\delta,x_0)$, con $\delta>0$}
-\newcourseterm{insieme-derivato}{\ensuremath{A'}}{Insieme dei punti di accumulazione di $A$}
+\newcourseterm{intorno-bucato}{\ensuremath{(U_{x_0}\cap A)\setminus\{x_0\}}}{Intorno bucato di $x_0$ relativamente all'insieme $A$, ottenuto escludendo $x_0$ dai punti di $A$ appartenenti all'intorno}
+\newcourseterm{insieme-derivato}{\ensuremath{A'}}{Insieme dei punti reali di accumulazione di $A$}
 \newcourseterm{interno-insieme}{\ensuremath{\operatorname{int}(I)}}{Insieme dei punti interni a $I$}
-\newcourseterm{limite-funzione}{\ensuremath{\lim_{x\to x_0}f(x)}}{Limite di $f$ per $x\to x_0$}
+\newcourseterm{parametri-limite}{\ensuremath{\varepsilon,\ \delta}}{Parametri positivi utilizzati nella definizione di limite e di continuità}
+\newcourseterm{limite-funzione}{\ensuremath{\lim_{x\to x_0}f(x)}}{Limite di $f$ per $x\to x_0$, con $x_0$ punto di accumulazione del dominio}
 \newcourseterm{limiti-unilateri}{\ensuremath{\lim_{x\to x_0^\pm}f(x)}}{Limite destro ($+$) o sinistro ($-$) in $x_0$}
-\newcourseterm{convergenza-direzionale}{\ensuremath{f(x)\to\ell^\pm}}{Avvicinamento al limite $\ell$ dall'alto ($+$) o dal basso ($-$), per $\ell\in\R$}
-\newcourseterm{asintoti-coefficiente-angolare}{\ensuremath{m_+,\ m_-}}{Coefficienti angolari degli asintoti per $x\to+\infty$ e $x\to-\infty$, quando esistono}
-\newcourseterm{asintoti-intercetta}{\ensuremath{q_+,\ q_-}}{Intercette degli asintoti per $x\to+\infty$ e $x\to-\infty$, quando esistono}
+\newcourseterm{convergenza-direzionale}{\ensuremath{f(x)\to\ell^\pm}}{Convergenza a $\ell\in\R$ con $f(x)>\ell$ definitivamente ($+$) oppure $f(x)<\ell$ definitivamente ($-$)}
+\newcourseterm{limite-inesistente}{\ensuremath{\protect\not\exists\lim_{x\to x_0}f(x)}}{Il limite di $f$ per $x\to x_0$ non esiste nella retta reale estesa}
 
 % Successioni
 \newcourseterm{termine-successione}{\ensuremath{a_n}}{Termine di indice $n$ della successione}
-\newcourseterm{successione}{\ensuremath{(a_n)_{n\in A}}}{Successione reale indicizzata da $A\subseteq\N$ non vuoto}
-\newcourseterm{sottosuccessione}{\ensuremath{(a_{n_k})_{k\in\N}}}{Sottosuccessione di $(a_n)_{n\in\N}$, con indici $n_k$ strettamente crescenti}
-\newcourseterm{limite-successione}{\ensuremath{\lim_{n\to+\infty} a_n}}{Limite della successione $(a_n)_{n\in A}$, con $A\subseteq\N$ non limitato}
+\newcourseterm{successione}{\ensuremath{(a_n)_{n\in A},\ \{a_n\}_{n\in A}}}{Successione reale indicizzata da $A\subseteq\N$ non vuoto}
+\newcourseterm{sottosuccessione}{\ensuremath{(a_{n_k})_{k\in\N}}}{Sottosuccessione di $(a_n)_{n\in\N}$, con $n_k\in\N$ strettamente crescenti}
+\newcourseterm{limite-successione}{\ensuremath{\lim_{n\to+\infty}a_n}}{Limite della successione $(a_n)_{n\in A}$, con $A\subseteq\N$ illimitato}
 
 % Continuità e derivabilità
-\newcourseterm{insieme-continuita}{\ensuremath{D_{\mathrm{cont}}(f)}}{Insieme dei punti di continuità di $f$}
+\newcourseterm{insieme-continuita}{\ensuremath{D_{\mathrm{cont}}(f)}}{Insieme dei punti del dominio in cui $f$ è continua}
 \newcourseterm{insieme-derivabilita}{\ensuremath{D_{\mathrm{der}}(f)}}{Insieme dei punti interni al dominio in cui $f$ è derivabile}
-\newcourseterm{rapporto-incrementale}{\ensuremath{\frac{f(x)-f(x_0)}{x-x_0}}}{Rapporto incrementale di $f$ in $x_0$, per $x\ne x_0$}
-\newcourseterm{derivata-ordine-zero}{\ensuremath{f^{(0)}}}{Derivata di ordine zero, per convenzione $f^{(0)}=f$}
-\newcourseterm{derivata-prima}{\ensuremath{f'(x)}}{Derivata prima di $f$ in $x$}
+\newcourseterm{rapporto-incrementale}{\ensuremath{\frac{f(x)-f(x_0)}{x-x_0}}}{Rapporto incrementale di $f$ in $x_0$, per $x\in D(f)\setminus\{x_0\}$}
+\newcourseterm{rapporto-incrementale-h}{\ensuremath{\frac{f(x_0+h)-f(x_0)}{h}}}{Rapporto incrementale espresso mediante l'incremento $h=x-x_0\ne0$}
+\newcourseterm{derivata-prima}{\ensuremath{f'(x)}}{Derivata prima di $f$ nel punto $x$, quando esiste}
 \newcourseterm{derivata-prima-alternativa}{\ensuremath{f^{(1)}(x)}}{Notazione equivalente a $f'(x)$}
-\newcourseterm{derivate-unilaterali}{\ensuremath{f'_+(x_0),\ f'_-(x_0)}}{Derivata destra e derivata sinistra di $f$ in $x_0$, se finite}
 \newcourseterm{derivata-operatore}{\ensuremath{\frac{d}{dx}f(x)}}{Derivata di $f$ rispetto alla variabile $x$}
 \newcourseterm{derivata-in-un-punto}{\ensuremath{\left.\frac{df}{dx}\right|_{x=x_0}}}{Derivata di $f$ calcolata nel punto $x_0$}
+\newcourseterm{derivate-unilaterali}{\ensuremath{f'_+(x_0),\ f'_-(x_0)}}{Derivata destra e derivata sinistra in $x_0$, definite mediante i rispettivi limiti finiti del rapporto incrementale}
+\newcourseterm{derivata-ordine-zero}{\ensuremath{f^{(0)}}}{Derivata di ordine zero, per convenzione $f^{(0)}=f$}
 \newcourseterm{derivata-seconda}{\ensuremath{f''(x)}}{Derivata seconda di $f$ in $x$}
 \newcourseterm{derivata-ennesima}{\ensuremath{f^{(n)}(x)}}{Derivata di ordine $n$ di $f$ in $x$}
 \newcourseterm{classe-continuita}{\ensuremath{C^0(I)}}{Funzioni continue in $I$}
-\newcourseterm{classe-derivabilita}{\ensuremath{C^m(I)}}{Funzioni continue in $I$, derivabili $m$ volte in $\operatorname{int}(I)$, con derivate fino all'ordine $m$ prolungabili con continuità a $I$}
+\newcourseterm{classe-derivabilita}{\ensuremath{C^m(I)}}{Funzioni continue in $I$, derivabili $m$ volte in $\operatorname{int}(I)$, con derivate fino all'ordine $m$ prolungabili con continuità a $I$, per $m\ge1$}
 \newcourseterm{classe-derivabilita-infinita}{\ensuremath{C^\infty(I)}}{Funzioni appartenenti a $C^m(I)$ per ogni $m\in\N$}
 
 % Infinitesimi, infiniti e notazioni asintotiche
-\newcourseterm{o-piccolo}{\ensuremath{f(x)=o(g(x))}}{Notazione di o piccolo: $f=\omega g$ in un intorno bucato relativo al dominio, con $\omega(x)\to0$}
-\newcourseterm{o-grande}{\ensuremath{f(x)=O(g(x))}}{Notazione di O grande: $|f(x)|\le C|g(x)|$ in un intorno bucato relativo al dominio, per una costante $C>0$}
-\newcourseterm{theta-asintotica}{\ensuremath{f(x)=\Theta(g(x))}}{Notazione di Theta: $f(x)=O(g(x))$ e $g(x)=O(f(x))$}
-\newcourseterm{equivalenza-asintotica}{\ensuremath{f(x)\sim g(x)}}{Equivalenza asintotica per $x\to x_0$, ossia $f(x)/g(x)\to1$ con $g$ definitivamente non nulla}
-\newcourseterm{infinitesimo-fondamentale}{\ensuremath{P_\alpha(x;x_0)}}{Infinitesimo fondamentale di ordine $\alpha>0$ per $x\to x_0$}
-\newcourseterm{infinito-fondamentale}{\ensuremath{Q_\alpha(x;x_0)}}{Infinito fondamentale di ordine $\alpha>0$ per $x\to x_0$, reciproco di $P_\alpha(x;x_0)$}
+\newcourseterm{o-piccolo}{\ensuremath{f(x)=o(g(x))}}{Per $x\to x_0$, $f(x)=\omega(x)g(x)$ in un intorno bucato relativo al dominio, con $\omega(x)\to0$. Se $g$ è definitivamente non nulla, equivale a $f(x)/g(x)\to0$}
+\newcourseterm{o-grande}{\ensuremath{f(x)=O(g(x))}}{Per $x\to x_0$, vale $|f(x)|\le C|g(x)|$ in un intorno bucato relativo al dominio, per una costante $C>0$}
+\newcourseterm{theta-asintotica}{\ensuremath{f(x)=\Theta(g(x))}}{Per $x\to x_0$, valgono sia $f(x)=O(g(x))$ sia $g(x)=O(f(x))$}
+\newcourseterm{equivalenza-asintotica}{\ensuremath{f(x)\sim g(x)}}{Equivalenza asintotica per $x\to x_0$, ossia $f(x)/g(x)\to1$, con $g$ definitivamente non nulla}
+\newcourseterm{asintotica-successioni}{\ensuremath{a_n\sim b_n,\ a_n=o(b_n)}}{Equivalenza asintotica e notazione di o piccolo per successioni, considerate per $n\to+\infty$}
+\newcourseterm{infinitesimo-fondamentale}{\ensuremath{P_\alpha(x;x_0)}}{Infinitesimo fondamentale di ordine $\alpha>0$: $|x-x_0|^\alpha$ per $x_0\in\R$, $1/|x|^\alpha$ per $x_0=\pm\infty$}
+\newcourseterm{infinito-fondamentale}{\ensuremath{Q_\alpha(x;x_0)}}{Infinito fondamentale di ordine $\alpha>0$, reciproco di $P_\alpha(x;x_0)$ nei punti in cui entrambi sono definiti}
+\newcourseterm{ordine-gerarchia}{\ensuremath{f<g}}{Nella gerarchia degli infiniti, indica che $f$ ha ordine di infinito inferiore a $g$; non esprime una disuguaglianza puntuale}
 
 % Formula di Taylor
-\newcourseterm{polinomio-taylor}{\ensuremath{T_{f,n,x_0}(x)}}{Polinomio di Taylor di ordine $n$ di $f$, centrato in $x_0$}
-\newcourseterm{resto-peano}{\ensuremath{R_{f,n,x_0}(x)}}{Resto di Peano $f(x)-T_{f,n,x_0}(x)$, pari a $o((x-x_0)^n)$ per $x\to x_0$}
+\newcourseterm{polinomio-taylor}{\ensuremath{T_{f,n,x_0}(x)}}{Polinomio di Taylor di ordine $n$ di $f$, centrato in $x_0$, di grado al più $n$}
+\newcourseterm{resto-peano}{\ensuremath{R_{f,n,x_0}(x)}}{Resto di Peano $f(x)-T_{f,n,x_0}(x)=o((x-x_0)^n)$ per $x\to x_0$, nelle ipotesi della formula di Taylor}
+\newcourseterm{polinomio-maclaurin}{\ensuremath{T_{f,n,0}(x)}}{Polinomio di Maclaurin, ossia polinomio di Taylor centrato in zero}
+
+% Studio di funzione
+\newcourseterm{periodo}{\ensuremath{T,\ p}}{Periodo positivo $T$ e minimo periodo positivo $p$, quando esiste}
+\newcourseterm{asintoti-coefficiente-angolare}{\ensuremath{m_+,\ m_-}}{Coefficienti angolari delle rette asintotiche per $x\to+\infty$ e $x\to-\infty$, quando esistono}
+\newcourseterm{asintoti-intercetta}{\ensuremath{q_+,\ q_-}}{Intercette delle rette asintotiche per $x\to+\infty$ e $x\to-\infty$, quando esistono}
+\newcourseterm{combinazione-convessa}{\ensuremath{x(t)}}{Combinazione convessa $(1-t)x_1+tx_2$, con $t\in[0,1]$}
+\newcourseterm{monotonia-grafici}{\ensuremath{\nearrow,\ \searrow}}{Crescenza e decrescenza negli schemi di studio di funzione}
+\newcourseterm{non-definita}{\ensuremath{\text{n.d.}}}{Valore non definito negli schemi di studio di funzione}
 
 % Integrazione indefinita
-\newcourseterm{primitiva}{\ensuremath{F'(x)=f(x)}}{$F$ è una primitiva di $f$ se questa identità vale in tutto il dominio}
-\newcourseterm{integrale-indefinito}{\ensuremath{\int f(x)\,dx}}{Insieme delle primitive di $f$ nell'aperto considerato}
-\newcourseterm{sostituzione-integrale}{\ensuremath{\left.\int f(x)\,dx\right|_{x=g(t)}}}{Valutazione in $g(t)$ di una primitiva di $f$ calcolata rispetto a $x$}
+\newcourseterm{primitiva}{\ensuremath{F'(x)=f(x)}}{Identità che caratterizza una primitiva $F$ di $f$ su un aperto, dove $F$ è derivabile}
+\newcourseterm{integrale-indefinito}{\ensuremath{\int f(x)\,dx}}{Insieme delle primitive di $f$ nell'aperto considerato; nelle formule di calcolo si opera sulle singole primitive}
 \newcourseterm{costante-integrazione}{\ensuremath{C\in\R}}{Costante arbitraria nella famiglia delle primitive $F+C$ su un intervallo aperto}
+\newcourseterm{sostituzione-integrale}{\ensuremath{\left.\int f(x)\,dx\right|_{x=g(t)}}}{Valutazione in $g(t)$ di una primitiva di $f$ calcolata nella variabile $x$}
+\newcourseterm{differenziali-sostituzione}{\ensuremath{dx=g'(t)\,dt}}{Relazione utilizzata nel cambio di variabile $x=g(t)$}
 
 % Integrazione definita
-\newcourseterm{somme-riemann}{\ensuremath{s(P,f),\,S(P,f)}}{Somme inferiore e superiore di Riemann di $f$ associate alla partizione $P$}
-\newcourseterm{integrale-definito}{\ensuremath{\int_a^b f(x)\,dx}}{Integrale definito di $f$ da $a$ a $b$}
-\newcourseterm{variazione-primitiva}{\ensuremath{\left.G(x)\right|_a^b,\ [G(x)]_a^b}}{Variazione $G(b)-G(a)$ di $G$ tra $a$ e $b$}
-\newcourseterm{integrale-improprio}{\ensuremath{\mathrm{(i)}\!\int_a^b f(t)\,dt}}{Integrale improprio di $f$ tra $a$ e $b$}
-\newcourseterm{integrale-semiretta}{\ensuremath{\int_a^{+\infty}f(t)\,dt}}{Integrale improprio di $f$ in $[a,+\infty)$}
-\newcourseterm{integrale-retta}{\ensuremath{\int_{-\infty}^{+\infty}f(t)\,dt}}{Integrale improprio di $f$ su tutta la retta reale}
+\newcourseterm{partizione-riemann}{\ensuremath{P=\{x_0,\ldots,x_{n+1}\}}}{Partizione di $[a,b]$, con $a=x_0<x_1<\cdots<x_{n+1}=b$}
+\newcourseterm{estremi-sottointervalli}{\ensuremath{\lambda_i,\ \Lambda_i}}{Estremo inferiore e superiore dei valori di $f$ sul sottointervallo $[x_i,x_{i+1}]$ della partizione}
+\newcourseterm{somme-riemann}{\ensuremath{s(P,f),\ S(P,f)}}{Somma inferiore e somma superiore di Riemann di $f$ associate alla partizione $P$}
+\newcourseterm{insiemi-somme-riemann}{\ensuremath{G,\ H}}{Insiemi delle somme inferiori e superiori di Riemann al variare della partizione di $[a,b]$}
+\newcourseterm{integrale-definito}{\ensuremath{\int_a^b f(x)\,dx}}{Integrale di Riemann di $f$ su $[a,b]$: coincide con $\sup G=\inf H$ quando $f$ è integrabile}
+\newcourseterm{variazione-primitiva}{\ensuremath{\left.G(x)\right|_a^b,\ [G(x)]_a^b}}{Differenza $G(b)-G(a)$ dei valori di $G$ agli estremi}
 \newcourseterm{funzione-integrale}{\ensuremath{F(x)=\int_{x_0}^x f(t)\,dt}}{Funzione integrale di $f$ con punto iniziale $x_0$}
 
+% Integrali impropri
+\newcourseterm{integrale-improprio}{\ensuremath{\mathrm{(i)}\!\int_a^b f(t)\,dt}}{Integrale improprio su un intervallo limitato. L'indicazione $(\mathrm{i})$ si omette quando la natura impropria è chiara dal contesto}
+\newcourseterm{integrale-semiretta}{\ensuremath{\int_a^{+\infty}f(t)\,dt}}{Integrale improprio su $[a,+\infty)$, definito mediante il limite di $\int_a^x f(t)\,dt$ per $x\to+\infty$}
+\newcourseterm{integrale-semiretta-sinistra}{\ensuremath{\int_{-\infty}^{b}f(t)\,dt}}{Integrale improprio su $(-\infty,b]$, definito mediante il limite di $\int_x^b f(t)\,dt$ per $x\to-\infty$}
+\newcourseterm{integrale-retta}{\ensuremath{\int_{-\infty}^{+\infty}f(t)\,dt}}{Integrale improprio su tutta la retta reale, dato dalla somma dei due integrali sulle semirette se entrambi convergono}
+
 % Serie numeriche
-\newcourseterm{serie-numerica}{\ensuremath{\sum_{k=0}^{+\infty}a_k}}{Serie di termine generale $a_k$ e, se converge, sua somma}
-\newcourseterm{somma-parziale}{\ensuremath{S_n=\sum_{k=0}^n a_k}}{Somma parziale di indice $n$ della serie}
-\newcourseterm{serie-valori-assoluti}{\ensuremath{\sum_{k=0}^{+\infty}|a_k|}}{Serie dei valori assoluti dei termini della serie data}
+\newcourseterm{serie-numerica}{\ensuremath{\sum_{k=0}^{+\infty}a_k,\ \sum a_k}}{Serie numerica di termine generale $a_k$; se converge, il simbolo indica anche il limite delle somme parziali}
+\newcourseterm{somma-parziale}{\ensuremath{S_n=\sum_{k=0}^n a_k}}{Somma parziale di indice $n$ della serie con primo indice $0$}
+\newcourseterm{serie-valori-assoluti}{\ensuremath{\sum_{k=0}^{+\infty}|a_k|}}{Serie dei valori assoluti. La serie data converge assolutamente se e solo se questa serie converge}
+\newcourseterm{serie-alternata}{\ensuremath{\sum_{k=1}^{+\infty}(-1)^{k-1}a_k}}{Serie a segni alterni, con $a_k\ge0$}
 
 % Stampa delle convenzioni e della notazione (nel corpo del documento).
 \newcommand{\coursenotationheading}[1]{%
@@ -169,7 +205,20 @@
   \setlength{\LTpre}{0pt}%
   \setlength{\LTpost}{0pt}%
   \begin{longtable}{@{}p{0.23\linewidth}p{\dimexpr0.77\linewidth-2\tabcolsep\relax}@{}}
-    \coursenotationheading{Insiemi numerici e logica}
+    \coursenotationheading{Logica e relazioni}
+    \coursenotationentrykept{per-ogni}
+    \coursenotationentrykept{esiste}
+    \coursenotationentry{non-esiste}
+    \coursenotationentry{esiste-unico}
+    \coursenotationentry{negazione}
+    \coursenotationentry{implicazione}
+    \coursenotationentry{equivalenza-logica}
+    \coursenotationentry{uguale-definizione}
+    \coursenotationentry{diverso}
+    \coursenotationentry{disuguaglianze}
+    \coursenotationentry{identita}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Insiemi numerici}
     \coursenotationentrykept{naturali}
     \coursenotationentrykept{interi}
     \coursenotationentry{razionali}
@@ -177,17 +226,11 @@
     \coursenotationentry{reali-estesi}
     \coursenotationentry{complessi}
     \coursenotationentry{unita-immaginaria}
-    \coursenotationentrykept{per-ogni}
-    \coursenotationentrykept{esiste}
-    \coursenotationentry{non-esiste}
-    \coursenotationentry{esiste-unico}
-    \coursenotationentry{uguale-definizione}
-    \coursenotationentry{negazione}
-    \coursenotationentry{implicazione}
-    \coursenotationentry{equivalenza-logica}
+    \coursenotationentry{numero-complesso}
     \multicolumn{2}{@{}l@{}}{} \\*
-    \coursenotationheading{Operazioni tra insiemi e intervalli}
-    \coursenotationentry{appartenenza}
+    \coursenotationheading{Insiemi e intervalli}
+    \coursenotationentrykept{appartenenza}
+    \coursenotationentry{insieme-per-proprieta}
     \coursenotationentrykept{inclusione}
     \coursenotationentry{inclusione-propria}
     \coursenotationentry{insieme-vuoto}
@@ -196,31 +239,34 @@
     \coursenotationentry{differenza-insiemi}
     \coursenotationentry{insieme-parti}
     \coursenotationentry{prodotto-cartesiano}
+    \coursenotationentry{piano-cartesiano}
     \coursenotationentry{insieme-opposti}
     \coursenotationentry{somma-insiemi}
     \coursenotationentrykept{intervalli-aperti-chiusi}
     \coursenotationentry{intervalli-semiaperti}
+    \coursenotationentrykept{intervalli-illimitati}
+    \coursenotationentry{intervalli-illimitati-sinistra}
     \multicolumn{2}{@{}l@{}}{} \\*
-    \coursenotationheading{Numeri, ordinamento ed estremi}
-    \coursenotationentry{grado-polinomio}
-    \coursenotationentry{discriminante}
-    \coursenotationentry{valore-assoluto}
-    \coursenotationentrykept{parte-intera-inferiore}
-    \coursenotationentry{parte-intera-superiore}
-    \coursenotationentry{fattoriale}
-    \coursenotationentry{doppio-fattoriale}
-    \coursenotationentrykept{coefficiente-binomiale}
-    \coursenotationentry{binomiale-generalizzato}
-    \coursenotationentrykept{sommatoria}
-    \coursenotationentry{produttoria}
-    \coursenotationentrykept{mcd}
-    \coursenotationentry{mcm}
+    \coursenotationheading{Ordinamento ed estremi}
     \coursenotationentrykept{maggioranti}
     \coursenotationentry{minoranti}
     \coursenotationentrykept{massimo}
     \coursenotationentry{minimo}
     \coursenotationentrykept{estremo-superiore}
     \coursenotationentry{estremo-inferiore}
+    \coursenotationentry{valore-assoluto}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Calcolo algebrico e combinatorio}
+    \coursenotationentrykept{grado-polinomio}
+    \coursenotationentry{discriminante}
+    \coursenotationentrykept{mcd}
+    \coursenotationentry{mcm}
+    \coursenotationentry{fattoriale}
+    \coursenotationentry{doppio-fattoriale}
+    \coursenotationentrykept{coefficiente-binomiale}
+    \coursenotationentry{binomiale-generalizzato}
+    \coursenotationentrykept{sommatoria}
+    \coursenotationentry{produttoria}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Applicazioni e funzioni}
     \coursenotationentrykept{applicazione}
@@ -235,35 +281,41 @@
     \coursenotationentry{funzione-codominio-immagine}
     \coursenotationentry{funzione-identita}
     \coursenotationentry{zeri-funzione}
-    \coursenotationentry{periodo}
-    \coursenotationentry{combinazione-convessa}
+    \coursenotationentry{estremi-funzione}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Funzioni elementari}
+    \coursenotationentrykept{parte-intera-inferiore}
+    \coursenotationentry{parte-intera-superiore}
+    \coursenotationentry{funzione-segno}
     \coursenotationentry{nepero}
     \coursenotationentrykept{logaritmo}
     \coursenotationentry{logaritmo-naturale}
+    \coursenotationentrykept{funzioni-trigonometriche}
+    \coursenotationentry{tangente-cotangente}
     \coursenotationentrykept{arcoseno}
     \coursenotationentry{arcocoseno}
     \coursenotationentry{arcotangente}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Funzioni iperboliche}
     \coursenotationentrykept{seno-iperbolico}
     \coursenotationentry{coseno-iperbolico}
     \coursenotationentry{tangente-iperbolica}
     \coursenotationentrykept{arsinh}
     \coursenotationentry{arcosh}
-    \coursenotationentry{funzione-segno}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Intorni, accumulazione e limiti}
     \coursenotationentry{intorno-generale}
     \coursenotationentry{intorno-circolare}
     \coursenotationentrykept{intorno-destro}
     \coursenotationentry{intorno-sinistro}
+    \coursenotationentrykept{intorno-bucato}
     \coursenotationentry{insieme-derivato}
     \coursenotationentry{interno-insieme}
+    \coursenotationentry{parametri-limite}
     \coursenotationentrykept{limite-funzione}
     \coursenotationentry{limiti-unilateri}
     \coursenotationentry{convergenza-direzionale}
-    \coursenotationentrykept{asintoti-coefficiente-angolare}
-    \coursenotationentry{asintoti-intercetta}
+    \coursenotationentry{limite-inesistente}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Successioni}
     \coursenotationentrykept{termine-successione}
@@ -271,21 +323,17 @@
     \coursenotationentrykept{sottosuccessione}
     \coursenotationentry{limite-successione}
     \multicolumn{2}{@{}l@{}}{} \\*
-    \coursenotationheading{Serie numeriche}
-    \coursenotationentrykept{serie-numerica}
-    \coursenotationentrykept{somma-parziale}
-    \coursenotationentry{serie-valori-assoluti}
-    \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Continuità e derivabilità}
     \coursenotationentrykept{insieme-continuita}
     \coursenotationentry{insieme-derivabilita}
-    \coursenotationentry{rapporto-incrementale}
-    \coursenotationentry{derivata-ordine-zero}
+    \coursenotationentrykept{rapporto-incrementale}
+    \coursenotationentry{rapporto-incrementale-h}
     \coursenotationentrykept{derivata-prima}
-    \coursenotationentry{derivata-prima-alternativa}
-    \coursenotationentry{derivate-unilaterali}
+    \coursenotationentrykept{derivata-prima-alternativa}
     \coursenotationentrykept{derivata-operatore}
     \coursenotationentry{derivata-in-un-punto}
+    \coursenotationentry{derivate-unilaterali}
+    \coursenotationentry{derivata-ordine-zero}
     \coursenotationentry{derivata-seconda}
     \coursenotationentry{derivata-ennesima}
     \coursenotationentry{classe-continuita}
@@ -297,27 +345,51 @@
     \coursenotationentry{o-grande}
     \coursenotationentry{theta-asintotica}
     \coursenotationentry{equivalenza-asintotica}
+    \coursenotationentry{asintotica-successioni}
     \coursenotationentrykept{infinitesimo-fondamentale}
     \coursenotationentry{infinito-fondamentale}
+    \coursenotationentry{ordine-gerarchia}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Formula di Taylor}
     \coursenotationentrykept{polinomio-taylor}
     \coursenotationentry{resto-peano}
+    \coursenotationentry{polinomio-maclaurin}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Studio di funzione}
+    \coursenotationentry{periodo}
+    \coursenotationentrykept{asintoti-coefficiente-angolare}
+    \coursenotationentry{asintoti-intercetta}
+    \coursenotationentry{combinazione-convessa}
+    \coursenotationentry{monotonia-grafici}
+    \coursenotationentry{non-definita}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Integrazione indefinita}
     \coursenotationentrykept{primitiva}
     \coursenotationentrykept{integrale-indefinito}
-    \coursenotationentrykept{sostituzione-integrale}
     \coursenotationentry{costante-integrazione}
+    \coursenotationentrykept{sostituzione-integrale}
+    \coursenotationentry{differenziali-sostituzione}
     \multicolumn{2}{@{}l@{}}{} \\*
     \coursenotationheading{Integrazione definita}
+    \coursenotationentrykept{partizione-riemann}
+    \coursenotationentrykept{estremi-sottointervalli}
     \coursenotationentrykept{somme-riemann}
+    \coursenotationentry{insiemi-somme-riemann}
     \coursenotationentrykept{integrale-definito}
-    \coursenotationentrykept{funzione-integrale}
     \coursenotationentry{variazione-primitiva}
+    \coursenotationentry{funzione-integrale}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Integrali impropri}
     \coursenotationentry{integrale-improprio}
     \coursenotationentrykept{integrale-semiretta}
+    \coursenotationentry{integrale-semiretta-sinistra}
     \coursenotationentry{integrale-retta}
+    \multicolumn{2}{@{}l@{}}{} \\*
+    \coursenotationheading{Serie numeriche}
+    \coursenotationentrykept{serie-numerica}
+    \coursenotationentrykept{somma-parziale}
+    \coursenotationentrykept{serie-valori-assoluti}
+    \coursenotationentry{serie-alternata}
   \end{longtable}%
   \endgroup
 }
