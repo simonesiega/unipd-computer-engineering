@@ -1,141 +1,6 @@
 \chapter[Lezione 6 --- 13 ottobre 2026]{Lezione 6: applicazioni, immagini e controimmagini}
 \label{chap:lezione-06}
 
-\section{Esercizio sulla somma di insiemi}
-\label{sec:lez06-esercizio-somma-insiemi}
-
-\begin{exercise}[Estremo superiore della somma di insiemi]
-\label{ex:lez06-sup-somma-insiemi}
-Siano \(A,B\subseteq\R\) due insiemi non vuoti e si definisca
-\[
-  A+B:=\{a+b:a\in A,\ b\in B\}.
-\]
-Dimostrare che:
-\begin{enumerate}
-  \item se \(A\) e \(B\) sono superiormente limitati, allora
-  \[
-    \sup(A+B)=\sup A+\sup B;
-  \]
-  \item se almeno uno dei due insiemi non è superiormente limitato,
-  allora
-  \[
-    \sup(A+B)=+\infty.
-  \]
-\end{enumerate}
-\end{exercise}
-
-\begin{proof}[Soluzione dell'esercizio]
-Poiché \(A\) e \(B\) sono non vuoti, anche \(A+B\) è non vuoto.
-
-\emph{Primo punto.}
-Si supponga che \(A\) e \(B\) siano superiormente limitati
-e si ponga
-\[
-  s=\sup A,
-  \qquad
-  t=\sup B.
-\]
-Per la \cref{def:estremo-superiore}, si ha
-\[
-  a\le s\qquad\forall a\in A,
-  \qquad
-  b\le t\qquad\forall b\in B.
-\]
-Sommando le disuguaglianze, si ottiene
-\[
-  a+b\le s+t
-  \qquad\forall a\in A,\ \forall b\in B.
-\]
-Pertanto \(s+t\) è un maggiorante di \(A+B\),
-che risulta superiormente limitato.
-
-Sia ora \(\varepsilon>0\). Per il
-\cref{thm:caratterizzazione-sup}, esistono
-\(a\in A\) e \(b\in B\) tali che
-\[
-  a>s-\frac{\varepsilon}{2},
-  \qquad
-  b>t-\frac{\varepsilon}{2}.
-\]
-Sommando, si ottiene
-\[
-  a+b>s+t-\varepsilon.
-\]
-Poiché \(a+b\in A+B\), entrambe le condizioni del
-\cref{thm:caratterizzazione-sup} sono soddisfatte.
-Si conclude quindi
-\[
-  \sup(A+B)=s+t=\sup A+\sup B.
-\]
-
-\emph{Secondo punto.}
-Si supponga anzitutto che \(A\) non sia superiormente
-limitato. Fissato \(b_0\in B\), per ogni \(t\in\R\)
-esiste \(a\in A\) tale che
-\[
-  a>t-b_0.
-\]
-Pertanto
-\[
-  a+b_0>t.
-\]
-Poiché \(a+b_0\in A+B\), l'insieme \(A+B\) non è
-superiormente limitato.
-
-Se invece \(B\) non è superiormente limitato, fissato
-\(a_0\in A\), per ogni \(t\in\R\) esiste \(b\in B\)
-tale che
-\[
-  b>t-a_0.
-\]
-Pertanto
-\[
-  a_0+b>t.
-\]
-Poiché \(a_0+b\in A+B\), anche in questo caso
-\(A+B\) non è superiormente limitato.
-
-Per la convenzione introdotta nella \cref{sec:lez04-estremi},
-si conclude
-\[
-  \sup(A+B)=+\infty.
-\]
-\end{proof}
-
-\section{Esercizio sugli insiemi separati}
-\label{sec:lez06-insiemi-separati}
-
-\begin{exercise}[Estremi di insiemi separati]
-\label{ex:lez06-estremi-separati}
-Siano \(A,B\subseteq\R\) non vuoti e si supponga che
-\[
-  a\le b\qquad\forall a\in A,\ \forall b\in B.
-\]
-Dimostrare che \(\sup A\le\inf B\).
-\end{exercise}
-
-\begin{proof}[Soluzione dell'esercizio]
-Scelti \(a_0\in A\) e \(b_0\in B\), l'ipotesi implica
-\[
-  a_0\le b\quad\forall b\in B,
-  \qquad a\le b_0\quad\forall a\in A.
-\]
-Per le \cref{def:maggiorante,def:minorante}, \(A\) è
-superiormente limitato e \(B\) è inferiormente limitato.
-Entrambi gli estremi richiesti sono quindi reali.
-
-Ogni \(b\in B\) è un maggiorante di \(A\).
-Per la \cref{def:estremo-superiore}, si ha
-\[
-  \sup A\le b\qquad\forall b\in B.
-\]
-Ne segue che \(\sup A\) è un minorante di \(B\).
-Per la \cref{def:estremo-inferiore}, si conclude
-\[
-  \sup A\le\inf B.
-\]
-\end{proof}
-
 \section{Prodotto cartesiano e applicazioni}
 \label{sec:lez06-applicazioni}
 
@@ -147,11 +12,6 @@ Siano \(A\) e \(B\) due insiemi. Il loro
   A\times B:=\{(a,b):a\in A,\ b\in B\}.
 \]
 \end{definition}
-
-Un sottoinsieme \(\Phi\subseteq A\times B\)
-descrive una corrispondenza tra gli elementi
-di \(A\) e quelli di \(B\). Un tale insieme di coppie ordinate non definisce necessariamente
-un'applicazione.
 
 \begin{definition}[Applicazione]
 \label{def:lez06-applicazione}
@@ -192,26 +52,22 @@ L'insieme \(\Phi\) costituisce quindi il
   \label{fig:lez06-relazioni}
 \end{figure}
 
-Nel piano, il \emph{test della retta verticale} verifica
-l'unicità del valore associato: ogni retta verticale interseca
-il grafico in al più un punto. Nella
-\cref{fig:lez06-test-verticale}, la parabola \(y=x^2\),
-sul dominio rappresentato \([-1,1]\), soddisfa la condizione,
+Quando \(A,B\subseteq\R\), il \emph{test della retta verticale}
+stabilisce se una corrispondenza nel piano definisce
+un'applicazione: ogni retta verticale deve intersecare il grafico
+in un unico punto se la sua ascissa appartiene al dominio,
+in nessun punto altrimenti.
+Nella rappresentazione del test della retta verticale
+(\cref{fig:lez06-test-verticale}), la parabola \(y=x^2\),
+ristretta al dominio \([-1,1]\), soddisfa tale condizione,
 mentre la curva \(x=y^2\) e la circonferenza non la soddisfano.
-Per un'applicazione, ogni retta verticale con ascissa nel
-dominio deve inoltre intersecare il grafico almeno una volta.
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/funzioni/applicazioni/test-retta-verticale}
-  \caption{Test della retta verticale: la prima
-  curva presenta un'unica intersezione per ogni
-  ascissa del dominio; le altre due ne presentano
-  più di una per le ascisse evidenziate.}
+  \caption{Test della retta verticale.}
   \label{fig:lez06-test-verticale}
 \end{figure}
-
-\clearpage
 
 \section{Dominio, codominio e immagine}
 \label{sec:lez06-dominio-immagine}
@@ -227,7 +83,7 @@ con \(D(f)=A\); l'insieme \(B\) si dice
 L'espressione che determina i valori di una
 funzione non basta a individuarla: occorre
 specificarne anche il dominio e il codominio.
-Si considerino, per esempio, le applicazioni
+Si considerino le seguenti applicazioni:
 \[
   \begin{aligned}
     f\colon\R&\longrightarrow\R,
@@ -253,22 +109,25 @@ L'\emph{immagine} di \(f\) è l'insieme
 \]
 \end{definition}
 
-Per la \cref{def:lez06-immagine}, si ha
+Si ha sempre
 \[
-  \operatorname{Im}(f)\subseteq C(f)=B,
+  \operatorname{Im}(f)\subseteq C(f)=B.
 \]
-e l'inclusione può essere stretta. Per le tre
-applicazioni precedenti,
+L'uguaglianza caratterizza le applicazioni suriettive
+(\cref{def:lez06-suriettiva}); in caso contrario, l'inclusione
+è stretta.
+
+Per le tre applicazioni precedenti,
 \[
   \operatorname{Im}(f)
   =\operatorname{Im}(g)
   =\operatorname{Im}(h)=[0,+\infty).
 \]
-Infatti, il quadrato di un numero reale è
-non negativo e, per ogni \(y\ge0\), si ha
-\(y=(\sqrt y)^2\). La \cref{fig:lez06-quadrato}
-mostra il grafico del quadrato e distingue,
-nel caso di \(f\), l'immagine dal codominio.
+Infatti, il quadrato di un numero reale è non negativo e,
+per ogni \(y\ge0\), si ha \(y=(\sqrt y)^2\).
+La rappresentazione del grafico della funzione quadrato
+(\cref{fig:lez06-quadrato}) distingue, nel caso di \(f\),
+l'immagine dal codominio.
 
 \begin{figure}[htbp]
   \centering
@@ -279,8 +138,6 @@ nel caso di \(f\), l'immagine dal codominio.
   le ascisse \([-2,-1]\cup[1,2]\).}
   \label{fig:lez06-quadrato}
 \end{figure}
-
-\clearpage
 
 \section{Controimmagine di un sottoinsieme}
 \label{sec:lez06-controimmagine}
@@ -293,6 +150,9 @@ di \(S\) mediante \(f\) è l'insieme
 \[
   f^{-1}(S):=\{a\in A:f(a)\in S\}.
 \]
+La notazione \(f^{-1}(S)\) indica una controimmagine anche
+quando \(f\) non è biiettiva e non presuppone l'esistenza
+di un'applicazione inversa \(B\to A\).
 \end{definition}
 
 \begin{figure}[htbp]
@@ -308,12 +168,11 @@ Si indica con
 \[
   \mathcal P(A):=\{S:S\subseteq A\}
 \]
-l'\emph{insieme delle parti} di \(A\), e
-analogamente con \(\mathcal P(B)\) quello di
-\(B\). Per ogni \(S\in\mathcal P(B)\), la
-\cref{def:lez06-controimmagine} determina
-un unico sottoinsieme di \(A\), eventualmente
-vuoto. Si ottiene quindi un'applicazione
+l'\emph{insieme delle parti} di \(A\), e analogamente
+con \(\mathcal P(B)\) quello di \(B\).
+A ogni sottoinsieme \(S\in\mathcal P(B)\) corrisponde
+un'unica controimmagine \(f^{-1}(S)\in\mathcal P(A)\),
+eventualmente vuota. Si ottiene quindi un'applicazione
 tra insiemi delle parti:
 \[
   f^{-1}\colon\mathcal P(B)\longrightarrow\mathcal P(A),
@@ -324,8 +183,12 @@ allora \(f^{-1}(S)=\varnothing\).
 
 \begin{example}[Controimmagini del quadrato]
 \label{ex:lez06-controimmagini-quadrato}
-Per l'applicazione \(f\colon\R\to\R\) definita
-nella \cref{sec:lez06-dominio-immagine}, si ha
+Si consideri l'applicazione
+\[
+  f\colon\R\longrightarrow\R,
+  \qquad x\longmapsto x^2.
+\]
+Si ha
 \[
   f^{-1}(\{-1\})=\varnothing,
   \qquad
@@ -334,8 +197,8 @@ nella \cref{sec:lez06-dominio-immagine}, si ha
 \[
   f^{-1}([1,4])=[-2,-1]\cup[1,2].
 \]
-La controimmagine dell'intervallo è
-rappresentata nella \cref{fig:lez06-quadrato}.
+Il grafico della funzione quadrato (\cref{fig:lez06-quadrato})
+illustra la controimmagine dell'intervallo \([1,4]\).
 
 L'equazione \(z^2=-1\) ammette soluzioni
 complesse, ma \(z\mapsto z^2\) non definisce
@@ -352,27 +215,20 @@ Considerando invece l'applicazione
 \]
 \end{example}
 
-La notazione \(f^{-1}(S)\) indica una
-controimmagine anche quando \(f\) non è
-biiettiva. Non presuppone
-l'esistenza di un'applicazione inversa
-\(B\to A\).
-
 \section{Applicazioni suriettive, iniettive e biiettive}
 \label{sec:lez06-proprieta-applicazioni}
 
 \begin{definition}[Suriettività]
 \label{def:lez06-suriettiva}
 Un'applicazione \(f\colon A\longrightarrow B\)
-si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\), ossia se
+si dice \emph{suriettiva} se \(\operatorname{Im}(f)=B\).
+Equivalentemente,
 \[
-  \forall b\in B\;\exists a\in A:
-  f(a)=b.
+  \forall b\in B\;\exists a\in A:\ f(a)=b
+  \quad\Longleftrightarrow\quad
+  \forall b\in B:\ f^{-1}(\{b\})\ne\varnothing.
 \]
 \end{definition}
-
-La suriettività dipende dal codominio
-(\cref{ex:lez06-quadrato-proprieta}) ed equivale a richiedere che \(f^{-1}(\{b\})\) sia non vuoto per ogni \(b\in B\).
 
 \begin{definition}[Iniettività]
 \label{def:lez06-iniettiva}
@@ -386,57 +242,19 @@ si dice \emph{iniettiva} se, per ogni
 \]
 \end{definition}
 
-\begin{exercise}[Caratterizzazione dell'iniettività]
-\label{ex:lez06-equivalenza-iniettiva}
-Dimostrare che \(f\colon A\to B\) è iniettiva
-se e solo se, per ogni \(a_1,a_2\in A\),
-\[
-  f(a_1)=f(a_2)
-  \quad\Longrightarrow\quad
-  a_1=a_2.
-\]
-\end{exercise}
-
-\begin{proof}[Soluzione dell'esercizio]
-L'implicazione dell'enunciato è la contronominale di quella
-della \cref{def:lez06-iniettiva}.
-Si dimostrano separatamente le due implicazioni.
-Siano \(a_1,a_2\in A\) arbitrari.
-
-\emph{Prima implicazione \((\Rightarrow)\).}
-Si supponga che \(f\) sia iniettiva e che
-\(f(a_1)=f(a_2)\). Se fosse \(a_1\ne a_2\),
-per la \cref{def:lez06-iniettiva} si avrebbe
-\(f(a_1)\ne f(a_2)\), una contraddizione.
-Pertanto \(a_1=a_2\).
-
-\emph{Seconda implicazione \((\Leftarrow)\).}
-Si supponga che
-\(f(a_1)=f(a_2)\) implichi \(a_1=a_2\)
-per ogni coppia di elementi di \(A\).
-Se \(a_1\ne a_2\), non può valere
-\(f(a_1)=f(a_2)\), altrimenti si avrebbe
-\(a_1=a_2\). Quindi \(f(a_1)\ne f(a_2)\)
-e \(f\) è iniettiva.
-\end{proof}
-
 \begin{definition}[Biiettività]
 \label{def:lez06-biettiva}
 Un'applicazione \(f\colon A\longrightarrow B\)
-si dice \emph{biiettiva} se è sia iniettiva
-sia suriettiva.
-\end{definition}
-
-Per le \cref{def:lez06-suriettiva,def:lez06-iniettiva},
-un'applicazione è biiettiva se e solo se
-ogni elemento del codominio possiede uno
-e un solo antecedente nel dominio:
+si dice \emph{biiettiva} se è sia iniettiva sia suriettiva,
+ossia se
 \[
   \forall b\in B\;\exists!\,a\in A:
   f(a)=b.
 \]
-L'esistenza corrisponde alla \cref{def:lez06-suriettiva},
-mentre l'unicità segue dall'\cref{ex:lez06-equivalenza-iniettiva}.
+\end{definition}
+
+La rappresentazione delle tre proprietà mediante corrispondenze
+tra insiemi (\cref{fig:lez06-proprieta}) ne evidenzia le differenze.
 
 \begin{figure}[htbp]
   \centering
@@ -447,66 +265,122 @@ mentre l'unicità segue dall'\cref{ex:lez06-equivalenza-iniettiva}.
   \label{fig:lez06-proprieta}
 \end{figure}
 
-\clearpage
+\begin{exercise}[Caratterizzazione dell'iniettività]
+\label{ex:lez06-equivalenza-iniettiva}
+\difficoltaesercizio{1}
+Sia \(f\colon A\longrightarrow B\).
+Dimostrare che
+\[
+  f\text{ è iniettiva}
+  \quad\Longleftrightarrow\quad
+  \forall a_1,a_2\in A:
+  \bigl(f(a_1)=f(a_2)\Longrightarrow a_1=a_2\bigr).
+\]
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+L'implicazione a destra è la contronominale di quella
+che compare nella definizione di iniettività
+(\cref{def:lez06-iniettiva}).
+Si dimostrano separatamente le due implicazioni.
+
+\emph{Prima implicazione \((\Rightarrow)\).}
+Si supponga che \(f\) sia iniettiva e siano
+\(a_1,a_2\in A\) tali che \(f(a_1)=f(a_2)\).
+Se fosse \(a_1\ne a_2\), per iniettività si avrebbe
+\(f(a_1)\ne f(a_2)\), una contraddizione.
+Pertanto \(a_1=a_2\).
+
+\emph{Seconda implicazione \((\Leftarrow)\).}
+Si supponga che \(f(a_1)=f(a_2)\) implichi \(a_1=a_2\)
+per ogni \(a_1,a_2\in A\).
+Se \(a_1\ne a_2\), non può valere \(f(a_1)=f(a_2)\),
+altrimenti si avrebbe \(a_1=a_2\).
+Pertanto \(f(a_1)\ne f(a_2)\) e si conclude che \(f\)
+è iniettiva.
+\end{proof}
 
 \section{Tre applicazioni definite dal quadrato}
 \label{sec:lez06-esempi-quadrato}
 
-Si riprendono le applicazioni della
-\cref{sec:lez06-dominio-immagine} per studiarne iniettività e
-suriettività.
+Si riprendono le applicazioni introdotte nella sezione su
+dominio, codominio e immagine (\cref{sec:lez06-dominio-immagine})
+per studiare come la scelta del dominio e del codominio
+influisca sull'iniettività e sulla suriettività.
 
 \begin{example}[Iniettività e suriettività del quadrato]
 \label{ex:lez06-quadrato-proprieta}
-Le applicazioni \(f\) e \(g\) non sono
-iniettive, poiché \(1\ne-1\) e
-\(1^2=(-1)^2\). Inoltre, \(f\) non è
-suriettiva su \(\R\), mentre \(g\) è
-suriettiva su \([0,+\infty)\). Nessuna
-delle due è quindi biiettiva.
 
-Per ogni \(a>0\), entrambi i domini
-contengono le due radici reali di \(a\),
-per cui
+\emph{Prima applicazione.}
+Si consideri
 \[
-  f^{-1}(\{a\})=g^{-1}(\{a\})
-  =\{-\sqrt a,\sqrt a\}.
+  f\colon\R\longrightarrow\R,
+  \qquad x\longmapsto x^2.
 \]
-Per \(a=0\), si ha
-\(f^{-1}(\{0\})=g^{-1}(\{0\})=\{0\}\);
-se \(a<0\), caso possibile soltanto nel codominio di \(f\), si ha
-\(f^{-1}(\{a\})=\varnothing\).
-
-Per verificare l'iniettività di \(h\), si considerino
-\(x_1,x_2\ge0\). Se \(x_1^2=x_2^2\), allora
+L'applicazione \(f\) non è iniettiva, poiché \(1\ne-1\) e
+\(f(1)=f(-1)=1\). Non è neppure suriettiva, poiché
 \[
+  \operatorname{Im}(f)=[0,+\infty)\ne\R.
+\]
+Pertanto \(f\) non è biiettiva.
+
+Per ogni \(a\in\R\), si ha
+\[
+  f^{-1}(\{a\})=
+  \begin{cases}
+    \{-\sqrt a,\sqrt a\}, & \text{se }a>0,\\
+    \{0\}, & \text{se }a=0,\\
+    \varnothing, & \text{se }a<0.
+  \end{cases}
+\]
+
+\emph{Seconda applicazione.}
+Si consideri
+\[
+  g\colon\R\longrightarrow[0,+\infty),
+  \qquad x\longmapsto x^2.
+\]
+L'applicazione \(g\) non è iniettiva, poiché \(1\ne-1\) e
+\(g(1)=g(-1)=1\). È invece suriettiva, poiché
+\[
+  \operatorname{Im}(g)=[0,+\infty)=C(g).
+\]
+Pertanto \(g\) non è biiettiva.
+
+Per ogni \(a\in[0,+\infty)\), si ha
+\[
+  g^{-1}(\{a\})=
+  \begin{cases}
+    \{-\sqrt a,\sqrt a\}, & \text{se }a>0,\\
+    \{0\}, & \text{se }a=0.
+  \end{cases}
+\]
+
+\emph{Terza applicazione.}
+Si consideri
+\[
+  h\colon[0,+\infty)\longrightarrow[0,+\infty),
+  \qquad x\longmapsto x^2.
+\]
+Per verificare l'iniettività di \(h\), siano \(x_1,x_2\ge0\)
+tali che \(h(x_1)=h(x_2)\). Si ha
+\[
+  x_1^2=x_2^2
+  \quad\Longrightarrow\quad
   (x_1-x_2)(x_1+x_2)=0.
 \]
-Se \(x_1+x_2=0\), entrambi i numeri
-sono nulli; altrimenti, \(x_1-x_2=0\).
-In ogni caso, \(x_1=x_2\). Per l'\cref{ex:lez06-equivalenza-iniettiva},
-\(h\) è iniettiva.
+Se \(x_1+x_2=0\), entrambi i numeri sono nulli;
+altrimenti \(x_1-x_2=0\). In entrambi i casi si ha \(x_1=x_2\).
+Per la caratterizzazione dell'iniettività
+(\cref{ex:lez06-equivalenza-iniettiva}), \(h\) è iniettiva.
 
-Poiché ogni \(a\ge0\) è immagine di
-\(\sqrt a\in[0,+\infty)\), l'applicazione
-\(h\) è anche suriettiva per la \cref{def:lez06-suriettiva}
-e quindi biiettiva.
-In particolare, per ogni \(a\ge0\),
+Poiché ogni \(a\ge0\) è immagine di \(\sqrt a\in[0,+\infty)\),
+\(h\) è anche suriettiva per la definizione di suriettività
+(\cref{def:lez06-suriettiva}).
+Pertanto \(h\) è biiettiva.
+
+Per ogni \(a\in[0,+\infty)\), si ha
 \[
   h^{-1}(\{a\})=\{\sqrt a\}.
 \]
 \end{example}
-
-Poiché \(h\) è biiettiva, esiste anche
-l'\emph{applicazione inversa}, formalizzata nella
-\cref{def:lez09-inversa}:
-\[
-  h^{-1}\colon[0,+\infty)\longrightarrow[0,+\infty),
-  \qquad y\longmapsto\sqrt y.
-\]
-Questa applicazione è distinta dalla costruzione
-sugli insiemi delle parti della
-\cref{sec:lez06-controimmagine}: la notazione
-\(h^{-1}(\{a\})\) indica la controimmagine
-dell'insieme \(\{a\}\), non il valore
-dell'applicazione inversa.

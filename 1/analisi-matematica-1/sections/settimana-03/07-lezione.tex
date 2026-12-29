@@ -4,10 +4,6 @@
 \section{Numerabilità degli insiemi}
 \label{sec:lez07-numerabilita}
 
-Due insiemi hanno la stessa \emph{cardinalità} se esiste una
-biiezione tra essi. Ciò consente di confrontare anche insiemi
-infiniti.
-
 \begin{definition}[Insieme numerabile]
 \label{def:lez07-numerabilita}
 Un insieme \(A\) si dice \emph{numerabile} se esiste
@@ -21,6 +17,7 @@ si dice \emph{non numerabile}.
 
 \begin{proposition}[Numerabilità dei naturali pari]
 \label{prop:lez07-pari}
+\indicatoririsultato{\dimostrazionepresente}
 L'insieme dei numeri naturali pari
 \[
   P:=\{2m:m\in\N\}
@@ -41,8 +38,8 @@ Siano \(m_1,m_2\in\N\). Se \(\varphi(m_1)=\varphi(m_2)\), allora
   \quad\Longrightarrow\quad
   m_1=m_2.
 \]
-Per l'\cref{ex:lez06-equivalenza-iniettiva},
-\(\varphi\) è iniettiva.
+Pertanto \(\varphi\) è iniettiva per la caratterizzazione
+dell'iniettività (\cref{ex:lez06-equivalenza-iniettiva}).
 
 \emph{Suriettività.}
 Per ogni \(p\in P\), dalla definizione di \(P\)
@@ -50,42 +47,70 @@ esiste \(m\in\N\) tale che
 \[
   p=2m=\varphi(m).
 \]
-Per la \cref{def:lez06-suriettiva}, \(\varphi\)
-è suriettiva e quindi biiettiva.
+Pertanto \(\varphi\) è suriettiva per la definizione
+di suriettività (\cref{def:lez06-suriettiva}).
+
+Si conclude che \(\varphi\) è biiettiva e \(P\) è numerabile.
 \end{proof}
 
-Anche l'insieme dei naturali dispari, secondo la
-\cref{def:lez02-pari-dispari},
+\begin{proposition}[Numerabilità dei naturali dispari]
+\label{prop:lez07-dispari}
+\indicatoririsultato{\dimostrazionepresente}
+L'insieme dei numeri naturali dispari
 \[
   D:=\{2m+1:m\in\N\}
 \]
-è numerabile mediante l'applicazione
+è numerabile. In particolare, l'applicazione
 \[
   \psi\colon\N\longrightarrow D,
-  \qquad m\longmapsto 2m+1.
+  \qquad m\longmapsto 2m+1,
 \]
-L'iniettività segue dall'implicazione
+è biiettiva.
+\end{proposition}
+
+\begin{proof}
+\emph{Iniettività.}
+Siano \(m_1,m_2\in\N\). Se \(\psi(m_1)=\psi(m_2)\), allora
 \[
   2m_1+1=2m_2+1
   \quad\Longrightarrow\quad
-  m_1=m_2,
+  m_1=m_2.
 \]
-mentre la suriettività segue dalla definizione di \(D\).
+Pertanto \(\psi\) è iniettiva per la caratterizzazione
+dell'iniettività (\cref{ex:lez06-equivalenza-iniettiva}).
 
-Poiché \(1\notin P\), si ha \(P\subsetneq\N\).
-La \cref{prop:lez07-pari} mostra che può esistere
-una biiezione tra un insieme infinito e un suo
+\emph{Suriettività.}
+Per ogni \(d\in D\), dalla definizione di \(D\)
+esiste \(m\in\N\) tale che
+\[
+  d=2m+1=\psi(m).
+\]
+Pertanto \(\psi\) è suriettiva per la definizione
+di suriettività (\cref{def:lez06-suriettiva}).
+
+Si conclude che \(\psi\) è biiettiva e \(D\) è numerabile.
+\end{proof}
+
+Poiché \(1\notin P\) e \(0\notin D\), si ha
+\[
+  P\subsetneq\N,
+  \qquad
+  D\subsetneq\N.
+\]
+Le biiezioni appena costruite mostrano che un insieme infinito
+può essere posto in corrispondenza biunivoca con un suo
 sottoinsieme proprio.
 
 \begin{proposition}[Numerabilità degli insiemi numerici]
 \label{prop:lez07-insiemi-numerici}
+\indicatoririsultato{\dimostrazioneomessa}
 Gli insiemi \(\N\), \(\Z\) e \(\Q\) sono numerabili,
 mentre \(\R\) non è numerabile.
 \end{proposition}
 
-Per \(\N\) è sufficiente la biiezione \(n\mapsto n\). La numerabilità
-di \(\Z\) e \(\Q\) e la non numerabilità di \(\R\) sono enunciate
-senza dimostrazione. Quest'ultimo risultato è dovuto a Cantor.
+La numerabilità di \(\N\) segue immediatamente dall'applicazione
+identità \(n\mapsto n\). La non numerabilità di \(\R\)
+è un risultato dovuto a Cantor.
 
 Numerabilità e densità sono proprietà distinte: \(\Q\) è numerabile
 pur essendo denso in \(\R\).
@@ -133,8 +158,6 @@ Si considerino due funzioni a valori reali
   \varphi\colon B\longrightarrow\R,
   \qquad A,B\subseteq\R.
 \]
-Il dominio di ogni operazione puntuale è contenuto nel dominio
-comune alle due funzioni, ossia in \(A\cap B\).
 
 \begin{definition}[Somma di funzioni]
 \label{def:lez07-somma}
@@ -149,13 +172,15 @@ In particolare,
 \(D(\psi+\varphi)=D(\psi)\cap D(\varphi)\).
 \end{definition}
 
-Per la commutatività dell'addizione in \(\R\),
-per ogni \(x\in A\cap B\) si ha
+Per la commutatività dell'addizione in \(\R\), si ha
 \[
-  (\psi+\varphi)(x)=\psi(x)+\varphi(x)
-  =\varphi(x)+\psi(x)=(\varphi+\psi)(x).
+  \underbrace{
+    (\psi+\varphi)(x)=\psi(x)+\varphi(x)
+    =\varphi(x)+\psi(x)=(\varphi+\psi)(x)
+  }_{\forall x\in A\cap B}
+  \quad\Longrightarrow\quad
+  \psi+\varphi=\varphi+\psi.
 \]
-Pertanto \(\psi+\varphi=\varphi+\psi\).
 
 \begin{example}[Somma di una radice e di una funzione lineare]
 \label{ex:lez07-somma-radice}
@@ -186,13 +211,15 @@ In particolare,
 \(D(\psi\varphi)=D(\psi)\cap D(\varphi)\).
 \end{definition}
 
-Per la commutatività della moltiplicazione in \(\R\),
-per ogni \(x\in A\cap B\) si ha
+Per la commutatività della moltiplicazione in \(\R\), si ha
 \[
-  (\psi\varphi)(x)=\psi(x)\varphi(x)
-  =\varphi(x)\psi(x)=(\varphi\psi)(x).
+  \underbrace{
+    (\psi\varphi)(x)=\psi(x)\varphi(x)
+    =\varphi(x)\psi(x)=(\varphi\psi)(x)
+  }_{\forall x\in A\cap B}
+  \quad\Longrightarrow\quad
+  \psi\varphi=\varphi\psi.
 \]
-Pertanto \(\psi\varphi=\varphi\psi\).
 
 \begin{definition}[Rapporto di funzioni]
 \label{def:lez07-quoziente}
@@ -227,17 +254,14 @@ dove \(Z_\psi\) indica l'insieme degli zeri
 di \(\psi\).
 
 A differenza della somma e del prodotto, il rapporto
-non è commutativo: i due domini possono essere
-diversi e, anche nei punti in cui entrambi i
-rapporti sono definiti, i loro valori non
-coincidono in generale.
+non è commutativo.
 
 \section{Grafici e trasformazioni delle funzioni}
 \label{sec:lez07-trasformazioni}
 
-La nozione di grafico introdotta nella
-\cref{def:lez06-applicazione} si specializza alle funzioni
-reali di variabile reale.
+Nel caso delle funzioni reali di variabile reale, il grafico
+di un'applicazione (\cref{sec:lez06-applicazioni}) può essere
+rappresentato nel piano cartesiano.
 
 \begin{definition}[Grafico di una funzione]
 \label{def:lez07-grafico}
@@ -252,22 +276,21 @@ Il \emph{grafico} di \(\varphi\) è l'insieme
 \subsection{Traslazione verticale}
 \label{sec:lez07-traslazioni-verticali}
 
-Sia \(\varphi\colon A\longrightarrow\R\), con
-\(A\subseteq\R\), e sia \(c\in\R\). Si consideri
-la funzione
+Data una funzione \(\varphi\colon A\longrightarrow\R\), con
+\(A\subseteq\R\), e fissato \(c\in\R\), si definisce
 \[
   \varphi+c\colon A\longrightarrow\R,
   \qquad
   (\varphi+c)(x):=\varphi(x)+c.
 \]
-Il dominio è \(A\). Per la \cref{def:lez07-grafico},
-il grafico è
+Il dominio rimane \(A\) e il grafico è
 \[
   G(\varphi+c)=\{(t,\varphi(t)+c):t\in A\}.
 \]
-A ogni punto \((t,\varphi(t))\in G(\varphi)\)
-corrisponde il punto
+La corrispondenza tra i punti dei due grafici è
 \[
+  (t,\varphi(t))
+  \longmapsto
   (t,\varphi(t)+c)
   =(t,\varphi(t))+(0,c).
 \]
@@ -281,24 +304,25 @@ ampiezza \(|c|\). Per \(c=0\) il grafico resta invariato.
 \subsection{Riscalamento verticale e ribaltamento}
 \label{sec:lez07-riscalamento}
 
-Sia \(\varphi\colon A\longrightarrow\R\), con
-\(A\subseteq\R\), e sia \(b\in\R\). Si consideri
-la funzione
+Data una funzione \(\varphi\colon A\longrightarrow\R\), con
+\(A\subseteq\R\), e fissato \(b\in\R\), si definisce
 \[
   b\varphi\colon A\longrightarrow\R,
   \qquad
   (b\varphi)(x):=b\,\varphi(x).
 \]
-Anche in questo caso il dominio resta \(A\).
-Per la \cref{def:lez07-grafico}, la corrispondenza
-tra i grafici è
+Il dominio rimane \(A\) e il grafico è
 \[
-  (x,\varphi(x))\longmapsto(x,b\varphi(x)).
+  G(b\varphi)=\{(t,b\varphi(t)):t\in A\}.
 \]
-La distanza dall'asse delle ascisse
-passa da \(|\varphi(x)|\) a
+La corrispondenza tra i punti dei due grafici è
 \[
-  |b\varphi(x)|=|b|\,|\varphi(x)|.
+  (t,\varphi(t))\longmapsto(t,b\varphi(t)).
+\]
+La distanza dall'asse delle ascisse passa
+da \(|\varphi(t)|\) a
+\[
+  |b\varphi(t)|=|b|\,|\varphi(t)|.
 \]
 Ne segue che, se \(|b|>1\), il grafico subisce
 una dilatazione verticale; se \(0<|b|<1\), si ha
@@ -318,10 +342,10 @@ Il grafico si ottiene quindi mediante un
 
 Per \(b=1\) il grafico resta invariato; per \(b=0\) si ha
 \[
-  G(0\varphi)=\{(x,0):x\in A\},
+  G(0\varphi)=\{(t,0):t\in A\},
 \]
-ossia l'insieme dei punti dell'asse orizzontale con ascissa
-nel dominio di \(\varphi\).
+ossia l'insieme dei punti dell'asse delle ascisse con
+ascissa nel dominio di \(\varphi\).
 
 Non si può dedurre da \(b>1\) che
 \(b\varphi(x)>\varphi(x)\) per ogni \(x\), poiché
@@ -333,26 +357,11 @@ dei grafici di \(\varphi\) e \(b\varphi\) è
   =|b-1|\,|\varphi(x)|.
 \]
 
-\clearpage
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/funzioni/trasformazioni-e-simmetrie/trasformazioni-verticali}
-  \caption{A sinistra, traslazione rigida del
-  grafico di \(\varphi(x)=x^2\) verso l'alto di
-  un'unità; a destra, ribaltamento rispetto
-  all'asse delle ascisse, da \(\varphi(x)=x^2\)
-  a \(-\varphi(x)=-x^2\). Le curve sono
-  rappresentate per \(x\in[-1,1]\).}
-  \label{fig:lez07-verticali}
-\end{figure}
-
 \subsection{Traslazione orizzontale}
 \label{sec:lez07-traslazioni-orizzontali}
 
-Sia \(\varphi\colon A\longrightarrow\R\), con
-\(A\subseteq\R\), e sia \(c\in\R\). Si consideri
-la funzione
+Data una funzione \(\varphi\colon A\longrightarrow\R\), con
+\(A\subseteq\R\), e fissato \(c\in\R\), si definisce
 \[
   \psi\colon A_c\longrightarrow\R,
   \qquad
@@ -363,14 +372,14 @@ dove
   A_c:=\{x\in\R:x+c\in A\}
       =\{t-c:t\in A\}.
 \]
-Il dominio è \(A_c\). Per la \cref{def:lez07-grafico},
-il grafico è
+Il dominio diventa \(A_c\) e il grafico è
 \[
   G(\psi)=\{(t-c,\varphi(t)):t\in A\}.
 \]
-A ogni punto \((t,\varphi(t))\in G(\varphi)\)
-corrisponde il punto
+La corrispondenza tra i punti dei due grafici è
 \[
+  (t,\varphi(t))
+  \longmapsto
   (t-c,\varphi(t))
   =(t,\varphi(t))+(-c,0).
 \]
@@ -381,57 +390,20 @@ Per \(c>0\) il grafico si sposta verso sinistra,
 per \(c<0\) verso destra; lo spostamento ha
 ampiezza \(|c|\). Per \(c=0\) il grafico resta invariato.
 
-\begin{example}[Traslazione del dominio di un intervallo]
-\label{ex:lez07-dominio-traslato}
-Sia \(\varphi\colon[-1,1]\longrightarrow\R\).
-Si considerino le funzioni
-\[
-  \psi_1(x):=\varphi(x+2),
-  \qquad
-  \psi_2(x):=\varphi(x-2).
-\]
-
-Per \(\psi_1\), la condizione sull'argomento è
-\[
-  -1\le x+2\le1
-  \quad\Longleftrightarrow\quad
-  -3\le x\le-1,
-\]
-quindi
-\[
-  D(\psi_1)=[-3,-1].
-\]
-
-Analogamente, per \(\psi_2\) si ha
-\[
-  -1\le x-2\le1
-  \quad\Longleftrightarrow\quad
-  1\le x\le3,
-\]
-da cui
-\[
-  D(\psi_2)=[1,3].
-\]
-\end{example}
-
 \begin{figure}[htbp]
   \centering
-  \input{assets/grafici/funzioni/trasformazioni-e-simmetrie/trasformazioni-orizzontali}
-  \caption{Traslazioni orizzontali del grafico
-  di \(\varphi(x)=x^2\), con dominio \([-1,1]\).
-  La funzione \(\psi_1(x)=\varphi(x+2)\) ha dominio
-  \([-3,-1]\), mentre \(\psi_2(x)=\varphi(x-2)\)
-  ha dominio \([1,3]\). I punti pieni indicano
-  gli estremi inclusi.}
-  \label{fig:lez07-orizzontali}
+  \input{assets/grafici/funzioni/trasformazioni-e-simmetrie/trasformazioni-verticali}
+  \caption{Da sinistra: traslazione verticale di un'unità
+  verso l'alto, ribaltamento rispetto all'asse delle ascisse
+  e traslazione orizzontale di un'unità verso sinistra
+  del grafico di \(\varphi(x)=x^2\).}
+  \label{fig:lez07-verticali}
 \end{figure}
+
+\clearpage
 
 \section{Intorni e punti di accumulazione}
 \label{sec:lez07-intorni-accumulazione}
-
-Le nozioni di intorno e di punto di accumulazione permettono
-di formalizzare il comportamento di una funzione in prossimità
-di un punto.
 
 \subsection{Intorni di punti reali e dell'infinito}
 \label{sec:lez07-intorni}
@@ -462,14 +434,12 @@ e raggio \(\delta\) è l'insieme
 
 Ogni intorno circolare è un intorno di \(x_0\) e ogni intorno di
 \(x_0\) contiene un intorno circolare con lo stesso centro.
-Il centro appartiene all'intorno circolare, mentre gli estremi
-\(x_0\pm\delta\) ne sono esclusi.
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/retta-reale/intorni/intorno}
-  \caption{Intorno circolare di centro \(x_0\)
-  e raggio \(\delta>0\).}
+  \caption{Intorno circolare (a sinistra) e intorno
+  non circolare (a destra) di \(x_0\).}
   \label{fig:lez07-intorno}
 \end{figure}
 
@@ -508,8 +478,8 @@ ordinato ponendo
 
 \begin{example}[Estremi di intervalli illimitati]
 \label{ex:lez07-estremi-infiniti}
-Per ogni \(a\in\R\), secondo le convenzioni
-introdotte nella \cref{sec:lez04-estremi}, si ha
+Per ogni \(a\in\R\), secondo le convenzioni sugli estremi
+superiore e inferiore (\cref{sec:lez04-estremi}), si ha
 \[
   \sup(a,+\infty)=+\infty,
   \qquad
@@ -522,8 +492,7 @@ introdotte nella \cref{sec:lez04-estremi}, si ha
 \]
 
 Nessuno dei due intervalli ammette massimo o minimo:
-\(a\) è escluso e l'altro estremo è infinito
-(\cref{def:lez07-retta-estesa}).
+\(a\) è escluso e l'altro estremo è infinito.
 \end{example}
 
 \subsection{Punti di accumulazione}
@@ -553,16 +522,10 @@ di \(A\) distinto dal centro. Equivalentemente,
 Poiché ogni intorno di \(x_0\) contiene un intorno
 circolare con lo stesso centro, la condizione
 equivale a considerare tutti gli intorni di \(x_0\).
-
 Non è necessario che \(x_0\in A\).
 
-Per dimostrare che un punto è di accumulazione
-occorre verificare la condizione per ogni
-\(\delta>0\); per escluderlo è sufficiente
-individuare un solo intorno circolare che non
-contenga elementi di \(A\) diversi dal centro.
 Un punto di \(A\) che non è di accumulazione
-si dice \emph{isolato} (\cref{def:lez08-isolato}).
+si dice \emph{punto isolato} (\cref{def:lez08-isolato}).
 
 \begin{example}[Un intervallo aperto e un punto isolato]
 \label{ex:lez07-accumulazione-intervallo}
@@ -593,19 +556,17 @@ si ponga
 \]
 Poiché
 \[
-  0<\eta\le\frac{2-x_0}{2},
+  0<\eta\le\frac{2-x_0}{2}
+  \quad\Longrightarrow\quad
+  x_0<a\le\frac{x_0+2}{2}<2,
 \]
-si ha
-\[
-  x_0<a\le\frac{x_0+2}{2}<2.
-\]
-Pertanto \(a\in(1,2)\subseteq A\). Inoltre,
+si ha \(a\in(1,2)\subseteq A\). Inoltre,
 \[
   0<|a-x_0|=\eta
   \le\frac{\delta}{2}<\delta.
 \]
-Per la \cref{def:lez07-accumulazione},
-\(x_0\in A'\).
+Per la definizione di punto di accumulazione
+(\cref{def:lez07-accumulazione}), \(x_0\in A'\).
 
 Anche gli estremi \(1\) e \(2\) sono punti
 di accumulazione. Per ogni \(\delta>0\),
@@ -618,6 +579,9 @@ si ha \(0<\eta<\delta\). I punti
 \(1+\eta\) e \(2-\eta\) appartengono
 ad \(A\) e distano rispettivamente da
 \(1\) e da \(2\) una quantità pari a \(\eta\).
+Poiché \(A\cap(-\infty,1)=\varnothing\) e
+\(A\cap(2,3)=\varnothing\), il punto \(1\) è di accumulazione
+soltanto da destra e il punto \(2\) soltanto da sinistra.
 Pertanto
 \[
   [1,2]\subseteq A'.
@@ -662,9 +626,8 @@ quindi
 Il punto \(3\) è dunque isolato e non
 è di accumulazione.
 
-Si è così dimostrato che
-\(A'\subseteq[1,2]\). Dalla doppia
-inclusione segue
+Si ha pertanto \(A'\subseteq[1,2]\) e, dalla doppia
+inclusione, si conclude che
 \[
   A'=[1,2].
 \]
@@ -681,42 +644,9 @@ inclusione segue
   \label{fig:lez07-accumulazione}
 \end{figure}
 
-\begin{exercise}[Verifica dei punti di accumulazione]
-\label{ex:lez07-verifica-accumulazione}
-Per \(A=(1,2)\cup\{3\}\), verificare direttamente
-che \(2\) e ogni \(x_0\in(1,2)\) sono punti
-di accumulazione, mentre ogni \(x_0>2\),
-con \(x_0\ne3\), non lo è.
-\end{exercise}
-
-\begin{proof}[Soluzione dell'esercizio]
-Si veda la dimostrazione dell'\cref{ex:lez07-accumulazione-intervallo}.
-\end{proof}
-
-\begin{exercise}[Variante con estremi inclusi]
-\label{ex:lez07-accumulazione-chiuso}
-Per l'insieme
+Posti \(A=(1,2)\cup\{3\}\) e \(B=[1,2]\cup\{3\}\),
+gli stessi argomenti mostrano che l'aggiunta degli estremi
+\(1\) e \(2\) non modifica l'insieme dei punti di accumulazione:
 \[
-  B=[1,2]\cup\{3\}
+  A'=B'=[1,2].
 \]
-ripetere la verifica dell'\cref{ex:lez07-verifica-accumulazione}
-e determinarne tutti i punti di accumulazione.
-\end{exercise}
-
-\begin{proof}[Soluzione dell'esercizio]
-Si ha ancora
-\[
-  B'=[1,2].
-\]
-
-La dimostrazione dell'\cref{ex:lez07-accumulazione-intervallo}
-si applica anche a \(B\): i punti di \([1,2]\) sono
-ancora di accumulazione, compresi gli estremi,
-mentre gli stessi intorni escludono tutti i punti esterni
-tranne \(3\). Quest'ultimo rimane isolato, poiché
-\[
-  D(3,1/2)\cap B=\{3\}.
-\]
-Includere gli estremi non modifica quindi l'insieme
-dei punti di accumulazione.
-\end{proof}

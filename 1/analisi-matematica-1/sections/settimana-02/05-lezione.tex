@@ -6,6 +6,7 @@
 
 \begin{theorem}[Disuguaglianza di Bernoulli]
 \label{thm:disuguaglianza-bernoulli}
+\indicatoririsultato{\dimostrazionepresente\enspace\dimostrazioneesame}
 Per ogni \(x\in\R\) con \(x>-1\) e per ogni \(n\in\N\) vale
 \[
   (1+x)^n\ge 1+nx.
@@ -13,12 +14,12 @@ Per ogni \(x\in\R\) con \(x>-1\) e per ogni \(n\in\N\) vale
 \end{theorem}
 
 \begin{proof}
-Sia \(x>-1\) fissato e si consideri l'insieme
+Fissato \(x\in\R\) con \(x>-1\), si consideri l'insieme
 \[
   A:=\{n\in\N:(1+x)^n\ge 1+nx\}.
 \]
-Si applica il \cref{thm:principio-induzione} con valore iniziale
-\(p=0\).
+Si applica il principio di induzione
+(\cref{thm:principio-induzione}) con valore iniziale \(p=0\).
 
 \emph{Passo base.}
 Per \(n=0\), si ha
@@ -36,15 +37,11 @@ Moltiplicando per \(1+x>0\), si ottiene
 \begin{align*}
   (1+x)^{n+1}
     &\ge (1+nx)(1+x)\\
-    &=1+x+nx+nx^2\\
-    &=1+(n+1)x+nx^2\\
+    &=1+(n+1)x+\underbrace{nx^2}_{\ge0}\\
     &\ge 1+(n+1)x.
 \end{align*}
-L'ultima disuguaglianza segue da \(nx^2\ge0\), poiché
-\(n\ge0\) e \(x^2\ge0\). Pertanto \(n+1\in A\).
-
-Per il \cref{thm:principio-induzione}, si conclude che
-\(A=\N\). Poiché \(x>-1\) era arbitrario, segue la tesi.
+Pertanto \(n+1\in A\). Si conclude che \(A=\N\). 
+Poiché \(x>-1\) era arbitrario, segue la tesi.
 \end{proof}
 
 \section{Binomio di Newton}
@@ -52,6 +49,7 @@ Per il \cref{thm:principio-induzione}, si conclude che
 
 \begin{theorem}[Binomio di Newton]
 \label{thm:binomio-newton}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(a,b\in\R\) e per ogni \(n\in\N\) vale
 \[
   (a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^k b^{n-k}.
@@ -72,16 +70,18 @@ In particolare, per \(n=2\) e \(n=3\) si ottengono le identità
 \end{aligned}
 \]
 
-Il teorema si dimostra mediante il \cref{thm:principio-induzione},
-utilizzando l'identità di Pascal della \cref{prop:identita-pascal}.
-La dimostrazione completa è svolta
-nell'\cref{ex:tutorato01-binomio-newton}.
+Il teorema si dimostra mediante il principio di induzione
+(\cref{thm:principio-induzione}), utilizzando l'identità di Pascal
+(\cref{prop:identita-pascal}).
+La dimostrazione completa è svolta nell'esercizio sul binomio
+di Newton del primo tutorato (\cref{ex:tutorato01-binomio-newton}).
 
 \section{Esercizi sul fattoriale}
 \label{sec:lez05-esercizi-fattoriale}
 
 \begin{exercise}[Confronto tra fattoriale e potenza di \(2\)]
 \label{ex:fattoriale-maggiore-due-n}
+\difficoltaesercizio{2}
 Dimostrare che, per ogni \(n\in\N\) con \(n\ge4\), vale
 \[
   n!>2^n.
@@ -91,21 +91,17 @@ Dimostrare che, per ogni \(n\in\N\) con \(n\ge4\), vale
 \begin{proof}[Soluzione dell'esercizio]
 Per \(n<4\) si ha
 \[
-\begin{aligned}
-  0!&=1=2^0,\\
-  1!&=1<2=2^1,\\
-  2!&=2<4=2^2,\\
-  3!&=6<8=2^3.
-\end{aligned}
+  0!=1=2^0,
+  \qquad 1!=1<2^1,
+  \qquad 2!=2<2^2,
+  \qquad 3!=6<2^3.
 \]
-La disuguaglianza non vale dunque per \(n<4\).
-
-Si consideri l'insieme
+La disuguaglianza non vale dunque per \(n<4\). Si consideri l'insieme
 \[
   A:=\{n\in\N:n\ge4\text{ e }n!>2^n\}.
 \]
-Si applica il \cref{thm:principio-induzione} con valore iniziale
-\(p=4\).
+Si applica il principio di induzione
+(\cref{thm:principio-induzione}) con valore iniziale \(p=4\).
 
 \emph{Passo base.}
 Per \(n=4\), si ha
@@ -119,25 +115,18 @@ Sia \(n\in A\), ossia \(n\ge4\) e
 \[
   n!>2^n.
 \]
-Per la \cref{def:fattoriale}, moltiplicando per \(n+1>0\),
-si ottiene
+Moltiplicando per \(n+1>0\), si ottiene
 \[
-  (n+1)!=(n+1)n!>(n+1)2^n.
+  (n+1)!=(n+1)n!
+  >\underbrace{(n+1)}_{\ge5>2}2^n
+  >2\cdot2^n=2^{n+1}.
 \]
-Poiché \(n+1\ge5>2\), si ha inoltre
-\[
-  (n+1)2^n>2\cdot2^n=2^{n+1}.
-\]
-Pertanto \((n+1)!>2^{n+1}\), quindi \(n+1\in A\).
-
-Per il \cref{thm:principio-induzione}, si conclude che
-\(A=\{n\in\N:n\ge4\}\), da cui segue la tesi.
+Quindi \(n+1\in A\). Si conclude che \(A=\{n\in\N:n\ge4\}\).
 \end{proof}
-
-\clearpage
 
 \begin{exercise}[Confronto tra fattoriale e quadrato]
 \label{ex:fattoriale-maggiore-n-quadro}
+\difficoltaesercizio{2}
 Dimostrare che, per ogni \(n\in\N\) con \(n\ge4\), vale
 \[
   n!>n^2.
@@ -149,14 +138,12 @@ Per ogni \(n\ge2\),
 \[
   n^2-(n+1)=n(n-1)-1\ge2-1=1>0,
 \]
-quindi \(n^2>n+1\).
-
-Si consideri l'insieme
+quindi \(n^2>n+1\). Si consideri l'insieme
 \[
   A:=\{n\in\N:n\ge4\text{ e }n!>n^2\}.
 \]
-Si applica il \cref{thm:principio-induzione} con valore iniziale
-\(p=4\).
+Si applica il principio di induzione
+(\cref{thm:principio-induzione}) con valore iniziale \(p=4\).
 
 \emph{Passo base.}
 Per \(n=4\), si ha
@@ -170,20 +157,13 @@ Sia \(n\in A\), ossia \(n\ge4\) e
 \[
   n!>n^2.
 \]
-Per la \cref{def:fattoriale}, moltiplicando per \(n+1>0\),
-si ottiene
+Moltiplicando per \(n+1>0\), si ottiene
 \[
-  (n+1)!=(n+1)n!>(n+1)n^2.
+  (n+1)!=(n+1)n!
+  >(n+1)\underbrace{n^2}_{>n+1}
+  >(n+1)^2.
 \]
-Poiché \(n\ge4\), dalla disuguaglianza iniziale segue
-\(n^2>n+1\). Pertanto
-\[
-  (n+1)!>(n+1)n^2>(n+1)^2,
-\]
-quindi \(n+1\in A\).
-
-Per il \cref{thm:principio-induzione}, si conclude che
-\(A=\{n\in\N:n\ge4\}\), da cui segue la tesi.
+Quindi \(n+1\in A\). Si conclude che \(A=\{n\in\N:n\ge4\}\).
 \end{proof}
 
 \section{Esercizi sugli estremi}
@@ -194,6 +174,7 @@ retta reale estesa (\cref{def:lez07-retta-estesa}).
 
 \begin{exercise}[Estremi e inclusione]
 \label{ex:estremi-inclusione}
+\difficoltaesercizio{2}
 Siano \(A,B\subseteq\R\) non vuoti, con \(A\subseteq B\).
 \begin{enumerate}
   \item Stabilire se necessariamente \(\sup A\in B\).
@@ -204,49 +185,63 @@ Siano \(A,B\subseteq\R\) non vuoti, con \(A\subseteq B\).
 
 \begin{proof}[Soluzione dell'esercizio]
 \emph{Primo punto.}
-Non è garantito che \(\sup A\in B\), neppure quando
-\(A\) è superiormente limitato. Si considerino, per esempio,
+Non è garantito che \(\sup A\in B\). Si distinguono due casi.
+
+\emph{Primo caso: \(A\) è superiormente limitato.}
+Si considerino, per esempio,
 \[
   A=(0,1),\qquad B=(0,1)\cup\{2\}.
 \]
-L'insieme \(B\) è quello dell'\cref{ex:insieme-non-intervallo}.
+L'insieme \(B\) è quello dell'esempio di un insieme che non è
+un intervallo (\cref{ex:insieme-non-intervallo}).
 Si ha \(A\subseteq B\), ma \(\sup A=1\notin B\), come segue
-dal \cref{thm:caratterizzazione-sup}.
-Se \(A\) non è superiormente limitato, \(\sup A=+\infty\)
-non può appartenere a \(B\subseteq\R\).
+dalla caratterizzazione dell'estremo superiore
+(\cref{thm:caratterizzazione-sup}).
 
-\clearpage
+\emph{Secondo caso: \(A\) non è superiormente limitato.}
+Si ha \(\sup A=+\infty\), che non può appartenere a
+\(B\subseteq\R\).
 
 \emph{Secondo punto.}
-Se \(B\) non è inferiormente limitato, si ha \(\inf B=-\infty\),
-quindi \(\inf B\le\inf A\) nell'ordinamento esteso.
+Si distinguono due casi.
 
-Se \(B\) è inferiormente limitato, per la
-\cref{prop:limitatezza-sottoinsiemi} lo è anche \(A\).
-Per la \cref{def:estremo-inferiore}, \(\inf B\) è un minorante
+\emph{Primo caso: \(B\) non è inferiormente limitato.}
+Si ha \(\inf B=-\infty\), quindi \(\inf B\le\inf A\)
+nell'ordinamento esteso.
+
+\emph{Secondo caso: \(B\) è inferiormente limitato.}
+Per la proprietà di limitatezza dei sottoinsiemi
+(\cref{prop:limitatezza-sottoinsiemi}), lo è anche \(A\).
+Per la definizione di estremo inferiore
+(\cref{def:estremo-inferiore}), \(\inf B\) è un minorante
 di \(B\) e, poiché \(A\subseteq B\), si ha
 \[
   \inf B\le a\qquad\forall a\in A.
 \]
 Dunque \(\inf B\in m_A\). Essendo \(\inf A=\max m_A\),
-si conclude
+si conclude che
 \[
   \inf B\le\inf A.
 \]
 
 \emph{Terzo punto.}
-Se \(B\) non è superiormente limitato, si ha \(\sup B=+\infty\),
-quindi \(\sup A\le\sup B\) nell'ordinamento esteso.
+Si distinguono due casi.
 
-Se \(B\) è superiormente limitato, per la
-\cref{prop:limitatezza-sottoinsiemi} lo è anche \(A\).
-Per la \cref{def:estremo-superiore}, \(\sup B\) è un maggiorante
+\emph{Primo caso: \(B\) non è superiormente limitato.}
+Si ha \(\sup B=+\infty\), quindi \(\sup A\le\sup B\)
+nell'ordinamento esteso.
+
+\emph{Secondo caso: \(B\) è superiormente limitato.}
+Per la proprietà di limitatezza dei sottoinsiemi
+(\cref{prop:limitatezza-sottoinsiemi}), lo è anche \(A\).
+Per la definizione di estremo superiore
+(\cref{def:estremo-superiore}), \(\sup B\) è un maggiorante
 di \(B\) e, poiché \(A\subseteq B\), si ha
 \[
   a\le\sup B\qquad\forall a\in A.
 \]
 Dunque \(\sup B\in M_A\). Essendo \(\sup A=\min M_A\),
-si conclude
+si conclude che
 \[
   \sup A\le\sup B.
 \]
@@ -254,9 +249,10 @@ si conclude
 
 \begin{exercise}[Estremi dell'insieme degli opposti]
 \label{ex:estremi-insieme-opposto}
-Sia \(A\subseteq\R\) non vuoto e si consideri l'insieme
-\(-A\) definito nella \cref{sec:lez02-numeri-interi}.
-Dimostrare che
+\difficoltaesercizio{2}
+Sia \(A\subseteq\R\) non vuoto e si consideri l'insieme degli
+opposti \(-A\), introdotto nella sezione sui numeri interi
+(\cref{sec:lez02-numeri-interi}). Dimostrare che
 \[
   \inf(-A)=-\sup A,
   \qquad
@@ -268,77 +264,228 @@ Per gli estremi infiniti si adottano le convenzioni
 
 \begin{proof}[Soluzione dell'esercizio]
 Poiché \(A\) è non vuoto, lo è anche \(-A\).
-Cambiando segno a entrambi i membri si inverte il verso
-della disuguaglianza:
-\(a\le t\Longleftrightarrow-a\ge-t\).
+Cambiando segno a entrambi i membri di una disuguaglianza,
+se ne inverte il verso.
 
 \emph{Prima identità.}
-Si supponga che \(A\) sia superiormente limitato e si ponga
-\(s=\sup A\in\R\). Per la \cref{def:estremo-superiore},
-si ha \(a\le s\) per ogni \(a\in A\), quindi
+Si distinguono due casi.
+
+\emph{Primo caso: \(A\) è superiormente limitato.}
+Posto \(s:=\sup A\in\R\), per la definizione di estremo
+superiore (\cref{def:estremo-superiore}) si ha
 \[
-  -s\le-a\qquad\forall a\in A.
+  a\le s
+  \quad\Longleftrightarrow\quad
+  -s\le-a
+  \qquad\forall a\in A.
 \]
 Pertanto \(-s\) è un minorante di \(-A\).
 
-Sia \(\ell\in\R\) un qualsiasi minorante di \(-A\).
-Allora \(\ell\le-a\) per ogni \(a\in A\), da cui
+Sia \(\ell\in\R\) un qualsiasi minorante di \(-A\). Si ha
 \[
-  a\le-\ell\qquad\forall a\in A.
+  \ell\le-a
+  \quad\Longleftrightarrow\quad
+  a\le-\ell
+  \qquad\forall a\in A.
 \]
-Il numero \(-\ell\) è dunque un maggiorante di \(A\).
-Poiché \(s\) è il minimo dei maggioranti, si ha
-\(s\le-\ell\), ossia \(\ell\le-s\).
-Pertanto \(-s\) è il massimo dei minoranti di \(-A\), e
-per la \cref{def:estremo-inferiore} si conclude
+Dunque \(-\ell\) è un maggiorante di \(A\).
+Poiché \(s=\min M_A\), si ha
+\[
+  s\le-\ell
+  \quad\Longleftrightarrow\quad
+  \ell\le-s.
+\]
+Pertanto \(-s=\max m_{-A}\) e, per la definizione di estremo
+inferiore (\cref{def:estremo-inferiore}), si conclude che
 \[
   \inf(-A)=-s=-\sup A.
 \]
 
-Se \(A\) non è superiormente limitato, per ogni \(t\in\R\)
-esiste \(a\in A\) tale che \(a>-t\); altrimenti \(-t\)
-sarebbe un maggiorante di \(A\). Cambiando segno, si ottiene
+\emph{Secondo caso: \(A\) non è superiormente limitato.}
+Per ogni \(t\in\R\) esiste \(a\in A\) tale che
 \[
+  a>-t
+  \quad\Longleftrightarrow\quad
   -a<t.
 \]
-L'insieme \(-A\) non è quindi inferiormente limitato.
-Poiché \(\sup A=+\infty\), si conclude
+Pertanto nessun numero reale è un minorante di \(-A\).
+Poiché \(\sup A=+\infty\), si conclude che
 \[
   \inf(-A)=-\infty=-\sup A.
 \]
 
 \emph{Seconda identità.}
-Si supponga che \(A\) sia inferiormente limitato e si ponga
-\(i=\inf A\in\R\). Per la \cref{def:estremo-inferiore},
-si ha \(i\le a\) per ogni \(a\in A\), quindi
+Si distinguono due casi.
+
+\emph{Primo caso: \(A\) è inferiormente limitato.}
+Posto \(i:=\inf A\in\R\), per la definizione di estremo
+inferiore (\cref{def:estremo-inferiore}) si ha
 \[
-  -a\le-i\qquad\forall a\in A.
+  i\le a
+  \quad\Longleftrightarrow\quad
+  -a\le-i
+  \qquad\forall a\in A.
 \]
 Pertanto \(-i\) è un maggiorante di \(-A\).
 
-Sia \(u\in\R\) un qualsiasi maggiorante di \(-A\).
-Allora \(-a\le u\) per ogni \(a\in A\), da cui
+Sia \(u\in\R\) un qualsiasi maggiorante di \(-A\). Si ha
 \[
-  -u\le a\qquad\forall a\in A.
+  -a\le u
+  \quad\Longleftrightarrow\quad
+  -u\le a
+  \qquad\forall a\in A.
 \]
-Il numero \(-u\) è dunque un minorante di \(A\).
-Poiché \(i\) è il massimo dei minoranti, si ha
-\(-u\le i\), ossia \(-i\le u\).
-Pertanto \(-i\) è il minimo dei maggioranti di \(-A\), e
-per la \cref{def:estremo-superiore} si conclude
+Dunque \(-u\) è un minorante di \(A\).
+Poiché \(i=\max m_A\), si ha
+\[
+  -u\le i
+  \quad\Longleftrightarrow\quad
+  -i\le u.
+\]
+Pertanto \(-i=\min M_{-A}\) e, per la definizione di estremo
+superiore (\cref{def:estremo-superiore}), si conclude che
 \[
   \sup(-A)=-i=-\inf A.
 \]
 
-Se \(A\) non è inferiormente limitato, per ogni \(t\in\R\)
-esiste \(a\in A\) tale che \(a<-t\); altrimenti \(-t\)
-sarebbe un minorante di \(A\). Cambiando segno, si ottiene
+\emph{Secondo caso: \(A\) non è inferiormente limitato.}
+Per ogni \(t\in\R\) esiste \(a\in A\) tale che
 \[
+  a<-t
+  \quad\Longleftrightarrow\quad
   -a>t.
 \]
-L'insieme \(-A\) non è quindi superiormente limitato.
-Poiché \(\inf A=-\infty\), si conclude
+Pertanto nessun numero reale è un maggiorante di \(-A\).
+Poiché \(\inf A=-\infty\), si conclude che
 \[
   \sup(-A)=+\infty=-\inf A.
+\]
+\end{proof}
+
+\begin{exercise}[Estremo superiore della somma di insiemi]
+\label{ex:lez06-sup-somma-insiemi}
+\difficoltaesercizio{2}
+Siano \(A,B\subseteq\R\) due insiemi non vuoti e si definisca
+\[
+  A+B:=\{a+b:a\in A,\ b\in B\}.
+\]
+Dimostrare che:
+\begin{enumerate}
+  \item se \(A\) e \(B\) sono superiormente limitati, allora
+  \[
+    \sup(A+B)=\sup A+\sup B;
+  \]
+  \item se almeno uno dei due insiemi non è superiormente limitato,
+  allora
+  \[
+    \sup(A+B)=+\infty.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Poiché \(A\) e \(B\) sono non vuoti, anche \(A+B\) è non vuoto.
+
+\emph{Primo punto.}
+Si supponga che \(A\) e \(B\) siano superiormente limitati
+e si ponga
+\[
+  s:=\sup A,
+  \qquad
+  t:=\sup B.
+\]
+Per la definizione di estremo superiore
+(\cref{def:estremo-superiore}), si ha
+\[
+  a\le s\qquad\forall a\in A,
+  \qquad
+  b\le t\qquad\forall b\in B.
+\]
+Sommando le disuguaglianze, si ottiene
+\[
+  a+b\le s+t
+  \qquad\forall a\in A,\ \forall b\in B.
+\]
+Pertanto \(s+t\) è un maggiorante di \(A+B\),
+che risulta superiormente limitato.
+
+Sia ora \(\varepsilon>0\). Per la caratterizzazione
+dell'estremo superiore (\cref{thm:caratterizzazione-sup}),
+esistono \(a\in A\) e \(b\in B\) tali che
+\[
+  a>s-\frac{\varepsilon}{2},
+  \qquad
+  b>t-\frac{\varepsilon}{2}
+  \quad\Longrightarrow\quad
+  a+b>s+t-\varepsilon.
+\]
+Poiché \(a+b\in A+B\), entrambe le condizioni della
+caratterizzazione sono soddisfatte. Si conclude che
+\[
+  \sup(A+B)=s+t=\sup A+\sup B.
+\]
+
+\emph{Secondo punto.}
+Si distinguono due casi.
+
+\emph{Primo caso: \(A\) non è superiormente limitato.}
+Fissato \(b_0\in B\), per ogni \(t\in\R\) esiste \(a\in A\)
+tale che
+\[
+  a>t-b_0
+  \quad\Longrightarrow\quad
+  a+b_0>t.
+\]
+Poiché \(a+b_0\in A+B\), l'insieme \(A+B\) non è
+superiormente limitato.
+
+\emph{Secondo caso: \(A\) è superiormente limitato e \(B\) non lo è.}
+Fissato \(a_0\in A\), per ogni \(t\in\R\) esiste \(b\in B\)
+tale che
+\[
+  b>t-a_0
+  \quad\Longrightarrow\quad
+  a_0+b>t.
+\]
+Poiché \(a_0+b\in A+B\), anche in questo caso l'insieme
+\(A+B\) non è superiormente limitato.
+
+In entrambi i casi, per la definizione di estremo superiore
+(\cref{def:estremo-superiore}), si conclude che
+\[
+  \sup(A+B)=+\infty.
+\]
+\end{proof}
+
+\begin{exercise}[Estremi di insiemi separati]
+\label{ex:lez06-estremi-separati}
+\difficoltaesercizio{1}
+Siano \(A,B\subseteq\R\) non vuoti e si supponga che
+\[
+  a\le b\qquad\forall a\in A,\ \forall b\in B.
+\]
+Dimostrare che \(\sup A\le\inf B\).
+\end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+Scelti \(a_0\in A\) e \(b_0\in B\), per ipotesi si ha
+\[
+  a\le b_0\qquad\forall a\in A,
+  \qquad
+  a_0\le b\qquad\forall b\in B.
+\]
+Per le definizioni di maggiorante (\cref{def:maggiorante})
+e minorante (\cref{def:minorante}), \(A\) è superiormente
+limitato e \(B\) è inferiormente limitato.
+
+Ogni \(b\in B\) è un maggiorante di \(A\). Per la definizione
+di estremo superiore (\cref{def:estremo-superiore}), si ha
+\[
+  \sup A\le b\qquad\forall b\in B.
+\]
+Pertanto \(\sup A\in m_B\) e, per la definizione di estremo
+inferiore (\cref{def:estremo-inferiore}), si conclude che
+\[
+  \sup A\le\max m_B=\inf B.
 \]
 \end{proof}

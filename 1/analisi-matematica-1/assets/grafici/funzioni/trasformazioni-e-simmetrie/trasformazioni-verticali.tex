@@ -1,4 +1,4 @@
-\begin{tikzpicture}[unipd/diagram,x=1.2cm,y=1.2cm]
+\begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
   \begin{scope}
     \draw[->,unipd-muted] (-1.4,0) -- (1.65,0) node[right] {\(x\)};
     \draw[->,unipd-muted] (0,-.3) -- (0,2.5) node[above] {\(y\)};
@@ -12,7 +12,8 @@
     \draw[unipd-muted] (.05,1) -- (-.05,1);
     \node[below left=3pt] at (0,1) {\(1\)};
   \end{scope}
-  \begin{scope}[xshift=6.5cm]
+
+  \begin{scope}[xshift=4.7cm]
     \draw[->,unipd-muted] (-1.4,0) -- (1.65,0) node[right] {\(x\)};
     \draw[->,unipd-muted] (0,-1.4) -- (0,1.5) node[above] {\(y\)};
     \draw[very thick,unipd-primary,domain=-1:1,samples=50]
@@ -23,5 +24,19 @@
     \node[right=5pt,text=unipd-accent] at (1.02,-1.08) {\(-\varphi\)};
     \draw[unipd-muted] (.05,1) -- (-.05,1) node[left] {\(1\)};
     \draw[unipd-muted] (.05,-1) -- (-.05,-1) node[left] {\(-1\)};
+  \end{scope}
+
+  \begin{scope}[xshift=9.7cm]
+    \draw[->,unipd-muted] (-2.4,0) -- (1.5,0) node[right] {\(x\)};
+    \draw[->,unipd-muted] (0,-.3) -- (0,1.5) node[above] {\(y\)};
+    \draw[very thick,unipd-primary,domain=-1:1,samples=50]
+      plot (\x,{\x*\x});
+    \draw[very thick,unipd-accent,domain=-2:0,samples=50]
+      plot (\x,{(\x+1)*(\x+1)});
+    \draw[->,unipd-muted,dashed] (.65,.4225) -- (-.35,.4225);
+    \node[right=5pt,text=unipd-primary] at (1.02,1.08) {\(\varphi\)};
+    \node[above,text=unipd-accent] at (-1.65,1.1)
+      {\(\varphi(\cdot+1)\)};
+    \draw[unipd-muted] (-1,.05) -- (-1,-.05) node[below] {\(-1\)};
   \end{scope}
 \end{tikzpicture}

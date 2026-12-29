@@ -1,5 +1,5 @@
 \begin{tikzpicture}[unipd/diagram]
-  \foreach \yy in {0,-2.05} {
+  \foreach \yy in {0,-2.35} {
     \foreach \xx in {0,3.35,6.7} {
       \draw[unipd/edge] (\xx,\yy) ellipse (.65 and .65);
       \fill[unipd-primary] (\xx,\yy) circle (2pt);
@@ -8,23 +8,23 @@
   \node at (0,.9) {\(A\)};
   \node at (3.35,.9) {\(A\)};
   \node at (6.7,.9) {\(B\)};
-  \node at (0,-1.15) {\(A\)};
-  \node at (3.35,-1.15) {\(B\)};
-  \node at (6.7,-1.15) {\(B\)};
-  \draw[unipd/directed edge] (.15,.12) -- (3.2,.12)
+  \node at (0,-1.45) {\(A\)};
+  \node at (3.35,-1.45) {\(B\)};
+  \node at (6.7,-1.45) {\(B\)};
+  \draw[unipd/directed edge] (.15,0) -- (3.2,0)
     node[midway,above] {\(\operatorname{id}_A\)};
-  \draw[unipd/directed edge] (3.5,.12) -- (6.55,.12)
+  \draw[unipd/directed edge] (3.5,0) -- (6.55,0)
     node[midway,above] {\(\varphi\)};
-  \draw[unipd/directed edge] (.15,-1.93) -- (3.2,-1.93)
+  \draw[unipd/directed edge] (.15,-2.35) -- (3.2,-2.35)
     node[midway,above] {\(\varphi\)};
-  \draw[unipd/directed edge] (3.5,-1.93) -- (6.55,-1.93)
+  \draw[unipd/directed edge] (3.5,-2.35) -- (6.55,-2.35)
     node[midway,above] {\(\operatorname{id}_B\)};
   \foreach \xx in {0,3.35} {
     \node[below=5pt] at (\xx,0) {\(a\)};
   }
-  \node[below=5pt] at (6.7,0) {\(\varphi(a)\)};
-  \node[below=5pt] at (0,-2.05) {\(a\)};
+  \node[below=2pt] at (6.7,-.65) {\(\varphi(a)\)};
+  \node[below=5pt] at (0,-2.35) {\(a\)};
   \foreach \xx in {3.35,6.7} {
-    \node[below=5pt] at (\xx,-2.05) {\(\varphi(a)\)};
+    \node[below=2pt] at (\xx,-3) {\(\varphi(a)\)};
   }
 \end{tikzpicture}
