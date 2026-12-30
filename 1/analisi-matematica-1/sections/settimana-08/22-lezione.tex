@@ -7,69 +7,77 @@
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e sia \(x_0\) un punto interno a \(I\), ossia
 tale che esista \(\delta>0\) per cui \(D(x_0,\delta)\subseteq I\).
-Per \(x\in I\setminus\{x_0\}\) si rapportano la variazione della
-funzione e quella della variabile indipendente.
+Per ogni \(x\in I\setminus\{x_0\}\), si considerano gli
+incrementi \(x-x_0\) della variabile indipendente e
+\(f(x)-f(x_0)\) della funzione.
 
 \begin{definition}[Rapporto incrementale]
 \label{def:lez22-rapporto-incrementale}
-Il \emph{rapporto incrementale} di \(f\) in \(x_0\)
-è l'espressione
+Si chiama \emph{rapporto incrementale} di \(f\) in \(x_0\)
+il rapporto
 \[
   \frac{f(x)-f(x_0)}{x-x_0},
   \qquad x\in I\setminus\{x_0\}.
 \]
 \end{definition}
 
-Il rapporto incrementale è il coefficiente angolare della
-retta secante al grafico di \(f\) nei punti
-\((x_0,f(x_0))\) e \((x,f(x))\), come illustrato
-nella \cref{fig:lez22-rapporto-incrementale}.
+Dal punto di vista geometrico, il rapporto incrementale
+rappresenta il coefficiente angolare della retta secante
+al grafico di \(f\) passante per i punti
+\((x_0,f(x_0))\) e \((x,f(x))\), come illustrato nella
+rappresentazione del rapporto incrementale
+(\cref{fig:lez22-rapporto-incrementale}).
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/derivate/rapporto-incrementale}
   \caption{Il rapporto incrementale rappresenta la pendenza
-  della secante. Al tendere di \(x\) a \(x_0\), se il limite
-  è finito, la secante tende alla retta tangente.}
+  della retta secante. Per \(x\to x_0\), se il rapporto
+  incrementale ammette limite finito, la secante tende
+  alla retta tangente.}
   \label{fig:lez22-rapporto-incrementale}
 \end{figure}
 
 \begin{definition}[Derivabilità in un punto]
 \label{def:lez22-derivabilita}
 La funzione \(f\) si dice \emph{derivabile in \(x_0\)}
-se esiste ed è finito il limite
+se esiste ed è finito il limite del rapporto incrementale:
 \[
   f'(x_0):=\lim_{x\to x_0}
     \frac{f(x)-f(x_0)}{x-x_0}\in\R.
 \]
-Il numero \(f'(x_0)\) è detto \emph{derivata prima}
+Il numero \(f'(x_0)\) si dice \emph{derivata prima}
 di \(f\) in \(x_0\).
 \end{definition}
 
-Equivalentemente, posto \(h:=x-x_0\), si ha
+Posto \(h:=x-x_0\), si ha \(x=x_0+h\) e \(h\to0\)
+per \(x\to x_0\). Equivalentemente, la derivata
+si esprime nella forma
 \begin{equation}
   \label{eq:lez22-derivata-incremento}
   f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h.
 \end{equation}
 
-Se \(f\) è derivabile in \(x_0\), il coefficiente
-angolare della retta tangente al grafico in
-\((x_0,f(x_0))\) è \(f'(x_0)\); la sua equazione è
+Se \(f\) è derivabile in \(x_0\), la derivata
+\(f'(x_0)\) rappresenta il coefficiente angolare
+della retta tangente al grafico di \(f\) nel punto
+\((x_0,f(x_0))\), la cui equazione è
 \[
   y-f(x_0)=f'(x_0)(x-x_0).
 \]
-Un rapporto incrementale che tenda a \(+\infty\)
-o \(-\infty\) non definisce una derivata finita:
-può indicare una tangente verticale, ma non la
-derivabilità nel senso della \cref{def:lez22-derivabilita}.
+Se il rapporto incrementale tende a \(+\infty\)
+o \(-\infty\), la funzione non è derivabile in \(x_0\).
+In presenza di continuità in \(x_0\), tale comportamento
+individua una tangente verticale.
 
 \section{Derivabilità e continuità}
 \label{sec:lez22-derivabilita-continuita}
 
 \begin{theorem}[La derivabilità implica la continuità]
 \label{thm:lez22-derivabilita-continuita}
-Sia \(f\colon I\longrightarrow\R\), con \(I\)
-intervallo, e sia \(x_0\) interno a \(I\).
+\indicatoririsultato{\dimostrazionepresente\enspace\dimostrazioneesame}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
 Se \(f\) è derivabile in \(x_0\), allora è continua
 in \(x_0\).
 \end{theorem}
@@ -81,59 +89,72 @@ Per ogni \(x\in I\setminus\{x_0\}\), si ha
   =\underbrace{\frac{f(x)-f(x_0)}{x-x_0}}_{\to f'(x_0)}
    \underbrace{(x-x_0)}_{\to0}.
 \]
-Poiché \(f'(x_0)\in\R\), dal \cref{thm:lez14-limite-prodotto}
-segue
+Poiché \(f\) è derivabile in \(x_0\), si ha
+\(f'(x_0)\in\R\). Per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ottiene
 \[
   \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)
   =f'(x_0)\cdot0=0.
 \]
-Per il primo punto della \cref{prop:lez13-proprieta-limiti},
-si ha \(\lim_{x\to x_0}f(x)=f(x_0)\). Pertanto, per la
-\cref{def:lez21-continuita}, \(f\) è continua in \(x_0\).
+Per il primo punto della proposizione sulle proprietà
+elementari dei limiti (\cref{prop:lez13-proprieta-limiti}),
+\[
+  \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0
+  \quad\Longleftrightarrow\quad
+  \lim_{x\to x_0}f(x)=f(x_0).
+\]
+Si conclude che \(f\) è continua in \(x_0\).
 \end{proof}
 
-L'implicazione inversa è falsa.
+L'implicazione inversa è falsa: la continuità in un punto
+non implica necessariamente la derivabilità in tale punto.
 
 \begin{example}[Continuità senza derivabilità]
 \label{ex:lez22-valore-assoluto}
 La funzione \(f(x)=|x|\) è continua su \(\R\),
-ma non è derivabile in \(0\). Infatti,
+ma non è derivabile in \(0\).
+Infatti, essendo \(f(0)=0\), si ha
 \[
-  \lim_{x\to0^+}\frac{|x|-|0|}{x-0}=1,
+  \lim_{x\to0^+}\frac{|x|}{x}
+  =\lim_{x\to0^+}\frac{x}{x}=1,
   \qquad
-  \lim_{x\to0^-}\frac{|x|-|0|}{x-0}=-1.
+  \lim_{x\to0^-}\frac{|x|}{x}
+  =\lim_{x\to0^-}\frac{-x}{x}=-1.
 \]
-Poiché i limiti unilateri del rapporto incrementale
-sono diversi, per il \cref{thm:lez14-limite-unilateri}
-la derivata in \(0\) non esiste.
+Poiché i due limiti unilateri del rapporto incrementale
+sono distinti, per il teorema sul limite e sui limiti
+unilateri (\cref{thm:lez14-limite-unilateri}), il limite
+del rapporto incrementale non esiste.
+Pertanto \(f\) non è derivabile in \(0\).
 \end{example}
 
 \section{Punti di non derivabilità}
 \label{sec:lez22-punti-non-derivabilita}
 
-I limiti unilateri del rapporto incrementale distinguono
-alcuni tipi di punti di non derivabilità.
-
 \begin{definition}[Punto angoloso]
 \label{def:lez22-punto-angoloso}
-Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo,
-e sia \(x_0\) interno a \(I\). Se \(f\) è continua in \(x_0\),
-il punto \(x_0\) si dice
-\emph{punto angoloso} se i due limiti unilateri
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Supponendo che \(f\) sia continua in \(x_0\),
+si dice che \(x_0\) è un \emph{punto angoloso} se
+i due limiti unilateri del rapporto incrementale
 \[
   \lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0},
   \qquad
   \lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}
 \]
-esistono finiti, ma sono diversi.
+esistono finiti, ma sono distinti.
 \end{definition}
+
+\clearpage
 
 \begin{definition}[Punto cuspidale]
 \label{def:lez22-punto-cuspidale}
-Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo,
-e sia \(x_0\) interno a \(I\). Se \(f\) è continua in \(x_0\),
-il punto \(x_0\) si dice
-\emph{punto cuspidale} se i due limiti unilateri
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Supponendo che \(f\) sia continua in \(x_0\),
+si dice che \(x_0\) è un \emph{punto cuspidale} se
+i due limiti unilateri del rapporto incrementale
 \[
   \lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0},
   \qquad
@@ -142,14 +163,10 @@ il punto \(x_0\) si dice
 sono infiniti di segno opposto.
 \end{definition}
 
-In entrambi i casi, per il \cref{thm:lez14-limite-unilateri},
-la funzione non è derivabile in \(x_0\), poiché non esiste
-un limite bilatero finito.
-Anche un rapporto incrementale con un solo limite
-unilaterale infinito esclude la derivabilità, senza
-necessariamente individuare una cuspide.
-
-\clearpage
+In entrambi i casi, per il teorema sul limite e sui
+limiti unilateri (\cref{thm:lez14-limite-unilateri}),
+la funzione non è derivabile in \(x_0\), poiché il
+limite bilatero del rapporto incrementale non esiste.
 
 \begin{figure}[htbp]
   \centering
@@ -162,17 +179,19 @@ necessariamente individuare una cuspide.
 
 \begin{example}[Un punto cuspidale]
 \label{ex:lez22-radice-valore-assoluto}
-Si consideri \(g(x)=\sqrt{|x|}\), continua in \(0\).
+Si consideri la funzione \(g\colon\R\longrightarrow\R\),
+\(g(x):=\sqrt{|x|}\), continua nell'origine.
 Poiché \(g(0)=0\), si ha
-\[
-\begin{aligned}
-  \lim_{x\to0^+}\frac{g(x)-g(0)}{x}
-    &=\lim_{x\to0^+}\frac{1}{\sqrt{x}}=+\infty,\\
+\begin{align*}
   \lim_{x\to0^-}\frac{g(x)-g(0)}{x}
-    &=-\lim_{x\to0^-}\frac{1}{\sqrt{-x}}=-\infty.
-\end{aligned}
-\]
-Per la \cref{def:lez22-punto-cuspidale},
+    &=\lim_{x\to0^-}\frac{\sqrt{-x}}{x}
+     =\lim_{x\to0^-}\frac{-1}{\sqrt{-x}}=-\infty,\\
+  \lim_{x\to0^+}\frac{g(x)-g(0)}{x}
+    &=\lim_{x\to0^+}\frac{\sqrt{x}}{x}
+     =\lim_{x\to0^+}\frac{1}{\sqrt{x}}=+\infty.
+\end{align*}
+Poiché i due limiti unilateri del rapporto incrementale
+sono infiniti di segno opposto, si conclude che
 \(0\) è un punto cuspidale di \(g\).
 \end{example}
 
@@ -181,56 +200,68 @@ Per la \cref{def:lez22-punto-cuspidale},
 
 \begin{definition}[Insiemi di continuità e derivabilità]
 \label{def:lez22-insiemi-continuita-derivabilita}
-Sia \(f\colon I\longrightarrow\R\), con \(I\)
-intervallo. Si definiscono
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Si definiscono l'\emph{insieme di continuità}
+e l'\emph{insieme di derivabilità} di \(f\) rispettivamente
+mediante
 \[
   D_{\mathrm{cont}}(f)
   :=\{x\in I:f\text{ è continua in }x\},
 \]
 \[
   D_{\mathrm{der}}(f)
-  :=\{x\in\operatorname{int}(I):f\text{ è derivabile in }x\}.
+  :=\{x\in\operatorname{int}(I):f\text{ è derivabile in }x\},
 \]
+dove \(\operatorname{int}(I)\) indica l'insieme dei punti
+interni a \(I\).
 \end{definition}
 
-Per il \cref{thm:lez22-derivabilita-continuita}, vale
+Per il teorema secondo cui la derivabilità implica la
+continuità (\cref{thm:lez22-derivabilita-continuita}), si ha
 \[
   D_{\mathrm{der}}(f)\subseteq D_{\mathrm{cont}}(f)
   \subseteq I.
 \]
-L'inclusione \(D_{\mathrm{cont}}(f)\subseteq D_{\mathrm{der}}(f)\)
-non vale in generale, come mostra l'\cref{ex:lez22-valore-assoluto}.
+L'inclusione inversa
+\(D_{\mathrm{cont}}(f)\subseteq D_{\mathrm{der}}(f)\)
+non vale in generale, come mostra l'esempio sulla
+continuità senza derivabilità (\cref{ex:lez22-valore-assoluto}).
 
 \section{Funzione derivata prima}
 \label{sec:lez22-funzione-derivata}
 
 \begin{definition}[Funzione derivata prima]
 \label{def:lez22-funzione-derivata}
-Sia \(f\colon I\longrightarrow\R\), con \(I\) intervallo. La
-\emph{funzione derivata prima} di \(f\) è
-l'applicazione
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo. Si chiama \emph{funzione derivata prima} di \(f\)
+l'applicazione che associa a ogni punto di derivabilità
+la derivata di \(f\) in tale punto:
 \[
   f'\colon D_{\mathrm{der}}(f)\longrightarrow\R,
   \qquad x\longmapsto f'(x).
 \]
-La derivata si indica anche con \(f^{(1)}\) oppure
-con \(\frac{d}{dx}f\).
+La funzione derivata prima si indica anche con \(f^{(1)}\)
+oppure con \(\frac{d}{dx}f\).
 \end{definition}
 
-Se \(f\) è derivabile in ogni punto interno a \(I\),
-allora \(D_{\mathrm{der}}(f)=\operatorname{int}(I)\).
-In particolare, se \(I\) è aperto, la derivata è
-definita sull'intero intervallo \(I\).
+Se \(f\) è derivabile in ogni punto interno a \(I\), si ha
+\[
+  D_{\mathrm{der}}(f)=\operatorname{int}(I).
+\]
+Se, inoltre, \(I\) è aperto, allora
+\(\operatorname{int}(I)=I\) e la derivata prima
+è definita sull'intero intervallo \(I\).
 
 \section{Derivate delle funzioni fondamentali}
 \label{sec:lez22-derivate-fondamentali}
 
 Le derivate delle funzioni elementari si ricavano dai limiti
-notevoli, applicando la definizione nella forma
-dell'\cref{eq:lez22-derivata-incremento}.
+notevoli, utilizzando la forma incrementale della derivata
+(\cref{eq:lez22-derivata-incremento}).
 
 \begin{proposition}[Derivate delle funzioni fondamentali]
 \label{prop:lez22-derivate-fondamentali}
+\indicatoririsultato{\dimostrazionepresente}
 Valgono le seguenti formule:
 \begin{enumerate}
   \item per ogni \(c\in\R\),
@@ -238,52 +269,61 @@ Valgono le seguenti formule:
     f(x)=c\quad\Longrightarrow\quad f'(x)=0
     \qquad\forall x\in\R;
   \]
+
   \item per ogni \(n\in\N\setminus\{0\}\),
   \[
     f(x)=x^n\quad\Longrightarrow\quad f'(x)=nx^{n-1}
     \qquad\forall x\in\R;
   \]
+
   \item per ogni \(\alpha\in\R\),
   \[
     f(x)=x^\alpha\quad\Longrightarrow\quad
     f'(x)=\alpha x^{\alpha-1}
     \qquad\forall x>0;
   \]
+
   \item per ogni \(a>0\),
   \[
     f(x)=a^x\quad\Longrightarrow\quad
     f'(x)=a^x\log a
     \qquad\forall x\in\R;
   \]
+
   \item
   \[
     f(x)=e^x\quad\Longrightarrow\quad f'(x)=e^x
     \qquad\forall x\in\R;
   \]
+
   \item
   \[
     f(x)=\sin x\quad\Longrightarrow\quad
     f'(x)=\cos x
     \qquad\forall x\in\R;
   \]
+
   \item
   \[
     f(x)=\cos x\quad\Longrightarrow\quad
     f'(x)=-\sin x
     \qquad\forall x\in\R;
   \]
+
   \item per ogni \(a>0\), con \(a\ne1\),
   \[
     f(x)=\log_a x\quad\Longrightarrow\quad
     f'(x)=\frac{\log_a e}{x}
     \qquad\forall x>0;
   \]
+
   \item
   \[
     f(x)=\log x\quad\Longrightarrow\quad
     f'(x)=\frac1x
     \qquad\forall x>0;
   \]
+
   \item
   \[
     f(x)=\log|x|\quad\Longrightarrow\quad
@@ -294,138 +334,173 @@ Valgono le seguenti formule:
 \end{proposition}
 
 \begin{proof}[Dimostrazione del primo punto]
-Per \(f(x)=c\), per ogni \(x\in\R\) e \(h\ne0\) si ha
+Sia \(f(x)=c\), con \(c\in\R\).
+Per ogni \(x\in\R\), si ha
 \[
-  \frac{f(x+h)-f(x)}h=\frac{c-c}{h}=0.
+  f'(x)
+  =\lim_{h\to0}\frac{f(x+h)-f(x)}h
+  =\lim_{h\to0}\frac{c-c}{h}=0.
 \]
-Per l'\cref{eq:lez22-derivata-incremento}, si conclude che
-\(f'(x)=0\) per ogni \(x\in\R\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del secondo punto]
+Sia \(f(x)=x^n\), con \(n\in\N\setminus\{0\}\).
+Si distinguono due casi.
+
 \emph{Primo caso: \(n=1\).}
-Poiché \(f(x)=x\), per ogni \(h\ne0\),
+Poiché \(f(x)=x\), per ogni \(x\in\R\) si ha
 \[
-  \frac{f(x+h)-f(x)}h=\frac{(x+h)-x}{h}=1,
+  f'(x)=\lim_{h\to0}\frac{(x+h)-x}{h}
+  =\lim_{h\to0}\frac hh=1.
 \]
-e quindi \(f'(x)=1\).
 
 \emph{Secondo caso: \(n\ge2\).}
-Per \(x\ne0\), posto \(t:=h/x\), applicando il
-\cref{thm:lez16-limite-sostituzione} si ottiene
+Per \(x\ne0\), raccogliendo \(x^n\) al numeratore,
+si ottiene
+\begin{align*}
+  \frac{(x+h)^n-x^n}{h}
+    &=\frac{x^n\left[\left(1+\frac hx\right)^n-1\right]}h\\
+    &=x^{n-1}\frac{\left(1+\frac hx\right)^n-1}{h/x}.
+\end{align*}
+Posto \(t:=h/x\), si ha \(t\to0\) per \(h\to0\)
+e \(t\ne0\) per \(h\ne0\).
+Applicando il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}) e il limite
+notevole delle potenze (\cref{prop:lez19-limite-potenze}),
+si ottiene
 \[
-\begin{aligned}
   f'(x)
-  &=\lim_{h\to0}\frac{(x+h)^n-x^n}{h}\\
-  &=x^{n-1}\lim_{t\to0}\frac{(1+t)^n-1}{t}
-   =nx^{n-1},
-\end{aligned}
+  =x^{n-1}\lim_{t\to0}\frac{(1+t)^n-1}{t}
+  =nx^{n-1}.
 \]
-per la \cref{prop:lez19-limite-potenze}.
-Per \(x=0\), invece,
+Per \(x=0\), invece, si ha
 \[
-  f'(0)=\lim_{h\to0}\frac{h^n}{h}
+  f'(0)=\lim_{h\to0}\frac{h^n-0^n}{h}
   =\lim_{h\to0}h^{n-1}=0.
 \]
-Pertanto \(f'(x)=nx^{n-1}\) per ogni \(x\in\R\)
-e ogni \(n\ge1\).
+Si conclude che
+\[
+  f'(x)=nx^{n-1}
+  \qquad\forall x\in\R,\ \forall n\ge1.
+\]
 \end{proof}
 
 \begin{proof}[Dimostrazione del terzo punto]
-Siano \(\alpha\in\R\) e \(x>0\). Per \(h\)
-sufficientemente piccolo si ha \(x+h>0\). Ponendo
-\(t:=h/x\), per il \cref{thm:lez16-limite-sostituzione}
-e la \cref{prop:lez19-limite-potenze} si ottiene
+Sia \(f(x)=x^\alpha\), con \(\alpha\in\R\) e \(x>0\).
+Per \(h\ne0\) sufficientemente vicino a zero, si ha
+\(x+h>0\). Raccogliendo \(x^\alpha\) al numeratore,
+si ottiene
+\begin{align*}
+  \frac{(x+h)^\alpha-x^\alpha}{h}
+    &=\frac{x^\alpha
+      \left[\left(1+\frac hx\right)^\alpha-1\right]}h\\
+    &=x^{\alpha-1}
+      \frac{\left(1+\frac hx\right)^\alpha-1}{h/x}.
+\end{align*}
+Posto \(t:=h/x\), analogamente al secondo punto,
+applicando il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}) e il limite
+notevole delle potenze (\cref{prop:lez19-limite-potenze}),
+si ottiene
 \[
-\begin{aligned}
   f'(x)
-  &=\lim_{h\to0}\frac{(x+h)^\alpha-x^\alpha}{h}\\
-  &=x^{\alpha-1}
-    \lim_{t\to0}\frac{(1+t)^\alpha-1}{t}\\
-  &=\alpha x^{\alpha-1}.
-\end{aligned}
+  =x^{\alpha-1}\lim_{t\to0}\frac{(1+t)^\alpha-1}{t}
+  =\alpha x^{\alpha-1}.
 \]
 \end{proof}
 
 \begin{proof}[Dimostrazione del quarto punto]
-Siano \(a>0\) e \(x\in\R\).
-Se \(a=1\), la funzione è costante e
+Sia \(f(x)=a^x\), con \(a>0\) e \(x\in\R\).
+
+Se \(a=1\), la funzione è costante e, per il primo punto,
 \[
   f'(x)=0=1^x\log1.
 \]
-Si consideri quindi \(a\ne1\).
-Per ogni \(h\ne0\), si ha
+Se \(a\ne1\), dalle proprietà delle potenze si ha
 \[
   \frac{a^{x+h}-a^x}{h}
+  =\frac{a^xa^h-a^x}{h}
   =a^x\frac{a^h-1}{h}.
 \]
-Per il quinto punto del
-\cref{thm:lez17-limiti-notevoli}, segue
+Per il quinto punto del teorema sui limiti notevoli
+(\cref{thm:lez17-limiti-notevoli}), si ottiene
 \[
-  f'(x)=a^x\lim_{h\to0}\frac{a^h-1}{h}
+  f'(x)
+  =a^x\lim_{h\to0}\frac{a^h-1}{h}
   =a^x\log a.
 \]
 \end{proof}
 
 \begin{proof}[Dimostrazione del quinto punto]
-Ponendo \(a=e\) nel quarto punto e ricordando che
-\(\log e=1\), si ha
+Ponendo \(a=e\) nel quarto punto, si ottiene
 \[
   \frac{d}{dx}e^x=e^x\log e=e^x.
 \]
 \end{proof}
 
 \begin{proof}[Dimostrazione del sesto punto]
-Per le formule di prostaferesi,
-\[
-\begin{aligned}
+Sia \(f(x)=\sin x\). Per le formule di prostaferesi,
+si ha
+\begin{align*}
   \frac{\sin(x+h)-\sin x}{h}
-  &=\frac{2\sin(h/2)\cos(x+h/2)}{h}\\
-  &=\frac{\sin(h/2)}{h/2}\cos\left(x+\frac h2\right).
-\end{aligned}
-\]
-Ponendo \(u:=h/2\) e applicando il
-\cref{thm:lez16-limite-sostituzione}, per il
-\cref{thm:lez20-limite-seno} e la
-\cref{prop:lez21-continuita-elementari} si ottiene
+    &=\frac{2\sin(h/2)\cos(x+h/2)}{h}\\
+    &=\frac{\sin(h/2)}{h/2}
+      \cos\left(x+\frac h2\right).
+\end{align*}
+Posto \(u:=h/2\), si ha \(u\to0\) per \(h\to0\).
+Per il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}), il limite
+notevole del seno (\cref{thm:lez20-limite-seno})
+e la continuità del coseno
+(\cref{prop:lez21-continuita-elementari}), si ottiene
 \[
-  f'(x)=\lim_{u\to0}\left\{\frac{\sin u}{u}
-    \cos(x+u)\right\}=\cos x.
+  f'(x)=\lim_{u\to0}
+  \left(
+    \underbrace{\frac{\sin u}{u}}_{\to1}
+    \underbrace{\cos(x+u)}_{\to\cos x}
+  \right)=\cos x.
 \]
 \end{proof}
 
 \begin{proof}[Dimostrazione del settimo punto]
-Per le formule di prostaferesi,
-\[
-\begin{aligned}
+Sia \(f(x)=\cos x\). Per le formule di prostaferesi,
+si ha
+\begin{align*}
   \frac{\cos(x+h)-\cos x}{h}
-  &=-\frac{2\sin(x+h/2)\sin(h/2)}{h}\\
-  &=-\frac{\sin(h/2)}{h/2}\sin\left(x+\frac h2\right).
-\end{aligned}
-\]
-Ponendo \(u:=h/2\) e applicando il
-\cref{thm:lez16-limite-sostituzione}, per il
-\cref{thm:lez20-limite-seno} e la
-\cref{prop:lez21-continuita-elementari} si ottiene
+    &=-\frac{2\sin(h/2)\sin(x+h/2)}{h}\\
+    &=-\frac{\sin(h/2)}{h/2}
+      \sin\left(x+\frac h2\right).
+\end{align*}
+Posto \(u:=h/2\), si ha \(u\to0\) per \(h\to0\).
+Per il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}), il limite
+notevole del seno (\cref{thm:lez20-limite-seno})
+e la continuità del seno
+(\cref{prop:lez21-continuita-elementari}), si ottiene
 \[
-  f'(x)=-\lim_{u\to0}\left\{\frac{\sin u}{u}
-    \sin(x+u)\right\}=-\sin x.
+  f'(x)=-\lim_{u\to0}
+  \left(
+    \underbrace{\frac{\sin u}{u}}_{\to1}
+    \underbrace{\sin(x+u)}_{\to\sin x}
+  \right)=-\sin x.
 \]
 \end{proof}
 
 \begin{proof}[Dimostrazione dell'ottavo punto]
-Siano \(a>0\), con \(a\ne1\), e \(x>0\).
-Per \(h\) sufficientemente piccolo,
-\(1+h/x>0\), e dalle proprietà dei logaritmi segue
-\[
-\begin{aligned}
+Sia \(f(x)=\log_a x\), con \(a>0\), \(a\ne1\) e \(x>0\).
+Per \(h\ne0\) sufficientemente vicino a zero, si ha
+\(x+h>0\). Dalle proprietà dei logaritmi,
+\begin{align*}
   \frac{\log_a(x+h)-\log_a x}{h}
-  &=\frac{\log_a(1+h/x)}{h}\\
-  &=\frac1x\,\frac{\log_a(1+h/x)}{h/x}.
-\end{aligned}
-\]
-Posto \(t:=h/x\), per il \cref{thm:lez16-limite-sostituzione}
-e il quarto punto del \cref{thm:lez17-limiti-notevoli}, si ottiene
+    &=\frac{\log_a\left(\frac{x+h}{x}\right)}{h}\\
+    &=\frac{\log_a(1+h/x)}{h}\\
+    &=\frac1x\,\frac{\log_a(1+h/x)}{h/x}.
+\end{align*}
+Posto \(t:=h/x\), si ha \(t\to0\) per \(h\to0\).
+Applicando il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}) e il quarto
+punto del teorema sui limiti notevoli
+(\cref{thm:lez17-limiti-notevoli}), si ottiene
 \[
   f'(x)=\frac1x\lim_{t\to0}
     \frac{\log_a(1+t)}t=\frac{\log_a e}{x}.
@@ -433,8 +508,7 @@ e il quarto punto del \cref{thm:lez17-limiti-notevoli}, si ottiene
 \end{proof}
 
 \begin{proof}[Dimostrazione del nono punto]
-Ponendo \(a=e\) nell'ottavo punto e ricordando che
-\(\log e=1\), si ha
+Ponendo \(a=e\) nell'ottavo punto, si ottiene
 \[
   \frac{d}{dx}\log x=\frac{\log e}{x}=\frac1x
   \qquad\forall x>0.
@@ -442,35 +516,32 @@ Ponendo \(a=e\) nell'ottavo punto e ricordando che
 \end{proof}
 
 \begin{proof}[Dimostrazione del decimo punto]
-La funzione \(f(x)=\log|x|\) ha dominio
+Sia \(f(x)=\log|x|\), con dominio
 \(\R\setminus\{0\}\). Si distinguono due casi.
 
 \emph{Primo caso: \(x>0\).}
-Poiché \(|x|=x\), si ha \(f(x)=\log x\) e, per il nono punto,
-\(f'(x)=1/x\).
+Poiché \(|x|=x\), si ha \(f(x)=\log x\) e,
+per il nono punto, \(f'(x)=1/x\).
 
 \emph{Secondo caso: \(x<0\).}
 Poiché \(|x|=-x\), si ha \(f(x)=\log(-x)\).
-Per \(h\) sufficientemente piccolo si ha \(x+h<0\), quindi,
-per le proprietà dei logaritmi,
-\[
-\begin{aligned}
+Per \(h\ne0\) sufficientemente vicino a zero,
+si ha \(x+h<0\). Dalle proprietà dei logaritmi,
+\begin{align*}
   \frac{f(x+h)-f(x)}h
-  &=\frac{\log(-x-h)-\log(-x)}h\\
-  &=\frac{\log\left((-x)(1+h/x)\right)
-    -\log(-x)}h\\
-  &=\frac{\log(1+h/x)}h\\
-  &=\frac1x\,\frac{\log(1+h/x)}{h/x}.
-\end{aligned}
-\]
-Come nella dimostrazione dell'ottavo punto, posto \(t:=h/x\),
-si applica il quarto punto del \cref{thm:lez17-limiti-notevoli}
-con \(a=e\):
+    &=\frac{\log(-x-h)-\log(-x)}h\\
+    &=\frac{\log\left(\frac{-x-h}{-x}\right)}h\\
+    &=\frac{\log(1+h/x)}h\\
+    &=\frac1x\,\frac{\log(1+h/x)}{h/x}.
+\end{align*}
+Posto \(t:=h/x\), analogamente all'ottavo punto,
+si applica il quarto punto del teorema sui limiti
+notevoli (\cref{thm:lez17-limiti-notevoli}) con \(a=e\):
 \[
   f'(x)=\frac1x\lim_{t\to0}
     \frac{\log(1+t)}t=\frac1x.
 \]
-Pertanto
+Si conclude che
 \[
   \frac{d}{dx}\log|x|=\frac1x
   \qquad\forall x\in\R\setminus\{0\}.

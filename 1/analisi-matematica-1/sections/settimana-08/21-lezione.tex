@@ -4,31 +4,32 @@
 \section{Continuità in un punto}
 \label{sec:lez21-continuita}
 
-Per confrontare il valore di una funzione in un punto con il suo
-comportamento in prossimità di quel punto, si distinguono i punti
-isolati dai punti di accumulazione del dominio.
-
 \begin{definition}[Continuità in un punto]
 \label{def:lez21-continuita}
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
 non vuoto, e sia \(x_0\in A\). La funzione \(f\) si dice
-\emph{continua in \(x_0\)} se:
+\emph{continua in \(x_0\)} se è soddisfatta una delle
+seguenti condizioni:
 \begin{enumerate}
-  \item \(x_0\) è isolato in \(A\); oppure
-  \item \(x_0\) è di accumulazione per \(A\) e
+  \item \(x_0\) è un punto isolato di \(A\);
+  \item \(x_0\) è un punto di accumulazione per \(A\) e
   \[
     \lim_{x\to x_0}f(x)=f(x_0).
   \]
 \end{enumerate}
-La funzione è \emph{continua in \(B\subseteq A\)} se è
-continua in ogni punto di \(B\).
+La funzione \(f\) si dice \emph{continua in \(B\subseteq A\)}
+se è continua in ogni punto di \(B\).
 \end{definition}
 
-Nel primo caso la continuità è automatica: non è
-necessario considerare il limite, che per la
-\cref{def:lez08-limite} richiede un punto di accumulazione.
-Nel secondo caso, per il primo punto della
-\cref{prop:lez13-proprieta-limiti}, la continuità equivale a
+Una funzione è sempre continua nei punti isolati del
+proprio dominio, nei quali non è possibile considerare
+il limite secondo la definizione di limite di una funzione
+(\cref{def:lez08-limite}).
+
+Se invece \(x_0\in A\) è un punto di accumulazione per \(A\),
+per il primo punto della proposizione sulle proprietà
+elementari dei limiti (\cref{prop:lez13-proprieta-limiti}),
+la continuità in \(x_0\) equivale alla condizione
 \[
   \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0.
 \]
@@ -38,23 +39,29 @@ Nel secondo caso, per il primo punto della
 
 \begin{proposition}[Continuità delle funzioni elementari]
 \label{prop:lez21-continuita-elementari}
+\indicatoririsultato{\dimostrazionepresente}
 Valgono le seguenti proprietà:
 \begin{enumerate}
   \item per ogni \(c\in\R\), la funzione costante
   \(f(x)=c\) è continua su \(\R\);
+
   \item per ogni \(n\in\N\), la funzione
   \(f(x)=x^n\) è continua su \(\R\);
+
   \item ogni funzione polinomiale
   \[
     P(x)=\sum_{j=0}^{m}a_jx^j,
-    \qquad a_j\in\R,
+    \qquad m\in\N,\quad a_j\in\R,
   \]
   è continua su \(\R\);
+
   \item per ogni \(a>0\), la funzione esponenziale
   \(f(x)=a^x\) è continua su \(\R\);
+
   \item per ogni \(a>0\), con \(a\ne1\), la funzione
   logaritmica \(f(x)=\log_a x\) è continua su
   \((0,+\infty)\);
+
   \item le funzioni seno e coseno sono continue su
   \(\R\), mentre tangente e cotangente sono continue
   nei rispettivi domini:
@@ -62,14 +69,11 @@ Valgono le seguenti proprietà:
   \begin{aligned}
     D(\tan)&=\R\setminus
       \left\{\frac\pi2+k\pi:k\in\Z\right\},\\
-    D(\cot)&=\R\setminus
-      \{k\pi:k\in\Z\}.
+    D(\cot)&=\R\setminus\{k\pi:k\in\Z\}.
   \end{aligned}
   \]
 \end{enumerate}
 \end{proposition}
-
-\clearpage
 
 \begin{proof}[Dimostrazione del primo punto]
 Per ogni \(x_0\in\R\), si ha
@@ -80,16 +84,21 @@ Pertanto la funzione costante è continua su \(\R\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del secondo punto]
-Si procede per induzione su \(n\in\N\).
+Si applica il principio di induzione
+(\cref{thm:principio-induzione}) all'insieme
+\[
+  A:=\{n\in\N:x\mapsto x^n\text{ è continua su }\R\}.
+\]
 
 \emph{Passo base.}
 Per \(n=0\), la funzione \(f(x)=x^0=1\)
-è costante, quindi continua per il primo punto.
+è costante, quindi continua su \(\R\) per il primo punto.
+Pertanto \(0\in A\).
 
 \emph{Passo induttivo.}
-Sia \(n\ge0\) e si supponga che \(x\mapsto x^n\)
-sia continua su \(\R\). Per ogni \(x_0\in\R\),
-si sviluppi
+Sia \(n\in A\), ossia si supponga che la funzione
+\(x\mapsto x^n\) sia continua su \(\R\).
+Per ogni \(x_0\in\R\), si ha
 \[
   x^{n+1}-x_0^{n+1}
   =x^n(x-x_0)+x_0(x^n-x_0^n).
@@ -98,57 +107,56 @@ Per l'ipotesi induttiva,
 \[
   \lim_{x\to x_0}x^n=x_0^n,
   \qquad
-  \lim_{x\to x_0}(x-x_0)=0.
+  \lim_{x\to x_0}(x^n-x_0^n)=0.
 \]
-Applicando i
-\cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
-si ottiene
-\[
-\begin{aligned}
+Poiché \(x-x_0\to0\) per \(x\to x_0\), applicando
+i teoremi sul limite della somma
+(\cref{thm:lez14-limite-somma}) e del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ottiene
+\begin{align*}
   \lim_{x\to x_0}(x^{n+1}-x_0^{n+1})
-  &=x_0^n\cdot0+x_0\cdot0\\
-  &=0.
-\end{aligned}
-\]
-Per il primo punto della \cref{prop:lez13-proprieta-limiti},
-\[
-  \lim_{x\to x_0}x^{n+1}=x_0^{n+1},
-\]
-quindi \(x\mapsto x^{n+1}\) è continua su \(\R\).
-Per il \cref{thm:principio-induzione}, la proprietà
-vale per ogni \(n\in\N\).
+    &=\lim_{x\to x_0}
+      \bigl(x^n(x-x_0)+x_0(x^n-x_0^n)\bigr)\\
+    &=x_0^n\cdot0+x_0\cdot0=0.
+\end{align*}
+Per la caratterizzazione della continuità in un punto
+(\cref{sec:lez21-continuita}), la funzione
+\(x\mapsto x^{n+1}\) è continua in \(x_0\).
+Poiché \(x_0\) era arbitrario, essa è continua su \(\R\)
+e quindi \(n+1\in A\).
+
+Si conclude che \(A=\N\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del terzo punto]
-Sia \(x_0\in\R\). Per il secondo punto,
-ogni funzione \(x\mapsto x^j\) è continua
-in \(x_0\). Applicando i
-\cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto}
-a una somma finita, si ottiene
+Sia \(x_0\in\R\). Per il secondo punto, ogni funzione
+\(x\mapsto x^j\) è continua in \(x_0\).
+Applicando ripetutamente i teoremi sul limite della somma
+(\cref{thm:lez14-limite-somma}) e del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ottiene
 \[
-\begin{aligned}
   \lim_{x\to x_0}P(x)
-  &=\sum_{j=0}^{m}a_j\lim_{x\to x_0}x^j\\
-  &=\sum_{j=0}^{m}a_jx_0^j\\
-  &=P(x_0).
-\end{aligned}
+  =\sum_{j=0}^{m}a_j\lim_{x\to x_0}x^j
+  =\sum_{j=0}^{m}a_jx_0^j
+  =P(x_0).
 \]
-Pertanto ogni polinomio è continuo su \(\R\).
+Pertanto ogni funzione polinomiale è continua su \(\R\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del quarto punto]
-Per ogni \(a>0\) e \(x_0\in\R\), dal
-\cref{thm:lez18-limite-esponenziale} segue
+Per ogni \(a>0\) e \(x_0\in\R\), dal teorema sul limite
+dell'esponenziale (\cref{thm:lez18-limite-esponenziale})
+segue
 \[
   \lim_{x\to x_0}a^x=a^{x_0}.
 \]
-Pertanto la funzione esponenziale è continua
-su \(\R\).
+Pertanto la funzione esponenziale è continua su \(\R\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del quinto punto]
-Per ogni \(a>0\), con \(a\ne1\), e \(x_0>0\),
-dalla \cref{prop:lez20-limiti-logaritmo} segue
+Per ogni \(a>0\), con \(a\ne1\), e \(x_0>0\), dalla
+proposizione sui limiti del logaritmo
+(\cref{prop:lez20-limiti-logaritmo}) segue
 \[
   \lim_{x\to x_0}\log_a x=\log_a x_0.
 \]
@@ -157,8 +165,9 @@ su \((0,+\infty)\).
 \end{proof}
 
 \begin{proof}[Dimostrazione del sesto punto]
-Per ogni \(x_0\in\R\), dalla
-\cref{prop:lez20-limiti-trigonometrici} segue
+Per ogni \(x_0\in\R\), dalla proposizione sui limiti
+delle funzioni trigonometriche
+(\cref{prop:lez20-limiti-trigonometrici}) segue
 \[
   \lim_{x\to x_0}\sin x=\sin x_0,
   \qquad
@@ -166,27 +175,31 @@ Per ogni \(x_0\in\R\), dalla
 \]
 Pertanto seno e coseno sono continui su \(\R\).
 
-Poiché
+Nei rispettivi domini si ha
 \[
   \tan x=\frac{\sin x}{\cos x},
   \qquad
-  \cot x=\frac{\cos x}{\sin x},
+  \cot x=\frac{\cos x}{\sin x}.
 \]
-per il \cref{thm:lez14-limite-rapporto},
-nei punti in cui i rispettivi denominatori
-sono non nulli, si ha
+Applicando il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), per
+\(\cos x_0\ne0\) e \(\sin x_0\ne0\), rispettivamente,
+si ottiene
 \[
-  \lim_{x\to x_0}\tan x=\tan x_0,
+  \lim_{x\to x_0}\tan x
+  =\frac{\sin x_0}{\cos x_0}=\tan x_0,
   \qquad
-  \lim_{x\to x_0}\cot x=\cot x_0.
+  \lim_{x\to x_0}\cot x
+  =\frac{\cos x_0}{\sin x_0}=\cot x_0.
 \]
-Pertanto tangente e cotangente sono continue
-nei rispettivi domini.
+Pertanto tangente e cotangente sono continue nei
+rispettivi domini.
 \end{proof}
 
 \begin{example}[Una funzione non continua nell'origine]
 \label{ex:lez21-seno-reciproco}
-Si consideri
+Si consideri la funzione \(f\colon\R\longrightarrow\R\)
+definita da
 \[
   f(x):=
   \begin{cases}
@@ -194,24 +207,34 @@ Si consideri
     0, & x=0.
   \end{cases}
 \]
-La funzione è definita su \(\R\) e \(f(0)=0\).
-Per \(n\ge1\), si pongano
+Per studiare il limite di \(f\) nell'origine, si considerino
+le successioni
 \[
   a_n:=\frac1{\frac\pi2+2\pi n},
   \qquad
-  b_n:=\frac1{\frac{3\pi}2+2\pi n}.
+  b_n:=\frac1{\frac{3\pi}2+2\pi n},
+  \qquad n\ge1.
 \]
-Entrambe le successioni tendono a \(0\), mentre
+Entrambe tendono a \(0\), mentre
 \[
-  f(a_n)=1,\qquad f(b_n)=-1
-  \qquad\forall n\ge1.
+  f(a_n)=1,
+  \qquad f(b_n)=-1
+  \qquad\forall n\ge1,
 \]
-Per il \cref{thm:lez17-teorema-ponte}, il limite
-\(\lim_{x\to0}f(x)\) non esiste. Pertanto \(f\)
-non è continua in \(0\), indipendentemente dal
-valore assegnato in tale punto. Si tratta di una
+da cui
+\[
+  \lim_{n\to+\infty}f(a_n)=1,
+  \qquad
+  \lim_{n\to+\infty}f(b_n)=-1.
+\]
+Per il teorema ponte (\cref{thm:lez17-teorema-ponte}),
+il limite di \(f\) per \(x\to0\) non esiste.
+
+Pertanto \(f\) non è continua in \(0\), indipendentemente
+dal valore assegnato a \(f(0)\). Si tratta di una
 discontinuità di seconda specie, secondo la
-\cref{def:lez21-tipi-discontinuita}.
+classificazione dei tipi di discontinuità
+(\cref{def:lez21-tipi-discontinuita}).
 \end{example}
 
 \section{Continuità unilaterale}
@@ -219,130 +242,149 @@ discontinuità di seconda specie, secondo la
 
 \begin{definition}[Continuità da destra e da sinistra]
 \label{def:lez21-continuita-unilaterale}
-Sia \(f\colon A\longrightarrow\R\) e sia \(x_0\in A\).
-Se \(x_0\) è di accumulazione per \(A\) da destra,
-\(f\) si dice \emph{continua da destra in \(x_0\)} se
+Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
+non vuoto, e sia \(x_0\in A\).
+
+Se \(x_0\) è un punto di accumulazione destro per \(A\),
+la funzione \(f\) si dice \emph{continua da destra in \(x_0\)} se
 \[
   \lim_{x\to x_0^+}f(x)=f(x_0).
 \]
-Se \(x_0\) è di accumulazione per \(A\) da sinistra,
-\(f\) si dice \emph{continua da sinistra in \(x_0\)} se
+Se \(x_0\) è un punto di accumulazione sinistro per \(A\),
+la funzione \(f\) si dice \emph{continua da sinistra in \(x_0\)} se
 \[
   \lim_{x\to x_0^-}f(x)=f(x_0).
 \]
 \end{definition}
 
-Se \(x_0\) è di accumulazione da entrambi i lati,
-per il \cref{thm:lez14-limite-unilateri} la continuità
-in \(x_0\) equivale alla continuità da destra e da
-sinistra nello stesso punto.
-
-\clearpage
+Se \(x_0\in A\) è un punto di accumulazione sia destro
+sia sinistro per \(A\), per il teorema sul limite e sui
+limiti unilateri (\cref{thm:lez14-limite-unilateri}),
+la continuità in \(x_0\) equivale alla continuità
+da entrambi i lati.
 
 \begin{example}[Continuità della funzione parte intera]
 \label{ex:lez21-continuita-floor}
-Si consideri la funzione rappresentata nella \cref{fig:floor},
+Si consideri la funzione
 \[
   f\colon\R\longrightarrow\R,
-  \qquad f(x):=\lfloor x\rfloor.
+  \qquad f(x):=\lfloor x\rfloor,
 \]
-Per la \cref{def:floor}, se \(m\in\Z\), allora
+il cui grafico è rappresentato nella figura della
+funzione floor (\cref{fig:floor}).
+
+Per ogni \(m\in\Z\), dalla definizione di funzione floor
+(\cref{def:floor}), si ha
 \[
-  f(m)=m,
-  \qquad
-  \lim_{x\to m^+}f(x)=m,
-  \qquad
-  \lim_{x\to m^-}f(x)=m-1.
+  f(x)=
+  \begin{cases}
+    m-1, & x\in[m-1,m),\\
+    m,   & x\in[m,m+1).
+  \end{cases}
 \]
-Pertanto \(f\) è continua da destra, ma non da
+Pertanto
+\[
+  \lim_{x\to m^-}f(x)=m-1,
+  \qquad
+  \lim_{x\to m^+}f(x)=m=f(m).
+\]
+La funzione è quindi continua da destra, ma non da
 sinistra, in ogni \(m\in\Z\).
 
-Se \(x_0\in\R\setminus\Z\), posto
-\(m:=\lfloor x_0\rfloor\), si ha
-\(x_0\in(m,m+1)\). In un intorno di \(x_0\)
-la funzione vale costantemente \(m\), quindi
+Se invece \(x_0\in\R\setminus\Z\), posto
+\(m:=\lfloor x_0\rfloor\), si ha \(x_0\in(m,m+1)\).
+Poiché \(f\) è costantemente uguale a \(m\) in tale
+intervallo, si ottiene
 \[
   \lim_{x\to x_0}f(x)=m=f(x_0).
 \]
-La funzione parte intera è dunque continua in
-\(\R\setminus\Z\) e discontinua in ogni intero.
+Si conclude che la funzione parte intera è continua
+in \(\R\setminus\Z\) e discontinua in ogni intero.
 \end{example}
 
 \section{Classificazione delle discontinuità}
 \label{sec:lez21-discontinuita}
 
-Sia \(f\colon A\longrightarrow\R\), con
-\(A\subseteq\R\) non vuoto, e sia \(x_0\in A\)
-un punto di accumulazione per \(A\). Se \(f\)
-non è continua in \(x_0\), si distinguono
-i seguenti casi.
-
 \begin{definition}[Tipi di discontinuità]
 \label{def:lez21-tipi-discontinuita}
+Sia \(f\colon A\longrightarrow\R\), con
+\(A\subseteq\R\) non vuoto, e sia \(x_0\in A\)
+un punto di accumulazione per \(A\).
+Se \(f\) non è continua in \(x_0\), si distinguono
+tre tipi di discontinuità:
 \begin{enumerate}
-  \item La discontinuità è \emph{eliminabile} se
-  esiste \(\ell\in\R\) tale che
+  \item \emph{Discontinuità eliminabile.}
+  Il limite di \(f\) in \(x_0\) esiste ed è finito,
+  ma non coincide con il valore della funzione:
   \[
-    \lim_{x\to x_0}f(x)=\ell\ne f(x_0).
+    \lim_{x\to x_0}f(x)=\ell\in\R,
+    \qquad \ell\ne f(x_0).
   \]
-  \item La discontinuità è \emph{di prima specie}
-  se \(x_0\) è di accumulazione per \(A\) da entrambi
-  i lati e i due limiti unilateri esistono finiti,
-  ma sono distinti:
+
+  \item \emph{Discontinuità di prima specie.}
+  Il punto \(x_0\) è di accumulazione per \(A\) sia
+  da destra sia da sinistra e i due limiti unilateri
+  esistono finiti, ma sono distinti:
   \[
-    \lim_{x\to x_0^-}f(x)=\ell_-,\qquad
+    \lim_{x\to x_0^-}f(x)=\ell_-,
+    \qquad
     \lim_{x\to x_0^+}f(x)=\ell_+,
-    \qquad\ell_-\ne\ell_+.
+    \qquad \ell_-\ne\ell_+.
   \]
-  \item La discontinuità è \emph{di seconda specie}
-  negli altri casi in cui \(f\) non ammette limite
-  finito in \(x_0\); in particolare, quando almeno uno
-  dei limiti unilateri, considerato da un lato da cui
-  \(x_0\) è di accumulazione, è infinito o non esiste.
+
+  \item \emph{Discontinuità di seconda specie.}
+  Si verifica quando almeno uno dei limiti unilateri,
+  considerato da un lato da cui \(x_0\) è di accumulazione
+  per \(A\), è infinito oppure non esiste.
 \end{enumerate}
 \end{definition}
 
-Se \(x_0\) è di accumulazione da un solo lato, il limite
-dall'altro lato non può essere considerato nel senso della
-\cref{def:lez14-limiti-unilateri}. Gli esempi schematici della
-\cref{fig:lez21-tipi-discontinuita} illustrano le
-tre situazioni.
+Se \(x_0\) è di accumulazione da un solo lato, si considera
+esclusivamente il limite da quel lato, secondo la definizione
+di limite destro e limite sinistro
+(\cref{def:lez14-limiti-unilateri}).
+
+I tre casi sono illustrati nella rappresentazione dei tipi
+di discontinuità (\cref{fig:lez21-tipi-discontinuita}).
 
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/continuita/tipi-discontinuita}
-  \caption{I tre tipi di discontinuità. I cerchi vuoti indicano i valori
-  limite non assunti nel punto, mentre i punti pieni
+  \caption{I tre tipi di discontinuità. I cerchi vuoti indicano
+  i valori limite non assunti nel punto, mentre i punti pieni
   indicano il valore della funzione.}
   \label{fig:lez21-tipi-discontinuita}
 \end{figure}
 
 \begin{example}[Discontinuità eliminabile e non eliminabile]
 \label{ex:lez21-prolungamenti}
-La funzione
+Si consideri la funzione
 \[
   h\colon\R\setminus\{0\}\longrightarrow\R,
-  \qquad h(x):=\frac{\sin x}{x},
+  \qquad h(x):=\frac{\sin x}{x}.
 \]
-non è definita in \(0\), ma per il
-\cref{thm:lez20-limite-seno} si ha
+La funzione non è definita nell'origine, ma per il limite
+notevole del seno (\cref{thm:lez20-limite-seno}) si ha
 \[
   \lim_{x\to0}h(x)=1.
 \]
-Assegnando il valore \(h(0):=1\), si ottiene un
-prolungamento continuo su \(\R\). Assegnando
-invece un valore diverso da \(1\), si ottiene una
-discontinuità eliminabile.
+Assegnando \(h(0):=1\), si ottiene un prolungamento
+continuo su \(\R\). Assegnando invece \(h(0)\ne1\),
+si ottiene una discontinuità eliminabile nell'origine.
 
-Al contrario, per \(g(x):=1/|x|\), definita per
-\(x\ne0\), si ha
+Si consideri ora la funzione
+\[
+  g\colon\R\setminus\{0\}\longrightarrow\R,
+  \qquad g(x):=\frac1{|x|}.
+\]
+In questo caso si ha
 \[
   \lim_{x\to0}g(x)=+\infty.
 \]
-Nessun valore reale assegnato a \(g(0)\) rende
-la funzione continua nell'origine: ogni tale
-prolungamento presenta una discontinuità
-di seconda specie.
+Nessun valore reale assegnato a \(g(0)\) può rendere
+la funzione continua nell'origine. Ogni suo prolungamento
+a \(\R\) presenta quindi una discontinuità di seconda
+specie in \(0\).
 \end{example}
 
 \section{Operazioni con funzioni continue}
@@ -350,43 +392,58 @@ di seconda specie.
 
 \begin{proposition}[Continuità di somma, prodotto e rapporto]
 \label{prop:lez21-operazioni-continuita}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f,g\colon A\longrightarrow\R\), con
 \(A\subseteq\R\) non vuoto, e sia \(x_0\in A\).
 Se \(f\) e \(g\) sono continue in \(x_0\), allora
 anche \(f+g\) e \(fg\) sono continue in \(x_0\).
-Se inoltre \(g(x_0)\ne0\), il rapporto \(f/g\)
+Se inoltre \(g(x_0)\ne0\), anche il rapporto \(f/g\)
 è continuo in \(x_0\), nel proprio dominio.
 \end{proposition}
 
 \begin{proof}
 Se \(x_0\) è isolato in \(A\), la continuità
-segue dalla \cref{def:lez21-continuita}.
+delle funzioni considerate segue direttamente dalla
+definizione di continuità in un punto
+(\cref{def:lez21-continuita}).
 
-Sia dunque \(x_0\) di accumulazione per \(A\).
+Sia dunque \(x_0\) un punto di accumulazione per \(A\).
 Per ipotesi,
 \[
-  \lim_{x\to x_0}f(x)=f(x_0),\qquad
+  \lim_{x\to x_0}f(x)=f(x_0),
+  \qquad
   \lim_{x\to x_0}g(x)=g(x_0).
 \]
-Per i
-\cref{thm:lez14-limite-somma,thm:lez14-limite-prodotto},
+Applicando i teoremi sul limite della somma
+(\cref{thm:lez14-limite-somma}) e del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ottiene
 \[
-  \lim_{x\to x_0}(f+g)(x)=f(x_0)+g(x_0),
+\begin{aligned}
+  \lim_{x\to x_0}(f+g)(x)
+    &=f(x_0)+g(x_0)=(f+g)(x_0),\\
+  \lim_{x\to x_0}(fg)(x)
+    &=f(x_0)g(x_0)=(fg)(x_0).
+\end{aligned}
 \]
+Pertanto \(f+g\) e \(fg\) sono continue in \(x_0\).
+
+Se inoltre \(g(x_0)\ne0\), per il teorema della
+permanenza del segno (\cref{thm:lez11-permanenza-segno}),
+esiste un intorno \(U_{x_0}\) di \(x_0\) tale che
 \[
-  \lim_{x\to x_0}(fg)(x)=f(x_0)g(x_0).
+  g(x)\ne0
+  \qquad\forall x\in U_{x_0}\cap A.
 \]
-Se \(g(x_0)\ne0\), per la continuità di \(g\) e il
-\cref{thm:lez11-permanenza-segno} esiste un intorno \(U_{x_0}\) tale che
-\(g(x)\ne0\) per ogni \(x\in U_{x_0}\cap A\).
-Pertanto, per il \cref{thm:lez14-limite-rapporto},
-si ha inoltre
+Il punto \(x_0\) è quindi di accumulazione anche per
+il dominio del rapporto. Per il teorema sul limite
+del rapporto (\cref{thm:lez14-limite-rapporto}),
+si ottiene
 \[
   \lim_{x\to x_0}\frac{f(x)}{g(x)}
-  =\frac{f(x_0)}{g(x_0)}.
+  =\frac{f(x_0)}{g(x_0)}
+  =\left(\frac fg\right)(x_0).
 \]
-Le tre uguaglianze verificano la definizione
-di continuità.
+Si conclude che anche \(f/g\) è continua in \(x_0\).
 \end{proof}
 
 \section{Continuità della funzione composta}
@@ -394,45 +451,50 @@ di continuità.
 
 \begin{proposition}[Continuità della composizione]
 \label{prop:lez21-continuita-composta}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f\colon A\longrightarrow\R\) e
 \(g\colon B\longrightarrow A\), con \(A,B\subseteq\R\)
-non vuoti. Sia \(t_0\in B\) di accumulazione
+non vuoti. Sia \(t_0\in B\) un punto di accumulazione
 per \(B\) e si ponga \(x_0:=g(t_0)\in A\).
-Se \(x_0\) è di accumulazione per \(A\),
-\(g\) è continua in \(t_0\) e \(f\) è continua
-in \(x_0\), allora \(f\circ g\) è continua
-in \(t_0\).
+
+Se \(x_0\) è un punto di accumulazione per \(A\),
+\(g\) è continua in \(t_0\) e \(f\) è continua in \(x_0\),
+allora la funzione composta \(f\circ g\) è continua in \(t_0\).
 \end{proposition}
 
 \begin{proof}
-Per la continuità delle due funzioni,
+Per la continuità di \(g\) in \(t_0\) e di \(f\) in \(x_0\),
+si ha
 \[
   \lim_{t\to t_0}g(t)=g(t_0)=x_0,
   \qquad
   \lim_{x\to x_0}f(x)=f(x_0).
 \]
-Poiché \(x_0\in A\) e \(f(x_0)\) coincide con
-il limite di \(f\), è soddisfatta la seconda
-condizione del \cref{thm:lez16-limite-sostituzione}.
-Pertanto
+Poiché \(x_0\in A\) e il limite di \(f\) in \(x_0\)
+coincide con \(f(x_0)\), è soddisfatta la seconda
+condizione del teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}).
+Applicando tale teorema, si ottiene
 \[
-  \lim_{t\to t_0}f(g(t))
-  =f(x_0)=f(g(t_0)),
+  \lim_{t\to t_0}(f\circ g)(t)
+  =\lim_{t\to t_0}f(g(t))
+  =f(x_0)=f(g(t_0))=(f\circ g)(t_0).
 \]
-e la funzione composta è continua in \(t_0\).
+Si conclude che \(f\circ g\) è continua in \(t_0\).
 \end{proof}
 
 \begin{example}[Continuità di una funzione composta]
 \label{ex:lez21-seno-esponenziale}
-Per la \cref{prop:lez21-continuita-elementari},
+Per la proposizione sulla continuità delle funzioni
+elementari (\cref{prop:lez21-continuita-elementari}),
 le funzioni \(x\mapsto e^x\) e \(x\mapsto\sin x\)
-sono continue su \(\R\).
-Dalla \cref{prop:lez21-continuita-composta} segue
-che \(x\mapsto\sin(e^x)\) è continua su \(\R\).
+sono continue su \(\R\). Anche la loro composizione
+\(x\mapsto\sin(e^x)\) è quindi continua su \(\R\).
 \end{example}
 
 \begin{exercise}[Continuità di una funzione definita a tratti]
 \label{ex:lez21-continuita-tratti}
+\difficoltaesercizio{1}
 Determinare se esiste \(a\in\R\) tale che la funzione
 \[
   f(x):=
@@ -446,30 +508,43 @@ sia continua su \(\R\).
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per \(x>0\), la funzione è continua per le
-\cref{prop:lez21-continuita-elementari,prop:lez21-operazioni-continuita},
-essendo \(x\ne0\). Per \(x<0\), si ha \(|x|=-x\),
-e quindi, per la \cref{prop:lez21-continuita-composta},
-la funzione è continua come composizione
-di \(x\mapsto1-x\) e \(u\mapsto\log u\), continue
-nei rispettivi domini per la
-\cref{prop:lez21-continuita-elementari}.
+Per \(x>0\), la funzione è il rapporto di due funzioni
+continue, con denominatore non nullo.
+Per la proposizione sulla continuità di somma, prodotto
+e rapporto (\cref{prop:lez21-operazioni-continuita}),
+\(f\) è continua su \((0,+\infty)\).
 
-Resta da esaminare \(x_0=0\). Dal
-\cref{thm:lez20-limite-seno} e dalla
-\cref{prop:lez20-limiti-logaritmo} segue
+Per \(x<0\), essendo \(|x|=-x\), si ha
 \[
-  \lim_{x\to0^+}f(x)=1,
-  \qquad
-  \lim_{x\to0^-}f(x)=0.
+  f(x)=\log(1-x).
 \]
-Poiché i limiti unilateri sono distinti,
-per il \cref{thm:lez14-limite-unilateri}
-non esiste il limite in \(0\). Pertanto
-\emph{non esiste alcun \(a\in\R\)} che renda
-\(f\) continua su \(\R\): in \(0\) la funzione
-presenta una discontinuità di prima specie per la
-\cref{def:lez21-tipi-discontinuita}.
+Poiché \(1-x>0\), la funzione è continua su
+\((-\infty,0)\), in quanto composizione delle funzioni
+continue \(x\mapsto1-x\) e \(u\mapsto\log u\).
+
+Resta da esaminare la continuità in \(x_0=0\).
+Per il limite notevole del seno
+(\cref{thm:lez20-limite-seno}), si ha
+\[
+  \lim_{x\to0^+}f(x)
+  =\lim_{x\to0^+}\frac{\sin x}{x}=1.
+\]
+Per la proposizione sui limiti del logaritmo
+(\cref{prop:lez20-limiti-logaritmo}), si ottiene
+\[
+  \lim_{x\to0^-}f(x)
+  =\lim_{x\to0^-}\log(1-x)=\log1=0.
+\]
+Poiché i due limiti unilateri sono distinti,
+per il teorema sul limite e sui limiti unilateri
+(\cref{thm:lez14-limite-unilateri}), il limite di
+\(f\) in \(0\) non esiste.
+
+Si conclude che non esiste alcun \(a\in\R\) che renda
+\(f\) continua su \(\R\). Indipendentemente dal valore
+di \(a\), la funzione presenta in \(0\) una discontinuità
+di prima specie, secondo la classificazione dei tipi
+di discontinuità (\cref{def:lez21-tipi-discontinuita}).
 \end{proof}
 
 \section{Continuità dell'applicazione inversa}
@@ -477,7 +552,8 @@ presenta una discontinuità di prima specie per la
 
 \begin{theorem}[Continuità dell'applicazione inversa]
 \label{thm:lez21-continuita-inversa}
-Sia \(I\subseteq\R\) un intervallo e sia
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(I\subseteq\R\) un intervallo non vuoto e sia
 \(f\colon I\longrightarrow\R\) strettamente monotona.
 Allora l'applicazione inversa
 \[
@@ -486,7 +562,8 @@ Allora l'applicazione inversa
 è continua su \(\operatorname{Im}(f)\).
 \end{theorem}
 
-Per la \cref{prop:lez10-monotonia-inversa}, la stretta monotonia
-di \(f\) ne implica l'iniettività. Esiste quindi \(f^{-1}\).
-Non si richiede che \(f\) sia continua.
-Si omette la dimostrazione.
+L'esistenza dell'applicazione inversa è garantita dalla
+stretta monotonia di \(f\), che ne implica l'iniettività
+per la proposizione sulla monotonia stretta e
+l'applicazione inversa (\cref{prop:lez10-monotonia-inversa}).
+Si osservi che non è richiesta la continuità di \(f\).

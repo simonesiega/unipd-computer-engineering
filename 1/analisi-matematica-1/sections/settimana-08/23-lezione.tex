@@ -4,12 +4,13 @@
 \section{Teorema di Bernoulli--de l'Hôpital}
 \label{sec:lez23-hopital}
 
-Il teorema di Bernoulli--de l'Hôpital permette, sotto opportune
-ipotesi, di ricondurre il limite di un rapporto in forma
-indeterminata al limite del rapporto delle derivate.
+Il teorema di Bernoulli--de l'Hôpital consente, sotto
+opportune ipotesi, di ricondurre il calcolo di un limite
+in forma indeterminata al limite del rapporto delle derivate.
 
 \begin{theorem}[Teorema di Bernoulli--de l'Hôpital: forma \(0/0\)]
 \label{thm:lez23-hopital-zero}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(a,b\in\R\), con \(a<b\), e siano
 \(f,g\colon(a,b)\longrightarrow\R\) derivabili su \((a,b)\),
 con \(g'(x)\ne0\) per ogni \(x\in(a,b)\).
@@ -23,67 +24,48 @@ e che esista finito il limite
 \]
 Allora
 \[
-  \lim_{x\to a^+}\frac{f(x)}{g(x)}=\ell.
+  \lim_{x\to a^+}\frac{f(x)}{g(x)}
+  =\lim_{x\to a^+}\frac{f'(x)}{g'(x)}=\ell.
 \]
 \end{theorem}
 
-L'enunciato vale anche per \(x\to b^-\) e per i limiti
-unilateri in un punto interno al dominio, assumendo
-le stesse ipotesi nell'intervallo da cui si tende al punto.
+Il teorema vale analogamente per \(x\to b^-\) e per
+i limiti unilateri in un punto interno al dominio,
+purché siano soddisfatte le stesse ipotesi dal lato
+considerato.
+
 Se le ipotesi valgono da entrambi i lati e il rapporto
-tra le derivate ammette lo stesso limite, il risultato
-vale anche per il limite bilatero.
-Si omette la dimostrazione.
+delle derivate ammette lo stesso limite, il teorema
+si applica anche al limite bilatero.
 
 \begin{remark}[Condizioni di applicabilità]
 \label{rem:lez23-hopital-condizioni}
-Prima di applicare il \cref{thm:lez23-hopital-zero}
-è necessario verificare che le due funzioni siano derivabili
-nell'intervallo considerato, che il rapporto sia della forma
-indeterminata \(0/0\), che la derivata del denominatore non
-si annulli e che il limite del rapporto tra le derivate
-esista finito.
-Se il limite del rapporto tra le derivate non esiste,
-il teorema non dà informazioni sull'esistenza del limite iniziale.
-Inoltre non si può usare il teorema per dimostrare un limite
-da cui dipende la formula di derivazione impiegata:
-per esempio, non è lecito dedurre
-\(\lim_{x\to0}\sin x/x=1\) utilizzando
-\((\sin x)'=\cos x\), poiché tale formula è stata
-ricavata nella \cref{prop:lez22-derivate-fondamentali}
-utilizzando il \cref{thm:lez20-limite-seno}.
+Prima di applicare il teorema di Bernoulli--de l'Hôpital
+(\cref{thm:lez23-hopital-zero}), occorre verificare che
+il rapporto si presenti nella forma indeterminata \(0/0\),
+che entrambe le funzioni siano derivabili nell'intervallo
+considerato, che \(g'(x)\ne0\) e che il limite del rapporto
+delle derivate esista e sia finito.
+
+La non esistenza del limite del rapporto delle derivate
+non implica la non esistenza del limite del rapporto
+originario: in questo caso il teorema non è applicabile.
+
+Inoltre, non si può utilizzare il teorema per dimostrare
+un limite da cui dipende una delle formule di derivazione
+impiegate. Ad esempio, non è lecito dimostrare
+\[
+  \lim_{x\to0}\frac{\sin x}{x}=1
+\]
+utilizzando \((\sin x)'=\cos x\), poiché tale formula
+è stata ricavata nella proposizione sulle derivate
+delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}) a partire
+dal limite notevole del seno (\cref{thm:lez20-limite-seno}).
 \end{remark}
 
 \section{Esempi nella forma \texorpdfstring{\(0/0\)}{0/0}}
 \label{sec:lez23-esempi-zero}
-
-\begin{example}[Limite di \((x-\sin x)/x^3\)]
-\label{ex:lez23-seno-cubico}
-Si consideri
-\[
-  \lim_{x\to0^+}\frac{x-\sin x}{x^3}.
-\]
-Il numeratore e il denominatore tendono a \(0\).
-Posti \(f(x):=x-\sin x\) e \(g(x):=x^3\),
-per la \cref{prop:lez22-derivate-fondamentali} si ha,
-per ogni \(x>0\),
-\[
-  f'(x)=1-\cos x,
-  \qquad g'(x)=3x^2\ne0.
-\]
-Per la \cref{prop:lez20-limite-coseno},
-\[
-\begin{aligned}
-  \lim_{x\to0^+}\frac{f'(x)}{g'(x)}
-  &=\frac13\lim_{x\to0^+}\frac{1-\cos x}{x^2}\\
-  &=\frac13\cdot\frac12=\frac16.
-\end{aligned}
-\]
-Pertanto, per il \cref{thm:lez23-hopital-zero},
-\[
-  \lim_{x\to0^+}\frac{x-\sin x}{x^3}=\frac16.
-\]
-\end{example}
 
 \begin{example}[Limite del rapporto e limite del rapporto tra le derivate]
 \label{ex:lez23-hopital-non-applicabile}
@@ -91,47 +73,79 @@ Si consideri
 \[
   \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}.
 \]
-Posti \(f(x):=x^2\sin(1/x)\) e
-\(g(x):=2x+\sin x\), entrambe le funzioni tendono
-a \(0\) per \(x\to0^+\). Inoltre, per \(x>0\), applicando i
-\cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
-e la \cref{prop:lez22-derivate-fondamentali}, si ha
+Posti \(f(x):=x^2\sin(1/x)\) e \(g(x):=2x+\sin x\),
+si ha \(f(x)\to0\) e \(g(x)\to0\) per \(x\to0^+\).
+Il limite si presenta quindi nella forma indeterminata
+\(0/0\).
+
+\emph{Verifica dell'applicabilità del teorema.}
+Per i teoremi sulle operazioni con le derivate
+(\cref{thm:lez24-operazioni-derivate}) e sulla derivata
+della funzione composta (\cref{thm:lez24-derivata-composta}),
+si ha
 \[
   f'(x)=2x\sin(1/x)-\cos(1/x),
-  \qquad g'(x)=2+\cos x\ge1.
+  \qquad
+  g'(x)=2+\cos x\ge1
+  \qquad\forall x>0.
 \]
-Per studiare il limite del rapporto tra le derivate,
-si considerino le successioni
+Per verificare l'esistenza del limite del rapporto
+delle derivate, si considerino le successioni
 \[
   a_n:=\frac1{2\pi n},
-  \qquad b_n:=\frac1{(2n+1)\pi},
-  \qquad n\ge1,
-\]
-entrambe a valori positivi e convergenti a \(0\).
-Poiché \(\sin(1/a_n)=\sin(1/b_n)=0\),
-\(\cos(1/a_n)=1\) e \(\cos(1/b_n)=-1\), si ottiene
-\[
-  \lim_{n\to+\infty}\frac{f'(a_n)}{g'(a_n)}=-\frac13,
   \qquad
-  \lim_{n\to+\infty}\frac{f'(b_n)}{g'(b_n)}=\frac13.
+  b_n:=\frac1{(2n+1)\pi},
+  \qquad n\ge1.
 \]
-Per il \cref{thm:lez17-teorema-ponte}, il limite del
-rapporto tra le derivate non esiste. Il
-\cref{thm:lez23-hopital-zero} non è quindi applicabile.
-Il limite richiesto può tuttavia essere calcolato riscrivendo
-il rapporto, per \(x>0\), nella forma
+Entrambe tendono a \(0\) da destra. Inoltre,
+\[
+\begin{aligned}
+  \sin(1/a_n)&=0,
+  &\qquad \cos(1/a_n)&=1,\\
+  \sin(1/b_n)&=0,
+  &\qquad \cos(1/b_n)&=-1.
+\end{aligned}
+\]
+Pertanto
+\[
+  \lim_{n\to+\infty}\frac{f'(a_n)}{g'(a_n)}
+  =\lim_{n\to+\infty}\frac{-1}{2+\cos a_n}
+  =-\frac13,
+\]
+\[
+  \lim_{n\to+\infty}\frac{f'(b_n)}{g'(b_n)}
+  =\lim_{n\to+\infty}\frac{1}{2+\cos b_n}
+  =\frac13.
+\]
+Per il teorema ponte (\cref{thm:lez17-teorema-ponte}),
+il limite del rapporto delle derivate non esiste.
+Il teorema di Bernoulli--de l'Hôpital
+(\cref{thm:lez23-hopital-zero}) non è quindi applicabile.
+
+\emph{Calcolo del limite originario.}
+Raccogliendo \(x\) al denominatore e semplificando,
+si ottiene
 \[
   \frac{x^2\sin(1/x)}{2x+\sin x}
   =\frac{x\sin(1/x)}{2+\dfrac{\sin x}{x}}.
 \]
-Per l'\cref{ex:lez12-limite-seno-inverso},
-\(x\sin(1/x)\to0\) e, per il \cref{thm:lez20-limite-seno},
-\(2+\sin x/x\to3\). Per il
-\cref{thm:lez14-limite-rapporto}, si conclude
+Dall'esercizio sul limite di \(x\sin(1/x)\)
+(\cref{ex:lez12-limite-seno-inverso}) e dal limite
+notevole del seno (\cref{thm:lez20-limite-seno}), si ha
 \[
-  \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}=0.
+  \lim_{x\to0^+}x\sin(1/x)=0,
+  \qquad
+  \lim_{x\to0^+}\left(2+\frac{\sin x}{x}\right)=3.
+\]
+Per il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), si conclude che
+\[
+  \lim_{x\to0^+}\frac{x^2\sin(1/x)}{2x+\sin x}
+  =\frac03=0.
 \]
 \end{example}
+
+\clearpage
 
 \begin{example}[Limite esponenziale con parametro]
 \label{ex:lez23-esponenziale-parametro}
@@ -140,38 +154,62 @@ Sia \(\alpha>0\). Si determini
   \lim_{x\to0^+}
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}.
 \]
-Si consideri dapprima il caso \(\alpha=3\).
-Il rapporto iniziale e i rapporti ottenuti dopo la prima
-e la seconda derivazione sono della forma \(0/0\); le
-rispettive derivate dei denominatori, \(3x^2\), \(6x\) e \(6\),
-non si annullano per \(x>0\). Poiché il limite del rapporto
-finale esiste finito, applicando tre volte il
-\cref{thm:lez23-hopital-zero}, a partire dall'ultimo
-limite, si ottiene
+
+\emph{Caso \(\alpha=3\).}
+Si consideri dapprima il limite
+\[
+  \lim_{x\to0^+}
+  \frac{e^x-1-x-\frac{x^2}{2}}{x^3}.
+\]
+Il rapporto iniziale e quelli ottenuti dopo la prima
+e la seconda derivazione si presentano nella forma
+indeterminata \(0/0\). Le successive derivate del
+denominatore, \(3x^2\), \(6x\) e \(6\), sono tutte
+non nulle per \(x>0\).
+
+Poiché il limite dell'ultimo rapporto esiste ed è finito,
+si può applicare tre volte, a partire dall'ultimo limite,
+il teorema di Bernoulli--de l'Hôpital
+(\cref{thm:lez23-hopital-zero}):
 \begin{equation}
 \label{eq:lez23-esponenziale-cubico}
 \begin{aligned}
   \lim_{x\to0^+}\frac{e^x-1-x-\frac{x^2}{2}}{x^3}
-  &=\lim_{x\to0^+}\frac{e^x-1-x}{3x^2}\\
-  &=\lim_{x\to0^+}\frac{e^x-1}{6x}\\
-  &=\lim_{x\to0^+}\frac{e^x}{6}=\frac16.
+    &=\lim_{x\to0^+}\frac{e^x-1-x}{3x^2}\\
+    &=\lim_{x\to0^+}\frac{e^x-1}{6x}\\
+    &=\lim_{x\to0^+}\frac{e^x}{6}=\frac16.
 \end{aligned}
 \end{equation}
-Posto
-\[
-  A(x):=\frac{e^x-1-x-\frac{x^2}{2}}{x^3},
-\]
-dall'\cref{eq:lez23-esponenziale-cubico} segue
-\(A(x)\to1/6>0\). Inoltre,
+
+\emph{Caso generale: \(\alpha>0\).}
+Si riconduce il limite richiesto al caso appena
+dimostrato, scrivendo
 \[
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
-  =A(x)x^{3-\alpha}.
+  =\underbrace{
+    \frac{e^x-1-x-\frac{x^2}{2}}{x^3}
+  }_{\to\frac16}
+  \cdot x^{3-\alpha}.
 \]
-Per il \cref{thm:lez14-limite-prodotto}, distinguendo i casi,
+Poiché il primo fattore tende a \(1/6>0\), il limite
+del prodotto dipende dal segno dell'esponente
+\(3-\alpha\):
+\[
+  \lim_{x\to0^+}x^{3-\alpha}
+  =
+  \begin{cases}
+    0, & 0<\alpha<3,\\
+    1, & \alpha=3,\\
+    +\infty, & \alpha>3.
+  \end{cases}
+\]
+Per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si conclude che
 \[
   \lim_{x\to0^+}
   \frac{e^x-1-x-\frac{x^2}{2}}{x^\alpha}
-  =\begin{cases}
+  =
+  \begin{cases}
     0, & 0<\alpha<3,\\[2pt]
     \dfrac16, & \alpha=3,\\[4pt]
     +\infty, & \alpha>3.
@@ -179,11 +217,45 @@ Per il \cref{thm:lez14-limite-prodotto}, distinguendo i casi,
 \]
 \end{example}
 
+\clearpage
+
+\begin{example}[Limite di \((x-\sin x)/x^3\)]
+\label{ex:lez23-seno-cubico}
+Si consideri
+\[
+  \lim_{x\to0^+}\frac{x-\sin x}{x^3}.
+\]
+Il limite si presenta nella forma indeterminata \(0/0\).
+Posti \(f(x):=x-\sin x\) e \(g(x):=x^3\), dalla
+proposizione sulle derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
+\[
+  f'(x)=1-\cos x,
+  \qquad
+  g'(x)=3x^2\ne0
+  \qquad\forall x>0.
+\]
+Per il limite notevole del coseno
+(\cref{prop:lez20-limite-coseno}), si ottiene
+\[
+  \lim_{x\to0^+}\frac{f'(x)}{g'(x)}
+  =\frac13\lim_{x\to0^+}\frac{1-\cos x}{x^2}
+  =\frac13\cdot\frac12=\frac16.
+\]
+Sono quindi soddisfatte le ipotesi del teorema di
+Bernoulli--de l'Hôpital (\cref{thm:lez23-hopital-zero}),
+per cui
+\[
+  \lim_{x\to0^+}\frac{x-\sin x}{x^3}=\frac16.
+\]
+\end{example}
+
 \begin{corollary}[Criterio di derivabilità mediante la derivata]
 \label{cor:lez23-limite-derivata}
-Sia \(f\colon I\longrightarrow\R\), con \(I\)
-intervallo e \(x_0\) interno a \(I\). Si supponga
-che \(f\) sia continua in \(x_0\), derivabile
+\indicatoririsultato{\dimostrazionepresente}
+Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
+intervallo, e sia \(x_0\) un punto interno a \(I\).
+Si supponga che \(f\) sia continua in \(x_0\), derivabile
 in un intorno bucato di \(x_0\) e che
 \[
   \lim_{x\to x_0}f'(x)=\ell\in\R.
@@ -192,137 +264,189 @@ Allora \(f\) è derivabile in \(x_0\) e
 \[
   f'(x_0)=\ell.
 \]
-La conclusione vale anche per una sola derivata
-unilaterale, assumendo le ipotesi sul lato corrispondente.
+La conclusione vale anche per le derivate unilaterali,
+assumendo le ipotesi dal lato corrispondente.
 \end{corollary}
 
 \begin{proof}
-Per la continuità di \(f\) in \(x_0\),
-\(f(x)-f(x_0)\to0\) per \(x\to x_0\).
-Poiché anche \(x-x_0\to0\) e la derivata del denominatore
-è costantemente uguale a \(1\), applicando il
-\cref{thm:lez23-hopital-zero} separatamente ai due
-limiti unilateri si ha
+Per la continuità di \(f\) in \(x_0\), si ha
 \[
-  \lim_{x\to x_0^\pm}
-  \frac{f(x)-f(x_0)}{x-x_0}
-  =\lim_{x\to x_0^\pm}f'(x)=\ell.
+  \lim_{x\to x_0}\bigl(f(x)-f(x_0)\bigr)=0,
+  \qquad
+  \lim_{x\to x_0}(x-x_0)=0.
 \]
-I due limiti coincidono; per il
-\cref{thm:lez14-limite-unilateri} e la
-\cref{def:lez22-derivabilita} segue la tesi.
-Per un limite unilaterale si applica il teorema sul solo
-lato considerato.
+Il limite del rapporto incrementale si presenta quindi
+nella forma indeterminata \(0/0\).
+
+Poiché \(f\) è derivabile in un intorno bucato di \(x_0\)
+e la derivata del denominatore è costantemente uguale
+a \(1\), applicando il teorema di Bernoulli--de l'Hôpital
+(\cref{thm:lez23-hopital-zero}) separatamente ai due
+limiti unilateri, si ottiene
+\[
+  \lim_{x\to x_0^\pm}\frac{f(x)-f(x_0)}{x-x_0}
+  =\lim_{x\to x_0^\pm}\frac{f'(x)}1=\ell.
+\]
+Poiché i due limiti unilateri coincidono, per il teorema
+sul limite e sui limiti unilateri
+(\cref{thm:lez14-limite-unilateri}), si ha
+\[
+  \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\ell\in\R.
+\]
+Per la definizione di derivabilità in un punto
+(\cref{def:lez22-derivabilita}), si conclude che \(f\)
+è derivabile in \(x_0\) e \(f'(x_0)=\ell\).
+
+Se le ipotesi sono soddisfatte da un solo lato,
+lo stesso procedimento fornisce la derivata
+unilaterale corrispondente.
 \end{proof}
+
+\clearpage
 
 \section{Forme del teorema agli estremi e all'infinito}
 \label{sec:lez23-hopital-infinito}
 
 \begin{theorem}[Forma \(0/0\) per \(x\to+\infty\)]
 \label{thm:lez23-hopital-zero-infinito}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(a\in\R\) e \(f,g\colon(a,+\infty)\longrightarrow\R\)
-derivabili, con \(g'(x)\ne0\) per ogni \(x>a\).
-Se
+derivabili su \((a,+\infty)\), con \(g'(x)\ne0\)
+per ogni \(x>a\).
+Si supponga che
 \[
   \lim_{x\to+\infty}f(x)
-  =\lim_{x\to+\infty}g(x)=0,
-  \qquad
-  \lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell\in\R,
+  =\lim_{x\to+\infty}g(x)=0
 \]
-allora
+e che esista finito il limite
 \[
-  \lim_{x\to+\infty}\frac{f(x)}{g(x)}=\ell.
+  \lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell\in\R.
+\]
+Allora
+\[
+  \lim_{x\to+\infty}\frac{f(x)}{g(x)}
+  =\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell.
 \]
 \end{theorem}
 
-\begin{theorem}[\(\infty/\infty\) a un estremo finito]
+\begin{theorem}[Forma \(\infty/\infty\) a un estremo finito]
 \label{thm:lez23-hopital-infinito-estremo}
-Siano \(a,b\in\R\), con \(a<b\).
-Siano \(f,g\colon(a,b)\longrightarrow\R\) derivabili,
+\indicatoririsultato{\dimostrazioneomessa}
+Siano \(a,b\in\R\), con \(a<b\), e siano
+\(f,g\colon(a,b)\longrightarrow\R\) derivabili su \((a,b)\),
 con \(g'(x)\ne0\) per ogni \(x\in(a,b)\).
-Se
+Si supponga che
 \[
   \lim_{x\to a^+}f(x)
-  =\lim_{x\to a^+}g(x)=+\infty,
-  \qquad
-  \lim_{x\to a^+}\frac{f'(x)}{g'(x)}=\ell\in\R,
+  =\lim_{x\to a^+}g(x)=+\infty
 \]
-allora
+e che esista finito il limite
 \[
-  \lim_{x\to a^+}\frac{f(x)}{g(x)}=\ell.
+  \lim_{x\to a^+}\frac{f'(x)}{g'(x)}=\ell\in\R.
+\]
+Allora
+\[
+  \lim_{x\to a^+}\frac{f(x)}{g(x)}
+  =\lim_{x\to a^+}\frac{f'(x)}{g'(x)}=\ell.
 \]
 \end{theorem}
 
 \begin{theorem}[Forma \(\infty/\infty\) per \(x\to+\infty\)]
 \label{thm:lez23-hopital-infinito}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(a\in\R\) e \(f,g\colon(a,+\infty)\longrightarrow\R\)
-derivabili, con \(g'(x)\ne0\) per ogni \(x>a\).
-Se
+derivabili su \((a,+\infty)\), con \(g'(x)\ne0\)
+per ogni \(x>a\).
+Si supponga che
 \[
   \lim_{x\to+\infty}f(x)
-  =\lim_{x\to+\infty}g(x)=+\infty,
-  \qquad
-  \lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell\in\R,
+  =\lim_{x\to+\infty}g(x)=+\infty
 \]
-allora
+e che esista finito il limite
 \[
-  \lim_{x\to+\infty}\frac{f(x)}{g(x)}=\ell.
+  \lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell\in\R.
+\]
+Allora
+\[
+  \lim_{x\to+\infty}\frac{f(x)}{g(x)}
+  =\lim_{x\to+\infty}\frac{f'(x)}{g'(x)}=\ell.
 \]
 \end{theorem}
 
-Per le forme precedenti valgono versioni analoghe
-per \(x\to-\infty\), per \(x\to b^-\) e, nel caso
-di un estremo finito, per limiti unilateri in un
-punto interno. Si omettono le dimostrazioni.
+Per entrambe le forme all'infinito valgono enunciati analoghi
+per \(x\to-\infty\). Nel caso di un estremo finito, il teorema
+vale analogamente per \(x\to b^-\) e per i limiti unilateri
+in un punto interno al dominio.
 
 \section{Confronti di crescita}
 \label{sec:lez23-confronti-crescita}
 
 \begin{proposition}[Confronto tra logaritmo e potenze per \(x\to0^+\)]
 \label{prop:lez23-logaritmo-potenza}
-Per ogni \(\varepsilon>0\),
+\indicatoririsultato{\dimostrazionepresente}
+Per ogni \(\varepsilon>0\), si ha
 \[
   \lim_{x\to0^+}x^\varepsilon\log x=0.
 \]
 \end{proposition}
 
 \begin{proof}
-Poiché \(-\log x\to+\infty\) e
-\(x^{-\varepsilon}\to+\infty\), si scriva
+Per ricondurre il limite a una forma indeterminata
+\(\infty/\infty\), si scriva
 \[
   x^\varepsilon\log x
   =-\frac{-\log x}{x^{-\varepsilon}}.
 \]
-Per la \cref{prop:lez22-derivate-fondamentali}, per \(x>0\)
-la derivata del denominatore è
-\(-\varepsilon x^{-\varepsilon-1}\ne0\).
-Dal \cref{thm:lez23-hopital-infinito-estremo} segue
+Per \(x\to0^+\), si ha
 \[
-\begin{aligned}
-  \lim_{x\to0^+}\frac{-\log x}{x^{-\varepsilon}}
-  &=\lim_{x\to0^+}
-    \frac{-1/x}{-\varepsilon x^{-\varepsilon-1}}\\
-  &=\frac1\varepsilon\lim_{x\to0^+}x^\varepsilon=0.
-\end{aligned}
+  -\log x\longrightarrow+\infty,
+  \qquad
+  x^{-\varepsilon}\longrightarrow+\infty.
 \]
-Pertanto anche \(x^\varepsilon\log x\to0\).
+Dalla proposizione sulle derivate delle funzioni
+fondamentali (\cref{prop:lez22-derivate-fondamentali}),
+\[
+  (-\log x)'=-\frac1x,
+  \qquad
+  (x^{-\varepsilon})'
+  =-\varepsilon x^{-\varepsilon-1}\ne0
+  \qquad\forall x>0.
+\]
+Il limite del rapporto delle derivate è
+\[
+  \lim_{x\to0^+}
+    \frac{-1/x}{-\varepsilon x^{-\varepsilon-1}}
+  =\frac1\varepsilon\lim_{x\to0^+}x^\varepsilon=0.
+\]
+Per il teorema di Bernoulli--de l'Hôpital nella
+forma \(\infty/\infty\) a un estremo finito
+(\cref{thm:lez23-hopital-infinito-estremo}), si conclude che
+\[
+  \lim_{x\to0^+}x^\varepsilon\log x
+  =-\lim_{x\to0^+}\frac{-\log x}{x^{-\varepsilon}}=0.
+\]
 \end{proof}
 
 \begin{proposition}[L'esponenziale cresce più di ogni potenza]
 \label{prop:lez23-esponenziale-potenza}
-Per ogni \(\alpha>0\),
+\indicatoririsultato{\dimostrazionepresente}
+Per ogni \(\alpha>0\), si ha
 \[
   \lim_{x\to+\infty}\frac{e^x}{x^\alpha}=+\infty.
 \]
 \end{proposition}
 
 \begin{proof}
-Si scelga \(k:=\lfloor\alpha\rfloor+1\in\N\).
-Per la \cref{def:floor}, si ha \(k>\alpha\).
+Si scelga un numero naturale \(k\) maggiore di \(\alpha\),
+ponendo \(k:=\lfloor\alpha\rfloor+1\).
 
+Si dimostra anzitutto che
+\[
+  \lim_{x\to+\infty}\frac{x^k}{e^x}=0.
+\]
 Per \(k\ge2\), le derivate successive di \(x^k\),
-formalizzate nella \cref{def:lez28-derivate-successive},
-sono
+che saranno formalizzate nella definizione di derivate
+successive (\cref{def:lez28-derivate-successive}), sono
 \[
 \begin{aligned}
   (x^k)' &= kx^{k-1},\\
@@ -331,33 +455,42 @@ sono
   (x^k)^{(k)} &= k(k-1)\cdots2\cdot1=k!.
 \end{aligned}
 \]
-La formula finale vale anche per \(k=1\).
+L'ultima uguaglianza vale anche per \(k=1\).
 
-Poiché ogni derivata di \(e^x\) coincide con
-\(e^x\) e non si annulla, mentre le derivate di ordine
-inferiore a \(k\) di \(x^k\) tendono a \(+\infty\),
-si può applicare \(k\) volte il
-\cref{thm:lez23-hopital-infinito}, a partire dal limite
-\(\lim_{x\to+\infty}k!/e^x=0\). Si ottiene
+A ogni derivazione l'esponente di \(x\) diminuisce
+di un'unità, mentre la derivata di \(e^x\) coincide
+sempre con \(e^x>0\).
+I rapporti ottenuti prima della \(k\)-esima derivazione
+si presentano tutti nella forma indeterminata
+\(\infty/\infty\).
+
+Poiché il rapporto finale \(k!/e^x\) tende a zero,
+applicando \(k\) volte, a partire dall'ultimo limite,
+il teorema di Bernoulli--de l'Hôpital nella forma
+\(\infty/\infty\) all'infinito
+(\cref{thm:lez23-hopital-infinito}), si ottiene
 \[
-\begin{aligned}
   \lim_{x\to+\infty}\frac{x^k}{e^x}
-  &=\lim_{x\to+\infty}\frac{kx^{k-1}}{e^x}\\
-  &=\cdots
+  =\lim_{x\to+\infty}\frac{kx^{k-1}}{e^x}
+  =\cdots
   =\lim_{x\to+\infty}\frac{k!}{e^x}=0.
-\end{aligned}
 \]
-Per il \cref{thm:lez14-limite-rapporto}, essendo i
-rapporti positivi, segue
+Poiché \(x^k/e^x>0\) per \(x>0\), passando al reciproco,
+per il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), si ha
 \[
   \lim_{x\to+\infty}\frac{e^x}{x^k}=+\infty.
 \]
-Infine, poiché \(k-\alpha>0\), per il
-\cref{thm:lez14-limite-prodotto} si ha
+
+Infine, essendo \(k>\alpha\), si ha \(k-\alpha>0\).
+Per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si conclude che
 \[
-  \frac{e^x}{x^\alpha}
-  =\frac{e^x}{x^k}\,x^{k-\alpha}
-  \longrightarrow+\infty.
+  \lim_{x\to+\infty}\frac{e^x}{x^\alpha}
+  =\lim_{x\to+\infty}\left(
+    \underbrace{\frac{e^x}{x^k}}_{\to+\infty}
+    \underbrace{x^{k-\alpha}}_{\to+\infty}
+  \right)=+\infty.
 \]
 \end{proof}
 
@@ -366,6 +499,7 @@ Infine, poiché \(k-\alpha>0\), per il
 
 \begin{exercise}[Funzione definita a tratti con tre parametri]
 \label{ex:lez23-continuita-derivabilita-tratti}
+\difficoltaesercizio{3}
 Siano \(a,b,c\in\R\), con \(b\ne0\) e \(c\ge0\).
 Si consideri la funzione
 \[
@@ -381,37 +515,50 @@ Determinare per quali valori dei parametri
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-La funzione è continua e derivabile nei due intervalli
+La funzione è continua e derivabile negli intervalli
 \((-\infty,2)\) e \((2,+\infty)\).
-Resta da studiare il comportamento in \(x_0=2\).
+Resta quindi da studiare il comportamento in \(x_0=2\).
 
 \emph{Primo punto: continuità.}
-Per il quarto punto del \cref{thm:lez17-limiti-notevoli},
-con \(a=e\), posto \(t:=x-2\), si ha
-\[
-\begin{aligned}
-  \lim_{x\to2^+}f(x)
-  &=\frac1b\lim_{t\to0^+}\frac{\log(1+t)}t
-   =\frac1b.
-\end{aligned}
-\]
-Dal lato sinistro, invece,
+Affinché \(f\) sia continua in \(2\), deve valere
 \[
   \lim_{x\to2^-}f(x)
-  =\begin{cases}
+  =\lim_{x\to2^+}f(x)=f(2)=a.
+\]
+
+Per il limite destro, posto \(t:=x-2\), si ha
+\(t\to0^+\) per \(x\to2^+\). Per il quarto punto
+del teorema sui limiti notevoli
+(\cref{thm:lez17-limiti-notevoli}), applicato alla base
+\(e\), si ottiene
+\[
+  \lim_{x\to2^+}f(x)
+  =\frac1b\lim_{t\to0^+}\frac{\log(1+t)}t
+  =\frac1b.
+\]
+
+Per il limite sinistro, si distinguono due casi.
+Se \(c=0\), si ha \(f(x)=\arctan0=0\) per ogni \(x<2\).
+Se invece \(c>0\), si ha \(c/(x-2)\to-\infty\)
+per \(x\to2^-\). Pertanto
+\[
+  \lim_{x\to2^-}f(x)
+  =
+  \begin{cases}
     0, & c=0,\\[2pt]
     -\dfrac\pi2, & c>0.
   \end{cases}
 \]
-Poiché \(b\ne0\), il limite destro \(1/b\)
-non può essere nullo. Pertanto la continuità
-in \(2\) è possibile soltanto quando \(c>0\)
-e
+
+Poiché \(b\ne0\), il limite destro \(1/b\) non è nullo.
+La continuità è quindi possibile soltanto per \(c>0\),
+imponendo
 \[
-  \frac1b=a=-\frac\pi2.
+  a=\frac1b=-\frac\pi2
+  \quad\Longrightarrow\quad
+  a=-\frac\pi2,\qquad b=-\frac2\pi.
 \]
-Per la \cref{def:lez21-continuita} e il
-\cref{thm:lez14-limite-unilateri}, si conclude che
+Si conclude che
 \[
   f\text{ è continua su }\R
   \quad\Longleftrightarrow\quad
@@ -419,49 +566,72 @@ Per la \cref{def:lez21-continuita} e il
 \]
 
 \emph{Secondo punto: derivabilità.}
-Per il \cref{thm:lez22-derivabilita-continuita}, la continuità
-è necessaria alla derivabilità. Si assumano quindi \(a=-\pi/2\),
-\(b=-2/\pi\) e \(c>0\) e si calcolino i limiti unilateri
-del rapporto incrementale in \(2\).
-
-Da destra, usando ancora \(t:=x-2\),
+Per il teorema secondo cui la derivabilità implica la
+continuità (\cref{thm:lez22-derivabilita-continuita}),
+si assumano i valori dei parametri appena determinati:
 \[
-\begin{aligned}
-  \lim_{x\to2^+}\frac{f(x)-f(2)}{x-2}
-  &=\frac\pi2\lim_{t\to0^+}
-    \frac{t-\log(1+t)}{t^2}\\
-  &=\frac\pi2\lim_{t\to0^+}
-    \frac{1-\frac1{1+t}}{2t}\\
-  &=\frac\pi4\lim_{t\to0^+}\frac1{1+t}
-   =\frac\pi4.
-\end{aligned}
+  a=-\frac\pi2,\qquad b=-\frac2\pi,\qquad c>0.
 \]
-Nel secondo passaggio si è applicato il
-\cref{thm:lez23-hopital-zero}: il rapporto è della forma
-\(0/0\), la derivata del denominatore \(2t\) non si annulla
-per \(t>0\) e il rapporto tra le derivate ammette limite finito.
+Si calcolano i due limiti unilateri del rapporto
+incrementale in \(2\).
 
-Da sinistra, per \(c>0\), si ha una forma \(0/0\).
-Per i \cref{thm:lez24-operazioni-derivate,thm:lez24-derivata-composta}
-e la \cref{prop:lez25-derivate-trigonometriche-inverse},
+\emph{Rapporto incrementale destro.}
+Posto nuovamente \(t:=x-2\), si ha
+\begin{align*}
+  \lim_{x\to2^+}\frac{f(x)-f(2)}{x-2}
+    &=\lim_{t\to0^+}
+      \frac{-\frac\pi2\frac{\log(1+t)}t+\frac\pi2}{t}\\
+    &=\frac\pi2\lim_{t\to0^+}
+      \frac{t-\log(1+t)}{t^2}.
+\end{align*}
+Il rapporto si presenta nella forma indeterminata \(0/0\).
+Applicando il teorema di Bernoulli--de l'Hôpital
+(\cref{thm:lez23-hopital-zero}), si ottiene
+\begin{align*}
+  \frac\pi2\lim_{t\to0^+}\frac{t-\log(1+t)}{t^2}
+    &=\frac\pi2\lim_{t\to0^+}
+      \frac{1-\frac1{1+t}}{2t}\\
+    &=\frac\pi2\lim_{t\to0^+}
+      \frac{t}{2t(1+t)}\\
+    &=\frac\pi4\lim_{t\to0^+}\frac1{1+t}
+     =\frac\pi4.
+\end{align*}
+
+\emph{Rapporto incrementale sinistro.}
+Poiché \(c>0\), anche il limite
+\[
+  \lim_{x\to2^-}\frac{f(x)-f(2)}{x-2}
+  =
+  \lim_{x\to2^-}
+  \frac{\arctan\!\left(\frac{c}{x-2}\right)+\frac\pi2}{x-2}
+\]
+si presenta nella forma indeterminata \(0/0\).
+
+Per i teoremi sulle operazioni con le derivate
+(\cref{thm:lez24-operazioni-derivate}) e sulla derivata
+della funzione composta (\cref{thm:lez24-derivata-composta}),
+e per la proposizione sulle derivate delle funzioni
+trigonometriche inverse
+(\cref{prop:lez25-derivate-trigonometriche-inverse}),
+si ha
 \[
   \frac{d}{dx}\arctan\!\left(\frac{c}{x-2}\right)
+  =\frac{1}{1+\frac{c^2}{(x-2)^2}}
+    \left(-\frac{c}{(x-2)^2}\right)
   =-\frac{c}{(x-2)^2+c^2}.
 \]
-Dal \cref{thm:lez23-hopital-zero} segue
+Applicando il teorema di Bernoulli--de l'Hôpital, segue
 \[
-\begin{aligned}
   \lim_{x\to2^-}\frac{f(x)-f(2)}{x-2}
-  &=\lim_{x\to2^-}
-    \frac{\arctan\!\left(\frac{c}{x-2}\right)+\frac\pi2}
-         {x-2}\\
-  &=\lim_{x\to2^-}\frac{-c}{(x-2)^2+c^2}
-   =-\frac1c<0.
-\end{aligned}
+  =\lim_{x\to2^-}\frac{-c}{(x-2)^2+c^2}
+  =-\frac1c.
 \]
-Le due derivate unilaterali non coincidono, poiché
-\(\pi/4>0\) e \(-1/c<0\). Pertanto \(f\)
-non è derivabile in \(2\) per nessun valore
-ammissibile dei parametri e, di conseguenza,
-non è mai derivabile su tutto \(\R\).
+
+Poiché \(c>0\), i due limiti unilateri del rapporto
+incrementale sono distinti:
+\[
+  -\frac1c<0<\frac\pi4.
+\]
+Si conclude che non esiste alcuna terna ammissibile
+\((a,b,c)\) per cui \(f\) sia derivabile su \(\R\).
 \end{proof}

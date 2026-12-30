@@ -4,17 +4,19 @@
 \section{Parità e limiti unilateri}
 \label{sec:lez19-parita-limiti}
 
-La parità di una funzione consente di ricondurre il limite
-sinistro nell'origine al limite destro.
+La simmetria delle funzioni pari e dispari permette di
+ricavare il limite sinistro nell'origine a partire dal
+limite destro, e viceversa.
 
 \begin{proposition}[Limiti unilateri di una funzione pari]
 \label{prop:lez19-limiti-funzione-pari}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(a>0\) e si ponga
 \[
   A:=(-a,a)\setminus\{0\}.
 \]
-Sia \(f\colon A\longrightarrow\R\) pari.
-Per ogni \(\ell\in\overline{\R}\), si ha
+Sia \(f\colon A\longrightarrow\R\) una funzione pari.
+Per ogni \(\ell\in\overline{\R}\), vale
 \[
   \lim_{x\to0^-}f(x)=\ell
   \quad\Longleftrightarrow\quad
@@ -27,36 +29,38 @@ Si supponga che
 \[
   \lim_{x\to0^-}f(x)=\ell.
 \]
-Per \(x\to0^+\), posto \(u:=-x\), si ha \(u\to0^-\).
-Poiché \(f\) è pari, per la
-\cref{def:lez18-funzione-pari} risulta
+Posto \(u:=-x\), si ha \(u\to0^-\) per \(x\to0^+\).
+Per la definizione di funzione pari
+(\cref{def:lez18-funzione-pari}),
 \[
   f(x)=f(-u)=f(u).
 \]
-Applicando il \cref{thm:lez16-limite-sostituzione},
-si ottiene
+Applicando il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}), si ottiene
 \[
   \lim_{x\to0^+}f(x)
   =\lim_{u\to0^-}f(u)=\ell.
 \]
-L'implicazione inversa segue con lo stesso argomento,
-scambiando i limiti unilateri.
+L'implicazione inversa si dimostra analogamente,
+scambiando il limite destro con quello sinistro.
 \end{proof}
 
 \begin{proposition}[Limiti unilateri di una funzione dispari]
 \label{prop:lez19-limiti-funzione-dispari}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(a>0\) e si ponga
 \[
   A:=(-a,a)\setminus\{0\}.
 \]
-Sia \(f\colon A\longrightarrow\R\) dispari.
-Per ogni \(\ell\in\overline{\R}\), con la convenzione
-\(-(+\infty)=-\infty\) e \(-(-\infty)=+\infty\), vale
+Sia \(f\colon A\longrightarrow\R\) una funzione dispari.
+Per ogni \(\ell\in\overline{\R}\), vale
 \[
   \lim_{x\to0^-}f(x)=\ell
   \quad\Longleftrightarrow\quad
-  \lim_{x\to0^+}f(x)=-\ell.
+  \lim_{x\to0^+}f(x)=-\ell,
 \]
+con le convenzioni \(-(+\infty)=-\infty\) e
+\(-(-\infty)=+\infty\).
 \end{proposition}
 
 \begin{proof}
@@ -64,42 +68,48 @@ Si supponga che
 \[
   \lim_{x\to0^-}f(x)=\ell.
 \]
-Per \(x\to0^+\), posto \(u:=-x\), si ha \(u\to0^-\).
-Poiché \(f\) è dispari, per la
-\cref{def:lez18-funzione-dispari} risulta
+Posto \(u:=-x\), si ha \(u\to0^-\) per \(x\to0^+\).
+Per la definizione di funzione dispari
+(\cref{def:lez18-funzione-dispari}),
 \[
   f(x)=f(-u)=-f(u).
 \]
-Applicando il \cref{thm:lez16-limite-sostituzione}
-e il \cref{thm:lez14-limite-prodotto},
+Applicando il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}) e il teorema
+sul limite del prodotto (\cref{thm:lez14-limite-prodotto}),
 si ottiene
 \[
   \lim_{x\to0^+}f(x)
+  =\lim_{u\to0^-}(-f(u))
   =-\lim_{u\to0^-}f(u)=-\ell.
 \]
-L'implicazione inversa segue con lo stesso argomento,
-scambiando i limiti unilateri.
+L'implicazione inversa si dimostra analogamente,
+scambiando il limite destro con quello sinistro.
 \end{proof}
 
-Per il \cref{thm:lez14-limite-unilateri},
-se \(f\) è pari ed esiste uno dei due limiti unilateri,
-esiste anche il limite bilatero con lo stesso valore.
-Se \(f\) è dispari ed entrambi i limiti unilateri sono
-finiti, il limite bilatero esiste se e solo se sono
-entrambi nulli.
+In entrambi i casi, l'esistenza di uno dei due limiti
+unilateri garantisce l'esistenza dell'altro.
+Supponendo che esista almeno uno dei due limiti,
+per il teorema sul limite e sui limiti unilateri
+(\cref{thm:lez14-limite-unilateri}) si distinguono
+due situazioni.
+
+Se \(f\) è pari, i due limiti unilateri coincidono
+e il limite bilatero esiste con lo stesso valore.
+
+Se \(f\) è dispari, i due limiti unilateri sono
+opposti e il limite bilatero esiste se e solo se
+entrambi sono nulli.
 
 \section{Parità e coefficienti degli asintoti}
 \label{sec:lez19-parita-asintoti}
 
-La simmetria rispetto all'asse delle ordinate o
-all'origine consente di confrontare le rette
-asintotiche ai due estremi del dominio.
-
 \begin{exercise}[Coefficienti asintotici di funzioni pari e dispari]
 \label{ex:lez19-coefficienti-asintotici}
-Sia \(A\subseteq\R\) non limitato superiormente e
-inferiormente, simmetrico rispetto a zero, e sia
-\(f\colon A\longrightarrow\R\) pari oppure dispari.
+\difficoltaesercizio{2}
+Sia \(A\subseteq\R\) simmetrico rispetto a zero e non
+limitato né superiormente né inferiormente, e sia
+\(f\colon A\longrightarrow\R\) una funzione pari oppure dispari.
 Si supponga che esistano finiti i limiti
 \[
   m_+:=\lim_{x\to+\infty}\frac{f(x)}x,
@@ -111,69 +121,74 @@ Si supponga che esistano finiti i limiti
   \qquad
   q_-:=\lim_{x\to-\infty}\bigl(f(x)-m_-x\bigr),
 \]
-con i limiti intesi per \(x\in A\).
-Determinare le relazioni tra \(m_+,m_-\) e tra
-\(q_+,q_-\), distinguendo i due casi.
+intesi per \(x\in A\).
+Determinare le relazioni tra \(m_+\) e \(m_-\) e tra
+\(q_+\) e \(q_-\), distinguendo i due casi.
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
+Posto \(u:=-x\), si ha \(u\to+\infty\) per
+\(x\to-\infty\). Poiché \(A\) è simmetrico rispetto
+a zero, \(x\in A\) se e solo se \(u\in A\).
+Si applica il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}).
+
 \emph{Primo caso: \(f\) pari.}
-Ponendo \(u:=-x\), per \(x\to-\infty\) si ha
-\(u\to+\infty\). Per la \cref{def:lez18-funzione-pari},
-si ottiene
-\[
-\begin{aligned}
+Per la definizione di funzione pari
+(\cref{def:lez18-funzione-pari}), si ha \(f(-u)=f(u)\).
+Pertanto
+\begin{align*}
   m_-
-  &=\lim_{u\to+\infty}\frac{f(-u)}{-u}
-   =-\lim_{u\to+\infty}\frac{f(u)}u
-   =-m_+,\\
+    &=\lim_{u\to+\infty}\frac{f(-u)}{-u}\\
+    &=-\lim_{u\to+\infty}\frac{f(u)}u
+     =-m_+.
+\end{align*}
+Poiché \(m_-=-m_+\), si ottiene
+\begin{align*}
   q_-
-  &=\lim_{u\to+\infty}\bigl(f(-u)+m_+(-u)\bigr)
-   =\lim_{u\to+\infty}\bigl(f(u)-m_+u\bigr)
-   =q_+.
-\end{aligned}
-\]
+    &=\lim_{u\to+\infty}\bigl(f(-u)+m_-u\bigr)\\
+    &=\lim_{u\to+\infty}\bigl(f(u)-m_+u\bigr)
+     =q_+.
+\end{align*}
 
 \emph{Secondo caso: \(f\) dispari.}
-Ponendo \(u:=-x\), per \(x\to-\infty\) si ha
-\(u\to+\infty\). Per la \cref{def:lez18-funzione-dispari},
-si ottiene
-\[
-\begin{aligned}
+Per la definizione di funzione dispari
+(\cref{def:lez18-funzione-dispari}), si ha \(f(-u)=-f(u)\).
+Pertanto
+\begin{align*}
   m_-
-  &=\lim_{u\to+\infty}\frac{f(-u)}{-u}
-   =-\lim_{u\to+\infty}\frac{-f(u)}u
-   =m_+,\\
+    &=\lim_{u\to+\infty}\frac{f(-u)}{-u}\\
+    &=\lim_{u\to+\infty}\frac{f(u)}u
+     =m_+.
+\end{align*}
+Poiché \(m_-=m_+\), si ottiene
+\begin{align*}
   q_-
-  &=\lim_{u\to+\infty}\bigl(f(-u)+m_+u\bigr)
-   =-\lim_{u\to+\infty}\bigl(f(u)-m_+u\bigr)
-   =-q_+.
-\end{aligned}
-\]
-Pertanto, per una funzione pari,
+    &=\lim_{u\to+\infty}\bigl(f(-u)+m_-u\bigr)\\
+    &=-\lim_{u\to+\infty}\bigl(f(u)-m_+u\bigr)
+     =-q_+.
+\end{align*}
+
+Si conclude che
 \[
-  m_-=-m_+ ,\qquad q_-=q_+,
-\]
-mentre, per una funzione dispari,
-\[
-  m_-=m_+ ,\qquad q_-=-q_+.
+  \begin{aligned}
+    f\text{ pari}
+      &\quad\Longrightarrow\quad
+      m_-=-m_+,\qquad q_-=q_+,\\
+    f\text{ dispari}
+      &\quad\Longrightarrow\quad
+      m_-=m_+,\qquad q_-=-q_+.
+  \end{aligned}
 \]
 \end{proof}
-
-Quando i limiti indicati esistono e sono finiti, le rette
-\(y=m_+x+q_+\) e \(y=m_-x+q_-\) sono asintoti della funzione,
-rispettivamente per \(x\to+\infty\) e \(x\to-\infty\).
-Ciascun asintoto è orizzontale se il suo coefficiente angolare
-è nullo, obliquo altrimenti (\cref{sec:lez35-asintoti}).
-
-\clearpage
 
 \section{Limiti notevoli derivati dal numero di Nepero}
 \label{sec:lez19-limiti-nepero}
 
-Si dimostrano alcuni dei limiti enunciati nel
-\cref{thm:lez17-limiti-notevoli}, a partire dal
-\cref{thm:lez17-numero-nepero}.
+Si dimostrano alcuni dei limiti enunciati nel teorema
+sui limiti notevoli (\cref{thm:lez17-limiti-notevoli}),
+a partire dal teorema sul numero di Nepero
+(\cref{thm:lez17-numero-nepero}).
 
 Per le potenze a base variabile positiva ed esponente
 reale si utilizza l'identità
@@ -183,11 +198,12 @@ reale si utilizza l'identità
 \end{equation}
 valida nel dominio
 \[
-  D=(D(f)\cap D(g))\cap\{x\in\R:f(x)>0\}.
+  D=\{x\in D(f)\cap D(g):f(x)>0\}.
 \]
 
 \begin{proposition}[Limite di Nepero per \(x\to\pm\infty\)]
 \label{prop:lez19-nepero-infinito}
+\indicatoririsultato{\dimostrazionepresente}
 Si ha
 \[
   \lim_{x\to+\infty}\left(1+\frac1x\right)^x=e,
@@ -201,7 +217,7 @@ Il dominio della funzione è
 \end{proposition}
 
 \begin{proof}
-La base deve essere positiva e \(x\ne0\); pertanto
+La base deve essere positiva e \(x\ne0\), quindi
 \[
   1+\frac1x>0
   \quad\Longleftrightarrow\quad
@@ -209,58 +225,63 @@ La base deve essere positiva e \(x\ne0\); pertanto
 \]
 
 \emph{Primo caso: \(x\to+\infty\).}
-Per \(x>1\), si ponga \(k:=\lfloor x\rfloor\).
-Per la \cref{def:floor},
+Per \(x>1\), usando la funzione floor (\cref{def:floor}),
+si ponga \(k:=\lfloor x\rfloor\). Si ha
 \[
-  1\le k\le x<k+1,
-\]
-da cui
-\[
+  1\le k\le x<k+1
+  \quad\Longrightarrow\quad
   1+\frac1{k+1}<1+\frac1x\le1+\frac1k.
 \]
-Le basi sono maggiori di \(1\). Dall'ordinamento delle potenze
-e dalla monotonia dell'esponenziale (\cref{ex:lez10-logaritmo-monotono})
+Poiché tutte le basi sono maggiori di \(1\), per
+l'ordinamento delle potenze e la monotonia
+dell'esponenziale (\cref{ex:lez10-logaritmo-monotono}),
 si ottiene
-\[
+\begin{align*}
   \left(1+\frac1{k+1}\right)^k
-  \le\left(1+\frac1{k+1}\right)^x
-  <\left(1+\frac1x\right)^x
-  \le\left(1+\frac1k\right)^x
+  &\le\left(1+\frac1{k+1}\right)^x
+  <\left(1+\frac1x\right)^x\\
+  &\le\left(1+\frac1k\right)^x
   <\left(1+\frac1k\right)^{k+1}.
-\]
-Per \(x\to+\infty\) si ha \(k\to+\infty\).
-Osservando che
+\end{align*}
+
+Si calcolano ora i limiti dei due estremi.
+Poiché \(k\to+\infty\) per \(x\to+\infty\),
+per il teorema sul numero di Nepero
+(\cref{thm:lez17-numero-nepero}) e i teoremi
+sul limite del prodotto (\cref{thm:lez14-limite-prodotto})
+e del rapporto (\cref{thm:lez14-limite-rapporto}), si ha
 \[
 \begin{aligned}
   \left(1+\frac1{k+1}\right)^k
     &=\frac{\left(1+\frac1{k+1}\right)^{k+1}}
-            {1+\frac1{k+1}},\\[4pt]
+            {1+\frac1{k+1}}
+      \longrightarrow e,\\[6pt]
   \left(1+\frac1k\right)^{k+1}
     &=\left(1+\frac1k\right)^k
-      \left(1+\frac1k\right),
+      \left(1+\frac1k\right)
+      \longrightarrow e.
 \end{aligned}
 \]
-per il \cref{thm:lez17-numero-nepero} e i
-\cref{thm:lez14-limite-prodotto,thm:lez14-limite-rapporto}
-i due estremi tendono a \(e\).
-Dal \cref{thm:lez12-tre-funzioni} segue
+Per il teorema delle tre funzioni
+(\cref{thm:lez12-tre-funzioni}), si conclude che
 \[
   \lim_{x\to+\infty}\left(1+\frac1x\right)^x=e.
 \]
 
 \emph{Secondo caso: \(x\to-\infty\).}
-Posto \(t:=-x\), si ha \(t\to+\infty\) e, per \(t>1\),
-\[
-\begin{aligned}
+Posto \(t:=-x\), si ha \(t\to+\infty\) per
+\(x\to-\infty\). Per \(t>1\), si ottiene
+\begin{align*}
   \left(1+\frac1x\right)^x
-  &=\left(1-\frac1t\right)^{-t}
-   =\left(\frac{t}{t-1}\right)^t\\
-  &=\underbrace{\left(1+\frac1{t-1}\right)^{t-1}}_{\to e}
-    \underbrace{\left(1+\frac1{t-1}\right)}_{\to1}.
-\end{aligned}
-\]
-Per il caso precedente e il \cref{thm:lez14-limite-prodotto},
-si conclude
+    &=\left(1-\frac1t\right)^{-t}
+     =\left(\frac{t}{t-1}\right)^t\\
+    &=\left(1+\frac1{t-1}\right)^t\\
+    &=\underbrace{\left(1+\frac1{t-1}\right)^{t-1}}_{\to e}
+      \underbrace{\left(1+\frac1{t-1}\right)}_{\to1}.
+\end{align*}
+Poiché \(t-1\to+\infty\), per il caso precedente
+e il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si conclude che
 \[
   \lim_{x\to-\infty}\left(1+\frac1x\right)^x=e.
 \]
@@ -268,6 +289,7 @@ si conclude
 
 \begin{proposition}[Limite di Nepero in zero]
 \label{prop:lez19-nepero-zero}
+\indicatoririsultato{\dimostrazionepresente}
 Si ha
 \[
   \lim_{x\to0}(1+x)^{1/x}=e.
@@ -275,25 +297,34 @@ Si ha
 \end{proposition}
 
 \begin{proof}
-Si distinguono i limiti unilateri.
-Per \(x\to0^+\), posto \(t:=1/x\), si ha
-\(t\to+\infty\); quindi, per la
-\cref{prop:lez19-nepero-infinito},
+Posto \(t:=1/x\), si ha
 \[
+  x\to0^+\quad\Longrightarrow\quad t\to+\infty,
+  \qquad
+  x\to0^-\quad\Longrightarrow\quad t\to-\infty.
+\]
+Per la proposizione sul limite di Nepero per
+\(x\to\pm\infty\) (\cref{prop:lez19-nepero-infinito}),
+si ottiene
+\[
+\begin{aligned}
   \lim_{x\to0^+}(1+x)^{1/x}
-  =\lim_{t\to+\infty}\left(1+\frac1t\right)^t=e.
-\]
-Per \(x\to0^-\), si ha invece \(t\to-\infty\) e
-\[
+    &=\lim_{t\to+\infty}\left(1+\frac1t\right)^t=e,\\
   \lim_{x\to0^-}(1+x)^{1/x}
-  =\lim_{t\to-\infty}\left(1+\frac1t\right)^t=e.
+    &=\lim_{t\to-\infty}\left(1+\frac1t\right)^t=e.
+\end{aligned}
 \]
-I due limiti coincidono; per il
-\cref{thm:lez14-limite-unilateri}, segue la tesi.
+Poiché i due limiti unilateri coincidono, per il teorema
+sul limite e sui limiti unilateri
+(\cref{thm:lez14-limite-unilateri}), si conclude che
+\[
+  \lim_{x\to0}(1+x)^{1/x}=e.
+\]
 \end{proof}
 
 \begin{exercise}[Limiti esponenziali con parametro]
 \label{ex:lez19-limiti-parametro}
+\difficoltaesercizio{2}
 Dimostrare mediante sostituzione che, per ogni
 \(\alpha\in\R\),
 \begin{enumerate}
@@ -318,60 +349,90 @@ nei quali la base è positiva.
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Se \(\alpha=0\), tutte le espressioni sono
-identicamente uguali a \(1=e^0\).
+Se \(\alpha=0\), tutte le espressioni sono identicamente
+uguali a \(1=e^0\).
 
-Sia dunque \(\alpha\ne0\). Per l'\cref{eq:lez19-potenza-base-esponente}, per ogni \(u>0\),
+Sia dunque \(\alpha\ne0\). Dall'identità delle potenze
+(\cref{eq:lez19-potenza-base-esponente}), per ogni \(u>0\),
 si ha
 \[
   u^\alpha=e^{\alpha\log u}.
 \]
-Poiché \(\lim_{u\to e}\log u=1\) per
-l'\cref{ex:lez18-limiti-logaritmo}, applicando i
-\cref{thm:lez18-limite-esponenziale,thm:lez14-limite-prodotto,thm:lez16-limite-sostituzione}
+Dall'esempio sui limiti del logaritmo
+(\cref{ex:lez18-limiti-logaritmo}) e dal teorema sul
+limite del prodotto (\cref{thm:lez14-limite-prodotto}),
 si ottiene
 \[
-  \lim_{u\to e}u^\alpha=e^\alpha.
+  \lim_{u\to e}\alpha\log u
+  =\alpha\log e=\alpha.
+\]
+Per il teorema sul limite dell'esponenziale
+(\cref{thm:lez18-limite-esponenziale}) e il teorema
+sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}), segue
+\[
+  \lim_{u\to e}u^\alpha
+  =\lim_{u\to e}e^{\alpha\log u}
+  =e^\alpha.
 \]
 
-\emph{Primo e secondo punto.}
-Il primo limite è la restrizione del secondo ai
-valori naturali \(x=n\). È quindi sufficiente dimostrare
-il secondo limite.
-
-Ponendo \(t:=x/\alpha\), per \(x\to+\infty\)
-si ha \(t\to+\infty\) se \(\alpha>0\),
-mentre \(t\to-\infty\) se \(\alpha<0\).
-Poiché \(x=\alpha t\), segue
+Per studiare i limiti richiesti, si ponga \(t:=x/\alpha\).
+Poiché \(x=\alpha t\), si ottiene
 \begin{equation}
   \label{eq:lez19-nepero-parametro}
   \left(1+\frac\alpha x\right)^x
+  =\left(1+\frac1t\right)^{\alpha t}
   =\left[\left(1+\frac1t\right)^t\right]^\alpha.
 \end{equation}
-Per la \cref{prop:lez19-nepero-infinito},
-l'espressione tra parentesi quadre tende a \(e\)
-in entrambi i casi. Per il \cref{thm:lez16-limite-sostituzione},
-applicabile per la seconda condizione, si ottiene
+
+\emph{Primo e secondo punto.}
+Il primo limite si ricava dal secondo restringendo
+\(x\) ai valori naturali. Si considera quindi
+\(x\to+\infty\), per cui
+\[
+  t=\frac{x}{\alpha}\longrightarrow
+  \begin{cases}
+    +\infty, & \text{se }\alpha>0,\\
+    -\infty, & \text{se }\alpha<0.
+  \end{cases}
+\]
+Per la proposizione sul limite di Nepero per
+\(x\to\pm\infty\) (\cref{prop:lez19-nepero-infinito}),
+in entrambi i casi si ha
+\[
+  \left(1+\frac1t\right)^t\longrightarrow e.
+\]
+Poiché \(\lim_{u\to e}u^\alpha=e^\alpha\), applicando
+il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}) si ottiene
 \[
   \lim_{x\to+\infty}
     \left(1+\frac\alpha x\right)^x=e^\alpha.
 \]
-Restringendo \(x\) ai valori \(n\in\N\), per il
-\cref{thm:lez17-teorema-ponte} si ottiene anche
+Per il teorema ponte (\cref{thm:lez17-teorema-ponte}),
+restringendo \(x\) ai valori naturali sufficientemente
+grandi, segue anche
 \[
   \lim_{n\to+\infty}
     \left(1+\frac\alpha n\right)^n=e^\alpha.
 \]
 
 \emph{Terzo punto.}
-Ponendo nuovamente \(t:=x/\alpha\), per
-\(x\to-\infty\) si ha \(t\to-\infty\) se
-\(\alpha>0\), mentre \(t\to+\infty\) se
-\(\alpha<0\). Si applica nuovamente l'\cref{eq:lez19-nepero-parametro}.
-Per la \cref{prop:lez19-nepero-infinito},
-l'espressione tra parentesi quadre tende a \(e\)
-in entrambi i casi. Per il \cref{thm:lez16-limite-sostituzione},
-applicabile per la seconda condizione, si ottiene
+Si consideri ora \(x\to-\infty\), per cui
+\[
+  t=\frac{x}{\alpha}\longrightarrow
+  \begin{cases}
+    -\infty, & \text{se }\alpha>0,\\
+    +\infty, & \text{se }\alpha<0.
+  \end{cases}
+\]
+Anche in questo caso, per il limite di Nepero,
+\[
+  \left(1+\frac1t\right)^t\longrightarrow e.
+\]
+Dall'identità ottenuta mediante sostituzione
+(\cref{eq:lez19-nepero-parametro}) e dal limite
+\(\lim_{u\to e}u^\alpha=e^\alpha\), si conclude che
 \[
   \lim_{x\to-\infty}
     \left(1+\frac\alpha x\right)^x=e^\alpha.
@@ -381,11 +442,13 @@ applicabile per la seconda condizione, si ottiene
 \section{Limite notevole delle potenze in zero}
 \label{sec:lez19-limite-potenze}
 
-Si dimostra il sesto punto del \cref{thm:lez17-limiti-notevoli}
-a partire dal limite notevole del logaritmo.
+Si dimostra il sesto punto del teorema sui limiti notevoli
+(\cref{thm:lez17-limiti-notevoli}) a partire dal limite
+notevole del logaritmo.
 
 \begin{proposition}[Limite notevole delle potenze]
 \label{prop:lez19-limite-potenze}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(\alpha\in\R\), si ha
 \[
   \lim_{x\to0}\frac{(1+x)^\alpha-1}{x}=\alpha.
@@ -394,50 +457,74 @@ Per ogni \(\alpha\in\R\), si ha
 
 \begin{proof}
 Si considera la potenza reale \((1+x)^\alpha\)
-nel dominio \(x>-1\).
+per \(x>-1\).
 
 \emph{Primo caso: \(\alpha=0\).}
-Il numeratore è nullo per ogni \(x>-1\),
-perciò il limite vale \(0=\alpha\).
+Per ogni \(x>-1\), con \(x\ne0\), si ha
+\[
+  \frac{(1+x)^0-1}{x}=0.
+\]
+Pertanto il limite vale \(0=\alpha\).
 
 \emph{Secondo caso: \(\alpha\ne0\).}
 Si ponga
 \[
-  t:=(1+x)^\alpha-1.
+  t:=(1+x)^\alpha-1=e^{\alpha\log(1+x)}-1.
 \]
-Per l'\cref{eq:lez19-potenza-base-esponente}, si ha
+Per i limiti del logaritmo (\cref{ex:lez18-limiti-logaritmo})
+e dell'esponenziale (\cref{thm:lez18-limite-esponenziale}),
+si ha
 \[
-  (1+x)^\alpha=e^{\alpha\log(1+x)}.
+  \lim_{x\to0}t
+  =\lim_{x\to0}\left(e^{\alpha\log(1+x)}-1\right)
+  =e^0-1=0.
 \]
-Per i limiti del logaritmo
-(\cref{ex:lez18-limiti-logaritmo})
-e dell'esponenziale (\cref{thm:lez18-limite-esponenziale})
-si ha \(t\to0\) per \(x\to0\).
-Inoltre, per \(x\ne0\) sufficientemente vicino a \(0\),
-si ha \(t\ne0\) e
+
+Dalla relazione \(1+t=(1+x)^\alpha\) si ricava
 \[
   \log(1+t)=\alpha\log(1+x).
 \]
-Pertanto
+Poiché \(\alpha\ne0\), si ha
 \[
-\begin{aligned}
-  \frac{(1+x)^\alpha-1}{x}
-  &=\frac{t}{\log(1+t)}
-    \cdot\frac{\alpha\log(1+x)}{x}.
-\end{aligned}
+  t=0
+  \quad\Longleftrightarrow\quad
+  \alpha\log(1+x)=0
+  \quad\Longleftrightarrow\quad
+  x=0.
 \]
-Dal quarto punto del \cref{thm:lez17-limiti-notevoli},
-applicato alla base \(e\), segue
+Pertanto, per \(x\ne0\), anche \(t\ne0\) e si può scrivere
 \[
-  \lim_{z\to0}\frac{\log(1+z)}z=1,
-  \qquad
+  \frac{(1+x)^\alpha-1}{x}
+  =\frac{t}{x}
+  =\frac{t}{\log(1+t)}
+    \cdot\frac{\alpha\log(1+x)}{x}.
+\]
+
+Per il quarto punto del teorema sui limiti notevoli
+(\cref{thm:lez17-limiti-notevoli}), applicato alla base
+\(e\), si ha
+\[
+  \lim_{z\to0}\frac{\log(1+z)}z=1.
+\]
+Per il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), segue
+\[
   \lim_{z\to0}\frac{z}{\log(1+z)}=1.
 \]
-Applicando il \cref{thm:lez16-limite-sostituzione}
-alla funzione \(t=(1+x)^\alpha-1\) e il
-\cref{thm:lez14-limite-prodotto}, si conclude
+Poiché \(t\to0\) per \(x\to0\) e \(t\ne0\) per \(x\ne0\),
+si può applicare il teorema sul limite per sostituzione
+(\cref{thm:lez16-limite-sostituzione}).
+
+Infine, per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si conclude che
 \[
   \lim_{x\to0}\frac{(1+x)^\alpha-1}{x}
-  =1\cdot\alpha=\alpha.
+  =\lim_{x\to0}
+    \left(
+      \underbrace{\frac{t}{\log(1+t)}}_{\to1}
+      \cdot
+      \underbrace{\frac{\alpha\log(1+x)}{x}}_{\to\alpha}
+    \right)
+  =\alpha.
 \]
 \end{proof}
