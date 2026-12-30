@@ -14,49 +14,77 @@ Si consideri la funzione \(f\colon\R\longrightarrow\R\) definita da
     -1, & x\in\Q.
   \end{cases}
 \]
-In particolare, \(f(0)=-1\), ma \(f\) non ammette limite per \(x\to0\).
+Si ha \(f(0)=-1\). Tuttavia, in ogni intorno di \(0\),
+anche escludendo il centro, la funzione assume entrambi
+i valori \(-1\) e \(1\).
+Si dimostra che \(f\) non ammette limite per \(x\to0\).
 \end{example}
 
 \begin{proof}
-Il dominio della funzione è \(A=\R\). Per ogni \(\delta>0\), il punto
-\(a=\delta/2\) appartiene ad \(A\) e soddisfa
+Il dominio della funzione è \(A=\R\).
+Per ogni \(\delta>0\), il punto \(a=\delta/2\)
+appartiene ad \(A\) e soddisfa
 \[
   0<|a|=\frac{\delta}{2}<\delta.
 \]
-Per la \cref{def:lez07-accumulazione}, \(0\) è quindi punto di accumulazione per \(A\).
+Pertanto \(0\) è un punto di accumulazione per \(A\),
+secondo la definizione di punto di accumulazione
+(\cref{def:lez07-accumulazione}).
 
-Si supponga, per assurdo, che
+Si escludono i possibili valori del limite in
+\(\overline{\R}\), distinguendo due casi.
+
+\emph{Primo caso: \(\ell\in\R\).}
+Si supponga per assurdo che
 \[
-  \lim_{x\to0}f(x)=\ell\in\R.
+  \lim_{x\to0}f(x)=\ell.
 \]
-Applicando l'\cref{eq:lez08-limite-finito} con
-\(\varepsilon=1/2\), si ottiene un \(\delta>0\) tale che
+Per la definizione di limite finito in un punto reale
+(\cref{eq:lez08-limite-finito}), scegliendo
+\(\varepsilon=1/2\), esiste \(\delta>0\) tale che
 \[
   |f(x)-\ell|<\frac12
   \qquad\forall x\in\R:\ 0<|x|<\delta.
 \]
-Per il \cref{thm:razionali-irrazionali-tra-reali}, esistono
-\(r\in\Q\) e \(s\in\R\setminus\Q\) tali che
-\(0<r,s<\delta\). Poiché \(f(r)=-1\) e \(f(s)=1\), si ottiene
+Per la densità dei numeri razionali e irrazionali
+(\cref{thm:razionali-irrazionali-tra-reali}), nell'intervallo
+\((0,\delta)\) esistono almeno un razionale \(r\)
+e un irrazionale \(s\):
+\[
+  r\in\Q,\qquad s\in\R\setminus\Q,
+  \qquad 0<r,s<\delta.
+\]
+Poiché \(f(r)=-1\) e \(f(s)=1\), entrambi i valori
+dovrebbero distare da \(\ell\) meno di \(1/2\):
 \[
   |-1-\ell|<\frac12,
   \qquad
   |1-\ell|<\frac12.
 \]
-Per la disuguaglianza triangolare, ne segue
+Per la disuguaglianza triangolare si ottiene
 \[
   2=|(1-\ell)-(-1-\ell)|
-  \le |1-\ell|+|-1-\ell|<1,
+  \le|1-\ell|+|-1-\ell|<1,
 \]
-una contraddizione.
+una contraddizione. La funzione non ammette quindi
+alcun limite finito.
 
-Si escludono anche \(+\infty\) e \(-\infty\) come possibili limiti.
-Infatti, poiché \(-1\le f(x)\le1\) per ogni \(x\in\R\),
-non possono valere le disuguaglianze \(f(x)>2\) e \(f(x)<-2\)
-in alcun punto del dominio. Poiché \(0\) è punto di accumulazione
-per \(\R\), la \cref{def:lez08-limite} non è soddisfatta
-per le soglie \(K=2\) e \(K=-2\), rispettivamente.
-Pertanto \(f\) non ammette limite per \(x\to0\).
+\emph{Secondo caso: \(\ell\in\{-\infty,+\infty\}\).}
+Per la definizione generale di limite
+(\cref{def:lez08-limite}), se il limite fosse \(+\infty\),
+scegliendo \(K=2\) esisterebbe un intorno di \(0\)
+in cui, escluso il centro, si avrebbe \(f(x)>2\).
+Analogamente, se il limite fosse \(-\infty\),
+scegliendo \(K=-2\) si avrebbe \(f(x)<-2\).
+
+Entrambe le condizioni sono impossibili, poiché
+\[
+  -1\le f(x)\le1
+  \qquad\forall x\in\R.
+\]
+La funzione non ammette quindi alcun limite infinito.
+
+Si conclude che \(f\) non ammette limite per \(x\to0\).
 \end{proof}
 
 \clearpage
@@ -66,6 +94,7 @@ Pertanto \(f\) non ammette limite per \(x\to0\).
 
 \begin{proposition}[Proprietà elementari dei limiti]
 \label{prop:lez13-proprieta-limiti}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
 non vuoto, e sia \(x_0\in\overline{\R}\) un punto di
 accumulazione per \(A\). Valgono le seguenti proprietà:
@@ -99,49 +128,81 @@ accumulazione per \(A\). Valgono le seguenti proprietà:
 
 \begin{proof}
 \emph{Primo punto.}
-Per ogni \(x\in A\) e \(\ell\in\R\),
+Per ogni \(x\in A\) e \(\ell\in\R\), si ha
 \[
   |(f(x)-\ell)-0|=|f(x)-\ell|.
 \]
-Le condizioni della \cref{def:lez08-limite}
-coincidono, da cui segue l'equivalenza.
+Pertanto, per ogni \(\varepsilon>0\), le condizioni
+richieste dalla definizione generale di limite
+(\cref{def:lez08-limite}) coincidono.
+Si conclude che le due uguaglianze di limite sono equivalenti.
 
 \emph{Secondo punto.}
-Per ogni \(x\in A\),
+Per ogni \(x\in A\), si ha
 \[
   \bigl||f(x)|-0\bigr|=|f(x)-0|.
 \]
-Anche in questo caso le due condizioni di limite coincidono.
+Anche in questo caso, le condizioni richieste dalla
+definizione di limite coincidono, da cui l'equivalenza.
 
 \emph{Terzo punto.}
-Si supponga \(f(x)\to\ell\in\R\setminus\{0\}\)
-per \(x\to x_0\). Per la disuguaglianza triangolare inversa,
+Si supponga che \(f(x)\to\ell\in\R\setminus\{0\}\)
+per \(x\to x_0\).
+Per la disuguaglianza triangolare inversa,
 \[
-  \bigl||f(x)|-|\ell|\bigr|\le|f(x)-\ell|.
+  \bigl||f(x)|-|\ell|\bigr|\le|f(x)-\ell|
+  \qquad\forall x\in A.
 \]
-Dato \(\varepsilon>0\), per la \cref{def:lez08-limite}
-esiste un intorno \(U_{x_0}\) tale che
+Fissato \(\varepsilon>0\), per la definizione generale
+di limite (\cref{def:lez08-limite}) esiste un intorno
+\(U_{x_0}\) di \(x_0\) tale che
 \[
   |f(x)-\ell|<\varepsilon
   \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
 \]
-Per gli stessi \(x\) si ha
+Pertanto, per gli stessi \(x\), si ottiene
 \[
-  \bigl||f(x)|-|\ell|\bigr|<\varepsilon,
+  \bigl||f(x)|-|\ell|\bigr|
+  \le|f(x)-\ell|<\varepsilon.
 \]
-e quindi \(\lim_{x\to x_0}|f(x)|=|\ell|\).
+Poiché \(\varepsilon>0\) era arbitrario, si conclude che
+\[
+  \lim_{x\to x_0}|f(x)|=|\ell|.
+\]
 
 \emph{Quarto punto.}
-Per ogni \(x\in A\) ed \(\varepsilon>0\), si ha
+Si dimostrano separatamente le due implicazioni.
+
+\emph{Prima implicazione \((\Rightarrow)\).}
+Si supponga che \(f(x)\to0\) per \(x\to x_0\).
+Fissato \(\varepsilon>0\), per la definizione generale
+di limite (\cref{def:lez08-limite}), scegliendo
+la soglia \(\sqrt{\varepsilon}\), esiste un intorno
+\(U_{x_0}\) di \(x_0\) tale che, per ogni
+\(x\in(U_{x_0}\cap A)\setminus\{x_0\}\),
 \[
   |f(x)|<\sqrt{\varepsilon}
-  \quad\Longleftrightarrow\quad
+  \quad\Longrightarrow\quad
   |f(x)^2|=|f(x)|^2<\varepsilon.
 \]
-Se \(f(x)\to0\), si applica la \cref{def:lez08-limite}
-con soglia \(\sqrt{\varepsilon}\), ottenendo \(|f(x)^2|<\varepsilon\)
-in un opportuno intorno bucato di \(x_0\), relativamente ad \(A\).
-Viceversa, se \(f(x)^2\to0\), si applica la stessa definizione
-con soglia \(\varepsilon^2\), ottenendo \(|f(x)|<\varepsilon\).
-Segue l'equivalenza.
+Si conclude che
+\[
+  \lim_{x\to x_0}f(x)^2=0.
+\]
+
+\emph{Seconda implicazione \((\Leftarrow)\).}
+Si supponga che \(f(x)^2\to0\) per \(x\to x_0\).
+Fissato \(\varepsilon>0\), scegliendo nella stessa
+definizione la soglia \(\varepsilon^2\), esiste un intorno
+\(U_{x_0}\) di \(x_0\) tale che, per ogni
+\(x\in(U_{x_0}\cap A)\setminus\{x_0\}\),
+\[
+  |f(x)^2|=|f(x)|^2<\varepsilon^2
+  \quad\Longrightarrow\quad
+  |f(x)|<\varepsilon.
+\]
+Si conclude che
+\[
+  \lim_{x\to x_0}f(x)=0.
+\]
 \end{proof}

@@ -10,8 +10,10 @@ della sua immagine.
 
 \begin{theorem}[Limiti delle funzioni monotone]
 \label{thm:lez15-limiti-monotone}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(a,b\in\overline{\R}\), con \(a<b\), e sia
-\(I=(a,b)\subseteq\R\). Sia \(f\colon I\longrightarrow\R\). Allora:
+\(I=(a,b)\subseteq\R\). Sia \(f\colon I\longrightarrow\R\).
+Allora:
 \begin{enumerate}
   \item se \(f\) è debolmente crescente su \(I\), si ha
   \[
@@ -19,6 +21,7 @@ Siano \(a,b\in\overline{\R}\), con \(a<b\), e sia
     \qquad
     \lim_{x\to b^-}f(x)=\sup\{f(x):x\in I\};
   \]
+
   \item se \(f\) è debolmente decrescente su \(I\), si ha
   \[
     \lim_{x\to a^+}f(x)=\sup\{f(x):x\in I\},
@@ -33,17 +36,18 @@ Gli estremi dell'immagine si intendono nella retta reale estesa.
 \end{theorem}
 
 Occorre considerare l'immagine dell'intervallo aperto
-\(I=(a,b)\). Se la funzione è definita anche in \(a\),
+\(I=(a,b)\). Se \(a\in\R\) e la funzione è definita anche in \(a\),
 il suo valore in tale punto non influisce sul limite destro,
 ma può modificare l'estremo inferiore dell'immagine.
 Ad esempio, per una funzione debolmente crescente su
 \(J=[a,b)\), può accadere che
 \[
   f(a)=\inf f(J)
-  <\inf\{f(x):x\in(a,b)\}
+  <\inf f((a,b))
   =\lim_{x\to a^+}f(x),
 \]
-come mostra la \cref{fig:lez15-estremo-incluso}.
+come mostra la rappresentazione della funzione con estremo
+incluso (\cref{fig:lez15-estremo-incluso}).
 
 \begin{figure}[htbp]
   \centering
@@ -73,163 +77,119 @@ come mostra la \cref{fig:lez15-estremo-incluso}.
 \end{figure}
 
 \begin{proof}
-Si supponga che \(f\) sia debolmente crescente e che
-\(b\in\R\). Si ponga
+\emph{Primo punto: \(f\) debolmente crescente.}
+Si ponga
 \[
-  \lambda:=\sup\{f(x):x\in I\}\in\R\cup\{+\infty\}.
+  \lambda:=\sup f(I)\in\R\cup\{+\infty\}.
 \]
-Si dimostra che
+Si dimostra anzitutto che
 \[
   \lim_{x\to b^-}f(x)=\lambda.
 \]
+Si distinguono due casi.
 
 \emph{Primo caso: \(\lambda\in\R\).}
-Sia \(\varepsilon>0\). Per il
-\cref{thm:caratterizzazione-sup}, esiste
-\(x_\varepsilon\in I\) tale che
+Fissato \(\varepsilon>0\), per la caratterizzazione
+dell'estremo superiore (\cref{thm:caratterizzazione-sup})
+esiste \(x_\varepsilon\in I\) tale che
 \[
   \lambda-\varepsilon<f(x_\varepsilon)\le\lambda.
 \]
-Dalla monotonia di \(f\) e dalla \cref{def:estremo-superiore}, per ogni \(x\in(x_\varepsilon,b)\) segue
-\[
-  \lambda-\varepsilon<f(x_\varepsilon)
-  \le f(x)\le\lambda<\lambda+\varepsilon.
-\]
-Pertanto
-\[
-  |f(x)-\lambda|<\varepsilon
-  \qquad\forall x\in(x_\varepsilon,b).
-\]
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
-    \draw[->,black] (.1,2.15) -- (6.9,2.15)
-      node[right] {\(f(x)\)};
-    \draw[thick,black] (1.0,2.15) -- (5.9,2.15);
-    \draw[black!75] (1.0,2.03) -- (1.0,2.27);
-    \draw[black!75] (5.9,2.03) -- (5.9,2.27);
-    \fill[black] (2.7,2.15) circle (2pt);
-    \fill[black] (4.3,2.15) circle (2pt);
-    \node[below=7pt] at (1.0,2.15) {\(\lambda-\varepsilon\)};
-    \node[above=7pt] at (2.7,2.15) {\(f(x_\varepsilon)\)};
-    \node[above=7pt] at (4.3,2.15) {\(f(x)\)};
-    \node[below=7pt] at (5.9,2.15) {\(\lambda\)};
-
-    \draw[->,black] (.1,.4) -- (6.9,.4)
-      node[right] {\(x\)};
-    \draw[thick,blue!65!black] (1.1,.4) -- (6.15,.4);
-    \draw[blue!65!black,fill=white,thick] (1.1,.4) circle (2.4pt);
-    \draw[blue!65!black,fill=white,thick] (6.15,.4) circle (2.4pt);
-    \fill[blue!65!black] (3.7,.4) circle (2pt);
-    \node[below=7pt] at (1.1,.4) {\(x_\varepsilon\)};
-    \node[below=7pt] at (3.7,.4) {\(x\)};
-    \node[below=7pt] at (6.15,.4) {\(b\)};
-  \end{tikzpicture}
-  \caption{Per \(x_\varepsilon<x<b\), la monotonia e la
-  proprietà di estremo superiore forniscono
-  \(\lambda-\varepsilon<f(x_\varepsilon)\le f(x)\le\lambda\).}
-  \label{fig:lez15-supremo-finito}
-\end{figure}
-
-Ponendo
-\[
-  \delta_\varepsilon:=b-x_\varepsilon>0,
-\]
+Poiché \(f\) è debolmente crescente e \(\lambda\) è
+un maggiorante di \(f(I)\), per ogni \(x\in(x_\varepsilon,b)\)
 si ottiene
 \[
-  |f(x)-\lambda|<\varepsilon
-  \qquad\forall x\in(b-\delta_\varepsilon,b).
+  \lambda-\varepsilon<f(x_\varepsilon)
+  \le f(x)\le\lambda<\lambda+\varepsilon
+  \quad\Longrightarrow\quad
+  |f(x)-\lambda|<\varepsilon.
 \]
-Per la \cref{def:lez14-limiti-unilateri}, si conclude
+Se \(b\in\R\), è sufficiente scegliere
+\(\delta_\varepsilon=b-x_\varepsilon>0\);
+se \(b=+\infty\), si considera direttamente
+l'intorno \((x_\varepsilon,+\infty)\).
+
+Poiché \(\varepsilon>0\) era arbitrario, si conclude che
 \[
   \lim_{x\to b^-}f(x)=\lambda.
 \]
 
 \emph{Secondo caso: \(\lambda=+\infty\).}
-L'immagine di \(f\) non è superiormente limitata.
-Per la \cref{def:limitatezza-superiore-inferiore}, per ogni
-\(K\in\R\) esiste quindi \(x_K\in I\) tale che
+L'immagine \(f(I)\) non è superiormente limitata.
+Pertanto, per ogni \(K\in\R\), esiste \(x_K\in I\)
+tale che \(f(x_K)>K\).
+Per la monotonia di \(f\), si ha
 \[
-  f(x_K)>K.
+  f(x)\ge f(x_K)>K
+  \qquad\forall x\in(x_K,b).
 \]
-Per la monotonia di \(f\), per ogni \(x\in(x_K,b)\)
-segue
-\[
-  f(x)\ge f(x_K)>K.
-\]
+Se \(b\in\R\), è sufficiente scegliere
+\(\delta_K=b-x_K>0\);
+se \(b=+\infty\), si considera l'intorno
+\((x_K,+\infty)\).
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[unipd/diagram,x=1cm,y=1cm]
-    \draw[->,black] (.1,2.15) -- (6.9,2.15)
-      node[right] {\(f(x)\)};
-    \draw[thick,black] (1.0,2.15) -- (6.15,2.15);
-    \draw[black!75] (1.0,2.03) -- (1.0,2.27);
-    \fill[black] (2.7,2.15) circle (2pt);
-    \fill[black] (4.3,2.15) circle (2pt);
-    \node[below=7pt] at (1.0,2.15) {\(K\)};
-    \node[above=7pt] at (2.7,2.15) {\(f(x_K)\)};
-    \node[above=7pt] at (4.3,2.15) {\(f(x)\)};
-
-    \draw[->,black] (.1,.4) -- (6.9,.4)
-      node[right] {\(x\)};
-    \draw[thick,blue!65!black] (1.1,.4) -- (6.15,.4);
-    \draw[blue!65!black,fill=white,thick] (1.1,.4) circle (2.4pt);
-    \draw[blue!65!black,fill=white,thick] (6.15,.4) circle (2.4pt);
-    \fill[blue!65!black] (3.7,.4) circle (2pt);
-    \node[below=7pt] at (1.1,.4) {\(x_K\)};
-    \node[below=7pt] at (3.7,.4) {\(x\)};
-    \node[below=7pt] at (6.15,.4) {\(b\)};
-  \end{tikzpicture}
-  \caption{Se \(\lambda=+\infty\), per ogni \(K\in\R\)
-  esiste \(x_K\in I\) tale che \(K<f(x_K)\le f(x)\)
-  per ogni \(x\in(x_K,b)\).}
-  \label{fig:lez15-supremo-infinito}
-\end{figure}
-
-Posto \(\delta_K:=b-x_K>0\), si ha dunque
-\[
-  f(x)>K
-  \qquad\forall x\in(b-\delta_K,b).
-\]
-Per la \cref{def:lez14-limiti-unilateri}, si ottiene
+Poiché \(K\in\R\) era arbitrario, si conclude che
 \[
   \lim_{x\to b^-}f(x)=+\infty.
 \]
 
-Per \(b=+\infty\), valgono le stesse stime, sostituendo
-agli intorni sinistri di \(b\) gli intervalli
-\((M,+\infty)\). I limiti per \(x\to a^+\)
-si ricavano applicando quanto dimostrato alla funzione
-\(t\mapsto-f(-t)\), debolmente crescente su
-\((-b,-a)\), e utilizzando l'\cref{ex:estremi-insieme-opposto}
-per cambiare segno agli estremi.
-\end{proof}
+In entrambi i casi si ha dunque
+\[
+  \lim_{x\to b^-}f(x)=\sup f(I).
+\]
 
-Il secondo punto del \cref{thm:lez15-limiti-monotone}
-segue dal primo. Infatti, se \(f\) è debolmente
-decrescente, allora \(-f\) è debolmente crescente
-per la \cref{prop:lez10-monotonia-opposta}. Applicando
-il primo punto a \(-f\), si ha
+Per determinare il limite all'estremo sinistro,
+si consideri la funzione
+\[
+  \psi\colon(-b,-a)\longrightarrow\R,
+  \qquad
+  \psi(t):=-f(-t).
+\]
+La funzione \(\psi\) è debolmente crescente e la sua
+immagine è \(-f(I)\). Applicando quanto appena dimostrato
+all'estremo destro \(-a\), si ottiene
+\[
+  \lim_{t\to(-a)^-}\psi(t)
+  =\sup(-f(I))
+  =-\inf f(I),
+\]
+dove l'ultima uguaglianza segue dall'identità sugli estremi
+dell'insieme degli opposti
+(\cref{ex:estremi-insieme-opposto}).
+Poiché \(t=-x\), all'avvicinamento di \(t\) a \(-a\)
+da sinistra corrisponde l'avvicinamento di \(x\) ad \(a\)
+da destra. Pertanto
+\[
+  \lim_{x\to a^+}(-f(x))=-\inf f(I).
+\]
+Cambiando segno mediante il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si conclude che
+\[
+  \lim_{x\to a^+}f(x)=\inf f(I).
+\]
+
+\emph{Secondo punto: \(f\) debolmente decrescente.}
+Per la proprietà di monotonia della funzione opposta
+(\cref{prop:lez10-monotonia-opposta}), la funzione
+\(-f\) è debolmente crescente.
+Applicando il primo punto e le identità sugli estremi
+dell'insieme degli opposti
+(\cref{ex:estremi-insieme-opposto}), si ottiene
 \[
 \begin{aligned}
   \lim_{x\to a^+}(-f)(x)
-    &=\inf\{-f(x):x\in I\},\\
+    &=\inf(-f(I))=-\sup f(I),\\
   \lim_{x\to b^-}(-f)(x)
-    &=\sup\{-f(x):x\in I\}.
+    &=\sup(-f(I))=-\inf f(I).
 \end{aligned}
 \]
-Per l'\cref{ex:estremi-insieme-opposto},
+Cambiando segno ai limiti, si conclude che
 \[
-  \inf\{-f(x):x\in I\}=-\sup\{f(x):x\in I\},
+  \lim_{x\to a^+}f(x)=\sup f(I),
+  \qquad
+  \lim_{x\to b^-}f(x)=\inf f(I).
 \]
-\[
-  \sup\{-f(x):x\in I\}=-\inf\{f(x):x\in I\}.
-\]
-Cambiando segno ai limiti mediante il
-\cref{thm:lez14-limite-prodotto}, si ricavano le
-due uguaglianze del secondo punto.
+\end{proof}
 
 \section{Limiti di funzioni esponenziali e logaritmiche}
 \label{sec:lez15-limiti-elementari}
@@ -237,17 +197,17 @@ due uguaglianze del secondo punto.
 \begin{figure}[htbp]
   \centering
   \input{assets/grafici/funzioni/elementari/esponenziale-logaritmo}
-  \caption{Grafici rappresentativi delle funzioni esponenziali e logaritmiche
-  nei casi \(a>1\) e \(0<a<1\). Sono rappresentate le basi
-  \(a=2\) e \(a=\frac12\), che illustrano i comportamenti descritti
-  nel \cref{thm:lez15-limiti-esponenziale-logaritmo}.}
+  \caption{Grafici delle funzioni esponenziali e logaritmiche
+  nei casi \(a>1\) e \(0<a<1\), rappresentati per le basi
+  \(a=2\) e \(a=\frac12\), secondo il teorema sui limiti
+  dell'esponenziale e del logaritmo
+  (\cref{thm:lez15-limiti-esponenziale-logaritmo}).}
   \label{fig:lez15-esponenziale-logaritmo}
 \end{figure}
 
-\clearpage
-
 \begin{theorem}[Limiti dell'esponenziale e del logaritmo]
 \label{thm:lez15-limiti-esponenziale-logaritmo}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(a>0\), con \(a\ne1\). Allora:
 \begin{enumerate}
   \item se \(a>1\), si ha
@@ -256,18 +216,21 @@ Sia \(a>0\), con \(a\ne1\). Allora:
     \qquad
     \lim_{x\to+\infty}a^x=+\infty;
   \]
+
   \item se \(0<a<1\), si ha
   \[
     \lim_{x\to-\infty}a^x=+\infty,
     \qquad
     \lim_{x\to+\infty}a^x=0^+;
   \]
+
   \item se \(a>1\), si ha
   \[
     \lim_{x\to0^+}\log_a x=-\infty,
     \qquad
     \lim_{x\to+\infty}\log_a x=+\infty;
   \]
+
   \item se \(0<a<1\), si ha
   \[
     \lim_{x\to0^+}\log_a x=+\infty,
@@ -275,83 +238,73 @@ Sia \(a>0\), con \(a\ne1\). Allora:
     \lim_{x\to+\infty}\log_a x=-\infty.
   \]
 \end{enumerate}
-La scrittura \(0^+\) indica che i valori della funzione
-tendono a zero da valori positivi, nel senso della
-\cref{def:lez14-avvicinamento-valore}.
+La scrittura \(0^+\) indica l'avvicinamento a zero dall'alto
+(\cref{def:lez14-avvicinamento-valore}).
 Per \(a=1\), escluso dalle ipotesi, si ha
 \(a^x=1\) per ogni \(x\in\R\).
 \end{theorem}
 
 \begin{proof}
 \emph{Primo punto.}
-Sia \(a>1\). Per l'\cref{ex:lez10-logaritmo-monotono},
-la funzione \(x\longmapsto a^x\) è strettamente crescente
-su \(\R\). Applicando il \cref{thm:lez15-limiti-monotone}
-all'intervallo \((-\infty,+\infty)\), si ha
+Sia \(a>1\). Come osservato nell'esempio sulla monotonia
+del logaritmo e dell'esponenziale
+(\cref{ex:lez10-logaritmo-monotono}), la funzione
+\(x\mapsto a^x\) è strettamente crescente su \(\R\).
+Per il teorema sui limiti delle funzioni monotone
+(\cref{thm:lez15-limiti-monotone}), si ha
 \[
-  \lim_{x\to-\infty}a^x
-    =\inf\{a^x:x\in\R\},
+  \lim_{x\to-\infty}a^x=\inf\{a^x:x\in\R\},
   \qquad
-  \lim_{x\to+\infty}a^x
-    =\sup\{a^x:x\in\R\}.
+  \lim_{x\to+\infty}a^x=\sup\{a^x:x\in\R\}.
 \]
 
 \emph{Limite per \(x\to+\infty\).}
-Si ponga \(c:=a-1>0\). Per ogni \(n\in\N\),
-la disuguaglianza di Bernoulli del
-\cref{thm:disuguaglianza-bernoulli} fornisce
+Posto \(c:=a-1>0\), per la disuguaglianza di Bernoulli
+(\cref{thm:disuguaglianza-bernoulli}) si ha
 \[
-  a^n=(1+c)^n\ge1+nc.
+  a^n=(1+c)^n\ge1+nc
+  \qquad\forall n\in\N.
 \]
 Poiché \(1+nc\to+\infty\) per \(n\to+\infty\),
-per il \cref{thm:lez12-confronto-secondo} si ottiene
+per il secondo teorema del confronto
+(\cref{thm:lez12-confronto-secondo}) si ottiene
 \[
   \lim_{n\to+\infty}a^n=+\infty.
 \]
-L'insieme \(\{a^n:n\in\N\}\) non è dunque
-superiormente limitato. Poiché
+L'insieme \(\{a^n:n\in\N\}\) non è quindi superiormente
+limitato. Poiché
+\(\{a^n:n\in\N\}\subseteq\{a^x:x\in\R\}\),
+per la proprietà di limitatezza dei sottoinsiemi
+(\cref{prop:limitatezza-sottoinsiemi}) neppure l'immagine
+dell'esponenziale è superiormente limitata.
+Si conclude che
 \[
-  \{a^n:n\in\N\}\subseteq\{a^x:x\in\R\},
-\]
-per la \cref{prop:limitatezza-sottoinsiemi}, neppure
-l'immagine dell'esponenziale è superiormente limitata. Pertanto
-\[
-  \sup\{a^x:x\in\R\}=+\infty,
-\]
-e, per il \cref{thm:lez15-limiti-monotone},
-\[
+  \sup\{a^x:x\in\R\}=+\infty
+  \quad\Longrightarrow\quad
   \lim_{x\to+\infty}a^x=+\infty.
 \]
 
 \emph{Limite per \(x\to-\infty\).}
-Dal limite appena dimostrato e dal
-\cref{thm:lez14-limite-rapporto} segue
+Per il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), si ha
 \[
   \lim_{n\to+\infty}a^{-n}
-    =\lim_{n\to+\infty}\frac1{a^n}=0.
+  =\lim_{n\to+\infty}\frac1{a^n}=0.
 \]
-Poiché \(a^{-n}>0\) per ogni \(n\in\N\), per ogni
-\(\varepsilon>0\) esiste \(n\in\N\) tale che
-\[
-  0<a^{-n}<\varepsilon.
-\]
-Per il \cref{thm:caratterizzazione-inf}, si ha quindi
+Pertanto, per ogni \(\varepsilon>0\) esiste \(n\in\N\)
+tale che \(0<a^{-n}<\varepsilon\).
+Per la caratterizzazione dell'estremo inferiore
+(\cref{thm:caratterizzazione-inf}), si ottiene
 \[
   \inf\{a^{-n}:n\in\N\}=0.
 \]
-Dall'inclusione
+Poiché \(\{a^{-n}:n\in\N\}\subseteq\{a^x:x\in\R\}\)
+e \(a^x>0\) per ogni \(x\in\R\), per la proprietà
+degli estremi rispetto all'inclusione
+(\cref{ex:estremi-inclusione}) si ha
 \[
-  \{a^{-n}:n\in\N\}\subseteq\{a^x:x\in\R\}
-\]
-e dall'\cref{ex:estremi-inclusione} segue
-\[
-  \inf\{a^x:x\in\R\}
+  0\le\inf\{a^x:x\in\R\}
   \le\inf\{a^{-n}:n\in\N\}=0.
-\]
-D'altra parte, \(a^x>0\) per ogni \(x\in\R\), quindi
-\(0\) è un minorante dell'immagine e
-\[
-  0\le\inf\{a^x:x\in\R\}\le0.
 \]
 Si conclude che
 \[
@@ -361,49 +314,44 @@ Si conclude che
 \]
 
 \emph{Secondo punto.}
-Sia \(0<a<1\) e si ponga
-\[
-  c:=\frac1a>1.
-\]
+Sia \(0<a<1\). Posto \(c:=1/a>1\), si ha
+\(a^x=1/c^x\).
 Per il primo punto,
 \[
   \lim_{x\to-\infty}c^x=0^+,
   \qquad
   \lim_{x\to+\infty}c^x=+\infty.
 \]
-Poiché \(a^x=1/c^x\), per il
-\cref{thm:lez14-limite-rapporto} si ottiene
+Applicando il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), si ottiene
 \[
+\begin{aligned}
   \lim_{x\to-\infty}a^x
-    =\lim_{x\to-\infty}\frac1{c^x}
-    =+\infty
-\]
-e
-\[
+    &=\lim_{x\to-\infty}\frac1{c^x}=+\infty,\\
   \lim_{x\to+\infty}a^x
-    =\lim_{x\to+\infty}\frac1{c^x}
-    =0^+.
+    &=\lim_{x\to+\infty}\frac1{c^x}=0^+.
+\end{aligned}
 \]
+L'avvicinamento a zero avviene dall'alto, poiché
+\(a^x>0\) per ogni \(x\in\R\).
 
 \emph{Terzo punto.}
-Sia \(a>1\). La funzione
+Sia \(a>1\). La funzione esponenziale
 \[
   \varphi\colon\R\longrightarrow(0,+\infty),
   \qquad x\longmapsto a^x,
 \]
-è strettamente crescente. La sua applicazione inversa
+è strettamente crescente. Per la proprietà di monotonia
+stretta dell'applicazione inversa
+(\cref{prop:lez10-monotonia-inversa}), anche la sua inversa
 \[
   \varphi^{-1}\colon(0,+\infty)\longrightarrow\R,
   \qquad x\longmapsto\log_a x,
 \]
-è quindi strettamente crescente per la
-\cref{prop:lez10-monotonia-inversa}.
-
-Poiché
-\[
-  \operatorname{Im}(\log_a)=\R,
-\]
-per il \cref{thm:lez15-limiti-monotone} si ha
+è strettamente crescente.
+Poiché \(\operatorname{Im}(\log_a)=\R\), per il teorema
+sui limiti delle funzioni monotone
+(\cref{thm:lez15-limiti-monotone}) si conclude che
 \[
 \begin{aligned}
   \lim_{x\to0^+}\log_a x
@@ -417,19 +365,18 @@ per il \cref{thm:lez15-limiti-monotone} si ha
 
 \emph{Quarto punto.}
 Sia \(0<a<1\). Posto \(c:=1/a>1\), si ha
-\[
-  a^x=\frac1{c^x}.
-\]
+\(a^x=1/c^x\).
 Poiché \(c^x\) è strettamente crescente e positiva,
-la funzione \(x\longmapsto a^x\) è strettamente
-decrescente su \(\R\). Per la
-\cref{prop:lez10-monotonia-inversa}, anche la sua
-inversa \(x\longmapsto\log_a x\) è strettamente
-decrescente su \((0,+\infty)\).
+la funzione \(x\mapsto a^x\) è strettamente decrescente
+su \(\R\).
+Per la proprietà di monotonia stretta dell'applicazione
+inversa (\cref{prop:lez10-monotonia-inversa}), anche
+\(x\mapsto\log_a x\) è strettamente decrescente su
+\((0,+\infty)\).
 
-Poiché \(\operatorname{Im}(\log_a)=\R\), applicando
-il secondo punto del \cref{thm:lez15-limiti-monotone}
-si ottiene
+Poiché \(\operatorname{Im}(\log_a)=\R\), per il teorema
+sui limiti delle funzioni monotone
+(\cref{thm:lez15-limiti-monotone}) si conclude che
 \[
 \begin{aligned}
   \lim_{x\to0^+}\log_a x

@@ -1,22 +1,82 @@
-\begin{tikzpicture}[unipd/diagram]
-  \draw[->,unipd-muted] (-.6,-1.05) -- (8,-1.05) node[right] {\(x\)};
+\begin{tikzpicture}[unipd/diagram,x=.85cm,y=1cm]
 
-  \draw[very thick,unipd-primary,->] (1.45,.75) -- (7.55,.75);
-  \draw[unipd-primary,fill=white,thick] (1.45,.75) circle (2.4pt);
+  \node[left=8pt] at (0,.9) {\(U_1\)};
+  \node[left=8pt] at (0,.25) {\(U_2\)};
+  \node[left=8pt] at (0,-.4) {\(U_1\cap U_2\)};
 
-  \draw[very thick,unipd-accent,->] (3.45,.15) -- (7.55,.15);
-  \draw[unipd-accent,fill=white,thick] (3.45,.15) circle (2.4pt);
+  % Intorni circolari
+  \begin{scope}
+    \draw[->,unipd-muted] (-.15,-1.05) -- (4.1,-1.05)
+      node[right] {\(x\)};
 
-  \draw[very thick,unipd-primary,->] (3.45,-.45) -- (7.55,-.45);
-  \draw[unipd-primary,fill=white,thick] (3.45,-.45) circle (2.4pt);
+    \draw[dashed,unipd-muted] (2,-1.05) -- (2,1.05);
+    \foreach \x in {1,3} {
+      \draw[dashed,unipd-muted] (\x,-1.05) -- (\x,.25);
+    }
 
-  \draw[dashed,unipd-muted] (1.45,-1.13) -- (1.45,1.08);
-  \draw[dashed,unipd-muted] (3.45,-1.13) -- (3.45,1.08);
+    \draw[very thick,unipd-primary] (.35,.9) -- (3.65,.9);
+    \draw[very thick,unipd-accent] (1,.25) -- (3,.25);
+    \draw[very thick,unipd-primary] (1,-.4) -- (3,-.4);
 
-  \node[below=6pt] at (1.45,-1.05) {\(k_1\)};
-  \node[below=6pt] at (3.45,-1.05) {\(k_2\)};
+    \foreach \x in {.35,3.65} {
+      \draw[unipd-primary,fill=white,thick]
+        (\x,.9) circle (2.4pt);
+    }
+    \foreach \x in {1,3} {
+      \draw[unipd-accent,fill=white,thick]
+        (\x,.25) circle (2.4pt);
+      \draw[unipd-primary,fill=white,thick]
+        (\x,-.4) circle (2.4pt);
+    }
 
-  \node[text=unipd-primary] at (5.7,.48) {\((k_1,+\infty)\)};
-  \node[text=unipd-accent] at (5.7,-.12) {\((k_2,+\infty)\)};
-  \node[text=unipd-primary] at (5.7,-.72) {\((\max\{k_1,k_2\},+\infty)\)};
+    \fill[unipd-muted] (2,-1.05) circle (1.8pt);
+    \node[below=5pt] at (2,-1.05) {\(x_0\)};
+  \end{scope}
+
+  % Intorni di -infinito
+  \begin{scope}[xshift=4.2cm]
+    \draw[->,unipd-muted] (-.15,-1.05) -- (4.1,-1.05)
+      node[right] {\(x\)};
+
+    \draw[dashed,unipd-muted] (1.3,-1.05) -- (1.3,1.05);
+    \draw[dashed,unipd-muted] (2.7,-1.05) -- (2.7,.25);
+
+    \draw[very thick,unipd-primary,->] (1.3,.9) -- (.1,.9);
+    \draw[very thick,unipd-accent,->] (2.7,.25) -- (.1,.25);
+    \draw[very thick,unipd-primary,->] (1.3,-.4) -- (.1,-.4);
+
+    \draw[unipd-primary,fill=white,thick]
+      (1.3,.9) circle (2.4pt);
+    \draw[unipd-accent,fill=white,thick]
+      (2.7,.25) circle (2.4pt);
+    \draw[unipd-primary,fill=white,thick]
+      (1.3,-.4) circle (2.4pt);
+
+    \node[below=5pt] at (1.3,-1.05) {\(k_1\)};
+    \node[below=5pt] at (2.7,-1.05) {\(k_2\)};
+  \end{scope}
+
+  % Intorni di +infinito
+  \begin{scope}[xshift=8.4cm]
+    \draw[->,unipd-muted] (-.15,-1.05) -- (4.1,-1.05)
+      node[right] {\(x\)};
+
+    \draw[dashed,unipd-muted] (1.3,-1.05) -- (1.3,1.05);
+    \draw[dashed,unipd-muted] (2.7,-1.05) -- (2.7,.25);
+
+    \draw[very thick,unipd-primary,->] (1.3,.9) -- (3.9,.9);
+    \draw[very thick,unipd-accent,->] (2.7,.25) -- (3.9,.25);
+    \draw[very thick,unipd-primary,->] (2.7,-.4) -- (3.9,-.4);
+
+    \draw[unipd-primary,fill=white,thick]
+      (1.3,.9) circle (2.4pt);
+    \draw[unipd-accent,fill=white,thick]
+      (2.7,.25) circle (2.4pt);
+    \draw[unipd-primary,fill=white,thick]
+      (2.7,-.4) circle (2.4pt);
+
+    \node[below=5pt] at (1.3,-1.05) {\(k_1\)};
+    \node[below=5pt] at (2.7,-1.05) {\(k_2\)};
+  \end{scope}
+
 \end{tikzpicture}

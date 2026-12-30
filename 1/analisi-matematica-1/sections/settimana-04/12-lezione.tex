@@ -6,6 +6,7 @@
 
 \begin{theorem}[Primo teorema del confronto]
 \label{thm:lez12-confronto-primo}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f,g\colon A\longrightarrow\R\), con
 \(A\subseteq\R\) non vuoto, e sia
 \(x_0\in\overline{\R}\) un punto di accumulazione per \(A\).
@@ -23,6 +24,7 @@ Valgono le seguenti proprietà.
     f(x)<g(x)
     \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
   \]
+
   \item Se
   \[
     \lim_{x\to x_0}f(x)=-\infty,
@@ -34,6 +36,7 @@ Valgono le seguenti proprietà.
     f(x)<g(x)
     \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
   \]
+
   \item Se
   \[
     \lim_{x\to x_0}f(x)=\ell\in\R,
@@ -53,17 +56,19 @@ Poiché \(\ell_1<\ell_2\), si ponga
 \[
   \varepsilon:=\frac{\ell_2-\ell_1}{2}>0.
 \]
-Per la \cref{def:lez08-limite}, esistono intorni
+Per la definizione generale di limite
+(\cref{def:lez08-limite}), esistono intorni
 \(U'_{x_0}\) e \(U''_{x_0}\) di \(x_0\) tali che
 \[
+\begin{aligned}
   |f(x)-\ell_1|<\varepsilon
-  \qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},
-\]
-\[
+  &\qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},\\
   |g(x)-\ell_2|<\varepsilon
-  \qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+  &\qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+\end{aligned}
 \]
-Per la \cref{prop:lez11-intersezione-intorni},
+Per la proprietà di intersezione finita di intorni
+(\cref{prop:lez11-intersezione-intorni}),
 \[
   U_{x_0}:=U'_{x_0}\cap U''_{x_0}
 \]
@@ -76,51 +81,86 @@ Per la \cref{prop:lez11-intersezione-intorni},
 \]
 \end{proof}
 
-\clearpage
-
 \begin{exercise}[Casi con limiti infiniti]
 \label{ex:lez12-confronto-primo-infiniti}
-Dimostrare il secondo e il terzo punto del
-\cref{thm:lez12-confronto-primo} mediante la
-\cref{def:lez08-limite}.
+\difficoltaesercizio{1}
+Dimostrare il secondo e il terzo punto del primo teorema
+del confronto (\cref{thm:lez12-confronto-primo}) mediante
+la definizione generale di limite (\cref{def:lez08-limite}).
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-\emph{Secondo punto.}
-Se \(\ell\in\R\), dalla \cref{def:lez08-limite},
-scegliendo \(\varepsilon=1\), esiste un intorno
-\(U'_{x_0}\) nel quale \(g(x)>\ell-1\).
-Poiché \(f(x)\to-\infty\), esiste un intorno
-\(U''_{x_0}\) nel quale \(f(x)<\ell-1\).
-Per ogni \(x\in(U'_{x_0}\cap U''_{x_0}\cap A)
-\setminus\{x_0\}\), segue
+In ciascun caso, si indicano con \(U'_{x_0}\) e \(U''_{x_0}\)
+gli intorni determinati rispettivamente per \(f\) e \(g\).
+Per la proprietà di intersezione finita di intorni
+(\cref{prop:lez11-intersezione-intorni}),
 \[
-  f(x)<\ell-1<g(x).
+  U_{x_0}:=U'_{x_0}\cap U''_{x_0}
 \]
-Se \(\ell=+\infty\), esistono intorni
-\(U'_{x_0}\) e \(U''_{x_0}\) nei quali valgono
-rispettivamente \(f(x)<0\) e \(g(x)>0\).
-Per ogni \(x\in(U'_{x_0}\cap U''_{x_0}\cap A)\setminus\{x_0\}\),
-si ha
+è ancora un intorno di \(x_0\).
+
+\emph{Secondo punto.}
+Si distinguono due casi.
+
+\emph{Primo caso: \(\ell\in\R\).}
+Poiché \(f(x)\to-\infty\) e \(g(x)\to\ell\),
+si scelgono rispettivamente \(K=\ell-1\) ed
+\(\varepsilon=1\). Esistono quindi due intorni tali che
 \[
-  f(x)<0<g(x).
+\begin{aligned}
+  f(x)<\ell-1
+  &\qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},\\
+  g(x)>\ell-1
+  &\qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+\end{aligned}
+\]
+Pertanto
+\[
+  f(x)<\ell-1<g(x)
+  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+\]
+
+\emph{Secondo caso: \(\ell=+\infty\).}
+Poiché \(f(x)\to-\infty\) e \(g(x)\to+\infty\),
+si sceglie \(K=0\) per entrambe le funzioni.
+Esistono quindi due intorni tali che
+\[
+\begin{aligned}
+  f(x)<0
+  &\qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},\\
+  g(x)>0
+  &\qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+\end{aligned}
+\]
+Pertanto
+\[
+  f(x)<0<g(x)
+  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
 \]
 
 \emph{Terzo punto.}
-Poiché \(f(x)\to\ell\in\R\), scegliendo
-\(\varepsilon=1\) esiste un intorno \(U'_{x_0}\)
-nel quale \(f(x)<\ell+1\).
-Poiché \(g(x)\to+\infty\), esiste un intorno
-\(U''_{x_0}\) nel quale \(g(x)>\ell+1\).
-Per ogni \(x\in(U'_{x_0}\cap U''_{x_0}\cap A)
-\setminus\{x_0\}\), segue
+Poiché \(f(x)\to\ell\in\R\) e \(g(x)\to+\infty\),
+si scelgono rispettivamente \(\varepsilon=1\) e
+\(K=\ell+1\). Esistono quindi due intorni tali che
 \[
-  f(x)<\ell+1<g(x).
+\begin{aligned}
+  f(x)<\ell+1
+  &\qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},\\
+  g(x)>\ell+1
+  &\qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+\end{aligned}
 \]
-In ciascun caso, l'intersezione dei due intorni è ancora
-un intorno di \(x_0\), per la
-\cref{prop:lez11-intersezione-intorni}.
+Pertanto
+\[
+  f(x)<\ell+1<g(x)
+  \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
+\]
 \end{proof}
+
+L'ipotesi di stretta disuguaglianza tra i limiti nel primo
+teorema del confronto (\cref{thm:lez12-confronto-primo})
+è essenziale: se i limiti coincidono, non è possibile
+dedurre, in generale, l'ordinamento locale delle funzioni.
 
 \begin{example}[Limiti uguali e ordinamento variabile]
 \label{ex:lez12-limiti-uguali-ordine}
@@ -129,11 +169,13 @@ Si considerino su \(\R\) le funzioni
   f(x)=x^3,
   \qquad g(x)=-x^3.
 \]
-Entrambe hanno limite \(0\) per \(x\to0\):
-per l'\cref{eq:lez08-limite-finito}, per ogni \(\varepsilon>0\), scegliendo
-\(\delta=\varepsilon^{1/3}\), da \(0<|x|<\delta\)
-segue
+Entrambe hanno limite \(0\) per \(x\to0\).
+Per la definizione di limite finito in un punto reale
+(\cref{eq:lez08-limite-finito}), per ogni \(\varepsilon>0\),
+scegliendo \(\delta=\varepsilon^{1/3}\), si ha
 \[
+  0<|x|<\delta
+  \quad\Longrightarrow\quad
   |f(x)|=|g(x)|=|x|^3<\varepsilon.
 \]
 Tuttavia,
@@ -142,24 +184,16 @@ Tuttavia,
   \qquad
   f(x)>g(x)\quad\text{se }x>0.
 \]
-In ogni intorno bucato di \(0\) si verificano entrambe
-le disuguaglianze, in punti distinti.
+Non esiste quindi alcun intorno di \(0\) nel quale
+una delle due funzioni sia sempre minore dell'altra.
 \end{example}
-
-\begin{figure}[htbp]
-  \centering
-  \input{assets/grafici/limiti/confronto/confronto-limiti-uguali}
-  \caption{Le funzioni \(x^3\) e \(-x^3\) hanno lo
-  stesso limite per \(x\to0\), ma il loro ordine si
-  inverte attraversando l'origine.}
-  \label{fig:lez12-limiti-uguali-ordine}
-\end{figure}
 
 \section{Secondo teorema del confronto}
 \label{sec:lez12-confronto-secondo}
 
 \begin{theorem}[Secondo teorema del confronto]
 \label{thm:lez12-confronto-secondo}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(f,g\colon A\longrightarrow\R\), con
 \(A\subseteq\R\) non vuoto, e sia
 \(x_0\in\overline{\R}\) un punto di accumulazione per \(A\).
@@ -178,17 +212,18 @@ Allora:
     \lim_{x\to x_0}g(x)=\ell_2\in\R,
   \]
   si ha \(\ell_1\le\ell_2\);
+
   \item se \(\displaystyle\lim_{x\to x_0}g(x)=-\infty\),
   allora \(\displaystyle\lim_{x\to x_0}f(x)=-\infty\);
+
   \item se \(\displaystyle\lim_{x\to x_0}f(x)=+\infty\),
   allora \(\displaystyle\lim_{x\to x_0}g(x)=+\infty\).
 \end{enumerate}
 \end{theorem}
 
-Si omette la dimostrazione.
-
-Anche se \(f(x)<g(x)\) nell'intorno bucato considerato,
-non segue necessariamente che \(\ell_1<\ell_2\).
+Nel primo punto, una disuguaglianza stretta tra le funzioni
+non implica necessariamente una disuguaglianza stretta
+tra i rispettivi limiti.
 
 \begin{example}[Disuguaglianza stretta e limiti uguali]
 \label{ex:lez12-confronto-stretto-limiti-uguali}
@@ -203,10 +238,19 @@ Siano \(f,g\colon\R\longrightarrow\R\) definite da
     -\dfrac1x, & x<0.
   \end{cases}
 \]
-Si ha \(f(x)<g(x)\) per ogni \(x\ne0\). Inoltre,
-fissato \(\varepsilon>0\) e posto \(b=1/\varepsilon\),
-per \(x>b\) si ottiene \(0<g(x)=1/x<\varepsilon\).
-Pertanto
+Per ogni \(x\in\R\setminus\{0\}\), si ha
+\[
+  f(x)=0<\frac{1}{|x|}=g(x).
+\]
+Tuttavia, fissato \(\varepsilon>0\) e posto
+\(b=1/\varepsilon\), si ottiene
+\[
+  x>b
+  \quad\Longrightarrow\quad
+  0<g(x)=\frac1x<\varepsilon.
+\]
+Per la definizione generale di limite
+(\cref{def:lez08-limite}), si conclude che
 \[
   \lim_{x\to+\infty}f(x)
   =\lim_{x\to+\infty}g(x)=0.
@@ -222,8 +266,6 @@ Pertanto
   \label{fig:lez12-stretto-limiti-uguali}
 \end{figure}
 
-\clearpage
-
 \begin{example}[Limiti infiniti mediante confronto]
 \label{ex:lez12-limite-x-seno}
 Si consideri la funzione
@@ -236,27 +278,39 @@ Poiché \(-1\le\sin x\le1\) per ogni \(x\in\R\), si ha
   x-1\le x+\sin x\le x+1
   \qquad\forall x\in\R.
 \]
+Si applica il secondo teorema del confronto
+(\cref{thm:lez12-confronto-secondo}), distinguendo due casi.
 
-\emph{Limite per \(x\to+\infty\).}
-Per \(f(x):=x-1\) si ha
+\emph{Primo caso: \(x\to+\infty\).}
+Posto \(f(x):=x-1\), per ogni \(K\in\R\) si ha
 \[
-  \lim_{x\to+\infty}f(x)=+\infty,
+  x>K+1
+  \quad\Longrightarrow\quad
+  f(x)=x-1>K.
 \]
-poiché, per ogni \(K\in\R\), la condizione \(x>K+1\)
-implica \(f(x)>K\). Per il terzo punto del
-\cref{thm:lez12-confronto-secondo}, segue
+Pertanto
+\[
+  \lim_{x\to+\infty}f(x)=+\infty.
+\]
+Poiché \(f(x)\le g(x)\), applicando il terzo punto
+del teorema si conclude che
 \[
   \lim_{x\to+\infty}(x+\sin x)=+\infty.
 \]
 
-\emph{Limite per \(x\to-\infty\).}
-Per \(h(x):=x+1\) si ha
+\emph{Secondo caso: \(x\to-\infty\).}
+Posto \(h(x):=x+1\), per ogni \(K\in\R\) si ha
 \[
-  \lim_{x\to-\infty}h(x)=-\infty,
+  x<K-1
+  \quad\Longrightarrow\quad
+  h(x)=x+1<K.
 \]
-poiché, per ogni \(K\in\R\), la condizione \(x<K-1\)
-implica \(h(x)<K\). Per il secondo punto del
-\cref{thm:lez12-confronto-secondo}, segue
+Pertanto
+\[
+  \lim_{x\to-\infty}h(x)=-\infty.
+\]
+Poiché \(g(x)\le h(x)\), applicando il secondo punto
+del teorema si conclude che
 \[
   \lim_{x\to-\infty}(x+\sin x)=-\infty.
 \]
@@ -270,13 +324,12 @@ implica \(h(x)<K\). Per il secondo punto del
   \label{fig:lez12-confronto-seno}
 \end{figure}
 
-\clearpage
-
 \section{Teorema delle tre funzioni}
 \label{sec:lez12-tre-funzioni}
 
 \begin{theorem}[Teorema delle tre funzioni]
 \label{thm:lez12-tre-funzioni}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f,g,h\colon A\longrightarrow\R\), con
 \(A\subseteq\R\) non vuoto, e sia
 \(x_0\in\overline{\R}\) un punto di accumulazione per \(A\).
@@ -298,48 +351,115 @@ Allora
 \end{theorem}
 
 \begin{proof}
-Sia \(\varepsilon>0\). Per la \cref{def:lez08-limite},
-esistono intorni \(U'_{x_0}\) e \(U''_{x_0}\) di
-\(x_0\) tali che
+Sia \(\varepsilon>0\). Per la definizione generale di limite
+(\cref{def:lez08-limite}), esistono intorni
+\(U'_{x_0}\) e \(U''_{x_0}\) di \(x_0\) tali che
 \[
+\begin{aligned}
   |f(x)-\ell|<\varepsilon
-  \qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},
-\]
-\[
+  &\qquad\forall x\in(U'_{x_0}\cap A)\setminus\{x_0\},\\
   |g(x)-\ell|<\varepsilon
-  \qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+  &\qquad\forall x\in(U''_{x_0}\cap A)\setminus\{x_0\}.
+\end{aligned}
 \]
-Per la \cref{prop:lez11-intersezione-intorni},
+Per la proprietà di intersezione finita di intorni
+(\cref{prop:lez11-intersezione-intorni}),
 \[
   W_{x_0}:=U'_{x_0}\cap U''_{x_0}\cap U_{x_0}
 \]
 è ancora un intorno di \(x_0\). Per ogni
-\(x\in(W_{x_0}\cap A)\setminus\{x_0\}\) valgono
-simultaneamente le disuguaglianze
+\(x\in(W_{x_0}\cap A)\setminus\{x_0\}\), si ha
 \[
   \ell-\varepsilon<f(x)\le h(x)
-  \le g(x)<\ell+\varepsilon.
+  \le g(x)<\ell+\varepsilon
+  \quad\Longrightarrow\quad
+  |h(x)-\ell|<\varepsilon.
 \]
-Quindi
+Poiché \(\varepsilon>0\) era arbitrario, si conclude che
 \[
-  |h(x)-\ell|<\varepsilon
-  \qquad\forall x\in(W_{x_0}\cap A)\setminus\{x_0\},
+  \lim_{x\to x_0}h(x)=\ell.
 \]
-e, per la \cref{def:lez08-limite}, si conclude
-\(\lim_{x\to x_0}h(x)=\ell\).
 \end{proof}
-
-\clearpage
 
 \begin{exercise}[Limite di \(x\sin(1/x)\)]
 \label{ex:lez12-limite-seno-inverso}
-Verificare mediante il \cref{thm:lez12-tre-funzioni} che
+\difficoltaesercizio{3}
+Verificare mediante il teorema delle tre funzioni
+(\cref{thm:lez12-tre-funzioni}) che
 \[
   \lim_{x\to0}\left|x\sin\frac1x\right|=0,
   \qquad
   \lim_{x\to0}x\sin\frac1x=0.
 \]
 \end{exercise}
+
+\begin{proof}[Soluzione dell'esercizio]
+\emph{Dominio e punto di accumulazione.}
+La funzione
+\[
+  h(x):=x\sin\frac1x
+\]
+ha dominio \(A=\R\setminus\{0\}\).
+Per ogni \(\delta>0\), il numero \(a=\delta/2\)
+appartiene ad \(A\) e soddisfa
+\[
+  0<|a|=\frac{\delta}{2}<\delta.
+\]
+Pertanto \(0\) è un punto di accumulazione per \(A\),
+secondo la definizione di punto di accumulazione
+(\cref{def:lez07-accumulazione}).
+
+\emph{Limiti delle funzioni di confronto.}
+Si considerino su \(A\) le funzioni
+\(x\mapsto0\), \(x\mapsto|x|\) e \(x\mapsto-|x|\).
+Per ogni \(\varepsilon>0\), scegliendo
+\(\delta_\varepsilon=\varepsilon\), si ha
+\[
+  0<|x|<\delta_\varepsilon
+  \quad\Longrightarrow\quad
+  \bigl||x|\bigr|=\bigl|-|x|\bigr|=|x|<\varepsilon.
+\]
+Per la definizione di limite finito in un punto reale
+(\cref{eq:lez08-limite-finito}), si ottiene
+\[
+  \lim_{x\to0}|x|=0,
+  \qquad
+  \lim_{x\to0}(-|x|)=0.
+\]
+Anche la funzione costante nulla ha limite \(0\).
+
+\emph{Primo limite.}
+Poiché \(\lvert\sin(1/x)\rvert\le1\) per ogni \(x\in A\),
+si ha
+\[
+  0\le\left|x\sin\frac1x\right|
+  =|x|\underbrace{\left|\sin\frac1x\right|}_{\le1}
+  \le|x|.
+\]
+Le due funzioni che delimitano inferiormente e superiormente
+\(|h(x)|\) hanno entrambe limite \(0\).
+Applicando il teorema delle tre funzioni
+(\cref{thm:lez12-tre-funzioni}), si conclude che
+\[
+  \lim_{x\to0}\left|x\sin\frac1x\right|=0.
+\]
+
+\emph{Secondo limite.}
+Dalla disuguaglianza precedente si ricava
+\[
+  |h(x)|\le|x|
+  \quad\Longleftrightarrow\quad
+  -|x|\le x\sin\frac1x\le|x|.
+\]
+La funzione \(h\) è quindi compresa tra due funzioni
+aventi entrambe limite \(0\), come mostra il grafico
+(\cref{fig:lez12-seno-inverso}).
+Applicando nuovamente il teorema delle tre funzioni,
+si conclude che
+\[
+  \lim_{x\to0}x\sin\frac1x=0.
+\]
+\end{proof}
 
 \begin{figure}[htbp]
   \centering
@@ -349,51 +469,3 @@ Verificare mediante il \cref{thm:lez12-tre-funzioni} che
   entrambe convergenti a \(0\) per \(x\to0\).}
   \label{fig:lez12-seno-inverso}
 \end{figure}
-
-\begin{proof}[Soluzione dell'esercizio]
-\emph{Dominio e punto di accumulazione.}
-La funzione
-\[
-  h(x):=x\sin\frac1x
-\]
-ha dominio \(A=\R\setminus\{0\}\). Per la
-\cref{def:lez07-accumulazione}, il punto \(0\) è di
-accumulazione per \(A\): per ogni \(\delta>0\), il
-numero \(a=\delta/2\) appartiene ad \(A\) e soddisfa
-\[
-  0<|a|=\frac\delta2<\delta.
-\]
-
-\emph{Applicazione del teorema.}
-Per ogni \(x\in A\), poiché
-\(\lvert\sin(1/x)\rvert\le1\), si ha
-\[
-  0\le\left|x\sin\frac1x\right|
-  =|x|\left|\sin\frac1x\right|\le|x|.
-\]
-Per l'\cref{eq:lez08-limite-finito}, per ogni
-\(\varepsilon>0\), scegliendo \(\delta=\varepsilon\), da \(0<|x|<\delta\)
-segue \(|x|<\varepsilon\). Poiché
-\(|-|x||=|x|\), si ottiene
-\[
-  \lim_{x\to0}|x|=0,
-  \qquad
-  \lim_{x\to0}(-|x|)=0.
-\]
-Anche la funzione costante nulla ha limite
-\(0\); applicando il \cref{thm:lez12-tre-funzioni}
-alla prima disuguaglianza si ottiene
-\[
-  \lim_{x\to0}\left|x\sin\frac1x\right|=0.
-\]
-La stessa stima fornisce inoltre
-\[
-  -|x|\le x\sin\frac1x\le|x|
-  \qquad\forall x\in A.
-\]
-Applicando nuovamente il \cref{thm:lez12-tre-funzioni},
-si conclude
-\[
-  \lim_{x\to0}x\sin\frac1x=0.
-\]
-\end{proof}
