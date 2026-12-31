@@ -4,11 +4,12 @@
 \section{Esercizi sullo studio di funzione}
 \label{sec:lez37-esercizi-studio-funzione}
 
-I tre studi di funzione seguono lo schema della
+Gli studi di funzione seguono lo schema della
 \cref{sec:lez35-studio-funzione}.
 
 \begin{exercise}[Funzione logaritmica con valore assoluto]
 \label{ex:lez37-studio-logaritmo}
+\difficoltaesercizio{3}
 Studiare la funzione
 \[
   f(x):=\log\!\left(\frac{x+5}{|x+4|}\right)
@@ -35,34 +36,35 @@ Studiare la funzione
 
   \item \textbf{Simmetrie, periodicità e segno.}
   Il dominio non è simmetrico rispetto all'origine, quindi
-  \(f\) non è né pari né dispari. Essendo il dominio
-  inferiormente limitato, \(f\) non è periodica.
+  \(f\) non è né pari né dispari. Inoltre, essendo inferiormente
+  limitato, non può essere il dominio di una funzione periodica
+  (\cref{def:lez35-periodo}).
 
   L'intersezione con l'asse delle ordinate è data da
   \[
     f(0)=\log\frac54-\frac54.
   \]
-  Lo studio del segno viene completato al punto 6, una volta
-  determinato il massimo globale.
+  Il segno di \(f\) si ricava dal massimo globale, determinato
+  al punto 6.
 
   \item \textbf{Limiti e asintoti.} Si ponga
   \[
     g(t):=\log t-t,\qquad t>0,\qquad
     h(x):=\frac{x+5}{|x+4|},
   \]
-  cosicché \(f=g\circ h\) in \(D(f)\). I punti di frontiera
-  del dominio sono \(-5\) e \(-4\), mentre \(+\infty\) è
-  un punto di accumulazione per \(D(f)\).
+  cosicché \(f=g\circ h\) in \(D(f)\). Si studiano i limiti
+  agli estremi dei due intervalli del dominio.
 
   Poiché \(h(x)\to0^+\) per \(x\to-5^+\), per il teorema
-  di sostituzione si ha
+  di sostituzione (\cref{thm:lez16-limite-sostituzione}) si ha
   \[
     \lim_{x\to-5^+}f(x)
     =\lim_{t\to0^+}\left(\underbrace{\log t}_{\to-\infty}
       -\underbrace{t}_{\to0}\right)=-\infty.
   \]
-  Per \(x\to-4^\pm\), invece, \(h(x)\to+\infty\). Dalla
-  gerarchia di crescita del logaritmo e delle potenze,
+  Per \(x\to-4^\pm\), invece, \(h(x)\to+\infty\). Per la
+  gerarchia degli infiniti (\cref{prop:lez30-gerarchia-funzioni}),
+  si ottiene
   \[
   \begin{aligned}
     \lim_{x\to-4^\pm}f(x)
@@ -72,9 +74,10 @@ Studiare la funzione
       =-\infty.
   \end{aligned}
   \]
-  Le rette \(x=-5\) e \(x=-4\) sono asintoti verticali,
-  rispettivamente destro e bilatero. In particolare, \(f\)
-  non è inferiormente limitata.
+  La retta \(x=-5\) è un asintoto verticale destro, mentre
+  \(x=-4\) è un asintoto verticale sia destro sia sinistro.
+  Dai limiti precedenti segue che \(f\) non è inferiormente
+  limitata.
 
   Per \(x\to+\infty\), si ha
   \[
@@ -96,43 +99,41 @@ Studiare la funzione
   \]
   è continua e derivabile in \(\R\setminus\{-4\}\).
   Poiché \(h(x)>0\) in \(D(f)\), per le proprietà della
-  composizione di funzioni continue e derivabili si ha
+  composizione (\cref{prop:lez21-continuita-composta,thm:lez24-derivata-composta})
+  si ha
   \[
     D_{\mathrm{cont}}(f)=D_{\mathrm{der}}(f)=D(f).
   \]
 
-  \item \textbf{Monotonia e punti critici.} Per il calcolo
-  della derivata prima si distinguono i due intervalli del dominio.
-
-  Per \(-5<x<-4\), si ha \(h(x)=-(x+5)/(x+4)\) e
-  \(h'(x)=1/(x+4)^2\). Pertanto
+  \item \textbf{Monotonia e punti critici.} Per la regola di
+  derivazione della funzione composta, si ha
   \[
-  \begin{aligned}
+    f'(x)=g'(h(x))h'(x)=\left(\frac1{h(x)}-1\right)h'(x).
+  \]
+  Si distinguono i due intervalli del dominio.
+
+  Per \(-5<x<-4\), si ha \(h'(x)=1/(x+4)^2\), quindi
+  \[
     f'(x)
-      &=-\frac{x+4}{x+5}\cdot\frac1{(x+4)^2}
-        -\frac1{(x+4)^2}\\
-      &=-\frac{2x+9}{(x+5)(x+4)^2}.
-  \end{aligned}
+    =\left(-\frac{x+4}{x+5}-1\right)\frac1{(x+4)^2}
+    =-\frac{2x+9}{(x+5)(x+4)^2}.
   \]
   Poiché il denominatore è positivo in \((-5,-4)\),
   \[
-    f'(x)>0\quad\Longleftrightarrow\quad
-    -2x-9>0\quad\Longleftrightarrow\quad x<-\frac92.
+    f'(x)>0
+    \quad\Longleftrightarrow\quad
+    -2x-9>0
+    \quad\Longleftrightarrow\quad x<-\frac92.
   \]
 
-  Per \(x>-4\), si ha invece \(h(x)=1+1/(x+4)\) e
-  \(h'(x)=-1/(x+4)^2\). Pertanto
+  Per \(x>-4\), si ha invece \(h'(x)=-1/(x+4)^2\), quindi
   \[
-  \begin{aligned}
     f'(x)
-      &=\frac{x+4}{x+5}\left(-\frac1{(x+4)^2}\right)
-        +\frac1{(x+4)^2}\\
-      &=\frac{-(x+4)+(x+5)}{(x+5)(x+4)^2}
-      =\frac1{(x+5)(x+4)^2}>0.
-  \end{aligned}
+    =\left(\frac{x+4}{x+5}-1\right)
+      \left(-\frac1{(x+4)^2}\right)
+    =\frac1{(x+5)(x+4)^2}>0.
   \]
-
-  La derivata prima è dunque
+  In conclusione,
   \[
     f'(x)=\begin{cases}
       -\dfrac{2x+9}{(x+5)(x+4)^2},&-5<x<-4,\\[6pt]
@@ -147,38 +148,38 @@ Studiare la funzione
     f&\nearrow&&\searrow&&\nearrow
   \end{array}
   \]
-  Pertanto \(f\) è strettamente crescente in
-  \((-5,-9/2]\) e in \((-4,+\infty)\), strettamente
-  decrescente in \([-9/2,-4)\).
-  L'unico punto critico è \(x=-9/2\).
+  Per il criterio di monotonia stretta
+  (\cref{thm:lez34-monotonia-stretta}), \(f\) è strettamente
+  crescente in \((-5,-9/2]\) e in \((-4,+\infty)\),
+  strettamente decrescente in \([-9/2,-4)\).
+  L'unico punto stazionario è \(x=-9/2\).
 
   \item \textbf{Estremi locali e globali.} Dal cambio di segno
-  della derivata prima segue che \(-9/2\) è un punto di massimo
-  locale forte, con
+  della derivata prima, \(-9/2\) è un punto di massimo locale
+  forte, con
   \[
-    f\!\left(-\frac92\right)
-    =\log\!\left(\frac{1/2}{1/2}\right)-1=-1.
+    f\!\left(-\frac92\right)=\log1-1=-1.
   \]
-  Per la stretta monotonia nei due intervalli adiacenti,
-  \(f(x)\le-1\) per ogni \(x\in(-5,-4)\), con uguaglianza
-  soltanto per \(x=-9/2\).
-  In \((-4,+\infty)\), la funzione è strettamente crescente
-  e tende a \(-1\); ne segue che \(f(x)<-1\) in tale intervallo.
-  Pertanto \(-9/2\) è l'unico punto di massimo globale, mentre
-  non esistono punti di minimo locale né globale.
+  Per la stretta monotonia, \(f(x)\le-1\) in \((-5,-4)\),
+  con uguaglianza soltanto per \(x=-9/2\). In
+  \((-4,+\infty)\), la funzione è strettamente crescente
+  e tende a \(-1\), quindi \(f(x)<-1\).
+  Pertanto \(-9/2\) è l'unico punto di massimo globale.
+  Non esistono punti di minimo locale né globale.
 
-  Per il \cref{thm:lez32-valori-intermedi}, la sola restrizione
-  di \(f\) a \((-5,-9/2]\) assume tutti i valori di
-  \((-\infty,-1]\). Pertanto
+  Per il teorema dei valori intermedi
+  (\cref{thm:lez32-valori-intermedi}), poiché \(f(x)\to-\infty\)
+  per \(x\to-5^+\), la restrizione di \(f\) a \((-5,-9/2]\)
+  assume tutti i valori di \((-\infty,-1]\). Pertanto
   \[
     \operatorname{Im}(f)=(-\infty,-1].
   \]
   In particolare \(f(x)<0\) in tutto il dominio e non vi sono
   intersezioni con l'asse delle ascisse.
 
-  \item \textbf{Convessità e flessi.} La derivata prima è
-  espressa mediante funzioni razionali sui due intervalli del dominio,
-  quindi esiste \(f''(x)\) per ogni \(x\in D(f)\).
+  \item \textbf{Convessità e flessi.} Poiché \(f'\) è una
+  funzione razionale in ciascun intervallo del dominio,
+  \(f''\) è definita in tutto \(D(f)\).
 
   Per \(-5<x<-4\), la regola del quoziente fornisce
   \[
@@ -207,9 +208,10 @@ Studiare la funzione
   \(x=-14/3\) del numeratore non appartiene all'intervallo
   considerato.
 
-  Per il \cref{thm:lez35-convessita-derivata-seconda},
-  \(f\) è concava in entrambi gli intervalli del dominio e
-  non presenta punti di flesso.
+  Per il criterio di concavità mediante la derivata seconda
+  (\cref{thm:lez35-convessita-derivata-seconda}),
+  \(f\) è concava in entrambi gli intervalli del dominio
+  e non presenta punti di flesso.
 
   \Needspace{9.5cm}
   \item \textbf{Grafico.} L'andamento della funzione è
@@ -224,9 +226,11 @@ Studiare la funzione
 \end{enumerate}
 \end{proof}
 
-\Needspace{9\baselineskip}
+\clearpage
+
 \begin{exercise}[Funzione composta con arcotangente]
 \label{ex:lez37-studio-arcotangente}
+\difficoltaesercizio{2}
 Studiare la funzione
 \[
   f(x):=x-\arctan\!\left(\frac{x}{x+2}\right).
@@ -242,12 +246,13 @@ Studiare la funzione
   \]
 
   \item \textbf{Simmetrie, periodicità e segno.}
-  Il dominio non è simmetrico rispetto all'origine, quindi \(f\)
-  non è né pari né dispari. Inoltre, l'unico punto escluso dal
-  dominio è \(-2\), perciò nessuna traslazione non nulla lascia
-  invariato il dominio: \(f\) non è periodica.
-  Si ha \(f(0)=0\). Lo studio del segno viene completato
-  al punto 6, sfruttando la monotonia della funzione.
+  Il dominio non è simmetrico rispetto all'origine, quindi
+  \(f\) non è né pari né dispari. Poiché l'unico punto escluso
+  dal dominio è \(-2\), nessuna traslazione non nulla lascia
+  invariato \(D(f)\): la funzione non è periodica.
+
+  Si ha \(f(0)=0\). Il segno di \(f\) viene determinato al
+  punto 6 mediante lo studio della monotonia.
 
   \item \textbf{Limiti e asintoti.} Poiché
   \[
@@ -271,11 +276,11 @@ Studiare la funzione
     \qquad
     \lim_{x\to-2^+}f(x)=-2+\frac\pi2.
   \]
-  I limiti sono finiti e distinti, con salto di ampiezza \(\pi\).
-  Non vi sono asintoti verticali.
+  I limiti unilateri sono finiti e distinti, con un salto di
+  ampiezza \(\pi\). Non vi sono asintoti verticali.
 
-  Per determinare gli asintoti obliqui, si calcolano i
-  coefficienti angolari e le intercette:
+  Si calcolano i coefficienti degli eventuali asintoti obliqui
+  (\cref{subsec:lez35-asintoti-obliqui}):
   \[
   \begin{aligned}
     m_\pm&=\lim_{x\to\pm\infty}\frac{f(x)}x
@@ -289,14 +294,19 @@ Studiare la funzione
   La retta \(y=x-\pi/4\) è dunque un asintoto obliquo sia
   a \(-\infty\) sia a \(+\infty\).
 
-  \item \textbf{Continuità e derivabilità.} Per le proprietà
-  delle funzioni elementari e della composizione,
+  \item \textbf{Continuità e derivabilità.} La funzione è
+  continua e derivabile in tutto il dominio per le proprietà
+  delle funzioni componenti
+  (\cref{prop:lez21-continuita-composta,thm:lez24-derivata-composta}).
+  Pertanto
   \[
     D_{\mathrm{cont}}(f)=D_{\mathrm{der}}(f)=D(f).
   \]
-  In \(x=-2\), punto escluso dal dominio, si ha il salto
-  individuato al punto precedente e non è possibile un
-  prolungamento per continuità.
+  Poiché \(-2\notin D(f)\) e i limiti unilateri sono distinti,
+  non è possibile prolungare \(f\) per continuità in \(-2\).
+  Qualunque valore assegnato in tale punto darebbe luogo a
+  una discontinuità di prima specie
+  (\cref{def:lez21-tipi-discontinuita}).
 
   \item \textbf{Monotonia e punti critici.} Per \(x\ne-2\),
   si ha
@@ -304,7 +314,9 @@ Studiare la funzione
     \left(\frac{x}{x+2}\right)'=\left(1-\frac2{x+2}\right)'
     =\frac2{(x+2)^2}.
   \]
-  Per la regola di derivazione della funzione composta,
+  Per la regola di derivazione della funzione composta e la
+  formula della derivata dell'arcotangente
+  (\cref{thm:lez24-derivata-composta,prop:lez25-derivate-trigonometriche-inverse}),
   \[
   \begin{aligned}
     f'(x)&=1-\frac1{1+\left(\frac{x}{x+2}\right)^2}
@@ -322,50 +334,61 @@ Studiare la funzione
     f&\nearrow&&\nearrow&&\nearrow
   \end{array}
   \]
-  La funzione è strettamente crescente in \((-\infty,-2)\)
-  e in \((-2,+\infty)\), anche attraverso \(-1\) per continuità.
-  Poiché il limite sinistro in \(-2\) è minore di quello destro,
-  \(f\) è strettamente crescente in tutto \(D(f)\).
-  L'unico punto critico è \(x=-1\).
+  La funzione è strettamente crescente in \((-\infty,-2)\),
+  \((-2,-1]\) e \([-1,+\infty)\). In particolare, è
+  strettamente crescente in tutto \((-2,+\infty)\), nonostante
+  \(f'(-1)=0\).
 
-  \item \textbf{Estremi locali e globali.} Il punto critico
-  \(-1\) non è un punto di estremo locale, poiché la derivata
-  prima non cambia segno. Non vi sono altri estremi locali.
-  Dai limiti all'infinito segue inoltre che non esistono né
-  minimo né massimo globali.
-  Per continuità e stretta monotonia nei due intervalli,
+  Per ogni \(x_1<-2<x_2\), dalla stretta monotonia nei due
+  intervalli del dominio e dai limiti unilateri segue
+  \[
+    f(x_1)<-2-\frac\pi2<-2+\frac\pi2<f(x_2).
+  \]
+  Pertanto \(f\) è strettamente crescente in tutto \(D(f)\).
+  L'unico punto stazionario è \(x=-1\).
+
+  \item \textbf{Estremi locali e globali.} Per la stretta
+  monotonia, \(-1\) non è un punto di estremo locale, né
+  esistono altri estremi locali. Dai limiti all'infinito segue
+  che non esistono né minimo né massimo globali.
+
+  Per continuità, stretta monotonia e i limiti calcolati
+  al punto 3,
   \[
     \operatorname{Im}(f)=\left(-\infty,-2-\frac\pi2\right)
     \cup\left(-2+\frac\pi2,+\infty\right).
   \]
 
-  A sinistra di \(-2\), per la monotonia e il limite unilaterale
-  si ha \(f(x)<-2-\pi/2<0\). Poiché \(f(0)=0\) e \(f\)
-  è strettamente crescente anche in \((-2,+\infty)\),
+  Infine, poiché \(f\) è strettamente crescente in \(D(f)\)
+  e \(f(0)=0\), si ha
   \[
-    f(x)<0\ \text{se }x<0,\ x\in D(f),\qquad
-    f(x)>0\ \text{se }x>0.
+    \begin{cases}
+      f(x)<0, & x<0,\ x\in D(f),\\
+      f(x)=0, & x=0,\\
+      f(x)>0, & x>0.
+    \end{cases}
   \]
   L'origine è l'unica intersezione con gli assi.
 
-  \item \textbf{Convessità e flessi.} Derivando nuovamente,
+  \item \textbf{Convessità e flessi.} Riscrivendo
+  \(f'(x)=1-1/((x+1)^2+1)\), si ottiene
   \[
-  \begin{aligned}
-    f''(x)&=\frac{2\bigl(2(x+2)+2x\bigr)}
-        {\bigl((x+2)^2+x^2\bigr)^2}\\
-      &=\frac{2(x+1)}{(x^2+2x+2)^2}.
-  \end{aligned}
+    f''(x)=\frac{2(x+1)}{\bigl((x+1)^2+1\bigr)^2}.
   \]
-  Il denominatore è positivo, dunque \(f''\) ha il segno di
-  \(x+1\). Ne segue che \(f\) è concava in \((-\infty,-2)\)
-  e in \((-2,-1)\), mentre è convessa in \((-1,+\infty)\).
-  In \(-1\) si ha un cambio di concavità, con \(f''(-1)=0\)
-  e \(f'(-1)=0\). Poiché
+  Poiché il denominatore è positivo, \(f''\) ha il segno
+  di \(x+1\) e si annulla soltanto in \(x=-1\).
+  Per il criterio di convessità mediante la derivata seconda
+  (\cref{thm:lez35-convessita-derivata-seconda}), \(f\) è
+  concava in \((-\infty,-2)\) e in \((-2,-1]\), mentre
+  è convessa in \([-1,+\infty)\). Il segno stretto di \(f''\)
+  sui due lati di \(-1\) implica il passaggio dalla concavità
+  stretta alla convessità stretta. Poiché \(f'(-1)=0\), \(x_0=-1\) 
+  è un punto di flesso
+  a tangente orizzontale. Il corrispondente punto del
+  grafico è
   \[
-    f(-1)=-1-\arctan(-1)=-1+\frac\pi4,
+    P=\left(-1,-1+\frac\pi4\right).
   \]
-  il punto \(P=(-1,-1+\pi/4)\) è un punto di flesso a tangente
-  orizzontale.
 
   \Needspace{7cm}
   \item \textbf{Grafico.} Il grafico è rappresentato nella
@@ -381,9 +404,11 @@ Studiare la funzione
 \end{enumerate}
 \end{proof}
 
-\Needspace{9\baselineskip}
+\clearpage
+
 \begin{exercise}[Funzione composta con arcoseno e valore assoluto]
 \label{ex:lez37-studio-arcoseno}
+\difficoltaesercizio{3}
 Studiare la funzione
 \[
   f(x):=\arcsin\!\left(\frac{|x|-4}{x^2+2}\right),
@@ -403,13 +428,14 @@ senza studiarne la convessità e la concavità.
       x^2-|x|+6\ge0.
     \end{cases}
   \]
-  Posto \(u:=|x|\ge0\), la prima disuguaglianza equivale a
+  Posto \(t:=|x|\ge0\), la prima disuguaglianza equivale a
   \[
-    (u+2)(u-1)\ge0\quad\Longleftrightarrow\quad u\ge1.
+    (t+2)(t-1)\ge0
+    \quad\Longleftrightarrow\quad t\ge1.
   \]
-  La seconda è soddisfatta per ogni \(u\in\R\), poiché
-  il trinomio \(u^2-u+6\) ha discriminante \(1-24=-23<0\)
-  e coefficiente principale positivo. Pertanto
+  La seconda, \(t^2-t+6\ge0\), è sempre soddisfatta, poiché
+  il trinomio ha discriminante \(\Delta=-23<0\) e coefficiente
+  principale positivo. Pertanto
   \[
     D(f)=(-\infty,-1]\cup[1,+\infty).
   \]
@@ -420,15 +446,18 @@ senza studiarne la convessità e la concavità.
     f(-x)=\arcsin\!\left(\frac{|-x|-4}{(-x)^2+2}\right)
     =f(x),\qquad x\in D(f).
   \]
-  La funzione è pari. Non è periodica, poiché il complementare
-  del dominio è l'intervallo limitato \((-1,1)\), che non è
-  invariante per traslazioni non nulle.
-  È sufficiente studiare la funzione in \([1,+\infty)\), dove
+  La funzione è quindi pari. Non è periodica, poiché il
+  complementare del dominio, \((-1,1)\), non è invariante
+  per traslazioni non nulle.
+
+  Per parità è sufficiente studiare \(f\) in \([1,+\infty)\),
+  dove
   \[
     f(x)=\arcsin\!\left(\frac{x-4}{x^2+2}\right).
   \]
-  Poiché \(\arcsin\) conserva il segno del suo argomento e
-  il denominatore è positivo, per parità si ottiene
+  Poiché l'arcoseno è strettamente crescente e \(\arcsin0=0\),
+  il segno di \(f\) coincide con quello di \(|x|-4\).
+  Pertanto
   \[
   \begin{cases}
     f(x)>0,& |x|>4,\\
@@ -455,22 +484,29 @@ senza studiarne la convessità e la concavità.
   \(+\infty\); la funzione è limitata, essendo l'arcoseno
   a valori in \([-\pi/2,\pi/2]\).
 
-  \item \textbf{Continuità e derivabilità.} La funzione è
-  continua in tutto il dominio, inclusi \(x=\pm1\), per la
-  continuità delle funzioni componenti.
-  Per \(x>1\), l'argomento dell'arcoseno appartiene a
-  \((-1,1)\), infatti
+  \item \textbf{Continuità e derivabilità.} Per la continuità
+  delle funzioni componenti, \(f\) è continua in tutto \(D(f)\),
+  inclusi gli estremi \(x=\pm1\).
+
+  Per \(x>1\), l'argomento dell'arcoseno appartiene a \((-1,1)\),
+  poiché
   \[
-    (x^2+2)^2-(x-4)^2=(x-1)(x+2)(x^2-x+6)>0.
+    (x^2+2)^2-(x-4)^2
+    =\underbrace{(x-1)(x+2)}_{>0}
+      \underbrace{(x^2-x+6)}_{>0}>0.
   \]
-  Pertanto \(f\) è derivabile in \((1,+\infty)\) e, per
-  parità, in \((-\infty,-1)\).
+  Per la formula della derivata dell'arcoseno
+  (\cref{prop:lez25-derivate-trigonometriche-inverse}) e la
+  regola della funzione composta, \(f\) è derivabile in
+  \((1,+\infty)\) e, per parità, in \((-\infty,-1)\).
+  Pertanto
   \[
     D_{\mathrm{cont}}(f)=D(f),\qquad
     D_{\mathrm{der}}(f)=(-\infty,-1)\cup(1,+\infty).
   \]
-  Il comportamento del rapporto incrementale agli estremi
-  inclusi viene esaminato dopo il calcolo della derivata prima.
+  I punti \(x=\pm1\) non sono interni al dominio; i rispettivi
+  rapporti incrementali unilateri vengono studiati al
+  punto successivo.
 
   \item \textbf{Monotonia e punti critici.} Per \(x>1\),
   posto \(u(x):=(x-4)/(x^2+2)\), si ha
@@ -485,19 +521,21 @@ senza studiarne la convessità e la concavità.
       &=\frac{-x^2+8x+2}{(x^2+2)\sqrt{(x^2+2)^2-(x-4)^2}}.
   \end{aligned}
   \]
-  Il denominatore è positivo in \((1,+\infty)\). Le radici
-  del numeratore sono \(4\pm3\sqrt2\), delle quali solo
-  \(r:=4+3\sqrt2\) appartiene all'intervallo considerato.
-  Si ha quindi
+  Il denominatore è positivo per \(x>1\), mentre il
+  numeratore si annulla per
   \[
-    f'(x)>0\ \text{se }1<x<r,\qquad
-    f'(r)=0,\qquad
-    f'(x)<0\ \text{se }x>r.
+    -x^2+8x+2=0\quad\Longleftrightarrow\quad
+    x=4\pm3\sqrt2.
   \]
-  Per continuità anche negli estremi inclusi, la funzione è
-  strettamente crescente in \([1,r]\) e strettamente decrescente
-  in \([r,+\infty)\). Per parità, la derivata
-  è dispari nel suo dominio e il quadro dei segni completo è
+  Soltanto \(r:=4+3\sqrt2\) appartiene a \((1,+\infty)\).
+  Pertanto
+  \[
+    f'(x)>0\text{ se }1<x<r,\qquad
+    f'(r)=0,\qquad f'(x)<0\text{ se }x>r.
+  \]
+  Derivando l'identità \(f(-x)=f(x)\) nei punti interni
+  al dominio, si ottiene \(f'(-x)=-f'(x)\).
+  Il quadro dei segni completo è dunque
   \[
   \begin{array}{c|ccccccccc}
     x&(-\infty,-r)&-r&(-r,-1)&-1&(-1,1)&1&(1,r)&r&(r,+\infty)\\ \hline
@@ -505,9 +543,11 @@ senza studiarne la convessità e la concavità.
     f&\nearrow&&\searrow&-\pi/2&\text{n.d.}&-\pi/2&\nearrow&&\searrow
   \end{array}
   \]
-  Per simmetria, \(f\) è strettamente crescente in
-  \((-\infty,-r]\) e strettamente decrescente in \([-r,-1]\).
-  I punti critici sono \(x=\pm r\).
+  Per il criterio di monotonia stretta e la continuità negli
+  estremi inclusi, \(f\) è strettamente crescente in
+  \((-\infty,-r]\) e in \([1,r]\), strettamente decrescente
+  in \([-r,-1]\) e in \([r,+\infty)\).
+  I punti stazionari sono \(x=\pm r\).
 
   Per \(x\to1^+\), si ha inoltre
   \[
@@ -517,8 +557,9 @@ senza studiarne la convessità e la concavità.
        \underbrace{\sqrt{(x^2+2)^2-(x-4)^2}}_{\to0^+}}
     =+\infty.
   \]
-  Per il \cref{thm:lez32-lagrange} applicato a \([1,x]\), con
-  \(x>1\), esiste \(\xi_x\in(1,x)\) tale che
+  Per ogni \(x>1\), la funzione è continua in \([1,x]\)
+  e derivabile in \((1,x)\). Per il teorema di Lagrange
+  (\cref{thm:lez32-lagrange}), esiste \(\xi_x\in(1,x)\) tale che
   \[
     \frac{f(x)-f(1)}{x-1}=f'(\xi_x).
   \]
@@ -530,30 +571,33 @@ senza studiarne la convessità e la concavità.
   \[
     \lim_{x\to-1^-}\frac{f(x)-f(-1)}{x+1}=-\infty.
   \]
-  Il grafico presenta tangenti verticali unilaterali in
-  \(x=\pm1\). Non si tratta di cuspidi
+  I due rapporti incrementali unilateri divergono: le rette
+  \(x=1\) e \(x=-1\) sono tangenti verticali al grafico nei
+  rispettivi estremi. Non si tratta di cuspidi
   (\cref{def:lez22-punto-cuspidale}), poiché ciascun estremo
   è punto di accumulazione del dominio da un solo lato.
 
-  \item \textbf{Estremi locali e globali.} Dal quadro dei segni
-  della derivata prima, \(\pm r\) sono punti di massimo locale
-  forte. Per la monotonia e la parità sono anche punti di
-  massimo globale, con valore
+  \item \textbf{Estremi locali e globali.} Dal quadro dei segni,
+  \(x=\pm r\) sono punti di massimo locale forte. Per la
+  parità e la monotonia, sono anche punti di massimo globale.
+  Sostituendo \(r=4+3\sqrt2\), si ottiene
   \[
   \begin{aligned}
-    M=f(r)&=\arcsin\!\left(\frac{3\sqrt2}{36+24\sqrt2}\right)\\
+    M=f(r)=f(-r)
+      &=\arcsin\!\left(\frac{3\sqrt2}{36+24\sqrt2}\right)\\
       &=\arcsin\!\left(\frac{3\sqrt2}{4}-1\right).
   \end{aligned}
   \]
-  I punti \(x=\pm1\), estremi inclusi del dominio, sono
-  punti di minimo globale (e di minimo locale forte), con
-  \(f(\pm1)=-\pi/2\). Per continuità e monotonia,
+  Poiché l'arcoseno assume valori in \([-\pi/2,\pi/2]\) e
+  \(f(\pm1)=-\pi/2\), gli estremi inclusi \(x=\pm1\) sono
+  punti di minimo globale e di minimo locale forte.
+  Per il teorema dei valori intermedi
+  (\cref{thm:lez32-valori-intermedi}) applicato in \([1,r]\),
   \[
     \operatorname{Im}(f)=\left[-\frac\pi2,M\right].
   \]
 
-  \item \textbf{Convessità e flessi.} Lo studio della
-  derivata seconda non viene svolto in questo esercizio.
+  \item \textbf{Convessità e flessi.} Non richiesti dall'enunciato.
 
   \Needspace{9.5cm}
   \item \textbf{Grafico.} Per parità, le due componenti del

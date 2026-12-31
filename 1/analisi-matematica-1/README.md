@@ -145,98 +145,97 @@
   - 28.2 Formula di Taylor con resto di Peano — p. 164
   - 28.3 Sviluppo di Maclaurin dell'esponenziale — p. 166
   - 28.4 Altre formule di Maclaurin — p. 167
-  - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 171
+  - 28.5 Esercizi sulle formule di Taylor e sui limiti — p. 172
 - 29 Lezione 29 --- 1 dicembre 2026 — p. 174
   - 29.1 Notazione di O grande — p. 174
   - 29.2 Funzioni infinite e confronto di infiniti — p. 177
   - 29.3 Sostituzione degli infiniti di ordine inferiore — p. 178
-  - 29.4 Infiniti fondamentali e ordine di infinito — p. 180
+  - 29.4 Infiniti fondamentali e ordine di infinito — p. 179
 - 30 Lezione 30 --- 2 dicembre 2026 — p. 181
   - 30.1 Gerarchia degli infiniti — p. 181
   - 30.2 Formula di Stirling — p. 182
   - 30.3 Derivata del polinomio di Taylor — p. 183
   - 30.4 Ulteriori formule di Maclaurin — p. 183
-- 31 Lezione 31 --- 3 dicembre 2026 — p. 186
-  - 31.1 Punti estremali di funzioni di una variabile — p. 186
-  - 31.2 Successioni massimizzanti e minimizzanti — p. 187
-  - 31.3 Sottosuccessioni — p. 188
-  - 31.4 Teorema di Bolzano--Weierstrass — p. 189
-  - 31.5 Carattere di una successione — p. 190
-  - 31.6 Teorema di Weierstrass — p. 190
-- 32 Lezione 32 --- 4 dicembre 2026 — p. 193
-  - 32.1 Teorema degli zeri — p. 193
-  - 32.2 Teorema dei valori intermedi — p. 195
-  - 32.3 Condizione necessaria di estremalità locale interna — p. 196
-  - 32.4 Teoremi di Rolle e di Lagrange — p. 197
-  - 32.5 Derivata prima e monotonia — p. 198
-- 33 Lezione 33 --- 5 dicembre 2026 — p. 199
-  - 33.1 Esercizi sui limiti — p. 199
-- 34 Lezione 34 --- 9 dicembre 2026 — p. 207
-  - 34.1 Dimostrazioni dei teoremi di Rolle e di Lagrange — p. 207
-  - 34.2 Criteri di monotonia debole e stretta — p. 208
-  - 34.3 Condizioni sufficienti di estremalità locale del primo ordine — p. 210
-  - 34.4 Punti di estremo locale forte — p. 211
-  - 34.5 Condizioni di estremalità locale del secondo ordine — p. 211
-  - 34.6 Teorema delle derivate successive — p. 212
-- 35 Lezione 35 --- 10 dicembre 2026 — p. 213
-  - 35.1 Periodicità — p. 213
-  - 35.2 Asintoti — p. 214
-  - 35.3 Convessità e concavità — p. 215
-  - 35.4 Punti di flesso — p. 217
-  - 35.5 Studio di funzione — p. 218
-- 36 Lezione 36 --- 11 dicembre 2026 — p. 219
-  - 36.1 Funzioni primitive — p. 219
-  - 36.2 Integrale indefinito — p. 220
-  - 36.3 Primitive elementari — p. 220
-  - 36.4 Linearità dell'integrazione — p. 221
-  - 36.5 Integrazione per parti — p. 222
-- 37 Lezione 37 --- 13 dicembre 2026 — p. 224
-  - 37.1 Esercizi sullo studio di funzione — p. 224
-- 38 Lezione 38 --- 15 dicembre 2026 — p. 232
-  - 38.1 Integrazione per sostituzione — p. 232
-  - 38.2 Fattorizzazione dei polinomi — p. 235
-- 39 Lezione 39 --- 16 dicembre 2026 — p. 237
-  - 39.1 Integrazione delle funzioni razionali — p. 237
-  - 39.2 Esempi di integrazione mediante fratti semplici — p. 239
-- 40 Lezione 40 --- 17 dicembre 2026 — p. 243
-  - 40.1 Esempi di integrazione per sostituzione — p. 243
-  - 40.2 Sostituzioni suggerite — p. 244
-- 41 Lezione 41 --- 18 dicembre 2026 — p. 248
-  - 41.1 Sostituzioni trigonometriche e logaritmiche — p. 248
-  - 41.2 Integrale di Riemann — p. 250
-  - 41.3 Funzione integrale — p. 252
-- 42 Lezione 42 --- 19 dicembre 2026 — p. 253
-  - 42.1 Serie numeriche e somme parziali — p. 253
-  - 42.2 Serie notevoli — p. 255
-  - 42.3 Criterio del confronto — p. 259
-  - 42.4 Criterio di condensazione di Cauchy — p. 259
-  - 42.5 Criterio integrale — p. 260
-  - 42.6 Criterio della radice di Cauchy — p. 261
-  - 42.7 Criterio del rapporto — p. 262
-- 43 Lezione 43 --- 22 dicembre 2026 — p. 264
-  - 43.1 Estensione dell'integrale di Riemann — p. 264
-  - 43.2 Teorema fondamentale del calcolo integrale — p. 264
-  - 43.3 Integrali con estremi di integrazione variabili — p. 265
-  - 43.4 Integrazione per sostituzione e per parti — p. 267
-- 44 Lezione 44 --- 23 dicembre 2026 — p. 269
-  - 44.1 Integrali impropri o generalizzati — p. 269
-  - 44.2 Criteri di confronto — p. 270
-  - 44.3 Esercizi sugli integrali impropri — p. 271
-  - 44.4 Integrali impropri con una singolarità interna — p. 273
-- 45 Lezione 45 --- 23 dicembre 2026 — p. 274
-  - 45.1 Integrali impropri su una semiretta — p. 274
-  - 45.2 Integrali degli infinitesimi fondamentali — p. 275
-  - 45.3 Criteri di confronto — p. 275
-  - 45.4 Integrali impropri su tutta la retta reale — p. 277
-- 46 Lezione 46 --- 26 dicembre 2026 — p. 278
-  - 46.1 Criterio del confronto asintotico — p. 278
-  - 46.2 Serie a segni alterni — p. 280
-  - 46.3 Funzioni iperboliche — p. 282
-  - 46.4 Esercizi sulle serie numeriche — p. 284
-- A Tutorato — p. 287
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 287
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 290
-- Formulario — p. 293
-- B Simulazioni d'esame — p. 306
-  - B.1 Limiti — p. 307
+- 31 Lezione 31 --- 3 dicembre 2026 — p. 187
+  - 31.1 Punti estremali di funzioni di una variabile — p. 187
+  - 31.2 Successioni massimizzanti e minimizzanti — p. 188
+  - 31.3 Sottosuccessioni — p. 189
+  - 31.4 Teorema di Bolzano--Weierstrass — p. 191
+  - 31.5 Teorema di Weierstrass — p. 192
+- 32 Lezione 32 --- 4 dicembre 2026 — p. 195
+  - 32.1 Teorema degli zeri — p. 195
+  - 32.2 Teorema dei valori intermedi — p. 197
+  - 32.3 Condizione necessaria di estremalità locale interna — p. 198
+  - 32.4 Teoremi di Rolle e di Lagrange — p. 199
+  - 32.5 Derivata prima e monotonia — p. 200
+- 33 Lezione 33 --- 5 dicembre 2026 — p. 202
+  - 33.1 Esercizi sui limiti — p. 202
+- 34 Lezione 34 --- 9 dicembre 2026 — p. 212
+  - 34.1 Dimostrazioni dei teoremi di Rolle e di Lagrange — p. 212
+  - 34.2 Criteri di monotonia debole e stretta — p. 213
+  - 34.3 Condizioni sufficienti di estremalità locale del primo ordine — p. 215
+  - 34.4 Punti di estremo locale forte — p. 216
+  - 34.5 Condizioni di estremalità locale del secondo ordine — p. 216
+  - 34.6 Teorema delle derivate successive — p. 218
+- 35 Lezione 35 --- 10 dicembre 2026 — p. 219
+  - 35.1 Periodicità — p. 219
+  - 35.2 Asintoti — p. 220
+  - 35.3 Convessità e concavità — p. 221
+  - 35.4 Punti di flesso — p. 224
+  - 35.5 Studio di funzione — p. 225
+- 36 Lezione 36 --- 11 dicembre 2026 — p. 226
+  - 36.1 Funzioni primitive — p. 226
+  - 36.2 Integrale indefinito — p. 227
+  - 36.3 Primitive elementari — p. 228
+  - 36.4 Linearità dell'integrazione — p. 228
+  - 36.5 Integrazione per parti — p. 229
+- 37 Lezione 37 --- 13 dicembre 2026 — p. 233
+  - 37.1 Esercizi sullo studio di funzione — p. 233
+- 38 Lezione 38 --- 15 dicembre 2026 — p. 242
+  - 38.1 Integrazione per sostituzione — p. 242
+  - 38.2 Fattorizzazione dei polinomi — p. 245
+- 39 Lezione 39 --- 16 dicembre 2026 — p. 247
+  - 39.1 Integrazione delle funzioni razionali — p. 247
+  - 39.2 Esempi di integrazione mediante fratti semplici — p. 249
+- 40 Lezione 40 --- 17 dicembre 2026 — p. 253
+  - 40.1 Esempi di integrazione per sostituzione — p. 253
+  - 40.2 Sostituzioni suggerite — p. 254
+- 41 Lezione 41 --- 18 dicembre 2026 — p. 258
+  - 41.1 Sostituzioni trigonometriche e logaritmiche — p. 258
+  - 41.2 Integrale di Riemann — p. 260
+  - 41.3 Funzione integrale — p. 262
+- 42 Lezione 42 --- 19 dicembre 2026 — p. 263
+  - 42.1 Serie numeriche e somme parziali — p. 263
+  - 42.2 Serie notevoli — p. 265
+  - 42.3 Criterio del confronto — p. 269
+  - 42.4 Criterio di condensazione di Cauchy — p. 269
+  - 42.5 Criterio integrale — p. 270
+  - 42.6 Criterio della radice di Cauchy — p. 271
+  - 42.7 Criterio del rapporto — p. 272
+- 43 Lezione 43 --- 22 dicembre 2026 — p. 274
+  - 43.1 Estensione dell'integrale di Riemann — p. 274
+  - 43.2 Teorema fondamentale del calcolo integrale — p. 274
+  - 43.3 Integrali con estremi di integrazione variabili — p. 275
+  - 43.4 Integrazione per sostituzione e per parti — p. 277
+- 44 Lezione 44 --- 23 dicembre 2026 — p. 279
+  - 44.1 Integrali impropri o generalizzati — p. 279
+  - 44.2 Criteri di confronto — p. 280
+  - 44.3 Esercizi sugli integrali impropri — p. 281
+  - 44.4 Integrali impropri con una singolarità interna — p. 283
+- 45 Lezione 45 --- 23 dicembre 2026 — p. 284
+  - 45.1 Integrali impropri su una semiretta — p. 284
+  - 45.2 Integrali degli infinitesimi fondamentali — p. 285
+  - 45.3 Criteri di confronto — p. 285
+  - 45.4 Integrali impropri su tutta la retta reale — p. 287
+- 46 Lezione 46 --- 26 dicembre 2026 — p. 288
+  - 46.1 Criterio del confronto asintotico — p. 288
+  - 46.2 Serie a segni alterni — p. 290
+  - 46.3 Funzioni iperboliche — p. 292
+  - 46.4 Esercizi sulle serie numeriche — p. 294
+- A Tutorato — p. 297
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 297
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 300
+- Formulario — p. 303
+- B Simulazioni d'esame — p. 316
+  - B.1 Limiti — p. 317
 <!-- GENERATED:END -->
