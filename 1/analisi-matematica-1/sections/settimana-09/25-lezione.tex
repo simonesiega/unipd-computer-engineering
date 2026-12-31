@@ -4,16 +4,14 @@
 \section{Derivata della funzione inversa}
 \label{sec:lez25-derivata-inversa}
 
-Per il \cref{thm:lez21-continuita-inversa}, l'inversa di una
-funzione strettamente monotona su un intervallo è continua
-sull'immagine della funzione.
-
 \begin{theorem}[Derivata della funzione inversa]
 \label{thm:lez25-derivata-inversa}
+\indicatoririsultato{\dimostrazioneomessa}
 Sia \(f\colon I\longrightarrow\R\), con \(I\subseteq\R\)
 intervallo, e sia \(x_0\) un punto interno a \(I\).
 Se \(f\) è continua e strettamente monotona su \(I\),
-derivabile in \(x_0\) e \(f'(x_0)\ne0\), allora la funzione inversa
+derivabile in \(x_0\) e tale che \(f'(x_0)\ne0\),
+allora la funzione inversa
 \[
   f^{-1}\colon\operatorname{Im}(f)\longrightarrow I
 \]
@@ -25,97 +23,104 @@ derivabile in \(x_0\) e \(f'(x_0)\ne0\), allora la funzione inversa
 \]
 \end{theorem}
 
-Si omette la dimostrazione.
-
 \section{Applicazioni del teorema dell'inversa}
 \label{sec:lez25-applicazioni-inversa}
 
-Seno, coseno, tangente ed esponenziale sono continui sui
-rispettivi domini. Si applica il teorema dell'inversa su intervalli in cui tali
-funzioni sono strettamente monotone.
+Per ricavare le derivate delle funzioni trigonometriche inverse
+si considerano le restrizioni di seno, coseno
+e tangente agli intervalli in cui sono strettamente
+monotone. Analogamente, le derivate delle funzioni
+logaritmiche si ricavano da quelle delle rispettive
+funzioni esponenziali.
 
 \begin{proposition}[Derivate delle funzioni inverse]
 \label{prop:lez25-derivate-trigonometriche-inverse}
+\indicatoririsultato{\dimostrazionepresente}
 Valgono le seguenti formule di derivazione:
 \begin{enumerate}
   \item
   \[
     (\arcsin x)'=\frac{1}{\sqrt{1-x^2}},
-    \qquad \forall x\in(-1,1).
+    \qquad\forall x\in(-1,1);
   \]
+
   \item
   \[
     (\arccos x)'=-\frac{1}{\sqrt{1-x^2}},
-    \qquad \forall x\in(-1,1).
+    \qquad\forall x\in(-1,1);
   \]
+
   \item
   \[
     (\arctan x)'=\frac{1}{1+x^2},
-    \qquad \forall x\in\R.
+    \qquad\forall x\in\R;
   \]
+
   \item
   \label{cor:lez25-derivata-logaritmo-naturale}
   \[
     (\log x)'=\frac{1}{x},
-    \qquad \forall x\in(0,+\infty).
+    \qquad\forall x>0;
   \]
+
   \item
   \label{cor:lez25-derivata-logaritmo-base-a}
-  Per ogni \(a>0\), con \(a\ne1\),
+  per ogni \(a>0\), con \(a\ne1\),
   \[
     (\log_a x)'=\frac{1}{x\log a},
-    \qquad \forall x\in(0,+\infty).
+    \qquad\forall x>0.
   \]
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}
-\emph{Primo punto.}
+\begin{proof}[Dimostrazione del primo punto]
 Si consideri la funzione
 \[
   f\colon\left[-\frac{\pi}{2},\frac{\pi}{2}\right]
   \longrightarrow[-1,1],
   \qquad f(t):=\sin t.
 \]
-La funzione \(f\) è strettamente crescente e la sua inversa è
+La funzione \(f\) è continua e strettamente crescente
+e la sua inversa è
 \[
   g\colon[-1,1]\longrightarrow
   \left[-\frac{\pi}{2},\frac{\pi}{2}\right],
   \qquad g(x):=\arcsin x.
 \]
-Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
-\(f\) è derivabile nei punti interni al suo dominio e
+Dalla proposizione sulle derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
 \[
   f'(t)=\cos t>0
-  \qquad \forall t\in
+  \qquad\forall t\in
   \left(-\frac{\pi}{2},\frac{\pi}{2}\right).
 \]
-Per il \cref{thm:lez25-derivata-inversa}, \(g\) è derivabile
-in \((-1,1)\) e
+Per il teorema sulla derivata della funzione inversa
+(\cref{thm:lez25-derivata-inversa}), si ottiene
 \[
   (\arcsin x)'
   =\frac{1}{f'(\arcsin x)}
-  =\frac{1}{\cos(\arcsin x)}.
+  =\frac{1}{\cos(\arcsin x)}
+  \qquad\forall x\in(-1,1).
 \]
-Poiché per ogni \(x\in(-1,1)\) si ha
+Poiché
 \[
   \arcsin x\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)
-  \implies \cos(\arcsin x)>0,
+  \quad\Longrightarrow\quad
+  \cos(\arcsin x)>0,
 \]
-si ottiene
+si ha
 \[
-\begin{aligned}
   \cos(\arcsin x)
-  &=\sqrt{\cos^2(\arcsin x)}\\
-  &=\sqrt{1-\sin^2(\arcsin x)}\\
-  &=\sqrt{1-x^2}.
-\end{aligned}
+  =\sqrt{\cos^2(\arcsin x)}
+  =\sqrt{1-\sin^2(\arcsin x)}
+  =\sqrt{1-x^2}.
 \]
-Pertanto
+Si conclude che
 \[
   (\arcsin x)'=\frac{1}{\sqrt{1-x^2}}
-  \qquad \forall x\in(-1,1).
+  \qquad\forall x\in(-1,1).
 \]
+\end{proof}
 
 \begin{figure}[htbp]
   \centering
@@ -139,49 +144,51 @@ Pertanto
   \end{minipage}
 \end{figure}
 
-\emph{Secondo punto.}
+\begin{proof}[Dimostrazione del secondo punto]
 Si consideri la funzione
 \[
   f\colon[0,\pi]\longrightarrow[-1,1],
   \qquad f(t):=\cos t.
 \]
-La funzione \(f\) è strettamente decrescente e la sua inversa è
+La funzione \(f\) è continua e strettamente decrescente
+e la sua inversa è
 \[
   g\colon[-1,1]\longrightarrow[0,\pi],
   \qquad g(x):=\arccos x.
 \]
-Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
-\(f\) è derivabile nei punti interni al suo dominio e
+Dalla proposizione sulle derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
 \[
   f'(t)=-\sin t<0
-  \qquad \forall t\in(0,\pi).
+  \qquad\forall t\in(0,\pi).
 \]
-Per il \cref{thm:lez25-derivata-inversa}, \(g\) è derivabile
-in \((-1,1)\) e
+Per il teorema sulla derivata della funzione inversa
+(\cref{thm:lez25-derivata-inversa}), si ottiene
 \[
   (\arccos x)'
   =\frac{1}{f'(\arccos x)}
-  =-\frac{1}{\sin(\arccos x)}.
+  =-\frac{1}{\sin(\arccos x)}
+  \qquad\forall x\in(-1,1).
 \]
-Poiché per ogni \(x\in(-1,1)\) si ha
+Poiché
 \[
   \arccos x\in(0,\pi)
-  \implies \sin(\arccos x)>0,
+  \quad\Longrightarrow\quad
+  \sin(\arccos x)>0,
 \]
-si ottiene
+si ha
 \[
-\begin{aligned}
   \sin(\arccos x)
-  &=\sqrt{\sin^2(\arccos x)}\\
-  &=\sqrt{1-\cos^2(\arccos x)}\\
-  &=\sqrt{1-x^2}.
-\end{aligned}
+  =\sqrt{\sin^2(\arccos x)}
+  =\sqrt{1-\cos^2(\arccos x)}
+  =\sqrt{1-x^2}.
 \]
-Pertanto
+Si conclude che
 \[
   (\arccos x)'=-\frac{1}{\sqrt{1-x^2}}
-  \qquad \forall x\in(-1,1).
+  \qquad\forall x\in(-1,1).
 \]
+\end{proof}
 
 \begin{figure}[htbp]
   \centering
@@ -205,22 +212,24 @@ Pertanto
   \end{minipage}
 \end{figure}
 
-\emph{Terzo punto.}
+\begin{proof}[Dimostrazione del terzo punto]
 Si consideri la funzione
 \[
   f\colon\left(-\frac{\pi}{2},\frac{\pi}{2}\right)
   \longrightarrow\R,
   \qquad f(t):=\tan t.
 \]
-La funzione \(f\) è strettamente crescente e la sua inversa è
+La funzione \(f\) è continua e strettamente crescente
+e la sua inversa è
 \[
   g\colon\R\longrightarrow
   \left(-\frac{\pi}{2},\frac{\pi}{2}\right),
   \qquad g(x):=\arctan x.
 \]
-La funzione \(f\) è derivabile nel suo dominio e,
-applicando il \cref{thm:lez24-operazioni-derivate} e la
-\cref{prop:lez22-derivate-fondamentali}, si ha
+Applicando la regola di derivazione del rapporto
+(\cref{thm:lez24-operazioni-derivate}) e le formule
+per le derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
 \[
 \begin{aligned}
   f'(t)
@@ -229,16 +238,18 @@ applicando il \cref{thm:lez24-operazioni-derivate} e la
   &=1+\tan^2t\ge1>0.
 \end{aligned}
 \]
-Per il \cref{thm:lez25-derivata-inversa}, \(g\) è derivabile
-in \(\R\) e
+Per il teorema sulla derivata della funzione inversa
+(\cref{thm:lez25-derivata-inversa}), si conclude che
 \[
-\begin{aligned}
   (\arctan x)'
-  &=\frac{1}{f'(\arctan x)}\\
-  &=\frac{1}{1+\tan^2(\arctan x)}\\
-  &=\frac{1}{1+x^2}.
-\end{aligned}
+  =\frac{1}{f'(\arctan x)}
+  =\frac{1}{1+\tan^2(\arctan x)}
+  =\frac{1}{1+x^2}
+  \qquad\forall x\in\R.
 \]
+\end{proof}
+
+\clearpage
 
 \begin{figure}[htbp]
   \centering
@@ -262,33 +273,34 @@ in \(\R\) e
   \end{minipage}
 \end{figure}
 
-\emph{Quarto punto.}
+\begin{proof}[Dimostrazione del quarto punto]
 Si consideri la funzione
 \[
   f\colon\R\longrightarrow(0,+\infty),
   \qquad f(t):=e^t.
 \]
-La funzione \(f\) è strettamente crescente e la sua inversa è
+La funzione \(f\) è continua e strettamente crescente
+e la sua inversa è
 \[
   g\colon(0,+\infty)\longrightarrow\R,
   \qquad g(x):=\log x.
 \]
-Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
-\(f\) è derivabile in \(\R\) e
+Dalla proposizione sulle derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
 \[
   f'(t)=e^t>0
-  \qquad \forall t\in\R.
+  \qquad\forall t\in\R.
 \]
-Per il \cref{thm:lez25-derivata-inversa}, \(g\) è derivabile
-in \((0,+\infty)\) e
+Per il teorema sulla derivata della funzione inversa
+(\cref{thm:lez25-derivata-inversa}), si conclude che
 \[
-\begin{aligned}
   (\log x)'
-  &=\frac{1}{f'(\log x)}\\
-  &=\frac{1}{e^{\log x}}\\
-  &=\frac{1}{x}.
-\end{aligned}
+  =\frac{1}{f'(\log x)}
+  =\frac{1}{e^{\log x}}
+  =\frac{1}{x}
+  \qquad\forall x>0.
 \]
+\end{proof}
 
 \begin{figure}[htbp]
   \centering
@@ -312,31 +324,29 @@ in \((0,+\infty)\) e
   \end{minipage}
 \end{figure}
 
-\emph{Quinto punto.}
-Per ogni \(a>0\), con \(a\ne1\), e per ogni \(x>0\),
-la formula di cambiamento di base fornisce
+\begin{proof}[Dimostrazione del quinto punto]
+Siano \(a>0\), con \(a\ne1\), e \(x>0\).
+Per la formula di cambiamento di base dei logaritmi,
 \[
   \log_a x=\frac{\log x}{\log a}.
 \]
 Poiché \(\log a\ne0\), per la linearità della derivazione
-(\cref{ex:lez24-applicazioni-derivate}) e il punto precedente
-si ottiene
+(\cref{ex:lez24-applicazioni-derivate}) e il quarto punto
+si conclude che
 \[
   (\log_a x)'
   =\frac{1}{\log a}(\log x)'
-  =\frac{1}{x\log a}.
+  =\frac{1}{x\log a}
+  \qquad\forall x>0.
 \]
 \end{proof}
 
 \section{Derivate delle funzioni potenza}
 \label{sec:lez25-derivate-potenze}
 
-Dal \cref{thm:lez25-derivata-inversa} si ricava la derivata
-della radice \(n\)-esima e, nuovamente, quella delle potenze
-a esponente reale.
-
 \begin{proposition}[Derivata della radice \(n\)-esima]
 \label{prop:lez25-derivata-radice}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(n\in\N\setminus\{0\}\) e si ponga
 \[
   I:=\begin{cases}
@@ -344,14 +354,19 @@ Sia \(n\in\N\setminus\{0\}\) e si ponga
     \R, & \text{se \(n\) è dispari}.
   \end{cases}
 \]
-La funzione \(g\colon I\longrightarrow I\), definita da
-\(g(x):=x^{1/n}\), è derivabile in \(I\setminus\{0\}\) e
+La funzione
+\[
+  g\colon I\longrightarrow I,
+  \qquad g(x):=x^{1/n},
+\]
+è derivabile in \(I\setminus\{0\}\) e si ha
 \[
   (x^{1/n})'=\frac{1}{n}x^{1/n-1}
-  \qquad \forall x\in I\setminus\{0\}.
+  \qquad\forall x\in I\setminus\{0\}.
 \]
-Per \(n\) dispari, anche per \(x<0\) la notazione \(x^{1/n}\)
-indica la radice \(n\)-esima reale; per \(x\ne0\) si intende
+Per \(n\) dispari, la notazione \(x^{1/n}\) indica
+la radice \(n\)-esima reale anche per \(x<0\).
+Per \(x\ne0\), si intende
 \(x^{1/n-1}:=(x^{1/n})^{1-n}\).
 \end{proposition}
 
@@ -361,37 +376,37 @@ Si consideri la funzione
   f\colon I\longrightarrow I,
   \qquad f(t):=t^n.
 \]
-La funzione \(f\) è continua per la
-\cref{prop:lez21-continuita-elementari}, strettamente crescente
-e la sua inversa è
+La funzione \(f\) è continua e strettamente crescente
+su \(I\) e la sua inversa è
 \[
   g\colon I\longrightarrow I,
   \qquad g(x):=x^{1/n}.
 \]
-Per la \cref{prop:lez22-derivate-fondamentali}, la funzione
-\(f\) è derivabile nei punti interni al suo dominio e
+Dalla proposizione sulle derivate delle funzioni fondamentali
+(\cref{prop:lez22-derivate-fondamentali}), si ha
 \[
   f'(t)=nt^{n-1}\ne0
-  \qquad \forall t\in I\setminus\{0\}.
+  \qquad\forall t\in I\setminus\{0\}.
 \]
-Per il \cref{thm:lez25-derivata-inversa}, \(g\) è derivabile
-in \(I\setminus\{0\}\) e
+Poiché \(x\ne0\) implica \(x^{1/n}\ne0\), sono soddisfatte
+le ipotesi del teorema sulla derivata della funzione inversa
+(\cref{thm:lez25-derivata-inversa}).
+Si conclude che
 \[
-\begin{aligned}
   (x^{1/n})'
-  &=\frac{1}{f'(x^{1/n})}\\
-  &=\frac{1}{n(x^{1/n})^{n-1}}\\
-  &=\frac{1}{n}x^{1/n-1}.
-\end{aligned}
+  =\frac{1}{f'(x^{1/n})}
+  =\frac{1}{n(x^{1/n})^{n-1}}
+  =\frac{1}{n}x^{1/n-1}
+  \qquad\forall x\in I\setminus\{0\}.
 \]
-Per \(n=1\), si ha inoltre \(g(x)=x\), derivabile anche
-in \(x=0\), con \(g'(0)=1\).
-\end{proof}
 
-\clearpage
+Per \(n=1\), si ha \(g(x)=x\), che è derivabile
+anche in \(x=0\), con \(g'(0)=1\).
+\end{proof}
 
 \begin{proposition}[Derivata di una potenza a esponente reale]
 \label{prop:lez25-derivata-potenza-reale}
+\indicatoririsultato{\dimostrazionepresente}
 Per ogni \(\alpha\in\R\), la funzione
 \[
   g\colon(0,+\infty)\longrightarrow(0,+\infty),
@@ -400,42 +415,47 @@ Per ogni \(\alpha\in\R\), la funzione
 è derivabile e si ha
 \[
   (x^\alpha)'=\alpha x^{\alpha-1}
-  \qquad \forall x>0.
+  \qquad\forall x>0.
 \]
 \end{proposition}
 
 \begin{proof}
-Per l'\cref{eq:lez19-potenza-base-esponente}, per ogni
-\(x>0\) si ha \(x^\alpha=e^{\alpha\log x}\).
-Applicando il \cref{thm:lez24-derivata-composta}, la linearità
-della derivazione (\cref{ex:lez24-applicazioni-derivate}) e
-le formule per la derivata dell'esponenziale e del logaritmo
-naturale (\cref{prop:lez22-derivate-fondamentali,prop:lez25-derivate-trigonometriche-inverse}),
-si ottiene
+Dall'identità delle potenze a esponente reale
+(\cref{eq:lez19-potenza-base-esponente}), si ha
 \[
-\begin{aligned}
-  (x^\alpha)'
-  &=\bigl(e^{\alpha\log x}\bigr)'\\
-  &=e^{\alpha\log x}\frac{\alpha}{x}\\
-  &=\alpha x^{\alpha-1}.
-\end{aligned}
+  x^\alpha=e^{\alpha\log x}
+  \qquad\forall x>0.
 \]
+Applicando il teorema sulla derivata della funzione composta
+(\cref{thm:lez24-derivata-composta}) e la linearità
+della derivazione (\cref{ex:lez24-applicazioni-derivate}),
+si ottiene
+\begin{align*}
+  (x^\alpha)'
+    &=\bigl(e^{\alpha\log x}\bigr)'\\
+    &=e^{\alpha\log x}(\alpha\log x)'\\
+    &=\underbrace{e^{\alpha\log x}}_{=x^\alpha}
+      \frac{\alpha}{x}\\
+    &=\alpha x^{\alpha-1}.
+\end{align*}
 \end{proof}
 
 \begin{proposition}[Derivabilità in zero di una potenza]
 \label{prop:lez25-derivabilita-potenza-zero}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(\alpha>0\) e si consideri la funzione
 \[
   g\colon[0,+\infty)\longrightarrow[0,+\infty),
-  \qquad g(x):=\begin{cases}
+  \qquad
+  g(x):=\begin{cases}
     x^\alpha, & x>0,\\
     0, & x=0.
   \end{cases}
 \]
-La funzione \(g\) è derivabile in \((0,+\infty)\) ed è
-derivabile da destra in \(0\) se e solo se \(\alpha\ge1\).
-In tal caso, indicando con \(g'_+(0)\) la derivata
-destra in \(0\), si ha
+La funzione \(g\) è derivabile in \((0,+\infty)\)
+ed è derivabile da destra in \(0\) se e solo se
+\(\alpha\ge1\). In tal caso, indicando con \(g'_+(0)\)
+la derivata destra in \(0\), si ha
 \[
   g'_+(0)=\begin{cases}
     1, & \alpha=1,\\
@@ -445,28 +465,36 @@ destra in \(0\), si ha
 \end{proposition}
 
 \begin{proof}
-Per la \cref{prop:lez25-derivata-potenza-reale}, \(g\) è
-derivabile in \((0,+\infty)\). Si calcola il limite destro
-del rapporto incrementale in \(0\):
+Per la proposizione sulla derivata di una potenza
+a esponente reale (\cref{prop:lez25-derivata-potenza-reale}),
+la funzione \(g\) è derivabile in \((0,+\infty)\).
+
+Si calcola il limite destro del rapporto incrementale
+in \(0\):
 \[
-\begin{aligned}
   \lim_{x\to0^+}\frac{g(x)-g(0)}{x-0}
-  &=\lim_{x\to0^+}\frac{x^\alpha}{x}
-    =\lim_{x\to0^+}x^{\alpha-1}\\
-  &=\begin{cases}
+  =\lim_{x\to0^+}\frac{x^\alpha}{x}
+  =\lim_{x\to0^+}x^{\alpha-1}.
+\]
+Il limite dipende dal segno dell'esponente
+\(\alpha-1\):
+\[
+  \lim_{x\to0^+}x^{\alpha-1}
+  =\begin{cases}
     +\infty, & 0<\alpha<1,\\
     1, & \alpha=1,\\
     0, & \alpha>1.
   \end{cases}
-\end{aligned}
 \]
-Pertanto \(g\) è derivabile da destra in \(0\) se e solo se
-\(\alpha\ge1\), con i valori della derivata indicati
-nell'enunciato.
+Poiché la derivata destra esiste se e solo se il limite
+del rapporto incrementale destro esiste finito,
+si conclude che \(g\) è derivabile da destra in \(0\)
+se e solo se \(\alpha\ge1\).
 \end{proof}
 
 \begin{exercise}[Derivabilità della radice del valore assoluto]
 \label{ex:lez25-derivabilita-radice-valore-assoluto}
+\difficoltaesercizio{2}
 Per ogni \(n\in\N\setminus\{0\}\), stabilire se la funzione
 \[
   f\colon\R\longrightarrow\R,
@@ -476,7 +504,7 @@ Per ogni \(n\in\N\setminus\{0\}\), stabilire se la funzione
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
-Per la definizione di valore assoluto, si ha
+Dalla definizione di valore assoluto si ha
 \[
   f(x)=\begin{cases}
     (-x)^{1/n}, & x<0,\\
@@ -484,51 +512,62 @@ Per la definizione di valore assoluto, si ha
     x^{1/n}, & x>0.
   \end{cases}
 \]
-Per la \cref{prop:lez25-derivata-radice} e il
-\cref{thm:lez24-derivata-composta}, \(f\) è derivabile in
-\(\R\setminus\{0\}\) e
+Per la formula della derivata della radice \(n\)-esima
+(\cref{prop:lez25-derivata-radice}) e il teorema sulla
+derivata della funzione composta
+(\cref{thm:lez24-derivata-composta}), \(f\) è derivabile
+in \(\R\setminus\{0\}\) e
 \[
   f'(x)=\begin{cases}
-    -\dfrac{1}{n}(-x)^{1/n-1}, & x<0,\\[4pt]
+    -\dfrac{1}{n}(-x)^{1/n-1}, & x<0,\\[6pt]
     \dfrac{1}{n}x^{1/n-1}, & x>0.
   \end{cases}
 \]
-Resta da studiare la derivabilità in \(x_0=0\). Si calcolano
-i limiti destro e sinistro del rapporto incrementale.
+
+Resta da studiare la derivabilità in \(x_0=0\).
+Poiché \(f(0)=0\), si calcolano i due limiti
+unilateri del rapporto incrementale.
 
 \emph{Limite destro.}
 \[
-\begin{aligned}
-  \lim_{x\to0^+}\frac{f(x)-f(0)}{x-0}
-  &=\lim_{x\to0^+}\frac{x^{1/n}}{x}
-    =\lim_{x\to0^+}x^{1/n-1}\\
-  &=\begin{cases}
+  \lim_{x\to0^+}\frac{f(x)-f(0)}{x}
+  =\lim_{x\to0^+}\frac{x^{1/n}}{x}
+  =\lim_{x\to0^+}x^{1/n-1}
+  =\begin{cases}
     1, & n=1,\\
     +\infty, & n>1.
   \end{cases}
-\end{aligned}
 \]
 
 \emph{Limite sinistro.}
 \[
-\begin{aligned}
-  \lim_{x\to0^-}\frac{f(x)-f(0)}{x-0}
-  &=\lim_{x\to0^-}\frac{(-x)^{1/n}}{x}
-    =-\lim_{x\to0^-}(-x)^{1/n-1}\\
-  &=\begin{cases}
+  \lim_{x\to0^-}\frac{f(x)-f(0)}{x}
+  =\lim_{x\to0^-}\frac{(-x)^{1/n}}{x}
+  =-\lim_{x\to0^-}(-x)^{1/n-1}
+  =\begin{cases}
     -1, & n=1,\\
     -\infty, & n>1.
   \end{cases}
-\end{aligned}
 \]
-Per \(n=1\), i due limiti sono finiti ma distinti; per
-\(n>1\), sono infiniti di segno opposto. Poiché
-\(\lim_{x\to0}|x|^{1/n}=0=f(0)\), la funzione è continua in
-\(0\). Per le
-\cref{def:lez22-punto-angoloso,def:lez22-punto-cuspidale},
-\(0\) è un punto angoloso per \(n=1\) e un punto cuspidale
-per \(n>1\), come nei casi particolari degli
-\cref{ex:lez22-valore-assoluto,ex:lez22-radice-valore-assoluto}.
-La funzione è dunque derivabile in \(\R\setminus\{0\}\)
-per ogni \(n\in\N\setminus\{0\}\).
+
+Per ogni \(n\ge1\), la funzione è continua in \(0\), poiché
+\[
+  \lim_{x\to0}|x|^{1/n}=0=f(0).
+\]
+Si distinguono quindi due casi.
+
+\emph{Primo caso: \(n=1\).}
+I due limiti unilateri del rapporto incrementale
+sono finiti, ma distinti. Pertanto \(0\) è un punto
+angoloso (\cref{def:lez22-punto-angoloso}).
+
+\emph{Secondo caso: \(n>1\).}
+I due limiti unilateri del rapporto incrementale
+sono infiniti di segno opposto. Pertanto \(0\) è un
+punto cuspidale (\cref{def:lez22-punto-cuspidale}).
+
+Si conclude che, per ogni \(n\ge1\),
+\[
+  D_{\mathrm{der}}(f)=\R\setminus\{0\}.
+\]
 \end{proof}

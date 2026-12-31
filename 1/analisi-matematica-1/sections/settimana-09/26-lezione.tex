@@ -9,20 +9,24 @@
 Sia \(f\colon A\longrightarrow\R\), con \(A\subseteq\R\)
 non vuoto, e sia \(x_0\in\overline{\R}\) un punto di
 accumulazione per \(A\). Si supponga che \(f\) non sia
-costantemente nulla. La funzione \(f\) si dice
-\emph{infinitesima} per \(x\to x_0\) se
+costantemente nulla.
+
+La funzione \(f\) si dice \emph{infinitesima} per
+\(x\to x_0\) se
 \[
   \lim_{x\to x_0}f(x)=0.
 \]
-La definizione si estende ai limiti unilateri della
-\cref{def:lez14-limiti-unilateri}.
+La stessa definizione vale per i limiti unilateri
+(\cref{def:lez14-limiti-unilateri}).
 \end{definition}
 
 \begin{definition}[Confronto di infinitesimi]
 \label{def:lez26-confronto-infinitesimi}
 Siano \(f,g\colon A\longrightarrow\R\), con \(A\subseteq\R\)
-non vuoto, infinitesime per \(x\to x_0\), dove
-\(x_0\in\overline{\R}\) è un punto di accumulazione per \(A\).
+non vuoto, due funzioni infinitesime per \(x\to x_0\),
+dove \(x_0\in\overline{\R}\) è un punto di accumulazione
+per \(A\).
+
 Si supponga che esista un intorno \(U_{x_0}\) di \(x_0\)
 tale che
 \[
@@ -35,36 +39,41 @@ Si dice che \(f\) è un infinitesimo:
   \[
     \lim_{x\to x_0}\left|\frac{f(x)}{g(x)}\right|=+\infty;
   \]
+
   \item di \emph{ordine superiore} a \(g\) per \(x\to x_0\) se
   \[
     \lim_{x\to x_0}\frac{f(x)}{g(x)}=0;
   \]
+
   \item dello \emph{stesso ordine} di \(g\) per \(x\to x_0\) se
   \[
-    \lim_{x\to x_0}\frac{f(x)}{g(x)}=\ell
-    \in\R\setminus\{0\}.
+    \lim_{x\to x_0}\frac{f(x)}{g(x)}
+    =\ell\in\R\setminus\{0\}.
   \]
 \end{enumerate}
 \end{definition}
 
 \begin{example}[Confronto tra infinitesimi]
 \label{ex:lez26-confronto-infinitesimi}
-Per \(x\to0\), si considerino i seguenti confronti.
+Si considerino i seguenti confronti per \(x\to0\).
 \begin{enumerate}
   \item La funzione \(x^3\) è un infinitesimo di ordine
   superiore a \(x^2\), poiché
   \[
-    \lim_{x\to0}\frac{x^3}{x^2}=\lim_{x\to0}x=0.
+    \lim_{x\to0}\frac{x^3}{x^2}
+    =\lim_{x\to0}x=0.
   \]
+
   \item La funzione \(x^2\) è un infinitesimo di ordine
   inferiore a \(x^3\), poiché
   \[
     \lim_{x\to0}\left|\frac{x^2}{x^3}\right|
     =\lim_{x\to0}\frac{1}{|x|}=+\infty.
   \]
+
   \item La funzione \(\sin x\) è un infinitesimo dello
-  stesso ordine di \(x\), poiché, per il
-  \cref{thm:lez20-limite-seno},
+  stesso ordine di \(x\), poiché, per il limite notevole
+  del seno (\cref{thm:lez20-limite-seno}),
   \[
     \lim_{x\to0}\frac{\sin x}{x}=1.
   \]
@@ -84,45 +93,57 @@ accumulazione per \(A\). Si dice che \(f\) è
   f(x)=o(g(x))\qquad\text{per }x\to x_0,
 \]
 se esistono una funzione \(\omega\colon A\longrightarrow\R\)
-tale che
+e un intorno \(U_{x_0}\) di \(x_0\) tali che
 \[
   \lim_{x\to x_0}\omega(x)=0
 \]
-e un intorno \(U_{x_0}\) di \(x_0\) tale che
+e
 \[
   f(x)=\omega(x)g(x)
   \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
 \]
 \end{definition}
 
-Nella definizione è ammesso anche il caso \(\omega\equiv0\);
-non si richiede che \(g\) sia non nulla in un intorno bucato.
-Se invece \(g\) non si annulla in un intorno bucato di \(x_0\)
-relativamente ad \(A\), si ha
+Nella definizione è ammesso anche il caso
+\(\omega\equiv0\) e non si richiede che \(g\) sia
+definitivamente diversa da zero.
+
+Se \(g\) non si annulla in un intorno bucato di \(x_0\),
+relativamente ad \(A\), vale la caratterizzazione
 \begin{equation}
   \label{eq:lez26-caratterizzazione-o-piccolo}
   f(x)=o(g(x))\text{ per }x\to x_0
   \quad\Longleftrightarrow\quad
   \lim_{x\to x_0}\frac{f(x)}{g(x)}=0.
 \end{equation}
-Infatti, se \(f(x)=o(g(x))\), in tale intorno si ha
-\(f(x)/g(x)=\omega(x)\), con \(\omega(x)\to0\).
-Viceversa, se il rapporto tende a zero, è sufficiente porre
-\(\omega(x):=f(x)/g(x)\) nello stesso intorno ed estendere
-arbitrariamente \(\omega\) al resto di \(A\).
-La notazione vale anche per i limiti unilateri.
+
+Infatti, se \(f(x)=o(g(x))\), in un opportuno intorno
+bucato di \(x_0\) si ha
+\[
+  \frac{f(x)}{g(x)}=\omega(x)
+  \quad\Longrightarrow\quad
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}=0.
+\]
+Viceversa, se il rapporto tende a zero, è sufficiente
+porre \(\omega(x):=f(x)/g(x)\) nell'intorno bucato
+considerato ed estendere arbitrariamente \(\omega\)
+al resto di \(A\).
+
+La notazione di o piccolo vale anche per i limiti unilateri.
 
 Se \(f\) e \(g\) sono infinitesime e \(g\) è definitivamente
-non nulla, \(f(x)=o(g(x))\) significa che \(f\) è di ordine
-superiore rispetto a \(g\).
+diversa da zero, la relazione \(f(x)=o(g(x))\) equivale
+a dire che \(f\) è un infinitesimo di ordine superiore a \(g\)
+(\cref{def:lez26-confronto-infinitesimi}).
 
 \subsection{Teorema del differenziale nella notazione di o piccolo}
 \label{sec:lez26-differenziale-o-piccolo}
 
-Per il \cref{thm:lez24-differenziale}, se \(f\) è derivabile
-in un punto interno \(x_0\) dell'intervallo \(I\), esiste
-una funzione \(\omega\colon I\longrightarrow\R\), continua
-in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
+Per il teorema del differenziale
+(\cref{thm:lez24-differenziale}), se \(f\) è derivabile
+in un punto interno \(x_0\) dell'intervallo \(I\),
+esiste una funzione \(\omega\colon I\longrightarrow\R\),
+continua in \(x_0\) e tale che \(\omega(x_0)=0\), per cui
 \[
   f(x)=f(x_0)+f'(x_0)(x-x_0)+\omega(x)(x-x_0)
   \qquad\forall x\in I.
@@ -131,30 +152,40 @@ Posto
 \[
   h(x):=f(x)-f(x_0)-f'(x_0)(x-x_0),
 \]
-si ha \(h(x)=\omega(x)(x-x_0)\) e dunque, per la
-\cref{def:lez26-o-piccolo},
+si ha
+\[
+  h(x)=\omega(x)(x-x_0).
+\]
+Poiché \(\omega(x)\to0\) per \(x\to x_0\), dalla
+definizione di o piccolo (\cref{def:lez26-o-piccolo})
+segue che
 \[
   h(x)=o(x-x_0)\qquad\text{per }x\to x_0.
 \]
-L'\cref{eq:lez26-caratterizzazione-o-piccolo} fornisce
-anche la verifica mediante il rapporto: per \(x\ne x_0\),
+La stessa relazione si verifica mediante la
+caratterizzazione dell'o piccolo
+(\cref{eq:lez26-caratterizzazione-o-piccolo}):
 \[
-  \frac{h(x)}{x-x_0}=\omega(x)\longrightarrow0
-  \qquad\text{per }x\to x_0.
+  \lim_{x\to x_0}\frac{h(x)}{x-x_0}
+  =\lim_{x\to x_0}\omega(x)=0.
 \]
-Poiché \(\omega(x)\to0\) e \(x-x_0\to0\), per il
-\cref{thm:lez14-limite-prodotto} si ha anche \(h(x)\to0\).
+
+Per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ha inoltre
+\[
+  \lim_{x\to x_0}h(x)
+  =\lim_{x\to x_0}\omega(x)(x-x_0)=0.
+\]
 L'errore dell'approssimazione lineare, se non identicamente
-nullo, è quindi un infinitesimo di ordine superiore a
-\(x-x_0\). Il teorema del differenziale si può riscrivere
-nella forma
+nullo, è quindi un infinitesimo di ordine superiore
+a \(x-x_0\).
+
+Il teorema del differenziale assume pertanto la forma
 \begin{equation}
   \label{eq:lez26-differenziale-o-piccolo}
   f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)
   \qquad\text{per }x\to x_0.
 \end{equation}
-
-\clearpage
 
 \section{Equivalenza asintotica}
 \label{sec:lez26-equivalenza-asintotica}
@@ -178,8 +209,10 @@ Si dice che \(f\) è \emph{asintotica a \(g\)} per
 
 \begin{proposition}[Equivalenza asintotica e o piccolo]
 \label{prop:lez26-asintotica-o-piccolo}
-Nelle ipotesi della \cref{def:lez26-equivalenza-asintotica},
-per \(x\to x_0\) vale
+\indicatoririsultato{\dimostrazionepresente}
+Nelle ipotesi della definizione di equivalenza asintotica
+(\cref{def:lez26-equivalenza-asintotica}), per \(x\to x_0\)
+vale
 \[
   f(x)\sim g(x)
   \quad\Longleftrightarrow\quad
@@ -190,54 +223,66 @@ per \(x\to x_0\) vale
 \begin{proof}
 \emph{Prima implicazione \((\Rightarrow)\).}
 Si supponga che \(f(x)\sim g(x)\) per \(x\to x_0\).
-Per il \cref{thm:lez14-limite-somma},
+Per il teorema sul limite della somma
+(\cref{thm:lez14-limite-somma}), si ha
 \[
   \lim_{x\to x_0}\frac{f(x)-g(x)}{g(x)}
-  =\lim_{x\to x_0}\left(\frac{f(x)}{g(x)}-1\right)=0.
+  =\lim_{x\to x_0}\left(\frac{f(x)}{g(x)}-1\right)
+  =1-1=0.
 \]
-Posto \(\omega(x):=(f(x)-g(x))/g(x)\) nell'intorno
-bucato relativo ad \(A\) in cui \(g(x)\ne0\) ed estesa
-\(\omega\) al resto di \(A\), si ha \(\omega(x)\to0\) e
+Per la caratterizzazione dell'o piccolo
+(\cref{eq:lez26-caratterizzazione-o-piccolo}), si ottiene
 \[
-  f(x)-g(x)=\omega(x)g(x).
+  f(x)-g(x)=o(g(x))
+  \quad\Longleftrightarrow\quad
+  f(x)=g(x)+o(g(x)),
 \]
-Per la \cref{def:lez26-o-piccolo}, segue
-\[
-  f(x)=g(x)+o(g(x))\qquad\text{per }x\to x_0.
-\]
+per \(x\to x_0\).
 
 \emph{Seconda implicazione \((\Leftarrow)\).}
 Si supponga che \(f(x)=g(x)+o(g(x))\) per \(x\to x_0\).
-Per la \cref{def:lez26-o-piccolo}, in un intorno bucato
-relativo ad \(A\) si può scrivere
+Per la caratterizzazione dell'o piccolo
+(\cref{eq:lez26-caratterizzazione-o-piccolo}), si ha
 \[
-  f(x)=g(x)+\omega(x)g(x),
-  \qquad\lim_{x\to x_0}\omega(x)=0.
+  f(x)-g(x)=o(g(x))
+  \quad\Longrightarrow\quad
+  \lim_{x\to x_0}\frac{f(x)-g(x)}{g(x)}=0.
 \]
-Poiché \(g\) non si annulla in un opportuno intorno
-bucato relativo ad \(A\), per il
-\cref{thm:lez14-limite-somma} si ha
+Per il teorema sul limite della somma
+(\cref{thm:lez14-limite-somma}), si ottiene
 \[
   \lim_{x\to x_0}\frac{f(x)}{g(x)}
-  =\lim_{x\to x_0}(1+\omega(x))=1.
+  =\lim_{x\to x_0}\left(1+\frac{f(x)-g(x)}{g(x)}\right)
+  =1+0=1.
 \]
-Per la \cref{def:lez26-equivalenza-asintotica}, segue
-\(f(x)\sim g(x)\) per \(x\to x_0\).
+Si conclude che \(f(x)\sim g(x)\) per \(x\to x_0\).
 \end{proof}
 
 L'equivalenza asintotica è simmetrica. Infatti, se
-\(f(x)\sim g(x)\) per \(x\to x_0\), per il
-\cref{thm:lez11-permanenza-segno} il rapporto
-\(f(x)/g(x)\) è positivo in un opportuno intorno bucato
-di \(x_0\), nel quale anche \(f(x)\ne0\).
-Per il \cref{thm:lez14-limite-rapporto} si ha quindi
+\(f(x)\sim g(x)\) per \(x\to x_0\), per il teorema
+della permanenza del segno
+(\cref{thm:lez11-permanenza-segno}) il rapporto
+\(f(x)/g(x)\) è definitivamente positivo e quindi
+anche \(f(x)\) è definitivamente diversa da zero.
+
+Per il teorema sul limite del rapporto
+(\cref{thm:lez14-limite-rapporto}), si ha
 \[
   \lim_{x\to x_0}\frac{g(x)}{f(x)}
   =\lim_{x\to x_0}
-    \left(\frac{f(x)}{g(x)}\right)^{-1}=1.
+    \left(\frac{f(x)}{g(x)}\right)^{-1}
+  =1.
 \]
-Pertanto \(g(x)\sim f(x)\) e, per la
-\cref{prop:lez26-asintotica-o-piccolo}, si ottiene
+Pertanto
+\[
+  f(x)\sim g(x)
+  \quad\Longleftrightarrow\quad
+  g(x)\sim f(x)
+  \qquad\text{per }x\to x_0.
+\]
+Per la proposizione sull'equivalenza asintotica
+e o piccolo (\cref{prop:lez26-asintotica-o-piccolo}),
+si ottiene
 \[
   f(x)\sim g(x)
   \quad\Longleftrightarrow\quad
@@ -248,21 +293,31 @@ Pertanto \(g(x)\sim f(x)\) e, per la
   \qquad\text{per }x\to x_0.
 \]
 
-La scrittura \(f(x)=g(x)+o(g(x))\) separa il termine principale
-\(g(x)\) dall'errore, trascurabile rispetto a \(g(x)\).
+La scrittura \(f(x)=g(x)+o(g(x))\) distingue il termine
+principale \(g(x)\) dall'errore \(o(g(x))\),
+trascurabile rispetto a \(g(x)\).
+
 Per ogni costante \(k\in\R\setminus\{0\}\), si ha inoltre
-\(o(kg(x))=o(g(x))\): le due notazioni individuano la stessa
-classe di funzioni.
+\[
+  o(kg(x))=o(g(x)),
+\]
+poiché le due notazioni individuano la stessa classe
+di funzioni.
 
 \subsection{Applicazioni ai limiti notevoli}
 \label{sec:lez26-o-piccolo-limiti-notevoli}
 
 \begin{example}[Equivalenze asintotiche]
 \label{ex:lez26-o-piccolo-limiti-notevoli}
-Dai limiti notevoli del \cref{thm:lez17-limiti-notevoli}
-si ricavano le seguenti scritture.
+Applicando la caratterizzazione dell'o piccolo
+(\cref{eq:lez26-caratterizzazione-o-piccolo}) e la
+proposizione sull'equivalenza asintotica e o piccolo
+(\cref{prop:lez26-asintotica-o-piccolo}), si ricavano
+dai limiti notevoli le seguenti scritture.
+
 \begin{enumerate}
-  \item Per il \cref{thm:lez20-limite-seno},
+  \item Per il limite notevole del seno
+  (\cref{thm:lez20-limite-seno}),
   \[
     \lim_{x\to0}\frac{\sin x}{x}=1
     \quad\Longrightarrow\quad
@@ -270,34 +325,38 @@ si ricavano le seguenti scritture.
     \qquad\text{per }x\to0.
   \]
 
-  \item Per la \cref{prop:lez20-limite-coseno},
+  \item Per il limite notevole del coseno
+  (\cref{prop:lez20-limite-coseno}),
   \[
-    \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
-  \]
-  Quindi
-  \[
-    \lim_{x\to0}\frac{1-\cos x}{x^2/2}=1
+    \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12
     \quad\Longrightarrow\quad
+    \lim_{x\to0}\frac{1-\cos x}{x^2/2}=1.
+  \]
+  Pertanto
+  \[
     1-\cos x=\frac{x^2}{2}+o(x^2)
     \qquad\text{per }x\to0.
   \]
 
-  \item Per ogni \(\alpha\in(0,2)\), dal punto precedente
-  e dal \cref{thm:lez14-limite-prodotto} si ottiene
+  \item Per ogni \(\alpha\in(0,2)\), dal secondo punto
+  e dal teorema sul limite del prodotto
+  (\cref{thm:lez14-limite-prodotto}), si ottiene
   \[
-  \begin{aligned}
     \lim_{x\to0^+}\frac{1-\cos x}{x^\alpha}
-    &=\lim_{x\to0^+}\left\{\frac{1-\cos x}{x^2}\,x^{2-\alpha}\right\}
-    =0.
-  \end{aligned}
+    =\lim_{x\to0^+}\left(
+      \underbrace{\frac{1-\cos x}{x^2}}_{\to\frac12}
+      \underbrace{x^{2-\alpha}}_{\to0}
+    \right)=0.
   \]
-  Pertanto
+  Si conclude che
   \[
-    1-\cos x=o(x^\alpha)\qquad\text{per }x\to0^+.
+    1-\cos x=o(x^\alpha)
+    \qquad\text{per }x\to0^+.
   \]
 
-  \item Per il quarto punto del \cref{thm:lez17-limiti-notevoli},
-  con \(a=e\),
+  \item Per il quarto punto del teorema sui limiti notevoli
+  (\cref{thm:lez17-limiti-notevoli}), applicato alla base
+  \(e\),
   \[
     \lim_{x\to0}\frac{\log(1+x)}{x}=1
     \quad\Longrightarrow\quad
@@ -305,50 +364,60 @@ si ricavano le seguenti scritture.
     \qquad\text{per }x\to0.
   \]
 
-  \item Dal secondo e dal quarto punto, applicando i
-  \cref{thm:lez14-limite-prodotto,thm:lez14-limite-rapporto},
+  \item Dal secondo e dal quarto punto, applicando i teoremi
+  sul limite del prodotto (\cref{thm:lez14-limite-prodotto})
+  e del rapporto (\cref{thm:lez14-limite-rapporto}),
   si ottiene
   \[
-  \begin{aligned}
     \lim_{x\to0}\frac{1-\cos x}{\log(1+x)}
-    &=\lim_{x\to0}\left\{\frac{1-\cos x}{x^2}
-      \frac{x}{\log(1+x)}\,x\right\}=0.
-  \end{aligned}
+    =\lim_{x\to0}\left(
+      \underbrace{\frac{1-\cos x}{x^2}}_{\to\frac12}
+      \underbrace{\frac{x}{\log(1+x)}}_{\to1}
+      \underbrace{x}_{\to0}
+    \right)=0.
   \]
-  Pertanto
+  Si conclude che
   \[
-    1-\cos x=o(\log(1+x))\qquad\text{per }x\to0.
+    1-\cos x=o(\log(1+x))
+    \qquad\text{per }x\to0.
   \]
 
-  \item Dal quarto punto e dal
-  \cref{thm:lez14-limite-prodotto} si ottiene
+  \item Dal quarto punto e dal teorema sul limite
+  del prodotto (\cref{thm:lez14-limite-prodotto}),
+  si ottiene
   \[
-  \begin{aligned}
     \lim_{x\to0^+}\frac{\log(1+x)}{x^{1/2}}
-    &=\lim_{x\to0^+}\left\{\frac{\log(1+x)}{x}\,x^{1/2}\right\}=0.
-  \end{aligned}
+    =\lim_{x\to0^+}\left(
+      \underbrace{\frac{\log(1+x)}{x}}_{\to1}
+      \underbrace{x^{1/2}}_{\to0}
+    \right)=0.
   \]
-  Pertanto
+  Si conclude che
   \[
-    \log(1+x)=o(x^{1/2})\qquad\text{per }x\to0^+.
+    \log(1+x)=o(x^{1/2})
+    \qquad\text{per }x\to0^+.
   \]
 
-  \item Per il sesto punto del \cref{thm:lez17-limiti-notevoli},
-  per ogni \(\alpha\in\R\),
+  \item Per il limite notevole delle potenze
+  (\cref{prop:lez19-limite-potenze}), per ogni
+  \(\alpha\in\R\), si ha
   \[
     \lim_{x\to0}\frac{(1+x)^\alpha-1}{x}=\alpha.
   \]
-  Quindi
-  \[
-    \lim_{x\to0}\frac{(1+x)^\alpha-1-\alpha x}{x}=0
-    \quad\Longrightarrow\quad
-    (1+x)^\alpha-1-\alpha x=o(x).
-  \]
   Pertanto
   \[
-    (1+x)^\alpha-1=\alpha x+o(x)
-    \qquad\text{per }x\to0.
+    \lim_{x\to0}\frac{(1+x)^\alpha-1-\alpha x}{x}
+    =\lim_{x\to0}\left(
+      \frac{(1+x)^\alpha-1}{x}-\alpha
+    \right)=0.
   \]
+  Si ottiene quindi
+  \[
+    (1+x)^\alpha-1-\alpha x=o(x)
+    \quad\Longleftrightarrow\quad
+    (1+x)^\alpha-1=\alpha x+o(x)
+  \]
+  per \(x\to0\).
 \end{enumerate}
 \end{example}
 
@@ -358,17 +427,18 @@ si ricavano le seguenti scritture.
 \begin{definition}[Infinitesimo fondamentale]
 \label{def:lez26-infinitesimo-fondamentale}
 Siano \(x_0\in\overline{\R}\) e \(\alpha>0\).
-Si definisce \emph{infinitesimo fondamentale} di ordine
-\(\alpha\) per \(x\to x_0\) la funzione
+Si definisce \emph{infinitesimo fondamentale di ordine \(\alpha\)}
+per \(x\to x_0\) la funzione
 \[
   P_\alpha(x;x_0):=
   \begin{cases}
     |x-x_0|^\alpha, & x_0\in\R,\\[4pt]
-    \dfrac{1}{|x|^\alpha}, & x_0\in\{-\infty,+\infty\},\quad x\ne0.
+    \dfrac{1}{|x|^\alpha},
+      & x_0\in\{-\infty,+\infty\},\quad x\ne0.
   \end{cases}
 \]
-La definizione è analoga per \(x\to x_0^+\) e
-\(x\to x_0^-\), con \(x_0\in\R\).
+La stessa definizione vale per i limiti unilateri
+\(x\to x_0^+\) e \(x\to x_0^-\), con \(x_0\in\R\).
 \end{definition}
 
 \begin{definition}[Ordine di infinitesimo]
@@ -376,36 +446,45 @@ La definizione è analoga per \(x\to x_0^+\) e
 Sia \(f\colon A\longrightarrow\R\) infinitesima per
 \(x\to x_0\), con \(x_0\in\overline{\R}\) punto di
 accumulazione per \(A\), e sia \(\alpha>0\).
+
 Si dice che \(f\) ha \emph{ordine di infinitesimo \(\alpha\)}
 per \(x\to x_0\) se \(|f|\) è un infinitesimo dello stesso
-ordine di \(P_\alpha(x;x_0)\), ossia se
+ordine dell'infinitesimo fondamentale \(P_\alpha(x;x_0)\),
+ossia se
 \[
   \lim_{x\to x_0}\frac{|f(x)|}{P_\alpha(x;x_0)}
   =\ell\in(0,+\infty).
 \]
-La definizione si estende ai limiti unilateri della
-\cref{def:lez14-limiti-unilateri}.
+La definizione si estende anche ai limiti unilateri
+(\cref{def:lez14-limiti-unilateri}).
 \end{definition}
 
-Il reciproco di \(P_\alpha(x;x_0)\), nei punti in cui è
-definito, è l'infinito fondamentale di ordine \(\alpha\),
-introdotto nella \cref{def:lez29-infinito-fondamentale}.
+Il reciproco di \(P_\alpha(x;x_0)\), nei punti in cui
+è definito, prende il nome di \emph{infinito fondamentale}
+di ordine \(\alpha\) (\cref{def:lez29-infinito-fondamentale}).
 
 \begin{example}[Determinazione dell'ordine di infinitesimo]
 \label{ex:lez26-ordine-infinitesimo}
 \begin{enumerate}
-  \item Per \(x\to1\), \(|\log x|\) è un infinitesimo di ordine \(1\). Per \(\alpha>0\) si pone \(u:=x-1\).
-  Dal \cref{thm:lez16-limite-sostituzione} segue
+  \item Si consideri la funzione \(f(x)=|\log x|\)
+  per \(x\to1\).
+
+  Per ogni \(\alpha>0\), posto \(u:=x-1\), mediante
+  il teorema sui limiti per sostituzione
+  (\cref{thm:lez16-limite-sostituzione}) si ottiene
   \[
   \begin{aligned}
     \lim_{x\to1}\frac{|\log x|}{|x-1|^\alpha}
     &=\lim_{u\to0}\frac{|\log(1+u)|}{|u|^\alpha}\\
-    &=\lim_{u\to0}\left\{\underbrace{\left|\frac{\log(1+u)}{u}\right|}_{\to1}
-      |u|^{1-\alpha}\right\}.
+    &=\lim_{u\to0}\left(
+      \underbrace{\left|\frac{\log(1+u)}{u}\right|}_{\to1}
+      |u|^{1-\alpha}\right).
   \end{aligned}
   \]
-  Per il quarto punto del \cref{thm:lez17-limiti-notevoli}
-  e il \cref{thm:lez14-limite-prodotto}, si ottiene
+  Dal quarto punto del teorema sui limiti notevoli
+  (\cref{thm:lez17-limiti-notevoli}) e dal teorema
+  sul limite del prodotto (\cref{thm:lez14-limite-prodotto})
+  segue
   \[
     \lim_{x\to1}\frac{|\log x|}{|x-1|^\alpha}
     =\begin{cases}
@@ -414,60 +493,83 @@ introdotto nella \cref{def:lez29-infinito-fondamentale}.
       +\infty, & \alpha>1.
     \end{cases}
   \]
-  Per la \cref{def:lez26-ordine-infinitesimo}, l'ordine
-  è \(1\).
+  L'unico valore di \(\alpha\) per cui il limite è
+  finito e diverso da zero è \(\alpha=1\).
+  Si conclude che \(|\log x|\) ha ordine di
+  infinitesimo \(1\) per \(x\to1\).
 
-  \item La funzione \(\sin x\) ha ordine di infinitesimo
-  \(1\) per \(x\to0\), poiché, per il
-  \cref{thm:lez20-limite-seno},
+  \item Dal limite notevole del seno
+  (\cref{thm:lez20-limite-seno}) segue
   \[
-    \lim_{x\to0}\frac{|\sin x|}{|x|}=1.
+    \lim_{x\to0}\frac{|\sin x|}{|x|}
+    =\lim_{x\to0}\left|\frac{\sin x}{x}\right|=1.
   \]
+  Pertanto \(\sin x\) ha ordine di infinitesimo
+  \(1\) per \(x\to0\).
 
-  \item La funzione \(1-\cos x\) ha ordine di infinitesimo
-  \(2\) per \(x\to0\), poiché, per la
-  \cref{prop:lez20-limite-coseno},
+  \item Dal limite notevole del coseno
+  (\cref{prop:lez20-limite-coseno}) segue
   \[
-    \lim_{x\to0}\frac{|1-\cos x|}{|x|^2}=\frac12.
+    \lim_{x\to0}\frac{|1-\cos x|}{|x|^2}
+    =\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
   \]
+  Pertanto \(1-\cos x\) ha ordine di infinitesimo
+  \(2\) per \(x\to0\).
 
-  \item La funzione
+  \item Si consideri la funzione \(f(x)=1/\log x\)
+  per \(x\to0^+\).
+
+  Dai limiti del logaritmo
+  (\cref{thm:lez15-limiti-esponenziale-logaritmo})
+  e dal teorema sul limite del rapporto
+  (\cref{thm:lez14-limite-rapporto}) si ha
   \[
-    f(x):=\frac{1}{\log x}
+    \lim_{x\to0^+}\log x=-\infty
+    \quad\Longrightarrow\quad
+    \lim_{x\to0^+}\frac1{\log x}=0^-.
   \]
-  è infinitesima per \(x\to0^+\), poiché
-  \(\log x\to-\infty\) e, per il
-  \cref{thm:lez14-limite-rapporto}, \(f(x)\to0\); inoltre,
-  \(f(x)<0\) per \(0<x<1\), dunque \(f(x)\to0^-\).
-  Per ogni \(\alpha>0\), dalla
-  \cref{prop:lez23-logaritmo-potenza} segue che
-  \(x^\alpha\log x\to0\) e, per il secondo punto della
-  \cref{prop:lez13-proprieta-limiti},
-  \(x^\alpha|\log x|\to0\). Poiché
-  \(x^\alpha|\log x|>0\) per \(0<x<1\), si ha
-  \(x^\alpha|\log x|\to0^+\). Pertanto, per il
-  \cref{thm:lez14-limite-rapporto},
+  La funzione è quindi infinitesima per \(x\to0^+\).
+
+  Per ogni \(\alpha>0\), dal confronto tra logaritmo
+  e potenze (\cref{prop:lez23-logaritmo-potenza})
+  e dalle proprietà elementari dei limiti
+  (\cref{prop:lez13-proprieta-limiti}) segue
+  \[
+    \lim_{x\to0^+}x^\alpha\log x=0
+    \quad\Longrightarrow\quad
+    \lim_{x\to0^+}x^\alpha|\log x|=0^+.
+  \]
+  Applicando il teorema sul limite del rapporto si ottiene
   \[
     \lim_{x\to0^+}\frac{|1/\log x|}{x^\alpha}
-    =\lim_{x\to0^+}\frac{1}{x^\alpha|\log x|}=+\infty.
+    =\lim_{x\to0^+}\frac{1}{x^\alpha|\log x|}
+    =+\infty
+    \qquad\forall\alpha>0.
   \]
-  Per la \cref{def:lez26-ordine-infinitesimo}, \(f\)
-  non ha ordine di infinitesimo per \(x\to0^+\).
-  Essa è un infinitesimo di ordine inferiore a \(x^\alpha\)
-  per ogni \(\alpha>0\).
+  Si conclude che \(1/\log x\) non ha alcun ordine
+  di infinitesimo \(\alpha>0\), essendo un infinitesimo
+  di ordine inferiore a \(x^\alpha\) per ogni \(\alpha>0\).
 
-  \item La funzione \(f(x):=e^{-x}\) è infinitesima per
-  \(x\to+\infty\). Per ogni \(\alpha>0\), dalla
-  \cref{prop:lez23-esponenziale-potenza} e dal
-  \cref{thm:lez14-limite-rapporto} segue
+  \item Si consideri la funzione \(f(x)=e^{-x}\)
+  per \(x\to+\infty\).
+
+  Dai limiti dell'esponenziale
+  (\cref{thm:lez15-limiti-esponenziale-logaritmo})
+  segue che \(e^{-x}\to0^+\).
+
+  Per ogni \(\alpha>0\), dal confronto tra esponenziale
+  e potenze (\cref{prop:lez23-esponenziale-potenza}),
+  applicando il teorema sul limite del rapporto
+  (\cref{thm:lez14-limite-rapporto}), si ottiene
   \[
     \lim_{x\to+\infty}\frac{e^{-x}}{1/x^\alpha}
-    =\lim_{x\to+\infty}\frac{x^\alpha}{e^x}=0.
+    =\lim_{x\to+\infty}\frac{x^\alpha}{e^x}
+    =0
+    \qquad\forall\alpha>0.
   \]
-  Per la \cref{def:lez26-ordine-infinitesimo}, \(f\)
-  non ha ordine di infinitesimo per \(x\to+\infty\).
-  Essa è un infinitesimo di ordine superiore a \(1/x^\alpha\)
-  per ogni \(\alpha>0\).
+  Si conclude che \(e^{-x}\) non ha alcun ordine
+  di infinitesimo \(\alpha>0\), essendo un infinitesimo
+  di ordine superiore a \(1/x^\alpha\) per ogni \(\alpha>0\).
 \end{enumerate}
 \end{example}
 
@@ -476,6 +578,7 @@ introdotto nella \cref{def:lez29-infinito-fondamentale}.
 
 \begin{theorem}[Prodotto di infinitesimi]
 \label{thm:lez26-prodotto-infinitesimi}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f,g\colon A\longrightarrow\R\) infinitesime per
 \(x\to x_0\), con \(x_0\in\overline{\R}\) punto di
 accumulazione per \(A\). Si supponga che esista un intorno
@@ -484,18 +587,23 @@ accumulazione per \(A\). Si supponga che esista un intorno
   f(x)\ne0,\qquad g(x)\ne0
   \qquad\forall x\in(U_{x_0}\cap A)\setminus\{x_0\}.
 \]
-Allora \(fg\) è un infinitesimo di ordine superiore sia
-rispetto a \(f\) sia rispetto a \(g\) per \(x\to x_0\).
+Allora il prodotto \(fg\) è un infinitesimo di ordine
+superiore sia a \(f\) sia a \(g\) per \(x\to x_0\).
 \end{theorem}
 
 \begin{proof}
-Per il \cref{thm:lez14-limite-prodotto},
+Per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}), si ha
 \[
-  \lim_{x\to x_0}(fg)(x)=0\cdot0=0.
+  \lim_{x\to x_0}(fg)(x)
+  =\lim_{x\to x_0}f(x)\cdot\lim_{x\to x_0}g(x)
+  =0\cdot0=0.
 \]
-Poiché, per l'ipotesi di non annullamento, anche \(fg\) è
-non nulla nell'intorno bucato considerato, il prodotto è
-infinitesimo. Nello stesso intorno si ha
+Poiché \(f\) e \(g\) non si annullano nell'intorno bucato
+considerato, nemmeno il loro prodotto si annulla.
+Pertanto \(fg\) è una funzione infinitesima per \(x\to x_0\).
+
+Calcolando i rapporti con i singoli fattori, si ottiene
 \[
   \lim_{x\to x_0}\frac{(fg)(x)}{f(x)}
   =\lim_{x\to x_0}g(x)=0,
@@ -503,16 +611,18 @@ infinitesimo. Nello stesso intorno si ha
   \lim_{x\to x_0}\frac{(fg)(x)}{g(x)}
   =\lim_{x\to x_0}f(x)=0.
 \]
-Per la \cref{def:lez26-confronto-infinitesimi}, \(fg\) è
-quindi di ordine superiore sia rispetto a \(f\) sia
-rispetto a \(g\).
+Per la definizione di confronto tra infinitesimi
+(\cref{def:lez26-confronto-infinitesimi}), si conclude
+che \(fg\) è un infinitesimo di ordine superiore
+sia a \(f\) sia a \(g\) per \(x\to x_0\).
 \end{proof}
 
 \begin{theorem}[Somma di infinitesimi]
 \label{thm:lez26-somma-infinitesimi}
+\indicatoririsultato{\dimostrazionepresente}
 Siano \(f,g\colon A\longrightarrow\R\) infinitesime per
 \(x\to x_0\), con \(x_0\in\overline{\R}\) punto di
-accumulazione per \(A\), e si supponga che \(g\) non si
+accumulazione per \(A\). Si supponga che \(g\) non si
 annulli in un intorno bucato di \(x_0\) relativamente ad \(A\).
 Allora:
 \begin{enumerate}
@@ -522,65 +632,93 @@ Allora:
     (f+g)(x)\sim g(x)\qquad\text{per }x\to x_0;
   \]
   \item se \(f\) e \(g\) sono infinitesimi dello stesso
-  ordine, allora \(f+g\), se non identicamente nulla, è
-  un infinitesimo di ordine uguale o superiore sia rispetto
-  a \(f\) sia rispetto a \(g\).
+  ordine, allora \(f+g\), se non identicamente nulla,
+  è un infinitesimo dello stesso ordine oppure di ordine
+  superiore sia a \(f\) sia a \(g\).
 \end{enumerate}
-Nel secondo punto, in caso di annullamento identico della
-somma, valgono comunque \((f+g)(x)=o(f(x))\) e
-\((f+g)(x)=o(g(x))\) per \(x\to x_0\).
+Se la somma è identicamente nulla, valgono comunque
+\[
+  (f+g)(x)=o(f(x)),
+  \qquad
+  (f+g)(x)=o(g(x))
+  \qquad\text{per }x\to x_0.
+\]
 \end{theorem}
 
 \begin{proof}
-Per il \cref{thm:lez14-limite-somma}, in entrambi i casi
-si ha
+Per il teorema sul limite della somma
+(\cref{thm:lez14-limite-somma}), in entrambi i punti si ha
 \[
-  \lim_{x\to x_0}(f+g)(x)=0.
+  \lim_{x\to x_0}(f+g)(x)=0+0=0.
 \]
 
 \emph{Primo punto.}
-Per la \cref{def:lez26-confronto-infinitesimi},
+Per definizione di infinitesimo di ordine superiore
+(\cref{def:lez26-confronto-infinitesimi}), si ha
 \[
   \lim_{x\to x_0}\frac{(f+g)(x)}{g(x)}
-  =\lim_{x\to x_0}\left(\frac{f(x)}{g(x)}+1\right)=1.
+  =\lim_{x\to x_0}\left(
+    \underbrace{\frac{f(x)}{g(x)}}_{\to0}+1
+  \right)=1.
 \]
-Per la \cref{def:lez26-equivalenza-asintotica},
-\((f+g)(x)\sim g(x)\) per \(x\to x_0\).
+Per la definizione di equivalenza asintotica
+(\cref{def:lez26-equivalenza-asintotica}), si conclude che
+\[
+  (f+g)(x)\sim g(x)\qquad\text{per }x\to x_0.
+\]
 
 \emph{Secondo punto.}
 Poiché \(f\) e \(g\) sono infinitesimi dello stesso ordine,
-il rapporto \(f(x)/g(x)\) tende a un limite reale non nullo.
-Per il \cref{thm:lez11-permanenza-segno}, anche \(f\) non
-si annulla in un opportuno intorno bucato relativo ad
-\(A\) e, per il
-\cref{thm:lez14-limite-rapporto},
+si ha
 \[
-  \lim_{x\to x_0}\frac{g(x)}{f(x)}=\ell
-  \in\R\setminus\{0\}.
+  \lim_{x\to x_0}\frac{f(x)}{g(x)}
+  =\ell\in\R\setminus\{0\}.
 \]
-Per il \cref{thm:lez14-limite-somma},
+Per il teorema di permanenza del segno
+(\cref{thm:lez11-permanenza-segno}), anche \(f\) non si
+annulla in un opportuno intorno bucato di \(x_0\)
+relativamente ad \(A\).
+
+Applicando i teoremi sul limite della somma e del rapporto
+(\cref{thm:lez14-limite-somma,thm:lez14-limite-rapporto}),
+si ottiene
 \[
+\begin{aligned}
+  \lim_{x\to x_0}\frac{(f+g)(x)}{g(x)}
+  &=\lim_{x\to x_0}\left(\frac{f(x)}{g(x)}+1\right)
+    =\ell+1,\\
   \lim_{x\to x_0}\frac{(f+g)(x)}{f(x)}
-  =\lim_{x\to x_0}\left(1+\frac{g(x)}{f(x)}\right)
-  =1+\ell.
-\]
-Analogamente,
-\[
-  \lim_{x\to x_0}\frac{(f+g)(x)}{g(x)}=1+\frac1\ell.
+  &=\lim_{x\to x_0}\left(1+\frac{g(x)}{f(x)}\right)
+    =1+\frac1\ell.
+\end{aligned}
 \]
 Si distinguono due casi.
 
-\emph{Primo caso: \(1+\ell\ne0\).}
-Entrambi i limiti sono reali e non nulli. Per la
-\cref{def:lez26-confronto-infinitesimi}, \(f+g\) è
-un infinitesimo dello stesso ordine sia di \(f\) sia di \(g\).
+\emph{Primo caso: \(\ell\ne-1\).}
+Entrambi i limiti sono finiti e diversi da zero.
+Pertanto \(f+g\) è un infinitesimo dello stesso ordine
+sia di \(f\) sia di \(g\).
 
-\emph{Secondo caso: \(1+\ell=0\).}
-Entrambi i limiti sono nulli. Per la
-\cref{def:lez26-confronto-infinitesimi}, se non identicamente
-nulla, \(f+g\) è un infinitesimo di ordine superiore sia
-rispetto a \(f\) sia rispetto a \(g\). Se la somma è
-identicamente nulla, si applica la \cref{def:lez26-o-piccolo}.
+\emph{Secondo caso: \(\ell=-1\).}
+Entrambi i limiti sono nulli:
+\[
+  \lim_{x\to x_0}\frac{(f+g)(x)}{g(x)}=0,
+  \qquad
+  \lim_{x\to x_0}\frac{(f+g)(x)}{f(x)}=0.
+\]
+Pertanto \(f+g\), se non identicamente nulla, è un
+infinitesimo di ordine superiore sia a \(f\) sia a \(g\),
+per la definizione di confronto tra infinitesimi
+(\cref{def:lez26-confronto-infinitesimi}).
+
+Se la somma è identicamente nulla, dalla definizione
+di o piccolo (\cref{def:lez26-o-piccolo}) segue
+\[
+  (f+g)(x)=o(f(x)),
+  \qquad
+  (f+g)(x)=o(g(x))
+  \qquad\text{per }x\to x_0.
+\]
 \end{proof}
 
 \begin{example}[Differenza di infinitesimi dello stesso ordine]
@@ -590,26 +728,38 @@ Si consideri il limite
   \lim_{x\to0}\frac{1-\cos x-\frac{x^2}{2}}{x^4}.
 \]
 Il rapporto iniziale e quello ottenuto dopo la prima
-derivazione sono della forma \(0/0\). Applicando
-due volte il \cref{thm:lez23-hopital-zero}, a partire
-dall'ultimo limite, con denominatori
-derivati non nulli per \(x\ne0\), e utilizzando la
-\cref{prop:lez20-limite-coseno}, si ottiene
+derivazione sono entrambi della forma indeterminata \(0/0\).
+Le derivate dei rispettivi denominatori, \(4x^3\) e
+\(12x^2\), non si annullano per \(x\ne0\).
+
+Poiché il rapporto finale ammette limite finito per il
+limite notevole del coseno (\cref{prop:lez20-limite-coseno}),
+si può applicare due volte il teorema di
+Bernoulli--de l'Hôpital (\cref{thm:lez23-hopital-zero}),
+su entrambi i lati di \(0\), ottenendo
 \[
 \begin{aligned}
   \lim_{x\to0}\frac{1-\cos x-\frac{x^2}{2}}{x^4}
   &=\lim_{x\to0}\frac{\sin x-x}{4x^3}\\
-  &=\lim_{x\to0}\frac{\cos x-1}{12x^2}\\
-  &=-\frac1{24}.
+  &=\lim_{x\to0}\frac{\cos x-1}{12x^2}
+    =-\frac1{12}\cdot\frac12=-\frac1{24}.
 \end{aligned}
 \]
-Per il terzo punto della \cref{prop:lez13-proprieta-limiti},
+Per il terzo punto della proposizione sulle proprietà
+elementari dei limiti (\cref{prop:lez13-proprieta-limiti}),
+si ha
 \[
-  \lim_{x\to0}\frac{|1-\cos x-x^2/2|}{|x|^4}=\frac1{24}.
+  \lim_{x\to0}\frac{|1-\cos x-x^2/2|}{|x|^4}
+  =\frac1{24}.
 \]
-Per la \cref{def:lez26-ordine-infinitesimo},
+Per la definizione di ordine di infinitesimo
+(\cref{def:lez26-ordine-infinitesimo}), si conclude che
 \(1-\cos x-x^2/2\) ha ordine di infinitesimo \(4\)
-per \(x\to0\), pur essendo la differenza di due
-infinitesimi di ordine \(2\), come nel secondo caso del
-secondo punto del \cref{thm:lez26-somma-infinitesimi}.
+per \(x\to0\), nonostante sia la differenza di due
+infinitesimi di ordine \(2\).
+
+Si verifica così il caso di cancellazione dei termini
+principali previsto dal secondo punto del teorema
+sulla somma di infinitesimi
+(\cref{thm:lez26-somma-infinitesimi}).
 \end{example}
