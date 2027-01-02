@@ -4,43 +4,57 @@
 \section{Sostituzioni trigonometriche e logaritmiche}
 \label{sec:lez41-sostituzioni}
 
-Come nella \cref{sec:lez40-sostituzioni-suggerite}, si indichi
+Come nella trattazione delle sostituzioni suggerite
+(\cref{sec:lez40-sostituzioni-suggerite}), si indichi
 con \(R\) una funzione razionale di una o più variabili.
 
 \subsection{Formule parametriche}
 \label{subsec:lez41-parametriche}
 
 Per il calcolo di \(\displaystyle\int R(\sin x,\cos x)\,dx\),
-con \(x\in(-\pi,\pi)\), si ponga
+con \(x\in(-\pi,\pi)\), si scelga la sostituzione
 \[
-  t=\tan\frac x2,\qquad x=g(t)=2\arctan t,\qquad
+  t=\tan\frac x2,\qquad
+  x=g(t)=2\arctan t,\qquad
   dx=\frac{2}{1+t^2}\,dt.
 \]
-Dalle formule di duplicazione, dividendo numeratore e denominatore
-per \(\cos^2(x/2)\), si ottengono le \emph{formule parametriche}
+Dalle formule di duplicazione del seno e del coseno
+e dall'identità fondamentale della trigonometria,
+dividendo numeratore e denominatore per \(\cos^2(x/2)\),
+si ricavano le \emph{formule parametriche}:
 \[
-  \sin x=\frac{2\sin(x/2)\cos(x/2)}{\cos^2(x/2)+\sin^2(x/2)}
-        =\frac{2t}{1+t^2},\qquad
-  \cos x=\frac{\cos^2(x/2)-\sin^2(x/2)}{\cos^2(x/2)+\sin^2(x/2)}
-        =\frac{1-t^2}{1+t^2}.
+\begin{aligned}
+  \sin x
+  &=\frac{2\sin(x/2)\cos(x/2)}
+    {\cos^2(x/2)+\sin^2(x/2)}
+  =\frac{2t}{1+t^2},\\[4pt]
+  \cos x
+  &=\frac{\cos^2(x/2)-\sin^2(x/2)}
+    {\cos^2(x/2)+\sin^2(x/2)}
+  =\frac{1-t^2}{1+t^2}.
+\end{aligned}
 \]
 
 \begin{example}[Tangente di metà angolo]
 \label{ex:lez41-parametriche}
 Si consideri l'integrale
 \[
-  I(x)=\int\frac{1+\sin x}{1+\cos x}\,dx,\qquad x\in(-\pi,\pi).
+  I(x)=\int\frac{1+\sin x}{1+\cos x}\,dx,
+  \qquad x\in(-\pi,\pi).
 \]
-Posto \(t=\tan(x/2)\), per il \cref{thm:lez38-sostituzione-seconda}
-si ha
+Posto \(t=\tan(x/2)\), si applicano le formule parametriche:
 \[
 \begin{aligned}
- I(x)&=\left.\int\frac{1+\frac{2t}{1+t^2}}{1+\frac{1-t^2}{1+t^2}}\,
-                  \frac{2}{1+t^2}\,dt\right|_{t=\tan(x/2)}\\
- &=\left.\int\frac{t^2+2t+1}{2}\,\frac{2}{1+t^2}\,dt\right|_{t=\tan(x/2)}\\
- &=\left.\int\left(1+\frac{2t}{1+t^2}\right)dt\right|_{t=\tan(x/2)}\\
- &=\left.\bigl(t+\log(1+t^2)\bigr)\right|_{t=\tan(x/2)}+C\\
- &=\tan\frac x2+\log\left(1+\tan^2\frac x2\right)+C,\qquad C\in\R.
+  I(x)
+  &=\left.\int
+    \frac{1+\frac{2t}{1+t^2}}{1+\frac{1-t^2}{1+t^2}}
+    \frac{2}{1+t^2}\,dt\right|_{t=\tan(x/2)}\\
+  &=\left.\int\frac{t^2+2t+1}{1+t^2}\,dt
+    \right|_{t=\tan(x/2)}\\
+  &=\left.\int\left(1+\frac{2t}{1+t^2}\right)dt
+    \right|_{t=\tan(x/2)}\\
+  &=\tan\frac x2+\log\left(1+\tan^2\frac x2\right)+C,
+    \qquad C\in\R.
 \end{aligned}
 \]
 \end{example}
@@ -53,55 +67,70 @@ Si consideri l'integrale
   \int R(\sin^2 x,\cos^2 x,\sin x\cos x)\,dx,
   \qquad x\in\left(-\frac\pi2,\frac\pi2\right).
 \]
-Posto \(t=\tan x\), si ha \(x=g(t)=\arctan t\) e
-\(dx=dt/(1+t^2)\). Poiché \(1+\tan^2 x=1/\cos^2 x\), si ottiene
+Si scelga la sostituzione
+\[
+  t=\tan x,\qquad x=g(t)=\arctan t,\qquad
+  dx=\frac{dt}{1+t^2}.
+\]
+Dall'identità \(1+\tan^2 x=1/\cos^2 x\) si ricavano
+le relazioni
 \[
   \sin^2 x=\frac{t^2}{1+t^2},\qquad
   \cos^2 x=\frac1{1+t^2},\qquad
-  \sin x\cos x=\tan x\cos^2 x=\frac{t}{1+t^2}.
+  \sin x\cos x=\frac{t}{1+t^2}.
 \]
 
 \begin{example}[Quoziente di polinomi in \(\sin^2 x\)]
 \label{ex:lez41-seno-quadrato}
-Per \(x\in(-\pi/2,\pi/2)\), si ha
+Per \(x\in(-\pi/2,\pi/2)\), si consideri l'integrale
 \[
 \begin{aligned}
   \int\frac{3\sin^2 x}{1+3\sin^2 x}\,dx
-   &=\int\frac{1+3\sin^2 x-1}{1+3\sin^2 x}\,dx\\
-   &=\int dx-\int\frac{dx}{1+3\sin^2 x}=x-I(x),
+  &=\int\left(1-\frac1{1+3\sin^2 x}\right)dx\\
+  &=x-I(x),
 \end{aligned}
 \]
-dove, posto \(t=\tan x\),
+dove
+\[
+  I(x):=\int\frac{dx}{1+3\sin^2 x}.
+\]
+Posto \(t=\tan x\), applicando la seconda formula
+di integrazione per sostituzione
+(\cref{thm:lez38-sostituzione-seconda}), si ottiene
 \[
 \begin{aligned}
- I(x)&=\left.\int\frac{1}{1+3\frac{t^2}{1+t^2}}\,
-                  \frac{dt}{1+t^2}\right|_{t=\tan x}\\
- &=\left.\int\frac{1+t^2}{1+4t^2}\,\frac{dt}{1+t^2}\right|_{t=\tan x}
- =\left.\int\frac{dt}{1+(2t)^2}\right|_{t=\tan x}.
+  I(x)
+  &=\left.\int\frac{1}{1+3\frac{t^2}{1+t^2}}
+    \frac{dt}{1+t^2}\right|_{t=\tan x}\\
+  &=\left.\int\frac{dt}{1+4t^2}\right|_{t=\tan x}.
 \end{aligned}
 \]
-Si ponga ora \(u=2t\), da cui \(dt=du/2\). Si ottiene
+Introducendo la sostituzione \(u=2t\), si ricava
 \[
- I(x)=\left.\frac12\int\frac{du}{1+u^2}\right|_{u=2\tan x}
-     =\frac12\arctan(2\tan x).
+  I(x)=\left.\frac12\int\frac{du}{1+u^2}
+    \right|_{u=2\tan x}
+  =\frac12\arctan(2\tan x).
 \]
 Pertanto
 \[
   \int\frac{3\sin^2 x}{1+3\sin^2 x}\,dx
   =x-\frac12\arctan(2\tan x)+C,\qquad C\in\R.
 \]
-Si osservi che, in generale, \(\arctan(2t)\ne2\arctan t\).
+Si osservi che, in generale,
+\(\arctan(2t)\ne2\arctan t\).
 \end{example}
 
 \subsection{Funzioni razionali del logaritmo}
 \label{subsec:lez41-logaritmo}
 
 Per il calcolo di \(\displaystyle\int\frac{R(\log x)}x\,dx\),
-con \(x>0\), si ponga
+con \(x>0\), si scelga la sostituzione
 \[
   t=\log x,\qquad x=g(t)=e^t,\qquad dx=e^t\,dt.
 \]
-Si ha quindi
+Applicando la seconda formula di integrazione per
+sostituzione (\cref{thm:lez38-sostituzione-seconda}),
+si ottiene
 \[
   \int\frac{R(\log x)}x\,dx
   =\left.\int\frac{R(t)}{e^t}\,e^t\,dt\right|_{t=\log x}
@@ -110,60 +139,80 @@ Si ha quindi
 
 \begin{example}[Sostituzione mediante il logaritmo]
 \label{ex:lez41-logaritmo}
-Per \(x>0\), posto \(t=\log x\), si ha
+Si consideri l'integrale
+\[
+  \int\frac{1-\log x}{x(1+\log^2 x)}\,dx,
+  \qquad x>0.
+\]
+Posto \(t=\log x\) e applicando le formule delle
+primitive composte (\cref{subsec:lez38-primitive-composte}),
+si ottiene
 \[
 \begin{aligned}
- \int\frac{1-\log x}{x(1+\log^2 x)}\,dx
- &=\left.\int\frac{1-t}{e^t(1+t^2)}\,e^t\,dt\right|_{t=\log x}\\
- &=\left.\left(\int\frac{dt}{1+t^2}-\int\frac{t}{1+t^2}\,dt\right)\right|_{t=\log x}\\
- &=\left.\left(\arctan t-\frac12\int\frac{2t}{1+t^2}\,dt\right)\right|_{t=\log x}\\
- &=\arctan(\log x)-\frac12\log(1+\log^2 x)+C,
- \qquad C\in\R.
+  \int\frac{1-\log x}{x(1+\log^2 x)}\,dx
+  &=\left.\int\frac{1-t}{1+t^2}\,dt\right|_{t=\log x}\\
+  &=\left.\left(\int\frac{dt}{1+t^2}
+    -\frac12\int\frac{2t}{1+t^2}\,dt\right)
+    \right|_{t=\log x}\\
+  &=\arctan(\log x)-\frac12\log(1+\log^2 x)+C,
+    \qquad C\in\R.
 \end{aligned}
 \]
 \end{example}
 
-\clearpage
-
 \section{Integrale di Riemann}
 \label{sec:lez41-riemann}
 
-Sia \(f\colon[a,b]\longrightarrow\R\) limitata, con \(a<b\).
-Se \(f\ge0\), si vuole determinare l'area della regione compresa
-tra il grafico di \(f\), l'asse delle ascisse e le rette \(x=a\)
-e \(x=b\). Suddividendo \([a,b]\) in sottointervalli, si approssima
-tale area per difetto e per eccesso mediante somme di aree di rettangoli.
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione
+limitata, con \(a<b\). Se \(f(x)\ge0\) per ogni \(x\in[a,b]\),
+si vuole determinare l'area della regione compresa
+tra il grafico di \(f\), l'asse delle ascisse e
+le rette \(x=a\) e \(x=b\).
+
+Suddividendo l'intervallo \([a,b]\) in sottointervalli,
+si approssima tale area per difetto e per eccesso
+mediante somme di aree di rettangoli.
 
 \subsection{Somme inferiori e superiori}
 \label{subsec:lez41-somme}
 
 \begin{definition}[Partizione di un intervallo]
 \label{def:lez41-partizione}
+Siano \(a,b\in\R\), con \(a<b\).
 Si dice \emph{partizione} di \([a,b]\) un insieme finito
+di punti
 \[
- P=\{x_0,x_1,\ldots,x_{n+1}\},\qquad
- a=x_0<x_1<\cdots<x_n<x_{n+1}=b.
+  P=\{x_0,x_1,\ldots,x_{n+1}\},
+  \qquad a=x_0<x_1<\cdots<x_n<x_{n+1}=b,
 \]
+con \(n\in\N\).
 \end{definition}
 
 \begin{definition}[Somme inferiore e superiore di Riemann]
 \label{def:lez41-somme}
-Siano \(f\colon[a,b]\longrightarrow\R\) limitata e \(P\) una
-partizione di \([a,b]\). Per ogni \(i=0,\ldots,n\), si ponga
+Siano \(f\colon[a,b]\longrightarrow\R\) una funzione
+limitata e \(P\) una partizione di \([a,b]\).
+Per ogni \(i=0,\ldots,n\), si pongano
 \[
-\begin{aligned}
- \lambda_i&=\inf\{f(x):x\in[x_i,x_{i+1}]\},\\
- \Lambda_i&=\sup\{f(x):x\in[x_i,x_{i+1}]\}.
-\end{aligned}
+  \lambda_i:=\inf\{f(x):x\in[x_i,x_{i+1}]\},
+  \qquad
+  \Lambda_i:=\sup\{f(x):x\in[x_i,x_{i+1}]\}.
 \]
-Si dicono rispettivamente \emph{somma inferiore di Riemann} e
-\emph{somma superiore di Riemann} di \(f\) associate a \(P\)
-i numeri reali
+Si definiscono rispettivamente la \emph{somma inferiore}
+e la \emph{somma superiore di Riemann} di \(f\)
+associate alla partizione \(P\):
 \[
- s(P,f)=\sum_{i=0}^n\lambda_i(x_{i+1}-x_i),\qquad
- S(P,f)=\sum_{i=0}^n\Lambda_i(x_{i+1}-x_i).
+  s(P,f):=\sum_{i=0}^n\lambda_i(x_{i+1}-x_i),
+  \qquad
+  S(P,f):=\sum_{i=0}^n\Lambda_i(x_{i+1}-x_i).
 \]
 \end{definition}
+
+Nel caso di una funzione non negativa, ciascun termine
+delle due somme rappresenta l'area di un rettangolo
+di base \(x_{i+1}-x_i\) e altezza rispettivamente
+\(\lambda_i\) o \(\Lambda_i\), come illustrato nella
+\cref{fig:lez41-somme}.
 
 \begin{figure}[htbp]
 \centering
@@ -185,66 +234,82 @@ i numeri reali
   \end{scope}
 }
 \end{tikzpicture}
-\caption{Approssimazioni per difetto e per eccesso relative alla stessa partizione.}
+\caption{Somma inferiore (a sinistra) e somma superiore
+(a destra) associate alla stessa partizione.}
 \label{fig:lez41-somme}
 \end{figure}
 
-Se si aggiungono punti a \(P\), in ogni nuovo sottointervallo
-l'estremo inferiore non diminuisce e l'estremo superiore non aumenta.
-Pertanto la somma inferiore non diminuisce e la somma superiore
-non aumenta.
+Aggiungendo punti alla partizione \(P\), ciascun nuovo
+sottointervallo è contenuto in uno dei sottointervalli
+originari. Il corrispondente estremo inferiore non può
+diminuire, mentre l'estremo superiore non può aumentare.
+Pertanto la somma inferiore non diminuisce e la somma
+superiore non aumenta.
 
 \subsection{Integrabilità secondo Riemann}
 \label{subsec:lez41-integrabilita}
 
-Al variare di \(P\) tra tutte le partizioni di \([a,b]\), si considerino
-gli insiemi
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione limitata,
+con \(a<b\). Considerando tutte le partizioni di \([a,b]\),
+si definiscono gli insiemi delle somme inferiori e superiori
+di Riemann (\cref{def:lez41-somme}):
 \[
-  G=\{s(P,f):P\text{ è una partizione di }[a,b]\},
-  \qquad
-  H=\{S(P,f):P\text{ è una partizione di }[a,b]\}.
+\begin{aligned}
+  G&:=\{s(P,f):P\text{ è una partizione di }[a,b]\},\\
+  H&:=\{S(P,f):P\text{ è una partizione di }[a,b]\}.
+\end{aligned}
+\]
+Gli insiemi \(G\) e \(H\) sono non vuoti, poiché
+\(P=\{a,b\}\) è una partizione di \([a,b]\), e sono
+limitati per la limitatezza di \(f\). Inoltre, comunque si scelgano due partizioni
+\(P\) e \(Q\), considerando la partizione comune
+\(P\cup Q\) si ha
+\[
+  s(P,f)\le s(P\cup Q,f)\le S(P\cup Q,f)\le S(Q,f).
+\]
+Pertanto
+\[
+  \sup G\le\inf H.
 \]
 
 \begin{definition}[Integrale di Riemann]
 \label{def:lez41-riemann}
-Sia \(f\colon[a,b]\longrightarrow\R\) limitata. La funzione \(f\)
-si dice \emph{integrabile secondo Riemann} in \([a,b]\) se e solo se
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione limitata.
+La funzione \(f\) si dice \emph{integrabile secondo Riemann}
+in \([a,b]\) se e solo se
 \[
   \sup G=\inf H.
 \]
-In tal caso si dice \emph{integrale di Riemann} o \emph{integrale
-definito} di \(f\) su \([a,b]\) il numero reale
+In tal caso, il valore comune è detto \emph{integrale di Riemann}
+o \emph{integrale definito} di \(f\) su \([a,b]\) e si indica con
 \[
   \int_a^b f(x)\,dx:=\sup G=\inf H.
 \]
 \end{definition}
 
-\clearpage
-
 \begin{theorem}[Condizioni sufficienti di integrabilità secondo Riemann]
 \label{thm:lez41-integrabilita}
-Sia \(f\colon[a,b]\longrightarrow\R\) limitata. Se vale almeno una
-delle seguenti condizioni,
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione limitata.
+Se vale almeno una delle seguenti condizioni:
 \begin{enumerate}
- \item \(f\) è debolmente monotona in \([a,b]\),
- \item \(f\) è continua in \([a,b]\),
- \item \(f\) è continua in \([a,b]\setminus E\), con
- \(E\subseteq[a,b]\) finito,
+  \item \(f\) è debolmente monotona in \([a,b]\);
+  \item \(f\) è continua in \([a,b]\);
+  \item \(f\) è continua in ogni punto di \([a,b]\setminus E\),
+  con \(E\subseteq[a,b]\) finito;
 \end{enumerate}
 allora \(f\) è integrabile secondo Riemann in \([a,b]\).
 \end{theorem}
-
-Si omette la dimostrazione.
 
 \begin{example}[Funzione con un punto di discontinuità]
 \label{ex:lez41-salto}
 Sia \(c\in(a,b)\). Si consideri la funzione
 \[
- f(x)=\begin{cases}
-  1,&a\le x\le c,\\
-  2,&c<x\le b.
- \end{cases}
- \qquad\qquad
+  f(x):=\begin{cases}
+    1, & a\le x\le c,\\
+    2, & c<x\le b.
+  \end{cases}
+  \qquad\qquad
   \begin{tikzpicture}[baseline=(current bounding box.center),x=.85cm,y=.60cm]
     \draw[->,unipd-muted] (-.25,0)--(5,0) node[right] {\(x\)};
     \draw[->,unipd-muted] (0,-.2)--(0,2.65) node[above] {\(y\)};
@@ -259,27 +324,76 @@ Sia \(c\in(a,b)\). Si consideri la funzione
     \foreach \y in {1,2}
       \node[left] at (0,\y) {\(\y\)};
   \end{tikzpicture}
-  \]
-La funzione \(f\) è limitata e continua in \([a,b]\setminus\{c\}\). Per il terzo punto
-del \cref{thm:lez41-integrabilita}, \(f\) è integrabile secondo
-Riemann in \([a,b]\).
+\]
+La funzione \(f\) è limitata e presenta un unico punto
+di discontinuità in \(x=c\). Per il terzo punto del teorema
+sulle condizioni sufficienti di integrabilità secondo Riemann
+(\cref{thm:lez41-integrabilita}), \(f\) è quindi integrabile
+in \([a,b]\).
 \end{example}
 
-\Needspace{20\baselineskip}
+\subsection{Proprietà dell'integrale di Riemann}
+\label{subsec:lez41-proprieta-integrale}
+\indicatoririsultato{\dimostrazioneomessa}
+
+\begin{proposition}[Proprietà dell'integrale di Riemann]
+\label{prop:lez41-proprieta-integrale}
+Siano \(f,g\colon[a,b]\longrightarrow\R\) funzioni
+integrabili secondo Riemann in \([a,b]\), con \(a<b\).
+Valgono le seguenti proprietà:
+\begin{enumerate}
+  \item \emph{Integrabilità nei sottointervalli.}
+  Per ogni \(c,d\in[a,b]\), con \(c<d\), la restrizione
+  di \(f\) a \([c,d]\) è integrabile secondo Riemann.
+
+  \item \emph{Linearità.}
+  Per ogni \(\alpha,\beta\in\R\), la funzione
+  \(\alpha f+\beta g\) è integrabile secondo Riemann
+  in \([a,b]\) e
+  \[
+    \int_a^b(\alpha f(x)+\beta g(x))\,dx
+    =\alpha\int_a^b f(x)\,dx
+    +\beta\int_a^b g(x)\,dx.
+  \]
+
+  \item \emph{Monotonia.}
+  Se \(f(x)\le g(x)\) per ogni \(x\in[a,b]\), allora
+  \[
+    \int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
+  \]
+
+  \item \emph{Additività rispetto all'intervallo
+  di integrazione.} Per ogni \(c\in(a,b)\), si ha
+  \[
+    \int_a^b f(x)\,dx
+    =\int_a^c f(x)\,dx+\int_c^b f(x)\,dx.
+  \]
+\end{enumerate}
+\end{proposition}
+
+Si omettono le dimostrazioni.
+
+In particolare, dal terzo punto segue che, se \(f(x)\ge0\)
+per ogni \(x\in[a,b]\), allora
+\[
+  \int_a^b f(x)\,dx\ge0.
+\]
+
 \subsection{Teorema del valor medio integrale}
 \label{subsec:lez41-media}
 
 \begin{theorem}[Teorema del valor medio integrale]
 \label{thm:lez41-media}
-Sia \(f\colon[a,b]\longrightarrow\R\) integrabile secondo Riemann
-in \([a,b]\), con \(a<b\). Si ponga
+\indicatoririsultato{\dimostrazionepresente\enspace\dimostrazioneesame}
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione integrabile
+secondo Riemann in \([a,b]\), con \(a<b\). Si ponga
 \[
-  m=\inf\{f(x):x\in[a,b]\},\qquad
-  M=\sup\{f(x):x\in[a,b]\}.
+  m:=\inf\{f(x):x\in[a,b]\},\qquad
+  M:=\sup\{f(x):x\in[a,b]\}.
 \]
-Allora valgono le seguenti proprietà.
+Allora:
 \begin{enumerate}
-  \item Si ha
+  \item
   \[
     m(b-a)\le\int_a^b f(x)\,dx\le M(b-a).
   \]
@@ -297,15 +411,63 @@ Allora valgono le seguenti proprietà.
 \end{enumerate}
 \end{theorem}
 
-Per la partizione \(P=\{a,b\}\), si ha \(s(P,f)=m(b-a)\)
-e \(S(P,f)=M(b-a)\). Il numero
+\begin{proof}
+\emph{Primo punto.}
+Si consideri la partizione \(P=\{a,b\}\). Per la definizione
+di somma inferiore e superiore di Riemann
+(\cref{def:lez41-somme}), si ha
 \[
- \mu=\frac1{b-a}\int_a^b f(x)\,dx
+  s(P,f)=m(b-a),\qquad S(P,f)=M(b-a).
+\]
+Per la definizione di integrale di Riemann
+(\cref{def:lez41-riemann}), si ottiene
+\[
+  m(b-a)=s(P,f)
+  \le\underbrace{\sup G=\inf H}_{\displaystyle\int_a^b f(x)\,dx}
+  \le S(P,f)=M(b-a).
+\]
+
+\emph{Secondo punto.}
+Poiché \(b-a>0\), dividendo la disuguaglianza precedente
+per \(b-a\) si ottiene
+\[
+  m\le\frac{1}{b-a}\int_a^b f(x)\,dx\le M.
+\]
+Posto
+\[
+  \mu:=\frac{1}{b-a}\int_a^b f(x)\,dx,
+\]
+si ha \(\mu\in[m,M]\) e
+\[
+  \int_a^b f(x)\,dx=\mu(b-a).
+\]
+
+\emph{Terzo punto.}
+Si supponga inoltre che \(f\) sia continua in \([a,b]\).
+Per il teorema di Weierstrass (\cref{thm:lez31-weierstrass}),
+\(f\) assume il proprio minimo \(m\) e il proprio massimo \(M\).
+Per il teorema dei valori intermedi
+(\cref{thm:lez32-valori-intermedi}), si ha quindi
+\[
+  \operatorname{Im}(f)=[m,M].
+\]
+Poiché \(\mu\in[m,M]\), esiste \(x_0\in[a,b]\) tale che
+\(f(x_0)=\mu\). Sostituendo nel risultato del secondo punto,
+si conclude che
+\[
+  \int_a^b f(x)\,dx=\mu(b-a)=f(x_0)(b-a).
+\]
+\end{proof}
+
+Il numero
+\[
+  \mu=\frac{1}{b-a}\int_a^b f(x)\,dx
 \]
 si dice \emph{valor medio} di \(f\) su \([a,b]\).
-Se \(f\) è continua, per il \cref{thm:lez31-weierstrass} assume i valori
-\(m\) e \(M\) e, per il \cref{thm:lez32-valori-intermedi}, anche il valore
-\(\mu\).
+Geometricamente, se \(f\) è continua e non negativa,
+l'area della regione sottesa al suo grafico coincide
+con quella del rettangolo di base \(b-a\) e altezza
+\(\mu=f(x_0)\), come illustrato nella \cref{fig:lez41-media}.
 
 \begin{figure}[htbp]
 \centering
@@ -330,7 +492,8 @@ Se \(f\) è continua, per il \cref{thm:lez31-weierstrass} assume i valori
     (1.268,0) node[below,unipd-primary] {\(x_0\)}--(1.268,2.34);
   \fill[unipd-primary] (1.268,2.34) circle (1.6pt);
 \end{tikzpicture}
-\caption{Il rettangolo di altezza \(\mu=f(x_0)\) ha la stessa area della regione sottesa al grafico su \([a,b]\).}
+\caption{Il rettangolo di altezza \(\mu=f(x_0)\) ha la stessa
+area della regione sottesa al grafico su \([a,b]\).}
 \label{fig:lez41-media}
 \end{figure}
 
@@ -339,36 +502,44 @@ Se \(f\) è continua, per il \cref{thm:lez31-weierstrass} assume i valori
 
 \begin{definition}[Funzione integrale]
 \label{def:lez41-funzione-integrale}
-Sia \(f\colon[a,b]\longrightarrow\R\) integrabile secondo Riemann
-in \([a,b]\), con \(a<b\). Fissato \(x_0\in[a,b]\), si dice
-\emph{funzione integrale} di \(f\) con punto iniziale \(x_0\) la funzione
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione integrabile
+secondo Riemann in \([a,b]\), con \(a<b\).
+Fissato \(x_0\in[a,b]\), si dice \emph{funzione integrale}
+di \(f\) con punto iniziale \(x_0\) la funzione
 \[
 \begin{aligned}
- F\colon[a,b]&\longrightarrow\R\\
- x&\longmapsto\int_{x_0}^x f(t)\,dt.
+  F\colon[a,b]&\longrightarrow\R\\
+  x&\longmapsto\int_{x_0}^x f(t)\,dt.
 \end{aligned}
 \]
 \end{definition}
 
 Nella scrittura
 \[
-  F(x)=\int_{x_0}^x f(t)\,dt=\int_{x_0}^x f(u)\,du
+  F(x)=\int_{x_0}^x f(t)\,dt
+      =\int_{x_0}^x f(u)\,du,
 \]
-\(x\) è la variabile indipendente di \(F\), mentre \(t\) e \(u\)
-sono variabili di integrazione. Per evitare ambiguità si usa per
-la variabile di integrazione un simbolo diverso da quello che
-indica l'estremo superiore.
+\(x\) è la variabile indipendente della funzione integrale,
+mentre \(t\) e \(u\) sono variabili mute di integrazione:
+la scelta del simbolo non modifica il valore dell'integrale.
 
-Per la \cref{def:lez43-estremi}, si ha \(F(x_0)=0\) e, per
-\(\bar x\in[a,x_0)\),
+Adottando le convenzioni sugli estremi di integrazione,
+formalizzate nella \cref{def:lez43-estremi}, si ha
 \[
-  F(\bar x)=\int_{x_0}^{\bar x}f(t)\,dt
-  =-\int_{\bar x}^{x_0}f(t)\,dt.
+  F(x_0)=\int_{x_0}^{x_0}f(t)\,dt=0,
+\]
+mentre, per ogni \(x\in[a,x_0)\),
+\[
+  F(x)=\int_{x_0}^x f(t)\,dt
+      =-\int_x^{x_0}f(t)\,dt.
 \]
 
-Se \(f\ge0\) e \(x_0<x<x_1\le b\), l'area della regione
-compresa tra il grafico di \(f\) e l'asse delle ascisse su
-\([x_0,x]\) è \(F(x)\), mentre su \([x_0,x_1]\) è \(F(x_1)\).
+Se \(f\) è non negativa e \(x_0<x<x_1\le b\), la funzione
+integrale \(F(x)\) rappresenta l'area della regione sottesa
+al grafico di \(f\) su \([x_0,x]\). La differenza
+\(F(x_1)-F(x)\) rappresenta invece l'area della regione
+sottesa al grafico su \([x,x_1]\), come illustrato nella
+\cref{fig:lez41-funzione-integrale}.
 
 \begin{figure}[htbp]
 \centering
@@ -382,6 +553,8 @@ compresa tra il grafico di \(f\) e l'asse delle ascisse su
  \draw[thick,domain=0:6,samples=90] plot (\x,{1+.24*\x+.42*sin(60*\x)}) node[right] {\(f(t)\)};
  \node at (2.25,.78) {\(F(x)\)};
 \end{tikzpicture}
-\caption{L'area in rosso è \(F(x)\), quella in azzurro è \(F(x_1)-F(x)\).}
+\caption{Interpretazione geometrica della funzione integrale:
+l'area in rosso è \(F(x)\), quella in azzurro è
+\(F(x_1)-F(x)\).}
 \label{fig:lez41-funzione-integrale}
 \end{figure}

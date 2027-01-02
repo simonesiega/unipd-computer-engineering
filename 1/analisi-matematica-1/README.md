@@ -203,39 +203,39 @@
 - 41 Lezione 41 --- 18 dicembre 2026 — p. 258
   - 41.1 Sostituzioni trigonometriche e logaritmiche — p. 258
   - 41.2 Integrale di Riemann — p. 260
-  - 41.3 Funzione integrale — p. 262
-- 42 Lezione 42 --- 19 dicembre 2026 — p. 263
-  - 42.1 Serie numeriche e somme parziali — p. 263
-  - 42.2 Serie notevoli — p. 265
-  - 42.3 Criterio del confronto — p. 269
-  - 42.4 Criterio di condensazione di Cauchy — p. 269
-  - 42.5 Criterio integrale — p. 270
-  - 42.6 Criterio della radice di Cauchy — p. 271
-  - 42.7 Criterio del rapporto — p. 272
-- 43 Lezione 43 --- 22 dicembre 2026 — p. 274
-  - 43.1 Estensione dell'integrale di Riemann — p. 274
-  - 43.2 Teorema fondamentale del calcolo integrale — p. 274
-  - 43.3 Integrali con estremi di integrazione variabili — p. 275
-  - 43.4 Integrazione per sostituzione e per parti — p. 277
-- 44 Lezione 44 --- 23 dicembre 2026 — p. 279
-  - 44.1 Integrali impropri o generalizzati — p. 279
-  - 44.2 Criteri di confronto — p. 280
-  - 44.3 Esercizi sugli integrali impropri — p. 281
-  - 44.4 Integrali impropri con una singolarità interna — p. 283
-- 45 Lezione 45 --- 23 dicembre 2026 — p. 284
-  - 45.1 Integrali impropri su una semiretta — p. 284
-  - 45.2 Integrali degli infinitesimi fondamentali — p. 285
-  - 45.3 Criteri di confronto — p. 285
-  - 45.4 Integrali impropri su tutta la retta reale — p. 287
-- 46 Lezione 46 --- 26 dicembre 2026 — p. 288
-  - 46.1 Criterio del confronto asintotico — p. 288
-  - 46.2 Serie a segni alterni — p. 290
-  - 46.3 Funzioni iperboliche — p. 292
-  - 46.4 Esercizi sulle serie numeriche — p. 294
-- A Tutorato — p. 297
-  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 297
-  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 300
-- Formulario — p. 303
-- B Simulazioni d'esame — p. 316
-  - B.1 Limiti — p. 317
+  - 41.3 Funzione integrale — p. 264
+- 42 Lezione 42 --- 19 dicembre 2026 — p. 265
+  - 42.1 Serie numeriche e somme parziali — p. 265
+  - 42.2 Serie notevoli — p. 268
+  - 42.3 Criterio del confronto — p. 273
+  - 42.4 Criterio di condensazione di Cauchy — p. 274
+  - 42.5 Criterio integrale — p. 276
+  - 42.6 Criterio della radice di Cauchy — p. 277
+  - 42.7 Criterio del rapporto — p. 278
+- 43 Lezione 43 --- 22 dicembre 2026 — p. 281
+  - 43.1 Estensione dell'integrale di Riemann — p. 281
+  - 43.2 Teorema fondamentale del calcolo integrale — p. 281
+  - 43.3 Integrali con estremi di integrazione variabili — p. 283
+  - 43.4 Integrazione per sostituzione e per parti — p. 284
+- 44 Lezione 44 --- 23 dicembre 2026 — p. 287
+  - 44.1 Integrali impropri o generalizzati — p. 287
+  - 44.2 Criteri di confronto — p. 288
+  - 44.3 Esercizi sugli integrali impropri — p. 289
+  - 44.4 Integrali impropri con una singolarità interna — p. 292
+- 45 Lezione 45 --- 23 dicembre 2026 — p. 293
+  - 45.1 Integrali impropri su una semiretta — p. 293
+  - 45.2 Integrali degli infinitesimi fondamentali — p. 294
+  - 45.3 Criteri di confronto — p. 295
+  - 45.4 Integrali impropri su tutta la retta reale — p. 297
+- 46 Lezione 46 --- 26 dicembre 2026 — p. 299
+  - 46.1 Criterio del confronto asintotico — p. 299
+  - 46.2 Serie a segni alterni — p. 302
+  - 46.3 Funzioni iperboliche — p. 304
+  - 46.4 Esercizi sulle serie numeriche — p. 307
+- A Tutorato — p. 311
+  - A.1 Tutorato 1 --- 8 ottobre 2026 — p. 311
+  - A.2 Tutorato 2 --- 22 ottobre 2026 — p. 314
+- Formulario — p. 317
+- B Simulazioni d'esame — p. 330
+  - B.1 Limiti — p. 331
 <!-- GENERATED:END -->

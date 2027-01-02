@@ -4,27 +4,32 @@
 \section{Estensione dell'integrale di Riemann}
 \label{sec:lez43-estensione}
 
-Nella \cref{def:lez41-riemann} si è supposto \(a<b\).
-Si estende la definizione ai casi in cui gli estremi di integrazione
-coincidono o sono disposti in ordine inverso.
+Nella definizione di integrale di Riemann
+(\cref{def:lez41-riemann}) si è supposto \(a<b\).
+Si estende ora la definizione ai casi in cui gli estremi
+di integrazione coincidono oppure sono disposti
+in ordine inverso.
 
 \begin{definition}[Estremi di integrazione coincidenti o invertiti]
 \label{def:lez43-estremi}
-Sia \(f\colon[a,b]\longrightarrow\R\) integrabile secondo Riemann
-in \([a,b]\), con \(a<b\). Si pone
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione
+integrabile secondo Riemann in \([a,b]\), con \(a<b\).
+Si adottano le seguenti convenzioni:
 \[
-  \int_c^c f(x)\,dx=0\quad\forall c\in[a,b],\qquad
-  \int_b^a f(x)\,dx=-\int_a^b f(x)\,dx.
+  \int_c^c f(x)\,dx:=0\qquad\forall c\in[a,b],
+\]
+\[
+  \int_b^a f(x)\,dx:=-\int_a^b f(x)\,dx.
 \]
 \end{definition}
 
 \[
 \begin{tikzpicture}[x=1cm,y=.55cm,baseline=(current bounding box.center)]
-  \foreach \s/\l/\r in {0/a/b,5/b/a}{
+  \foreach \s in {0,5}{
     \begin{scope}[xshift=\s cm]
       \draw (-.4,0)--(3.4,0);
-      \draw (0,.18)--(0,-.18) node[below] {\(\l\)};
-      \draw (3,.18)--(3,-.18) node[below] {\(\r\)};
+      \draw (0,.18)--(0,-.18) node[below] {\(a\)};
+      \draw (3,.18)--(3,-.18) node[below] {\(b\)};
     \end{scope}
   }
   \draw[thick,->] (0,.55)--(3,.55);
@@ -34,109 +39,138 @@ in \([a,b]\), con \(a<b\). Si pone
 
 \begin{theorem}[Disuguaglianza integrale generalizzata]
 \label{thm:lez43-disuguaglianza}
-Sia \(f\colon I\longrightarrow\R\) integrabile secondo Riemann
-nell'intervallo chiuso e limitato \(I\). Per ogni \(a,b\in I\) si ha
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(f\colon I\longrightarrow\R\) una funzione integrabile
+secondo Riemann nell'intervallo chiuso e limitato \(I\).
+Allora anche \(|f|\) è integrabile secondo Riemann in \(I\)
+e, per ogni \(a,b\in I\), si ha
 \[
   \left|\int_a^b f(x)\,dx\right|
   \le\left|\int_a^b |f(x)|\,dx\right|.
 \]
 \end{theorem}
 
-Si omette la dimostrazione.
-
-Se \(a<b\), l'integrale di \(|f|\) è non negativo.
-Se \(a>b\), si ha invece
+Se \(a<b\), l'integrale di \(|f|\) è non negativo e
+la disuguaglianza assume la forma
 \[
-  \left|\int_a^b |f(x)|\,dx\right|=\int_b^a |f(x)|\,dx.
+  \left|\int_a^b f(x)\,dx\right|
+  \le\int_a^b |f(x)|\,dx.
 \]
+Se \(a>b\), per le convenzioni sugli estremi di integrazione
+(\cref{def:lez43-estremi}), si ha invece
+\[
+  \left|\int_a^b |f(x)|\,dx\right|
+  =-\int_a^b |f(x)|\,dx
+  =\int_b^a |f(x)|\,dx.
+\]
+Se \(a=b\), entrambi i membri della disuguaglianza sono nulli.
 
 \section{Teorema fondamentale del calcolo integrale}
 \label{sec:lez43-tfci}
 
 \begin{theorem}[Continuità della funzione integrale]
 \label{thm:lez43-continuita}
-Sia \(f\colon[a,b]\longrightarrow\R\) integrabile secondo Riemann
-in \([a,b]\), con \(a<b\). Fissato \(x_0\in[a,b]\), si consideri
-la funzione integrale della \cref{def:lez41-funzione-integrale}
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(f\colon[a,b]\longrightarrow\R\) una funzione
+integrabile secondo Riemann in \([a,b]\), con \(a<b\).
+Fissato \(x_0\in[a,b]\), si consideri la funzione integrale
+di \(f\) (\cref{def:lez41-funzione-integrale})
 \[
   F(x)=\int_{x_0}^x f(t)\,dt,\qquad x\in[a,b].
 \]
 Allora \(F\) è continua in \([a,b]\), ossia per ogni
 \(\bar x\in[a,b]\) si ha
 \[
-  \lim_{x\to\bar x}F(x)=F(\bar x)=\int_{x_0}^{\bar x}f(t)\,dt.
+  \lim_{x\to\bar x}F(x)=F(\bar x)
+  =\int_{x_0}^{\bar x}f(t)\,dt,
 \]
+dove il limite è relativo al dominio \([a,b]\).
 \end{theorem}
 
-Si omette la dimostrazione.
-
-\Needspace{12\baselineskip}
 \begin{theorem}[Teorema fondamentale del calcolo integrale]
 \label{thm:lez43-tfci}
-Siano \(f\) e \(F\) come nel \cref{thm:lez43-continuita}.
-Se \(f\) è continua in \(x_1\in[a,b]\), allora \(F\) è derivabile
-in \(x_1\) e
+\indicatoririsultato{\dimostrazioneomessa}
+Nelle ipotesi del teorema precedente, se \(f\) è continua
+in \(x_1\in[a,b]\), allora la funzione integrale \(F\)
+è derivabile in \(x_1\) e
 \[
   F'(x_1)=f(x_1).
 \]
-Agli estremi \(a\) e \(b\) si intendono rispettivamente la derivata
-destra e la derivata sinistra.
+Agli estremi \(a\) e \(b\) si intendono rispettivamente
+la derivata destra e la derivata sinistra.
 \end{theorem}
 
-Si omette la dimostrazione.
-
-Per il \cref{thm:lez41-integrabilita}, ogni funzione continua in
-\([a,b]\) è integrabile secondo Riemann in \([a,b]\).
+Per il teorema sulle condizioni sufficienti di integrabilità
+secondo Riemann (\cref{thm:lez41-integrabilita}), ogni
+funzione continua in \([a,b]\) è integrabile secondo
+Riemann nello stesso intervallo. Dal teorema fondamentale
+del calcolo integrale segue quindi il seguente corollario.
 
 \begin{corollary}[Esistenza di una primitiva di una funzione continua]
 \label{cor:lez43-primitiva}
-Sia \(f\in C^0([a,b])\), con \(a<b\). Fissato \(x_0\in[a,b]\),
-sia \(F\) la funzione integrale di \(f\) con punto iniziale \(x_0\).
-Allora
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(f\in C^0([a,b])\), con \(a<b\). Fissato
+\(x_0\in[a,b]\), sia
+\[
+  F(x)=\int_{x_0}^x f(t)\,dt
+\]
+la funzione integrale di \(f\) con punto iniziale \(x_0\).
+Allora:
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
-  \item \(F\) è derivabile in \((a,b)\) e \(F'(x)=f(x)\) per ogni \(x\in(a,b)\);
+  \item \(F\) è derivabile in \((a,b)\) e
+  \(F'(x)=f(x)\) per ogni \(x\in(a,b)\);
   \item \(F\) è una primitiva di \(f\) in \((a,b)\);
   \item \(f\) ammette una primitiva in \((a,b)\).
 \end{enumerate}
 \end{corollary}
-
-Si omette la dimostrazione.
 
 \subsection{Formula fondamentale del calcolo integrale}
 \label{subsec:lez43-formula}
 
 \begin{theorem}[Formula fondamentale del calcolo integrale]
 \label{thm:lez43-formula}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(f\in C^0([a,b])\), con \(a<b\), e sia
-\(G\colon[a,b]\longrightarrow\R\) continua in \([a,b]\) e
-primitiva di \(f\) in \((a,b)\). Allora
+\(G\colon[a,b]\longrightarrow\R\) una funzione continua
+in \([a,b]\) e primitiva di \(f\) in \((a,b)\).
+Allora
 \[
   \int_a^b f(t)\,dt=\left.G(x)\right|_a^b=G(b)-G(a).
 \]
 \end{theorem}
 
 \begin{proof}
-Fissato \(x_0\in[a,b]\), si ponga
+Si consideri la funzione integrale di \(f\) con punto
+iniziale \(a\):
 \[
-  F(x):=\int_{x_0}^x f(t)\,dt,\qquad x\in[a,b].
+  F(x):=\int_a^x f(t)\,dt,\qquad x\in[a,b].
 \]
-Per il \cref{cor:lez43-primitiva}, \(F\) e \(G\) sono primitive di
-\(f\) in \((a,b)\). Per il \cref{thm:lez36-caratterizzazione-primitive},
-esiste \(C\in\R\) tale che \(G(x)=F(x)+C\) per ogni \(x\in(a,b)\).
-Poiché \(F\) e \(G\) sono continue in \([a,b]\), l'uguaglianza
-vale anche per \(x=a\) e \(x=b\).
+Per il corollario sull'esistenza di una primitiva di una
+funzione continua (\cref{cor:lez43-primitiva}), \(F\) è
+una primitiva di \(f\) in \((a,b)\).
 
-Per l'additività dell'integrale rispetto all'intervallo di
-integrazione e la \cref{def:lez43-estremi}, si ottiene
+Poiché anche \(G\) è una primitiva di \(f\) nello stesso
+intervallo, per il teorema di caratterizzazione delle
+primitive (\cref{thm:lez36-caratterizzazione-primitive})
+esiste \(C\in\R\) tale che
+\[
+  G(x)=F(x)+C\qquad\forall x\in(a,b).
+\]
+Essendo \(F\) e \(G\) continue in \([a,b]\), l'uguaglianza
+vale anche agli estremi. In particolare,
+\[
+  G(a)=\underbrace{F(a)}_{=0}+C=C,
+  \qquad
+  G(b)=F(b)+C.
+\]
+Pertanto
 \[
 \begin{aligned}
   G(b)-G(a)
-  &=F(b)+C-F(a)-C\\
-  &=\int_{x_0}^b f(t)\,dt-\int_{x_0}^a f(t)\,dt\\
-  &=\int_{x_0}^b f(t)\,dt+\int_a^{x_0} f(t)\,dt
-  =\int_a^b f(t)\,dt.
+  &=F(b)+C-C\\
+  &=F(b)=\int_a^b f(t)\,dt.
+  \qedhere
 \end{aligned}
-\qedhere
 \]
 \end{proof}
 
@@ -147,110 +181,131 @@ Sia \(f\in C^0([a,b])\) e siano
 \(\alpha,\beta\colon I\longrightarrow[a,b]\) derivabili
 nell'intervallo aperto \(I\). Si consideri la funzione
 \[
-  H(x):=\int_{\alpha(x)}^{\beta(x)}f(t)\,dt,\qquad x\in I.
+  H(x):=\int_{\alpha(x)}^{\beta(x)}f(t)\,dt,
+  \qquad x\in I.
 \]
-Fissato \(x_0\in[a,b]\), si ponga
+Fissato \(x_0\in[a,b]\), si definisca la funzione integrale
 \[
   F(u):=\int_{x_0}^u f(t)\,dt,\qquad u\in[a,b].
 \]
-Scegliendo rispettivamente \(u=\alpha(x)\) e \(u=\beta(x)\),
-per ogni \(x\in I\) si ha
+Per la formula fondamentale del calcolo integrale
+(\cref{thm:lez43-formula}), tenendo conto dell'orientamento
+degli estremi di integrazione
+(\cref{def:lez43-estremi}), si ha
 \[
-\begin{aligned}
-  H(x)&=\int_{\alpha(x)}^{x_0}f(t)\,dt+\int_{x_0}^{\beta(x)}f(t)\,dt\\
-      &=-F(\alpha(x))+F(\beta(x)).
-\end{aligned}
+  H(x)=F(\beta(x))-F(\alpha(x)).
 \]
 Se uno degli estremi variabili assume i valori \(a\) o \(b\),
-si può prolungare \(f\) per continuità ponendola uguale a \(f(a)\)
-a sinistra di \(a\) e a \(f(b)\) a destra di \(b\).
-Per il \cref{thm:lez24-derivata-composta} e il \cref{thm:lez43-tfci},
+si possono prolungare \(f\) per continuità, ponendola
+costante al di fuori di \([a,b]\), e la corrispondente
+funzione integrale \(F\).
+
+Per il teorema fondamentale del calcolo integrale
+(\cref{thm:lez43-tfci}) e il teorema di derivazione
+delle funzioni composte (\cref{thm:lez24-derivata-composta}),
 \(H\) è derivabile in \(I\) e
 \[
 \begin{aligned}
-  H'(x)&=F'(\beta(x))\beta'(x)-F'(\alpha(x))\alpha'(x)\\
-       &=f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x).
+  H'(x)
+  &=F'(\beta(x))\beta'(x)-F'(\alpha(x))\alpha'(x)\\
+  &=f(\beta(x))\beta'(x)-f(\alpha(x))\alpha'(x).
 \end{aligned}
 \]
 
 \Needspace{15\baselineskip}
 \begin{exercise}[Limite e sviluppo di Maclaurin di una funzione integrale]
 \label{ex:lez43-limite}
+\difficoltaesercizio{2}
 Sia
 \[
   F(x):=\int_0^{\sin x}e^{-t^2}\,dt,\qquad x\in\R.
 \]
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
   \item Calcolare \(\displaystyle\lim_{x\to0^+}\frac{F(x)}{x^2}\).
-  \item Determinare lo sviluppo di Maclaurin di \(F\) all'ordine \(2\)
-  e utilizzarlo per calcolare il limite del primo punto.
+  \item Determinare lo sviluppo di Maclaurin di \(F\)
+  di ordine \(2\) e utilizzarlo per calcolare il limite
+  del primo punto.
 \end{enumerate}
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
 \emph{Primo punto.}
-La funzione \(u\mapsto\int_0^u e^{-t^2}\,dt\) è continua per il
-\cref{thm:lez43-continuita}. Poiché \(\sin x\to0\) per \(x\to0^+\),
-si ha \(F(x)\to F(0)=0\). Il limite si presenta quindi nella
-forma indeterminata \(0/0\).
+Poiché \(F\) è continua in zero e \(F(0)=0\),
+il limite si presenta nella forma indeterminata \(0/0\).
 
-L'estremo inferiore è costante e quello superiore è \(\sin x\), dunque
+Derivando la funzione integrale rispetto agli estremi
+di integrazione, si ottiene
 \[
   F'(x)=e^{-\sin^2 x}\cos x.
 \]
-Poiché \(2x\ne0\) per ogni \(x>0\), applicando il
-\cref{thm:lez23-hopital-zero} nella sua forma estesa, si ottiene
+Applicando il teorema di Bernoulli--de l'Hôpital
+nella sua forma estesa (\cref{thm:lez23-hopital-zero}),
+si ha
 \[
+\begin{aligned}
   \lim_{x\to0^+}\frac{F(x)}{x^2}
-  =\lim_{x\to0^+}
-  \frac{\overbrace{e^{-\sin^2 x}\cos x}^{\to1}}
-       {\underbrace{2x}_{\to0^+}}
+  &=\lim_{x\to0^+}\frac{F'(x)}{2x}\\
+  &=\lim_{x\to0^+}
+    \frac{\overbrace{e^{-\sin^2 x}\cos x}^{\to1}}
+         {\underbrace{2x}_{\to0^+}}
   =+\infty.
+\end{aligned}
 \]
 
 \emph{Secondo punto.}
-Si ha \(F'(0)=1\) e, derivando nuovamente,
+Derivando nuovamente, si ottiene
+\[
+  F''(x)=-e^{-\sin^2 x}\sin x\,(2\cos^2 x+1).
+\]
+In particolare,
+\[
+  F(0)=0,\qquad F'(0)=1,\qquad F''(0)=0.
+\]
+Per la formula di Taylor con resto di Peano
+(\cref{thm:lez28-taylor-peano}), si ha
 \[
 \begin{aligned}
-  F''(x)&=e^{-\sin^2 x}(-2\sin x\cos x)\cos x-e^{-\sin^2 x}\sin x\\
-        &=-e^{-\sin^2 x}\sin x\,(2\cos^2 x+1).
+  F(x)
+  &=\underbrace{F(0)}_{=0}
+    +\underbrace{F'(0)}_{=1}x
+    +\frac{\overbrace{F''(0)}^{=0}}{2}x^2+o(x^2)\\
+  &=x+o(x^2)\qquad\text{per }x\to0.
 \end{aligned}
 \]
-Pertanto \(F''(0)=0\) e, per il \cref{thm:lez28-taylor-peano},
-\[
-  F(x)=F(0)+F'(0)x+\frac{F''(0)}{2}x^2+o(x^2)
-  =x+o(x^2),\qquad x\to0.
-\]
-Si ritrova quindi
+Si ritrova quindi il risultato del primo punto:
 \[
   \lim_{x\to0^+}\frac{F(x)}{x^2}
-  =\lim_{x\to0^+}\left(\frac1x+o(1)\right)=+\infty.
-  \qedhere
+  =\lim_{x\to0^+}\frac{x+o(x^2)}{x^2}
+  =\lim_{x\to0^+}\left(\frac1x+o(1)\right)
+  =+\infty.
 \]
 \end{proof}
 
-\Needspace{18\baselineskip}
 \section{Integrazione per sostituzione e per parti}
 \label{sec:lez43-metodi}
 
 \subsection{Integrazione per sostituzione}
 \label{subsec:lez43-sostituzione}
 
-Nel passaggio dagli integrali indefiniti della
-\cref{sec:lez38-integrazione-sostituzione} agli integrali definiti,
-al cambiamento di variabile corrisponde il cambiamento degli estremi
-di integrazione.
+Il metodo di integrazione per sostituzione, introdotto nella
+\cref{sec:lez38-integrazione-sostituzione} per gli integrali
+indefiniti, si estende agli integrali definiti tenendo conto
+del cambiamento degli estremi di integrazione.
 
 \begin{theorem}[Integrazione per sostituzione]
 \label{thm:lez43-sostituzione}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(f\in C^0([a,b])\) e \(g\colon[c,d]\longrightarrow[a,b]\)
 di classe \(C^1\), con \(a<b\) e \(c<d\).
-\begin{enumerate}[nosep]
+\begin{enumerate}
   \item Si ha
   \[
-    \int_c^d f(g(t))g'(t)\,dt=\int_{g(c)}^{g(d)} f(x)\,dx.
+    \int_c^d f(g(t))g'(t)\,dt
+    =\int_{g(c)}^{g(d)} f(x)\,dx.
   \]
-  \item Se inoltre \(g\) è suriettiva e strettamente crescente, si ha
+
+  \item Se inoltre \(g\) è suriettiva e strettamente crescente,
+  si ha
   \[
     \int_a^b f(x)\,dx
     =\int_{g^{-1}(a)}^{g^{-1}(b)}f(g(t))g'(t)\,dt.
@@ -258,12 +313,18 @@ di classe \(C^1\), con \(a<b\) e \(c<d\).
 \end{enumerate}
 \end{theorem}
 
-Si omette la dimostrazione.
+A differenza degli integrali indefiniti, negli integrali
+definiti non è necessario tornare alla variabile iniziale:
+è sufficiente sostituire anche gli estremi di integrazione.
 
 Se \(F\) è una primitiva di \(f\) in \((a,b)\), continua in
-\([a,b]\), per la formula fondamentale si ha
+\([a,b]\), per la formula fondamentale del calcolo integrale
+(\cref{thm:lez43-formula}) si ha
 \[
-  \int_c^d f(g(t))g'(t)\,dt=F(g(d))-F(g(c)).
+  \int_c^d f(g(t))g'(t)\,dt
+  =\underbrace{\left.F(x)\right|_{g(c)}^{g(d)}}_
+    {\text{estremi nella variabile }x}
+  =F(g(d))-F(g(c)).
 \]
 
 \subsection{Integrazione per parti}
@@ -271,27 +332,28 @@ Se \(F\) è una primitiva di \(f\) in \((a,b)\), continua in
 
 \begin{theorem}[Integrazione per parti]
 \label{thm:lez43-parti}
+\indicatoririsultato{\dimostrazioneomessa}
 Siano \(f,g\in C^1([a,b])\), con \(a<b\). Allora
 \[
   \int_a^b f(x)g'(x)\,dx
-  =\left.f(x)g(x)\right|_a^b-\int_a^b f'(x)g(x)\,dx.
+  =\left.f(x)g(x)\right|_a^b
+  -\int_a^b f'(x)g(x)\,dx.
 \]
 \end{theorem}
 
-Si omette la dimostrazione.
-
-Il termine \(f(x)g(x)\) della formula di integrazione per parti
-del \cref{thm:lez36-integrazione-parti} dà luogo alla differenza
+Rispetto alla formula di integrazione per parti per gli
+integrali indefiniti (\cref{thm:lez36-integrazione-parti}),
+il prodotto \(fg\) viene valutato agli estremi di integrazione:
 \[
   \left.f(x)g(x)\right|_a^b=f(b)g(b)-f(a)g(a).
 \]
 
-\Needspace{38\baselineskip}
 \subsection{Applicazione delle formule parametriche}
 \label{subsec:lez43-parametriche}
 
 \begin{exercise}[Integrale di una funzione razionale di seno e coseno]
 \label{ex:lez43-parametriche}
+\difficoltaesercizio{2}
 Calcolare
 \[
   I:=\int_{-\pi/3}^{\pi/3}\frac{\sin x}{\sin x+2\cos x}\,dx.
@@ -300,65 +362,81 @@ Calcolare
 
 \begin{proof}[Soluzione dell'esercizio]
 Per \(x\in[-\pi/3,\pi/3]\) si ha \(\cos x>0\) e
-\(\tan x\ge-\sqrt3\). Pertanto
+\(\tan x\ge-\sqrt3\), quindi
 \[
-  \sin x+2\cos x=\cos x\,(\tan x+2)\ge(2-\sqrt3)\cos x>0.
+  \sin x+2\cos x
+  =\cos x(\tan x+2)
+  \ge(2-\sqrt3)\cos x>0.
 \]
-Come nella \cref{subsec:lez41-parametriche}, si ponga
+La funzione integranda è dunque continua nell'intervallo
+di integrazione.
+
+Si utilizzino le formule parametriche
+(\cref{subsec:lez41-parametriche}), ponendo
 \[
-  t=\tan\frac x2,\qquad x=g(t)=2\arctan t,\qquad
-  g'(t)=\frac2{1+t^2}.
+  t=\tan\frac x2,\qquad
+  x=2\arctan t,\qquad
+  dx=\frac{2}{1+t^2}\,dt.
 \]
-La funzione \(g\) è strettamente crescente e
+Ai due estremi di integrazione corrispondono
 \[
-  g^{-1}\left(-\frac\pi3\right)=-\frac{\sqrt3}{3},\qquad
-  g^{-1}\left(\frac\pi3\right)=\frac{\sqrt3}{3}.
+  x=-\frac\pi3\ \Longrightarrow\ t=-\frac{\sqrt3}{3},
+  \qquad
+  x=\frac\pi3\ \Longrightarrow\ t=\frac{\sqrt3}{3}.
 \]
-Posto \(r:=\sqrt3/3\), per il \cref{thm:lez43-sostituzione} si ha
+Posto \(r:=\sqrt3/3\), per il teorema di integrazione
+per sostituzione (\cref{thm:lez43-sostituzione}) si ha
 \[
 \begin{aligned}
   I&=\int_{-r}^r
-  \frac{\dfrac{2t}{1+t^2}}{\dfrac{2t}{1+t^2}+2\dfrac{1-t^2}{1+t^2}}
-  \frac2{1+t^2}\,dt\\
+  \frac{\dfrac{2t}{1+t^2}}
+       {\dfrac{2t}{1+t^2}+2\dfrac{1-t^2}{1+t^2}}
+  \frac{2}{1+t^2}\,dt\\
   &=\int_{-r}^r\frac{2t}{(1+t^2)(1+t-t^2)}\,dt.
 \end{aligned}
 \]
-Per la decomposizione in fratti semplici della
-\cref{subsec:lez39-fratti-semplici} si ponga
+Mediante la decomposizione in fratti semplici
+(\cref{subsec:lez39-fratti-semplici}), si ponga
 \[
   \frac{2t}{(1+t^2)(1+t-t^2)}
   =\frac{At+B}{1+t^2}+\frac{Ct+D}{1+t-t^2}.
 \]
-Riducendo allo stesso denominatore e uguagliando i coefficienti
-delle potenze di \(t\), si ottiene
+Riducendo allo stesso denominatore e uguagliando i
+coefficienti dei numeratori, si ottiene
 \[
   \begin{cases}
     -A+C=0,\\
     A-B+D=0,\\
     A+B+C=2,\\
-    B+D=0,
+    B+D=0
   \end{cases}
-  \qquad\Longrightarrow\qquad
-  A=C=\frac45,\quad B=-D=\frac25.
+  \quad\Longleftrightarrow\quad
+  \begin{cases}
+    A=C=\dfrac45,\\[4pt]
+    B=-D=\dfrac25.
+  \end{cases}
 \]
-Poiché \(1+t-t^2>0\) in \([-r,r]\), si ha
+Poiché \(1+t-t^2>0\) in \([-r,r]\), integrando i
+singoli termini si ha
 \[
 \begin{aligned}
   I&=\frac25\int_{-r}^r
     \left(\frac1{1+t^2}+\frac{2t}{1+t^2}
     -\frac{1-2t}{1+t-t^2}\right)dt\\
-   &=\frac25\left[\arctan t+\log(1+t^2)-\log(1+t-t^2)\right]_{-r}^r\\
-   &=\frac25\left(2\arctan r-\log\frac{1+r-r^2}{1-r-r^2}\right).
+   &=\frac25\Bigl[\arctan t+\log(1+t^2)
+      -\log(1+t-t^2)\Bigr]_{-r}^r\\
+   &=\frac25\left(2\arctan r
+      -\log\frac{1+r-r^2}{1-r-r^2}\right).
 \end{aligned}
 \]
-Infine, \(\arctan r=\pi/6\) e
+Essendo
 \[
+  \arctan r=\frac\pi6,\qquad
   \frac{1+r-r^2}{1-r-r^2}
-  =\frac{2+\sqrt3}{2-\sqrt3}=(2+\sqrt3)^2.
+  =\frac{2+\sqrt3}{2-\sqrt3}=(2+\sqrt3)^2,
 \]
-Pertanto
+si conclude che
 \[
   I=\frac{2\pi}{15}-\frac45\log(2+\sqrt3).
-  \qedhere
 \]
 \end{proof}

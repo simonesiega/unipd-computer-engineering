@@ -8,96 +8,139 @@
 \label{def:lez42-serie}
 Sia \((a_k)_{k\in\N}\) una successione reale. Si dice
 \emph{serie numerica} di \emph{termine generale} \(a_k\)
-l'espressione
+l'espressione formale
 \[
   \sum_{k=0}^{+\infty}a_k,
   \qquad\text{indicata anche con }\sum a_k.
 \]
-Per ogni \(n\in\N\) si dice \emph{somma parziale} di indice \(n\)
-della serie il numero reale
+Per ogni \(n\in\N\), si definisce \emph{somma parziale}
+di indice \(n\) della serie il numero reale
 \[
   S_n:=\sum_{k=0}^n a_k=a_0+a_1+\cdots+a_n.
 \]
 \end{definition}
 
-Al variare di \(n\) si ottiene la successione delle somme parziali
+Al variare di \(n\in\N\) si ottiene la successione
+delle somme parziali:
 \[
   S\colon\N\longrightarrow\R,\qquad
   n\longmapsto S_n=\sum_{k=0}^n a_k.
 \]
-In particolare, \(S_0=a_0\) e, per ogni \(n\ge1\),
+Per costruzione si ha
 \[
-  S_n=\sum_{k=0}^{n-1}a_k+a_n=S_{n-1}+a_n.
+  S_0=a_0,\qquad S_n=S_{n-1}+a_n\quad\forall n\ge1,
 \]
+da cui
+\[
+  a_n=S_n-S_{n-1}\qquad\forall n\ge1.
+\]
+Lo studio di una serie numerica si riconduce quindi allo
+studio del limite della successione delle sue somme parziali.
 
 \begin{definition}[Carattere di una serie]
 \label{def:lez42-carattere}
 Sia \((S_n)_{n\in\N}\) la successione delle somme parziali
-della serie \(\sum a_k\).
+della serie \(\sum a_k\). Si distinguono i seguenti casi:
 \begin{enumerate}
-  \item La serie si dice \emph{convergente} se esiste finito
-  il limite di \(S_n\) per \(n\to+\infty\). In tal caso si dice
-  \emph{somma della serie} il numero reale
+  \item La serie si dice \emph{convergente} se
   \[
-    \sum_{k=0}^{+\infty}a_k:=\lim_{n\to+\infty}S_n.
+    \lim_{n\to+\infty}S_n=\ell\in\R.
   \]
+  In tal caso, il numero reale \(\ell\) è detto
+  \emph{somma della serie} e si scrive
+  \[
+    \sum_{k=0}^{+\infty}a_k
+    :=\lim_{n\to+\infty}S_n=\ell.
+  \]
+
   \item La serie si dice \emph{positivamente divergente}
-  o \emph{negativamente divergente} se, rispettivamente,
+  (risp. \emph{negativamente divergente}) se
   \[
     \lim_{n\to+\infty}S_n=+\infty
-    \qquad\text{oppure}\qquad
-    \lim_{n\to+\infty}S_n=-\infty.
+    \qquad
+    \left(\text{risp. }\lim_{n\to+\infty}S_n=-\infty\right).
   \]
-  \item La serie si dice \emph{indeterminata} se non esiste
-  il limite di \(S_n\) per \(n\to+\infty\).
+
+  \item La serie si dice \emph{indeterminata} se
+  \[
+    \nexists\lim_{n\to+\infty}S_n
+    \quad\text{in }\overline{\R}.
+  \]
 \end{enumerate}
 \end{definition}
 
 \subsection{Proprietà delle serie numeriche}
 \label{sec:lez42-proprieta}
 
-\begin{proposition}
+\begin{proposition}[Invarianza del carattere e linearità delle serie]
 \label{prop:lez42-proprieta}
-Siano \((a_k)_{k\in\N}\) e \((b_k)_{k\in\N}\) due successioni reali.
+\indicatoririsultato{\dimostrazionepresente}
+Siano \((a_k)_{k\in\N}\) e \((b_k)_{k\in\N}\) due successioni
+reali. Valgono le seguenti proprietà:
 \begin{enumerate}
   \item Se esiste \(N\in\N\) tale che \(a_k=b_k\) per ogni
   \(k\ge N\), le serie \(\sum a_k\) e \(\sum b_k\) hanno
   lo stesso carattere.
+
   \item Se \(\sum a_k\) e \(\sum b_k\) convergono rispettivamente
-  ad \(A,B\in\R\), allora \(\sum(a_k+b_k)\) converge ad \(A+B\).
+  ad \(A,B\in\R\), allora \(\sum(a_k+b_k)\) converge e
+  \[
+    \sum_{k=0}^{+\infty}(a_k+b_k)=A+B.
+  \]
+
   \item Se \(\sum a_k\) converge ad \(A\in\R\) e \(c\in\R\),
-  allora \(\sum ca_k\) converge a \(cA\).
+  allora \(\sum ca_k\) converge e
+  \[
+    \sum_{k=0}^{+\infty}ca_k=cA.
+  \]
 \end{enumerate}
 \end{proposition}
 
 Si omette la dimostrazione del primo punto.
 
 \begin{proof}[Dimostrazione del secondo e del terzo punto]
-Si ponga \(A_n=\sum_{k=0}^n a_k\) e \(B_n=\sum_{k=0}^n b_k\).
-
-\emph{Secondo punto.} Per ogni \(n\in\N\) si ha
+Si indichino con
 \[
-  C_n:=\sum_{k=0}^n(a_k+b_k)=A_n+B_n.
+  A_n:=\sum_{k=0}^n a_k,\qquad
+  B_n:=\sum_{k=0}^n b_k
 \]
-Per il \cref{thm:lez14-limite-somma},
+le successioni delle somme parziali delle due serie.
+
+\emph{Secondo punto.}
+Per ogni \(n\in\N\), si ha
+\[
+  C_n:=\sum_{k=0}^n(a_k+b_k)
+  =\sum_{k=0}^n a_k+\sum_{k=0}^n b_k
+  =A_n+B_n.
+\]
+Poiché \(A_n\to A\) e \(B_n\to B\), per il teorema
+sul limite della somma (\cref{thm:lez14-limite-somma}),
 \[
   \lim_{n\to+\infty}C_n
-  =\lim_{n\to+\infty}A_n+\lim_{n\to+\infty}B_n=A+B.
+  =\lim_{n\to+\infty}A_n+\lim_{n\to+\infty}B_n
+  =A+B.
 \]
 
-\emph{Terzo punto.} Per ogni \(n\in\N\) si ha
+\emph{Terzo punto.}
+Per ogni \(n\in\N\), si ha
 \[
-  C_n:=\sum_{k=0}^n ca_k=cA_n.
+  C_n:=\sum_{k=0}^n ca_k=c\sum_{k=0}^n a_k=cA_n.
 \]
-Per il \cref{thm:lez14-limite-prodotto},
+Poiché \(A_n\to A\), per il teorema sul limite del prodotto
+(\cref{thm:lez14-limite-prodotto}),
 \[
-  \lim_{n\to+\infty}C_n=c\lim_{n\to+\infty}A_n=cA.
+  \lim_{n\to+\infty}C_n
+  =c\lim_{n\to+\infty}A_n=cA.
   \qedhere
 \]
 \end{proof}
 
+Il secondo e il terzo punto esprimono la
+\emph{linearità delle serie convergenti}.
+
 \begin{theorem}[Condizione necessaria di convergenza]
 \label{thm:lez42-necessaria}
+\indicatoririsultato{\dimostrazionepresente}
 Se la serie \(\sum a_k\) converge, allora
 \[
   \lim_{k\to+\infty}a_k=0.
@@ -105,50 +148,74 @@ Se la serie \(\sum a_k\) converge, allora
 \end{theorem}
 
 \begin{proof}
-Sia \(A_n=\sum_{k=0}^n a_k\). Per ipotesi esiste \(A\in\R\)
-tale che \(A_n\to A\). Poiché anche \(A_{n-1}\to A\) e,
-per ogni \(n\ge1\),
+Sia \(A_n:=\sum_{k=0}^n a_k\) la successione delle somme
+parziali. Per ipotesi esiste \(A\in\R\) tale che
 \[
-  A_n-A_{n-1}=\sum_{k=0}^n a_k-\sum_{k=0}^{n-1}a_k=a_n,
+  \lim_{n\to+\infty}A_n=A.
 \]
-si ha
+Poiché \(n-1\to+\infty\) per \(n\to+\infty\), si ha anche
+\[
+  \lim_{n\to+\infty}A_{n-1}=A.
+\]
+Dalla definizione di somma parziale
+(\cref{def:lez42-serie}), per ogni \(n\ge1\),
+\[
+  a_n=A_n-A_{n-1}.
+\]
+Applicando il teorema sul limite della somma
+(\cref{thm:lez14-limite-somma}), si conclude che
 \[
   \lim_{n\to+\infty}a_n
-  =\lim_{n\to+\infty}A_n-\lim_{n\to+\infty}A_{n-1}=A-A=0.
+  =\lim_{n\to+\infty}A_n-\lim_{n\to+\infty}A_{n-1}
+  =A-A=0.
   \qedhere
 \]
 \end{proof}
 
-La condizione \(a_k\to0\) è necessaria ma non sufficiente
-per la convergenza di \(\sum a_k\), come mostra la serie
-armonica (\cref{subsec:lez42-armonica}).
+Equivalentemente, se il termine generale \(a_k\) non tende
+a zero, la serie \(\sum a_k\) non converge.
+
+La condizione \(a_k\to0\) è necessaria, ma non sufficiente
+per la convergenza, come si vedrà nello studio della
+serie armonica (\cref{subsec:lez42-armonica}).
 
 \subsection{Serie a termini non negativi}
 \label{sec:lez42-non-negativi}
 
 \begin{theorem}[Carattere di una serie a termini non negativi]
 \label{thm:lez42-non-negativi}
-Se \(a_k\ge0\) per ogni \(k\in\N\), la serie \(\sum a_k\)
-converge o diverge a \(+\infty\).
+\indicatoririsultato{\dimostrazionepresente}
+Sia \(\sum a_k\) una serie numerica con \(a_k\ge0\)
+per ogni \(k\in\N\). Allora la serie converge oppure
+diverge a \(+\infty\).
 \end{theorem}
 
 \begin{proof}
-Per ogni \(n\in\N\) si ha
+Per ogni \(n\in\N\), si ha
 \[
-  S_{n+1}=\sum_{k=0}^{n+1}a_k
-  =\sum_{k=0}^{n}a_k+a_{n+1}
-  =S_n+\underbrace{a_{n+1}}_{\ge 0}\ge S_n.
+  S_{n+1}
+  =\sum_{k=0}^{n+1}a_k
+  =S_n+\underbrace{a_{n+1}}_{\ge0}
+  \ge S_n.
 \]
-La successione delle somme parziali è dunque debolmente crescente.
-Per il teorema sui limiti delle successioni monotone si ha
+La successione delle somme parziali è dunque debolmente
+crescente. Applicando il teorema sui limiti delle funzioni
+monotone (\cref{thm:lez15-limiti-monotone}) all'estensione
+\(x\mapsto S_{\lfloor x\rfloor}\), definita per \(x>0\),
+e il teorema ponte (\cref{thm:lez17-teorema-ponte}), si ottiene
 \[
   \lim_{n\to+\infty}S_n=\sup\{S_n:n\in\N\}.
 \]
-Tale estremo superiore è finito se la successione è superiormente
-limitata ed è \(+\infty\) altrimenti.
+Si distinguono due casi:
+\begin{itemize}
+  \item se \((S_n)_{n\in\N}\) è superiormente limitata,
+  l'estremo superiore è finito e la serie converge;
+  \item se \((S_n)_{n\in\N}\) non è superiormente limitata,
+  l'estremo superiore è \(+\infty\) e la serie diverge
+  positivamente.
+\end{itemize}
 \end{proof}
 
-\Needspace{10\baselineskip}
 \subsection{Convergenza assoluta}
 \label{sec:lez42-segno-qualunque}
 \label{subsec:lez42-assoluta}
@@ -156,17 +223,24 @@ limitata ed è \(+\infty\) altrimenti.
 \begin{definition}[Convergenza assoluta]
 \label{def:lez42-assoluta}
 Sia \((a_k)_{k\in\N}\) una successione reale. La serie
-\(\sum a_k\) si dice \emph{assolutamente convergente} se e solo se
-converge la serie a termini non negativi \(\sum |a_k|\).
+\(\sum a_k\) si dice \emph{assolutamente convergente}
+se e solo se converge la serie a termini non negativi
+\[
+  \sum_{k=0}^{+\infty}|a_k|.
+\]
 \end{definition}
 
 \begin{theorem}[Condizione sufficiente di convergenza]
 \label{thm:lez42-assoluta}
-Se la serie \(\sum a_k\) converge assolutamente, allora converge.
+\indicatoririsultato{\dimostrazioneomessa}
+Se la serie \(\sum a_k\) converge assolutamente,
+allora converge.
 \end{theorem}
 
-Si omette la dimostrazione. Il viceversa è falso, come
-mostra la serie armonica alternata (\cref{subsec:lez42-armonica-alternata}).
+Il viceversa è falso: una serie può essere convergente
+senza essere assolutamente convergente, come si vedrà
+nello studio della serie armonica alternata
+(\cref{subsec:lez42-armonica-alternata}).
 
 \section{Serie notevoli}
 \label{sec:lez42-notevoli}
@@ -179,59 +253,92 @@ Si dice \emph{serie di Mengoli} la serie
 \[
   \sum_{k=1}^{+\infty}\frac1{k(k+1)}.
 \]
-Per ogni \(n\ge1\) si ha
+Per determinarne il carattere, si consideri la successione
+delle somme parziali:
 \[
-  S_n=\frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)}.
+  S_n=\sum_{k=1}^n\frac1{k(k+1)}
+  =\frac1{1\cdot2}+\frac1{2\cdot3}+\cdots+\frac1{n(n+1)}.
 \]
-Poiché \(\frac1{k(k+1)}=\frac1k-\frac1{k+1}\), si ottiene la somma telescopica
+Poiché
+\[
+  \frac1{k(k+1)}=\frac1k-\frac1{k+1},
+\]
+si ottiene una \emph{somma telescopica}:
 \[
 \begin{aligned}
-  S_n&=\left(1-\frac12\right)+\left(\frac12-\frac13\right)
-       +\cdots+\left(\frac1n-\frac1{n+1}\right)
-     =1-\frac1{n+1}.
+  S_n
+  &=\sum_{k=1}^n\left(\frac1k-\frac1{k+1}\right)\\
+  &=\left(1-\frac12\right)
+    +\left(\frac12-\frac13\right)
+    +\cdots
+    +\left(\frac1n-\frac1{n+1}\right)\\
+  &=1-\frac1{n+1}.
 \end{aligned}
 \]
-Pertanto la serie converge e il suo valore è
+Poiché tutti i termini intermedi si cancellano, rimangono
+soltanto il primo e l'ultimo termine della somma.
+La serie è quindi convergente e ha somma
 \[
   \sum_{k=1}^{+\infty}\frac1{k(k+1)}
+  =\lim_{n\to+\infty}S_n
   =\lim_{n\to+\infty}\left(1-\frac1{n+1}\right)=1.
 \]
 
-\subsection{Serie a termini di segno alterno}
+\subsection{Una serie a termini di segno alterno}
 \label{subsec:lez42-alternante}
 \label{ex:lez42-alternante}
 
 Si consideri la serie
 \[
-  \sum_{k=0}^{+\infty}(-1)^k,\qquad
-  a_k=(-1)^k=\begin{cases}
-    1 & \text{se } k \text{ è pari},\\
-   -1 & \text{se } k \text{ è dispari}.
+  \sum_{k=0}^{+\infty}(-1)^k,
+  \qquad
+  a_k=(-1)^k=
+  \begin{cases}
+     1, & k\text{ pari},\\
+    -1, & k\text{ dispari}.
   \end{cases}
 \]
-
-Dalla relazione \(S_{n+1}=S_n+(-1)^{n+1}\) si ricava
+Dalla relazione \(S_{n+1}=S_n+(-1)^{n+1}\) si ricavano
+le prime somme parziali:
 \[
-  S_0=1,\qquad S_1=S_0-1=0,\qquad
-  S_2=S_1+1=1,\qquad S_3=S_2-1=0.
+  S_0=1,\qquad S_1=0,\qquad S_2=1,\qquad S_3=0.
 \]
-Si dimostra per induzione che \(S_{2n}=1\) e \(S_{2n+1}=0\)
-per ogni \(n\in\N\).
+Si dimostra per induzione che
+\[
+  S_{2n}=1,\qquad S_{2n+1}=0
+  \qquad\forall n\in\N.
+\]
 
-\emph{Passo base.} Per \(n=0\) le due uguaglianze sono verificate.
+\emph{Passo base.}
+Per \(n=0\) si ha \(S_0=1\) e \(S_1=0\).
 
-\emph{Passo induttivo.} Sia \(n\in\N\) e si supponga che
-\(S_{2n}=1\) e \(S_{2n+1}=0\). Allora
+\emph{Passo induttivo.}
+Sia \(n\in\N\) e si supponga che \(S_{2n}=1\)
+e \(S_{2n+1}=0\). Allora
 \[
 \begin{aligned}
-  S_{2(n+1)}&=S_{2n+1}+(-1)^{2n+2}=0+1=1,\\
-  S_{2(n+1)+1}&=S_{2n+2}+(-1)^{2n+3}=1-1=0.
+  S_{2(n+1)}
+  &=S_{2n+1}+(-1)^{2n+2}=0+1=1,\\
+  S_{2(n+1)+1}
+  &=S_{2n+2}+(-1)^{2n+3}=1-1=0.
 \end{aligned}
 \]
-Per il \cref{thm:principio-induzione} le due uguaglianze valgono
-per ogni \(n\in\N\). Poiché le sottosuccessioni di indice pari
-e dispari hanno limiti distinti, per il
-\cref{cor:lez31-limiti-pari-dispari} la serie è indeterminata.
+Per il principio di induzione
+(\cref{thm:principio-induzione}), le due uguaglianze
+valgono per ogni \(n\in\N\).
+
+Le sottosuccessioni delle somme parziali di indice
+pari e dispari soddisfano dunque
+\[
+  \lim_{n\to+\infty}S_{2n}=1,
+  \qquad
+  \lim_{n\to+\infty}S_{2n+1}=0.
+\]
+Poiché i due limiti sono distinti, per il criterio delle
+sottosuccessioni di indice pari e dispari
+(\cref{cor:lez31-limiti-pari-dispari}), la successione
+\((S_n)_{n\in\N}\) non ammette limite.
+La serie è pertanto indeterminata.
 
 \subsection{Serie geometrica}
 \label{sec:lez42-geometrica}
@@ -240,91 +347,134 @@ e dispari hanno limiti distinti, per il
 Sia \(q\in\R\). Si dice \emph{serie geometrica di ragione \(q\)}
 la serie
 \[
-  \sum_{k=0}^{+\infty}q^k,\qquad S_n=1+q+\cdots+q^n.
+  \sum_{k=0}^{+\infty}q^k.
 \]
-Come nell'\cref{ex:somma-geometrica-finita}, si pone \(q^0=1\)
-anche per \(q=0\).
+La successione delle somme parziali è data da
+\[
+  S_n=\sum_{k=0}^n q^k=1+q+\cdots+q^n
+  \qquad\forall n\in\N.
+\]
+Analogamente a quanto fatto per la somma geometrica finita
+(\cref{ex:somma-geometrica-finita}), si adotta la convenzione
+\(q^0=1\) anche per \(q=0\).
 
 \begin{theorem}[Serie geometrica]
 \label{thm:lez42-geometrica}
-La serie geometrica di ragione \(q\) converge se e solo se
-\(|q|<1\). In tal caso
+\indicatoririsultato{\dimostrazionepresente}
+La serie geometrica di ragione \(q\in\R\) converge se e
+solo se \(|q|<1\). In tal caso,
 \[
   \sum_{k=0}^{+\infty}q^k=\frac1{1-q}.
 \]
 \end{theorem}
 
 \begin{proof}
-Se \(q=1\), si ha \(S_n=n+1\to+\infty\). Se \(q=0\),
-si ha \(S_n=1\) per ogni \(n\in\N\).
-
-Per \(q\ne1\), dall'\cref{ex:somma-geometrica-finita} si ha
+Se \(q=1\), si ha
 \[
-  S_n=\frac{1-q^{n+1}}{1-q}.
+  S_n=n+1\longrightarrow+\infty.
 \]
-\begin{enumerate}
-  \item Se \(q>0\), con \(q\ne1\), poiché \(q^n=e^{n\log q}\),
-  si ottiene
-  \[
-    \lim_{n\to+\infty}q^n=
-    \begin{cases}
-      0 & \text{se }0<q<1,\\
-      +\infty & \text{se }q>1.
-    \end{cases}
-  \]
-  Pertanto \(S_n\to1/(1-q)\) per \(0<q<1\), mentre
-  \(S_n=(q^{n+1}-1)/(q-1)\to+\infty\) per \(q>1\).
+Se \(q\ne1\), dalla formula della somma geometrica finita
+(\cref{ex:somma-geometrica-finita}) si ha
+\[
+  S_n=\sum_{k=0}^n q^k=\frac{1-q^{n+1}}{1-q}.
+\]
+Si distinguono i seguenti casi.
 
-  \item Se \(q=-1\), si ottiene la serie indeterminata della
-  \cref{subsec:lez42-alternante}.
+\emph{Primo caso: \(|q|<1\).}
+Se \(q=0\), si ha \(S_n=1\) per ogni \(n\in\N\).
+Se invece \(0<|q|<1\), poiché \(\log|q|<0\),
+\[
+  |q^n|=|q|^n=e^{n\log|q|}\longrightarrow0.
+\]
+Pertanto \(q^n\to0\) e
+\[
+  \lim_{n\to+\infty}S_n
+  =\lim_{n\to+\infty}\frac{1-q^{n+1}}{1-q}
+  =\frac1{1-q}.
+\]
+La serie converge.
 
-  \item Se \(q<-1\), si ha \(q^n=(-1)^n|q|^n\), con
-  \(|q|^n\to+\infty\). Quindi
-  \[
-    S_{2n}=\frac{1+|q|^{2n+1}}{1-q}\to+\infty,\qquad
-    S_{2n+1}=\frac{1-|q|^{2n+2}}{1-q}\to-\infty.
-  \]
-  La serie è dunque indeterminata.
+\emph{Secondo caso: \(q>1\).}
+Poiché \(\log q>0\), si ha
+\[
+  q^n=e^{n\log q}\longrightarrow+\infty.
+\]
+Pertanto
+\[
+  \lim_{n\to+\infty}S_n
+  =\lim_{n\to+\infty}
+    \frac{q^{n+1}-1}{q-1}=+\infty.
+\]
+La serie diverge positivamente.
 
-  \item Se \(-1<q<0\), da \(|q|^n\to0\) segue
-  \(q^n\to0\) e quindi \(S_n\to1/(1-q)\).
-\end{enumerate}
+\emph{Terzo caso: \(q=-1\).}
+Si ritrova la serie \(\sum(-1)^k\), già studiata nella
+\cref{subsec:lez42-alternante}, che è indeterminata.
+
+\emph{Quarto caso: \(q<-1\).}
+Poiché \(q^n=(-1)^n|q|^n\) e \(|q|^n\to+\infty\),
+si ha
+\[
+\begin{aligned}
+  S_{2n}&=\frac{1+|q|^{2n+1}}{1-q}
+    \longrightarrow+\infty,\\
+  S_{2n+1}&=\frac{1-|q|^{2n+2}}{1-q}
+    \longrightarrow-\infty.
+\end{aligned}
+\]
+Per il criterio delle sottosuccessioni di indice pari
+e dispari (\cref{cor:lez31-limiti-pari-dispari}),
+la serie è indeterminata.
+
+Si conclude che la serie geometrica converge se e solo
+se \(|q|<1\).
 \end{proof}
 
-Per \(|q|<1\) e \(m\in\N\) si ha, più in generale,
+Riassumendo, il carattere della serie geometrica è dato da
+\[
+  \begin{cases}
+    \text{convergente}, & |q|<1,\\
+    \text{positivamente divergente}, & q\ge1,\\
+    \text{indeterminata}, & q\le-1.
+  \end{cases}
+\]
+
+Per \(|q|<1\) e \(m\in\N\), vale inoltre la formula
 \[
   \sum_{k=m}^{+\infty}q^k=\frac{q^m}{1-q}.
 \]
-Infatti, per \(m=0\) si ha il \cref{thm:lez42-geometrica}.
-Per \(n\ge m\ge1\) si ha
+Per \(m=0\) si ritrova il teorema sulla serie geometrica
+(\cref{thm:lez42-geometrica}). Per \(n\ge m\ge1\),
 \[
 \begin{aligned}
   \sum_{k=m}^n q^k
-  &=\sum_{k=0}^n q^k-\sum_{k=0}^{m-1}q^k
-    =\frac{1-q^{n+1}}{1-q}-\frac{1-q^m}{1-q}\\
-  &=\frac{q^m-q^{n+1}}{1-q}
-    \xrightarrow[n\to+\infty]{}\frac{q^m}{1-q}.
+  &=\sum_{k=0}^n q^k-\sum_{k=0}^{m-1}q^k\\
+  &=\frac{1-q^{n+1}}{1-q}-\frac{1-q^m}{1-q}\\
+  &=\frac{q^m-q^{n+1}}{1-q}.
 \end{aligned}
 \]
-
-\clearpage
+Poiché \(q^{n+1}\to0\), passando al limite per
+\(n\to+\infty\) si ottiene
+\[
+  \sum_{k=m}^{+\infty}q^k=\frac{q^m}{1-q}.
+\]
 
 \begin{example}[Rappresentazione decimale periodica del numero uno]
 \label{ex:lez42-periodico}
-Si verifichi che \(0{,}\overline{9}=1\). Posto \(a_0=0\) e
-\(a_k=9/10^k\) per \(k\ge1\), si ha
+Si verifichi che \(0{,}\overline{9}=1\).
+La rappresentazione decimale periodica corrisponde alla
+serie geometrica
 \[
-\begin{aligned}
-  S_n&=\frac9{10}+\frac9{100}+\cdots+\frac9{10^n}
-      =9\sum_{k=1}^n\frac1{10^k}\\
-     &=9\left(\sum_{k=0}^n\frac1{10^k}-1\right).
-\end{aligned}
+  0{,}\overline{9}
+  =\frac9{10}+\frac9{100}+\frac9{1000}+\cdots
+  =9\sum_{k=1}^{+\infty}\left(\frac1{10}\right)^k.
 \]
-Per il \cref{thm:lez42-geometrica}, con \(q=1/10\), si ottiene
+Applicando la formula precedente con \(q=1/10\) e \(m=1\),
+si ottiene
 \[
-  0{,}\overline{9}=\lim_{n\to+\infty}S_n
-  =9\left(\frac1{1-1/10}-1\right)
-  =9\left(\frac{10}{9}-1\right)=1.
+  0{,}\overline{9}
+  =9\cdot\frac{1/10}{1-1/10}
+  =9\cdot\frac19=1.
 \]
 \end{example}
 
@@ -336,14 +486,18 @@ Si dice \emph{serie armonica} la serie
 \[
   \sum_{k=1}^{+\infty}\frac1k.
 \]
-Poiché \(1/k\to0\), è soddisfatta la condizione necessaria del
-\cref{thm:lez42-necessaria}. La serie armonica mostra che tale
-condizione non è sufficiente.
+Poiché \(1/k\to0\), è soddisfatta la condizione necessaria
+di convergenza (\cref{thm:lez42-necessaria}). Si dimostra
+tuttavia che la serie armonica diverge a \(+\infty\).
 
-Si supponga per assurdo che la serie converga ad \(S\in\R\).
-Posto \(S_n=\sum_{k=1}^n1/k\), per la
-\cref{prop:lez31-limiti-sottosuccessioni} anche \(S_{2n}\to S\).
-Pertanto
+Si supponga per assurdo che la serie converga ad \(S\in\R\)
+e si consideri la successione delle somme parziali
+\[
+  S_n:=\sum_{k=1}^n\frac1k.
+\]
+Poiché \(S_n\to S\), per il criterio mediante sottosuccessioni
+(\cref{prop:lez31-limiti-sottosuccessioni}) si ha anche
+\(S_{2n}\to S\). Pertanto
 \[
   \lim_{n\to+\infty}(S_{2n}-S_n)=S-S=0.
 \]
@@ -351,131 +505,206 @@ D'altra parte, per ogni \(n\ge1\),
 \[
 \begin{aligned}
   S_{2n}-S_n
-    &=\sum_{k=n+1}^{2n}\frac1k
-      =\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\\
-    &\ge\underbrace{\frac1{2n}+\frac1{2n}+\cdots+\frac1{2n}}_{n\text{ addendi}}
-      =\frac{n}{2n}=\frac12.
+  &=\sum_{k=n+1}^{2n}\frac1k\\
+  &=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\\
+  &\ge\underbrace{\frac1{2n}+\frac1{2n}+\cdots+
+    \frac1{2n}}_{n\text{ addendi}}\\
+  &=\frac{n}{2n}=\frac12.
 \end{aligned}
 \]
-Passando al limite si avrebbe \(0\ge1/2\), assurdo.
-La serie non converge e, per il \cref{thm:lez42-non-negativi},
-diverge a \(+\infty\).
+Per il secondo teorema del confronto
+(\cref{thm:lez12-confronto-secondo}), passando al limite
+si otterrebbe
+\[
+  0=\lim_{n\to+\infty}(S_{2n}-S_n)\ge\frac12,
+\]
+in contraddizione con \(0<1/2\).
 
-\Needspace{10\baselineskip}
+La serie armonica non converge e, per il teorema sul
+carattere delle serie a termini non negativi
+(\cref{thm:lez42-non-negativi}), diverge a \(+\infty\).
+Essa costituisce dunque un controesempio alla sufficienza
+della condizione \(a_k\to0\).
+
 \subsection{Serie armonica generalizzata}
 \label{subsec:lez42-armonica-generalizzata}
 
-\begin{theorem}
+Si dice \emph{serie armonica generalizzata} la serie
+\[
+  \sum_{k=1}^{+\infty}\frac1{k^\alpha},
+  \qquad \alpha\in\R.
+\]
+
+\begin{theorem}[Carattere della serie armonica generalizzata]
 \label{cor:lez42-armonica-generalizzata}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(\alpha\in\R\). Allora
 \[
-  \sum_{k=1}^{+\infty}\frac1{k^\alpha}\ \text{converge}
+  \sum_{k=1}^{+\infty}\frac1{k^\alpha}
+  \text{ converge}
   \quad\Longleftrightarrow\quad \alpha>1.
 \]
 \end{theorem}
 
-La dimostrazione per condensazione è riportata nella
-\cref{subsec:lez42-cond-generalizzata}. Per esponenti positivi il risultato
-segue anche dal criterio integrale (\cref{cor:lez42-int-generalizzata}).
+Poiché la serie è a termini positivi, per \(\alpha\le1\)
+essa diverge a \(+\infty\).
 
-\Needspace{10\baselineskip}
+La dimostrazione mediante il criterio di condensazione
+è riportata nella \cref{subsec:lez42-cond-generalizzata}.
+Per \(\alpha>0\), il risultato si ricava anche mediante
+il criterio integrale (\cref{cor:lez42-int-generalizzata}).
+
 \subsection{Serie armonica con fattore logaritmico}
 \label{subsec:lez42-armonica-logaritmo}
 
-\begin{theorem}
+Si dice \emph{serie armonica con fattore logaritmico} la serie
+\[
+  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma},
+  \qquad \gamma\in\R.
+\]
+
+\begin{theorem}[Carattere della serie armonica con fattore logaritmico]
 \label{cor:lez42-armonica-logaritmo}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(\gamma\in\R\). Allora
 \[
-  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}\ \text{converge}
+  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}
+  \text{ converge}
   \quad\Longleftrightarrow\quad\gamma>1.
 \]
 \end{theorem}
 
-La dimostrazione per condensazione è riportata nella
-\cref{subsec:lez42-cond-logaritmo}. Per esponenti positivi il risultato
-segue anche dal criterio integrale (\cref{cor:lez42-int-logaritmo}).
+Poiché la serie è a termini positivi, per \(\gamma\le1\)
+essa diverge a \(+\infty\).
 
-\Needspace{11\baselineskip}
+La dimostrazione mediante il criterio di condensazione
+è riportata nella \cref{subsec:lez42-cond-logaritmo}.
+Per \(\gamma>0\), il risultato si ricava anche mediante
+il criterio integrale (\cref{cor:lez42-int-logaritmo}).
+
 \subsection{Serie armonica alternata}
 \label{subsec:lez42-armonica-alternata}
 
-Il viceversa del \cref{thm:lez42-assoluta} è falso.
-Infatti la \emph{serie armonica alternata}
+La \emph{serie armonica alternata}
 \[
   \sum_{k=1}^{+\infty}\frac{(-1)^k}{k}
 \]
-converge per il \cref{thm:lez46-leibniz}
-(\cref{ex:lez46-armonica-alternata}), mentre la serie dei
-valori assoluti
+converge per il criterio di Leibniz
+(\cref{thm:lez46-leibniz}), come si verificherà
+nell'\cref{ex:lez46-armonica-alternata}.
+
+La corrispondente serie dei valori assoluti è invece
 \[
   \sum_{k=1}^{+\infty}\left|\frac{(-1)^k}{k}\right|
-  =\sum_{k=1}^{+\infty}\frac1k
+  =\sum_{k=1}^{+\infty}\frac1k,
 \]
-è la serie armonica e diverge (\cref{subsec:lez42-armonica}).
+ossia la serie armonica, che diverge a \(+\infty\)
+(\cref{subsec:lez42-armonica}).
+
+La serie armonica alternata è dunque convergente, ma non
+assolutamente convergente, e costituisce un controesempio
+al viceversa della condizione sufficiente di convergenza
+(\cref{thm:lez42-assoluta}).
 
 \subsection{Serie esponenziale}
 \label{subsec:lez42-esponenziale}
 
-Per ogni \(x\in\R\) si dice \emph{serie esponenziale} la serie
+Per ogni \(x\in\R\), si dice \emph{serie esponenziale}
+la serie
 \[
-  \sum_{k=0}^{+\infty}\frac{x^k}{k!},\qquad a_k(x)=\frac{x^k}{k!}.
+  \sum_{k=0}^{+\infty}\frac{x^k}{k!},
+  \qquad a_k(x):=\frac{x^k}{k!}.
 \]
-Per l'\cref{ex:lez28-maclaurin-esponenziale}, la somma parziale
-di indice \(n\) è il polinomio di Maclaurin di ordine \(n\)
-della funzione \(f(x)=e^x\),
+Dalla formula di Maclaurin dell'esponenziale
+(\cref{ex:lez28-maclaurin-esponenziale}), si osserva che
+la somma parziale di indice \(n\) coincide con il polinomio
+di Maclaurin di ordine \(n\) della funzione \(f(x)=e^x\):
 \[
   S_n(x)=T_{f,n,0}(x)=\sum_{k=0}^n\frac{x^k}{k!}.
 \]
-Se \(x=0\), il primo termine vale \(1\) e tutti i successivi
-sono nulli. Pertanto \(S_n(0)=1\) per ogni \(n\in\N\).
 
-Se \(x\ne0\), si ha
+\emph{Primo caso: \(x=0\).}
+Adottando la convenzione \(0^0=1\), il primo termine
+è uguale a \(1\), mentre tutti i successivi sono nulli.
+Pertanto
 \[
-  \left|\frac{a_{k+1}(x)}{a_k(x)}\right|
-  =\left|\frac{x^{k+1}}{(k+1)!}\frac{k!}{x^k}\right|
-  =\frac{|x|}{k+1}\xrightarrow[k\to+\infty]{}0.
+  S_n(0)=1\qquad\forall n\in\N.
 \]
-Per il \cref{thm:lez42-rapporto} la serie converge assolutamente
-anche per \(x\ne0\).
 
-Si riporta senza dimostrazione l'identità
+\emph{Secondo caso: \(x\ne0\).}
+Per ogni \(k\in\N\), si ha
+\[
+\begin{aligned}
+  \left|\frac{a_{k+1}(x)}{a_k(x)}\right|
+  &=\left|\frac{x^{k+1}}{(k+1)!}\frac{k!}{x^k}\right|\\
+  &=\frac{|x|}{k+1}\longrightarrow0.
+\end{aligned}
+\]
+Per il criterio del rapporto (\cref{thm:lez42-rapporto}),
+la serie converge assolutamente.
+
+La serie esponenziale è dunque assolutamente convergente
+per ogni \(x\in\R\).
+
+Per quanto riguarda il valore della sua somma, si enuncia
+senza dimostrazione l'identità
 \begin{equation}
   \label{ex:lez42-esponenziale}
-  e^x=\sum_{k=0}^{+\infty}\frac{x^k}{k!},\qquad x\in\R.
+  e^x=\sum_{k=0}^{+\infty}\frac{x^k}{k!},
+  \qquad x\in\R.
 \end{equation}
 In particolare, per \(x=1\), si ottiene
 \[
   e=\sum_{k=0}^{+\infty}\frac1{k!}.
 \]
 
-\clearpage
-
 \section{Criterio del confronto}
 \label{subsec:lez42-confronto}
 
-\begin{theorem}
+\begin{theorem}[Criterio del confronto]
 \label{thm:lez42-confronto}
-Si supponga che \(0\le a_k\le b_k\) per ogni \(k\in\N\). Allora
+\indicatoririsultato{\dimostrazionepresente}
+Siano \((a_k)_{k\in\N}\) e \((b_k)_{k\in\N}\) due
+successioni reali tali che
+\[
+  0\le a_k\le b_k\qquad\forall k\in\N.
+\]
+Allora:
 \begin{enumerate}
-  \item se \(\sum a_k\) diverge, anche \(\sum b_k\) diverge,
+  \item se \(\sum a_k\) diverge a \(+\infty\), anche
+  \(\sum b_k\) diverge a \(+\infty\);
   \item se \(\sum b_k\) converge, anche \(\sum a_k\) converge.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Per ogni \(n\in\N\) si ha
+Si indichino con \(A_n\) e \(B_n\) le somme parziali
+delle due serie. Per ipotesi, si ha
 \[
-  0\le A_n:=\sum_{k=0}^n a_k\le\sum_{k=0}^n b_k=:B_n.
+  0\le A_n:=\sum_{k=0}^n a_k
+  \le\sum_{k=0}^n b_k=:B_n
+  \qquad\forall n\in\N.
 \]
 
-\emph{Primo punto.} Per ipotesi \(A_n\to+\infty\).
-Dal \cref{thm:lez12-confronto-secondo} segue \(B_n\to+\infty\).
+\emph{Primo punto.}
+Poiché \(A_n\to+\infty\) e \(A_n\le B_n\), per il secondo
+teorema del confronto (\cref{thm:lez12-confronto-secondo}),
+\[
+  \lim_{n\to+\infty}B_n=+\infty.
+\]
+Pertanto \(\sum b_k\) diverge positivamente.
 
-\emph{Secondo punto.} Per ipotesi \(B_n\to B\in\R\).
-La successione \((B_n)_{n\in\N}\) è dunque superiormente limitata.
-Poiché \(A_n\le B_n\) per ogni \(n\in\N\), anche la successione
-\((A_n)_{n\in\N}\) è superiormente limitata. Essendo debolmente
-crescente, si ha
+\emph{Secondo punto.}
+Poiché \(B_n\to B\in\R\), la successione
+\((B_n)_{n\in\N}\) è superiormente limitata.
+Esiste dunque \(M\in\R\) tale che
+\[
+  0\le A_n\le B_n\le M\qquad\forall n\in\N.
+\]
+La successione \((A_n)_{n\in\N}\) è debolmente crescente,
+poiché \(a_k\ge0\), e superiormente limitata. Per il
+teorema sul carattere delle serie a termini non negativi
+(\cref{thm:lez42-non-negativi}), si ha quindi
 \[
   \lim_{n\to+\infty}A_n=\sup\{A_n:n\in\N\}\in\R.
 \]
@@ -485,9 +714,15 @@ Pertanto \(\sum a_k\) converge.
 \section{Criterio di condensazione di Cauchy}
 \label{subsec:lez42-condensazione}
 
-\begin{theorem}
+\begin{theorem}[Criterio di condensazione di Cauchy]
 \label{thm:lez42-condensazione}
-Si supponga che \(0\le a_{k+1}\le a_k\) per ogni \(k\in\N\). Allora
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \((a_k)_{k\in\N}\) una successione a termini non
+negativi e debolmente decrescente, ossia tale che
+\[
+  0\le a_{k+1}\le a_k\qquad\forall k\in\N.
+\]
+Allora
 \[
   \sum_{k=0}^{+\infty}a_k\ \text{converge}
   \quad\Longleftrightarrow\quad
@@ -495,76 +730,129 @@ Si supponga che \(0\le a_{k+1}\le a_k\) per ogni \(k\in\N\). Allora
 \]
 \end{theorem}
 
-Si omette la dimostrazione.
+La serie \(\sum_{j=0}^{+\infty}2^j a_{2^j}\) è detta
+\emph{serie condensata}.
 
-Per il primo punto della \cref{prop:lez42-proprieta}, il carattere
-della serie non cambia se si omette un numero finito di termini
-iniziali. Nella serie condensata si considerano gli indici \(j\)
-per i quali \(2^j\) appartiene all'insieme degli indici della serie data.
+Per la proprietà di invarianza del carattere di una serie
+(\cref{prop:lez42-proprieta}), la modifica o l'omissione
+di un numero finito di termini iniziali non ne altera
+il carattere.
+
+Il criterio è dunque applicabile anche alle successioni
+definitivamente non negative e debolmente decrescenti.
+Se tali proprietà valgono per \(k\ge N\), nella serie
+condensata è sufficiente considerare gli indici \(j\)
+per i quali \(2^j\ge N\).
 
 \subsection{Condensazione della serie armonica generalizzata}
 \label{subsec:lez42-cond-generalizzata}
 
 \begin{proof}[Dimostrazione del \cref{cor:lez42-armonica-generalizzata}]
-Posto \(a_k=1/k^\alpha\), si ha \(a_k\to0\) se e solo se
-\(\alpha>0\). Se \(\alpha\le0\), la serie diverge per i
-\cref{thm:lez42-necessaria,thm:lez42-non-negativi}.
-
-Sia \(\alpha>0\). La successione di termine generale \(a_k\)
-è positiva e decrescente. Poiché \(a_{2^j}=2^{-j\alpha}\),
-per il \cref{thm:lez42-condensazione} la serie ha lo stesso
-carattere di
+Si consideri la serie di termine generale
 \[
-  \sum_{j=0}^{+\infty}2^j 2^{-j\alpha}
+  a_k:=\frac1{k^\alpha},\qquad k\ge1.
+\]
+Si distinguono due casi.
+
+\emph{Primo caso: \(\alpha\le0\).}
+Poiché \(a_k\) non tende a zero, per la condizione
+necessaria di convergenza (\cref{thm:lez42-necessaria})
+la serie non converge. Essendo a termini positivi,
+diverge a \(+\infty\).
+
+\emph{Secondo caso: \(\alpha>0\).}
+La successione \((a_k)_{k\ge1}\) è positiva e strettamente
+decrescente. Per il criterio di condensazione di Cauchy
+(\cref{thm:lez42-condensazione}), si considera la serie
+condensata
+\[
+  \sum_{j=0}^{+\infty}2^j a_{2^j}
+  =\sum_{j=0}^{+\infty}\frac{2^j}{(2^j)^\alpha}
   =\sum_{j=0}^{+\infty}2^{j(1-\alpha)}.
 \]
-Si tratta della serie geometrica di ragione \(q=2^{1-\alpha}>0\).
-Per il \cref{thm:lez42-geometrica} essa converge se e solo se
+Si tratta di una serie geometrica di ragione
 \[
-  2^{1-\alpha}<1\quad\Longleftrightarrow\quad
-  1-\alpha<0\quad\Longleftrightarrow\quad\alpha>1.
-  \qedhere
+  q=2^{1-\alpha}>0.
 \]
+Per il teorema sulla serie geometrica
+(\cref{thm:lez42-geometrica}), essa converge se e solo se
+\[
+  2^{1-\alpha}<1
+  \quad\Longleftrightarrow\quad
+  1-\alpha<0
+  \quad\Longleftrightarrow\quad
+  \alpha>1.
+\]
+Per il criterio di condensazione, la stessa condizione
+è necessaria e sufficiente per la convergenza della
+serie armonica generalizzata.
 \end{proof}
 
 \subsection{Condensazione della serie armonica con fattore logaritmico}
 \label{subsec:lez42-cond-logaritmo}
 
 \begin{proof}[Dimostrazione del \cref{cor:lez42-armonica-logaritmo}]
-Se \(\gamma\le0\), per ogni \(k\ge3\) si ha \(\log k>1\) e quindi
+Si consideri la serie di termine generale
 \[
-  \frac1{k(\log k)^\gamma}=\frac{(\log k)^{-\gamma}}k\ge\frac1k.
+  a_k:=\frac1{k(\log k)^\gamma},\qquad k\ge2.
 \]
-Poiché la serie armonica diverge (\cref{subsec:lez42-armonica}),
-la tesi segue dal \cref{thm:lez42-confronto}.
+Si distinguono due casi.
 
-Sia \(\gamma>0\). La successione di termine generale
-\(a_k=1/(k(\log k)^\gamma)\) è positiva e decrescente per \(k\ge2\).
-Per ogni \(j\ge1\) si ha
+\emph{Primo caso: \(\gamma\le0\).}
+Per ogni \(k\ge3\), poiché \(\log k>1\) e
+\(-\gamma\ge0\), si ha
 \[
-  a_{2^j}=\frac1{2^j(j\log 2)^\gamma}
-  =\frac1{2^j j^\gamma(\log 2)^\gamma},
-  \qquad
-  2^j a_{2^j}
-  =\underbrace{\frac1{(\log 2)^\gamma}}_{\text{costante}}
-  \frac1{j^\gamma}.
+  a_k=\frac{(\log k)^{-\gamma}}k\ge\frac1k.
 \]
-Per il \cref{thm:lez42-condensazione} la serie ha lo stesso
-carattere di
+Poiché la serie armonica diverge a \(+\infty\)
+(\cref{subsec:lez42-armonica}), per il criterio del
+confronto (\cref{thm:lez42-confronto}) anche la serie
+considerata diverge a \(+\infty\).
+
+\emph{Secondo caso: \(\gamma>0\).}
+Poiché \(k\) e \((\log k)^\gamma\) sono positivi e
+crescenti per \(k\ge2\), la successione \((a_k)_{k\ge2}\)
+è positiva e strettamente decrescente.
+
+Applicando il criterio di condensazione di Cauchy
+(\cref{thm:lez42-condensazione}), si considera la serie
+condensata con \(j\ge1\), poiché \(2^j\ge2\).
+Si ha
 \[
-  \frac1{(\log 2)^\gamma}\sum_{j=1}^{+\infty}\frac1{j^\gamma},
+\begin{aligned}
+  \sum_{j=1}^{+\infty}2^j a_{2^j}
+  &=\sum_{j=1}^{+\infty}
+    \frac{2^j}{2^j(\log 2^j)^\gamma}\\
+  &=\sum_{j=1}^{+\infty}\frac1{(j\log 2)^\gamma}\\
+  &=\underbrace{\frac1{(\log 2)^\gamma}}_{>0}
+    \sum_{j=1}^{+\infty}\frac1{j^\gamma}.
+\end{aligned}
 \]
-che converge se e solo se \(\gamma>1\) per il
-\cref{cor:lez42-armonica-generalizzata}.
+Poiché il fattore costante è positivo, la serie condensata
+ha lo stesso carattere della serie armonica generalizzata.
+Per il teorema sul carattere di quest'ultima
+(\cref{cor:lez42-armonica-generalizzata}),
+essa converge se e solo se \(\gamma>1\).
+
+Per il criterio di condensazione, si conclude che
+\[
+  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}
+  \text{ converge}
+  \quad\Longleftrightarrow\quad\gamma>1.
+  \qedhere
+\]
 \end{proof}
+
+\clearpage
 
 \section{Criterio integrale}
 \label{subsec:lez42-integrale}
 
-\begin{theorem}
+\begin{theorem}[Criterio integrale]
 \label{thm:lez42-integrale}
-Sia \(f\colon[1,+\infty)\longrightarrow\R\) non negativa e
-debolmente decrescente. Allora
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \(f\colon[1,+\infty)\longrightarrow\R\) una funzione
+non negativa e debolmente decrescente. Allora
 \[
   \sum_{k=1}^{+\infty}f(k)\ \text{converge}
   \quad\Longleftrightarrow\quad
@@ -572,96 +860,136 @@ debolmente decrescente. Allora
 \]
 \end{theorem}
 
-Si omette la dimostrazione.
+Per ogni \(b>1\), la funzione \(f\) è monotona e limitata
+in \([1,b]\), poiché
+\[
+  0\le f(x)\le f(1)\qquad\forall x\in[1,b].
+\]
+Per il teorema sulle condizioni sufficienti di integrabilità
+secondo Riemann (\cref{thm:lez41-integrabilita}), \(f\) è
+quindi integrabile in \([1,b]\).
 
-Per il \cref{thm:lez41-integrabilita}, \(f\) è integrabile secondo
-Riemann su ogni intervallo \([1,b]\), con \(b>1\).
-Come nella \cref{def:lez45-improprio}, l'integrale converge se e solo se
-esiste finito il limite
+Secondo la definizione di integrale improprio, introdotta
+nella \cref{def:lez45-improprio}, l'integrale
+\(\int_1^{+\infty}f(x)\,dx\) converge se e solo se esiste
+finito il limite
 \[
   \lim_{b\to+\infty}\int_1^b f(x)\,dx.
 \]
+Il criterio integrale vale analogamente a partire
+da un qualsiasi indice \(m\in\N\), con \(m\ge1\),
+applicandolo alla funzione \(g(x):=f(x+m-1)\).
 
 \begin{corollary}[Confronto con un integrale di potenza]
 \label{cor:lez42-int-generalizzata}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(\alpha>0\). Allora
 \[
   \sum_{k=1}^{+\infty}\frac1{k^\alpha}\ \text{converge}
-  \quad\Longleftrightarrow\quad \alpha>1.
+  \quad\Longleftrightarrow\quad\alpha>1.
 \]
 \end{corollary}
 
 \begin{proof}
-La funzione \(f(x)=1/x^\alpha\) è positiva e decrescente
-in \([1,+\infty)\). Per \(b>1\), dal \cref{thm:lez43-formula}
-si ottiene
+La funzione \(f(x)=1/x^\alpha\) è positiva e strettamente
+decrescente in \([1,+\infty)\).
+Per la formula fondamentale del calcolo integrale
+(\cref{thm:lez43-formula}), per ogni \(b>1\) si ha
 \[
   \int_1^b\frac{dx}{x^\alpha}
   =\begin{cases}
-    \dfrac{b^{1-\alpha}-1}{1-\alpha}, & \alpha\ne1,\\[4pt]
+    \dfrac{b^{1-\alpha}-1}{1-\alpha}, & \alpha\ne1,\\[6pt]
     \log b, & \alpha=1.
   \end{cases}
 \]
-Per \(b\to+\infty\) il limite è finito se e solo se \(\alpha>1\).
-Per il \cref{thm:lez42-integrale} si ha quindi
+Passando al limite per \(b\to+\infty\), si ottiene
 \[
+  \lim_{b\to+\infty}\int_1^b\frac{dx}{x^\alpha}
+  =\begin{cases}
+    +\infty, & 0<\alpha\le1,\\[2pt]
+    \dfrac1{\alpha-1}, & \alpha>1.
+  \end{cases}
+\]
+Per il criterio integrale (\cref{thm:lez42-integrale}),
+si conclude che
+\[
+\begin{aligned}
   \sum_{k=1}^{+\infty}\frac1{k^\alpha}\ \text{converge}
-  \quad\Longleftrightarrow\quad
-  \int_1^{+\infty}\frac{dx}{x^\alpha}\ \text{converge}
-  \quad\Longleftrightarrow\quad\alpha>1.
-  \qedhere
+  &\quad\Longleftrightarrow\quad
+  \int_1^{+\infty}\frac{dx}{x^\alpha}\ \text{converge}\\
+  &\quad\Longleftrightarrow\quad\alpha>1.
+\end{aligned}
 \]
 \end{proof}
 
 \begin{corollary}[Confronto con un integrale logaritmico]
 \label{cor:lez42-int-logaritmo}
+\indicatoririsultato{\dimostrazionepresente}
 Sia \(\gamma>0\). Allora
 \[
-  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}\ \text{converge}
-  \quad\Longleftrightarrow\quad \gamma>1.
+  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}
+  \ \text{converge}
+  \quad\Longleftrightarrow\quad\gamma>1.
 \]
 \end{corollary}
 
 \begin{proof}
-La funzione \(f(x)=1/(x(\log x)^\gamma)\) è positiva e decrescente
-in \([2,+\infty)\). Per \(b>2\), posto \(t=\log x\), per il
-\cref{thm:lez43-sostituzione} si ha
+La funzione \(f(x)=1/(x(\log x)^\gamma)\) è positiva
+e strettamente decrescente in \([2,+\infty)\).
+Per \(b>2\), si consideri la sostituzione
+\[
+  t=\log x,\qquad dt=\frac{dx}{x}.
+\]
+Per il teorema di integrazione per sostituzione
+(\cref{thm:lez43-sostituzione}), si ottiene
 \[
   \int_2^b\frac{dx}{x(\log x)^\gamma}
   =\int_{\log 2}^{\log b}\frac{dt}{t^\gamma}.
 \]
-Poiché \(\log 2>0\) e \(\log b\to+\infty\) per \(b\to+\infty\),
-come nella dimostrazione del \cref{cor:lez42-int-generalizzata}
-il limite è finito se e solo se \(\gamma>1\).
-Per il \cref{thm:lez42-integrale}
-a partire da \(2\), si ha
+Poiché \(\log 2>0\) e \(\log b\to+\infty\) per
+\(b\to+\infty\), ci si riconduce allo studio
+dell'integrale improprio di una potenza, come nella
+dimostrazione del \cref{cor:lez42-int-generalizzata}.
+Il limite è quindi finito se e solo se \(\gamma>1\).
+
+Per il criterio integrale (\cref{thm:lez42-integrale}),
+applicato a partire dall'indice \(2\), si conclude che
 \[
-  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}\ \text{converge}
-  \quad\Longleftrightarrow\quad
-  \int_2^{+\infty}\frac{dx}{x(\log x)^\gamma}\ \text{converge}
-  \quad\Longleftrightarrow\quad\gamma>1.
-  \qedhere
+\begin{aligned}
+  \sum_{k=2}^{+\infty}\frac1{k(\log k)^\gamma}
+  \ \text{converge}
+  &\quad\Longleftrightarrow\quad
+  \int_2^{+\infty}\frac{dx}{x(\log x)^\gamma}
+  \ \text{converge}\\
+  &\quad\Longleftrightarrow\quad\gamma>1.
+\end{aligned}
 \]
 \end{proof}
 
-\Needspace{15\baselineskip}
 \section{Criterio della radice di Cauchy}
 \label{subsec:lez42-radice-rapporto}
 
-\begin{theorem}
+\begin{theorem}[Criterio della radice di Cauchy]
 \label{thm:lez42-radice}
-Sia \((a_k)_{k\ge1}\) una successione reale e si supponga che esista
+\indicatoririsultato{\dimostrazioneomessa}
+Sia \((a_k)_{k\ge1}\) una successione reale e si supponga
+che esista il limite
 \[
-  \ell=\lim_{k\to+\infty}\sqrt[k]{|a_k|}\in[0,+\infty].
+  \ell:=\lim_{k\to+\infty}\sqrt[k]{|a_k|}
+  \in[0,+\infty].
 \]
+Allora:
 \begin{enumerate}
-  \item Se \(\ell<1\), la serie \(\sum a_k\) converge assolutamente.
-  \item Se \(\ell>1\), la serie \(\sum |a_k|\) diverge a \(+\infty\).
-  \item Se \(\ell=1\), il criterio non consente di concludere.
+  \item se \(\ell<1\), la serie \(\sum a_k\) converge
+  assolutamente;
+
+  \item se \(\ell>1\), la serie \(\sum |a_k|\) diverge
+  a \(+\infty\) e la serie \(\sum a_k\) non converge;
+
+  \item se \(\ell=1\), il criterio non consente
+  di determinare il carattere della serie.
 \end{enumerate}
 \end{theorem}
-
-Si omette la dimostrazione.
 
 \subsection{Potenze di logaritmi al denominatore}
 \label{subsec:lez42-applicazioni}
@@ -672,34 +1000,48 @@ Si consideri la serie
 \[
   \sum_{k=1}^{+\infty}\frac1{(\log(k+1))^k}.
 \]
-Poiché \(\log(k+1)>0\) per \(k\ge1\), si ha
+Poiché \(\log(k+1)>0\) per ogni \(k\ge1\), si ha
 \[
+\begin{aligned}
   \lim_{k\to+\infty}\sqrt[k]{\frac1{(\log(k+1))^k}}
-  =\lim_{k\to+\infty}\frac1{\log(k+1)}=0.
+  &=\lim_{k\to+\infty}\frac1{\log(k+1)}\\
+  &=0<1.
+\end{aligned}
 \]
-Per il \cref{thm:lez42-radice} la serie converge assolutamente.
+Per il criterio della radice di Cauchy
+(\cref{thm:lez42-radice}), la serie converge assolutamente.
 \end{example}
 
-\Needspace{15\baselineskip}
 \section{Criterio del rapporto}
 \label{subsec:lez42-rapporto}
 
-\begin{theorem}
+\begin{theorem}[Criterio del rapporto]
 \label{thm:lez42-rapporto}
+\indicatoririsultato{\dimostrazioneomessa}
 Sia \((a_k)_{k\in\N}\) una successione reale, con \(a_k\ne0\)
-per ogni \(k\in\N\), e si supponga che esista
+per ogni \(k\in\N\), e si supponga che esista il limite
 \[
-  \ell=\lim_{k\to+\infty}\left|\frac{a_{k+1}}{a_k}\right|
+  \ell:=\lim_{k\to+\infty}\left|\frac{a_{k+1}}{a_k}\right|
   \in[0,+\infty].
 \]
+Allora:
 \begin{enumerate}
-  \item Se \(\ell<1\), la serie \(\sum a_k\) converge assolutamente.
-  \item Se \(\ell>1\), la serie \(\sum |a_k|\) diverge a \(+\infty\).
-  \item Se \(\ell=1\), il criterio non consente di concludere.
+  \item se \(\ell<1\), la serie \(\sum a_k\) converge
+  assolutamente;
+
+  \item se \(\ell>1\), la serie \(\sum |a_k|\) diverge
+  a \(+\infty\) e la serie \(\sum a_k\) non converge;
+
+  \item se \(\ell=1\), il criterio non consente
+  di determinare il carattere della serie.
 \end{enumerate}
 \end{theorem}
 
 Si omette la dimostrazione.
+
+Per la proprietà di invarianza del carattere di una serie
+(\cref{prop:lez42-proprieta}), è sufficiente che il termine
+generale \(a_k\) sia definitivamente non nullo.
 
 \begin{example}[Rapporto tra una potenza e un fattoriale]
 \label{ex:lez42-potenza-fattoriale}
@@ -707,93 +1049,139 @@ Si consideri la serie
 \[
   \sum_{k=0}^{+\infty}\frac{2^k}{k!}.
 \]
-Per la \cref{prop:lez18-potenza-fattoriale}, \(a_k=2^k/k!\to0\).
-È dunque soddisfatta la condizione necessaria del \cref{thm:lez42-necessaria}.
-Poiché
+Per il confronto tra potenze e fattoriale
+(\cref{prop:lez18-potenza-fattoriale}), si ha \(a_k=2^k/k!\to0\)
+ed è quindi soddisfatta la condizione necessaria di convergenza
+(\cref{thm:lez42-necessaria}).
+
+Calcolando il rapporto tra due termini consecutivi,
 \[
   \frac{a_{k+1}}{a_k}
   =\frac{2^{k+1}}{(k+1)!}\frac{k!}{2^k}
-  =\frac2{k+1}\xrightarrow[k\to+\infty]{}0,
+  =\frac2{k+1}\longrightarrow0.
 \]
-per il \cref{thm:lez42-rapporto} la serie converge.
+Per il criterio del rapporto (\cref{thm:lez42-rapporto}),
+poiché \(0<1\), la serie converge assolutamente.
 \end{example}
 
 \subsection{Caso in cui il limite vale uno}
 \label{subsec:lez42-limite-uno}
 
-\begin{example}
+\begin{example}[Inconcludenza dei criteri della radice e del rapporto]
 \label{ex:lez42-limite-uno}
-Si applichino i \cref{thm:lez42-radice,thm:lez42-rapporto}
-alla serie di termine generale \(a_k=1/k^\alpha\), con
-\(\alpha=1\) oppure \(\alpha=2\). Per la
-\cref{prop:lez18-radice-n-di-n} si ha
+Si consideri la serie armonica generalizzata di termine
+generale \(a_k=1/k^\alpha\), con \(\alpha\in\{1,2\}\).
+Ricordando che \(k^{1/k}\to1\)
+(\cref{prop:lez18-radice-n-di-n}), si ha
 \[
-  \sqrt[k]{a_k}=\frac1{(k^{1/k})^\alpha}\to1,\qquad
-  \frac{a_{k+1}}{a_k}=\left(\frac{k}{k+1}\right)^\alpha\to1.
+  \sqrt[k]{a_k}
+  =\frac1{(k^{1/k})^\alpha}\longrightarrow1,
 \]
-Tuttavia, per il \cref{cor:lez42-armonica-generalizzata},
-\(\sum_{k=1}^{+\infty}1/k\) diverge e
-\(\sum_{k=1}^{+\infty}1/k^2\) converge.
+e
+\[
+  \frac{a_{k+1}}{a_k}
+  =\left(\frac{k}{k+1}\right)^\alpha
+  \longrightarrow1.
+\]
+In entrambi i casi, i criteri della radice e del rapporto
+(\cref{thm:lez42-radice,thm:lez42-rapporto}) non consentono
+di determinare il carattere della serie.
+
+Tuttavia, per il teorema sulla serie armonica generalizzata
+(\cref{cor:lez42-armonica-generalizzata}), si ha
+\[
+  \sum_{k=1}^{+\infty}\frac1k=+\infty,
+  \qquad
+  \sum_{k=1}^{+\infty}\frac1{k^2}<+\infty.
+\]
 \end{example}
 
-\Needspace{12\baselineskip}
 \subsection{Serie con parametro reale}
 \label{subsec:lez42-parametro}
-\begin{exercise}
+
+\begin{exercise}[Carattere di una serie con parametro logaritmico]
 \label{ex:lez42-parametro}
-Determinare, al variare di \(x\in(-1,+\infty)\), il carattere della serie
+\difficoltaesercizio{2}
+Determinare, al variare di \(x\in(-1,+\infty)\),
+il carattere della serie
 \[
-  \sum_{k=0}^{+\infty}\frac{k}{k+2}\bigl(\log(1+x)\bigr)^{2k}.
+  \sum_{k=0}^{+\infty}\frac{k}{k+2}
+  \bigl(\log(1+x)\bigr)^{2k}.
 \]
 \end{exercise}
 
 \begin{proof}[Soluzione dell'esercizio]
 Si ponga
 \[
-  a_k(x)=\frac{k}{k+2}\bigl(\log(1+x)\bigr)^{2k}.
+  a_k(x):=\frac{k}{k+2}\bigl(\log(1+x)\bigr)^{2k}.
 \]
-Se \(x=0\), tutti i termini sono nulli e la serie converge a zero.
+Se \(x=0\), adottando la convenzione \(0^0=1\),
+tutti i termini sono nulli e la serie converge a zero.
 
-Sia \(x>-1\), con \(x\ne0\). Poiché \(a_0(x)=0\) e
-\(a_k(x)>0\) per ogni \(k\ge1\), si applica il
-\cref{thm:lez42-rapporto} a partire da \(k=1\). Si ha
+Sia quindi \(x>-1\), con \(x\ne0\).
+Poiché \(a_0(x)=0\) e \(a_k(x)>0\) per ogni \(k\ge1\),
+si applica il criterio del rapporto
+(\cref{thm:lez42-rapporto}) a partire da \(k=1\):
 \[
 \begin{aligned}
   \frac{a_{k+1}(x)}{a_k(x)}
-   &=\frac{k+1}{k+3}\bigl(\log(1+x)\bigr)^{2k+2}
-     \frac{k+2}{k\bigl(\log(1+x)\bigr)^{2k}}\\
-   &=\underbrace{\frac{(k+1)(k+2)}{k(k+3)}}_{\to 1}
-    \bigl(\log(1+x)\bigr)^2
-    \xrightarrow[k\to+\infty]{}\bigl(\log(1+x)\bigr)^2=:\ell.
+  &=\frac{k+1}{k+3}\bigl(\log(1+x)\bigr)^{2k+2}
+    \frac{k+2}{k\bigl(\log(1+x)\bigr)^{2k}}\\
+  &=\underbrace{\frac{(k+1)(k+2)}{k(k+3)}}_{\to1}
+    \bigl(\log(1+x)\bigr)^2\\
+  &\longrightarrow\bigl(\log(1+x)\bigr)^2=:\ell.
 \end{aligned}
 \]
 Si distinguono tre casi.
-\begin{enumerate}
-  \item Se \(\ell<1\), la serie converge assolutamente. Si ha
-  \[
-  \begin{aligned}
-    \ell<1&\quad\Longleftrightarrow\quad |\log(1+x)|<1\\
-           &\quad\Longleftrightarrow\quad -1<\log(1+x)<1\\
-           &\quad\Longleftrightarrow\quad \frac1e-1<x<e-1.
-  \end{aligned}
-  \]
 
-  \item Se \(\ell>1\), ossia se
-  \[
-    x\in\left(-1,\frac1e-1\right)\cup(e-1,+\infty),
-  \]
-  la serie diverge a \(+\infty\), essendo a termini non negativi.
+\emph{Primo caso: \(\ell<1\).}
+La serie converge assolutamente. Si ha
+\[
+\begin{aligned}
+  \ell<1
+  &\quad\Longleftrightarrow\quad |\log(1+x)|<1\\
+  &\quad\Longleftrightarrow\quad -1<\log(1+x)<1\\
+  &\quad\Longleftrightarrow\quad \frac1e<1+x<e\\
+  &\quad\Longleftrightarrow\quad \frac1e-1<x<e-1.
+\end{aligned}
+\]
 
-  \item Se \(\ell=1\), si ha \(x=1/e-1\) oppure \(x=e-1\).
-  Poiché \(\log(1/e)=-1\) e \(\log e=1\), in entrambi i casi
-  \[
-    a_k\left(\frac1e-1\right)=a_k(e-1)
-    =\frac{k}{k+2}\xrightarrow[k\to+\infty]{}1.
-  \]
-  Non è soddisfatta la condizione necessaria di convergenza.
-  Per il \cref{thm:lez42-non-negativi} la serie diverge a \(+\infty\).
-\end{enumerate}
-In conclusione, la serie converge assolutamente per
-\(x\in(1/e-1,e-1)\) e diverge a \(+\infty\) per
-\(x\in(-1,1/e-1]\cup[e-1,+\infty)\).
+\emph{Secondo caso: \(\ell>1\).}
+Per
+\[
+  x\in\left(-1,\frac1e-1\right)\cup(e-1,+\infty),
+\]
+la serie, essendo a termini non negativi, diverge
+a \(+\infty\).
+
+\emph{Terzo caso: \(\ell=1\).}
+Il criterio del rapporto non consente di concludere.
+Si ha
+\[
+  \ell=1
+  \quad\Longleftrightarrow\quad
+  \log(1+x)=\pm1
+  \quad\Longleftrightarrow\quad
+  x=\frac1e-1\ \text{oppure}\ x=e-1.
+\]
+In entrambi i casi,
+\[
+  a_k\left(\frac1e-1\right)=a_k(e-1)
+  =\frac{k}{k+2}\longrightarrow1.
+\]
+Non è dunque soddisfatta la condizione necessaria
+di convergenza (\cref{thm:lez42-necessaria}).
+Per il teorema sul carattere delle serie a termini
+non negativi (\cref{thm:lez42-non-negativi}), la serie
+diverge a \(+\infty\).
+
+In conclusione, la serie:
+\[
+  \begin{cases}
+    \text{converge assolutamente},
+      & x\in\left(\dfrac1e-1,e-1\right),\\[6pt]
+    \text{diverge a }+\infty,
+      & x\in\left(-1,\dfrac1e-1\right]\cup[e-1,+\infty).
+  \end{cases}
+\]
 \end{proof}
